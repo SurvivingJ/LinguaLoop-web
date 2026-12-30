@@ -1,0 +1,528 @@
+[
+ {
+  "lemma": "Übersicht",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈyː.bɐ.zɪçt/",
+  "tl_simple": "Das zeigt das Wichtigste von etwas kurz und klar, sodass man alles schnell versteht.",
+  "tl_standard": "Kurze, geordnete Darstellung des Wesentlichen, die einen raschen Überblick gibt.",
+  "example": "Die Tabelle gibt eine gute Übersicht.",
+  "glosses": {
+   "en": {
+    "simple": "overview; summary",
+    "standard": "overview; summary — a short clear view of the main points"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Übersichten"
+  }
+ },
+ {
+  "lemma": "Arbeitgeber",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈaʁ.baɪt.ɡeː.bɐ/",
+  "tl_simple": "Das ist eine Person oder Firma, bei der andere Menschen angestellt sind und Geld für ihre Tätigkeit bekommen.",
+  "tl_standard": "Person oder Unternehmen, die andere gegen Lohn oder Gehalt beschäftigen.",
+  "example": "Mein Arbeitgeber zahlt den Lohn pünktlich.",
+  "glosses": {
+   "en": {
+    "simple": "employer",
+    "standard": "employer — a person or firm that employs others for pay"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Arbeitgeber",
+   "feminine": "Arbeitgeberin"
+  }
+ },
+ {
+  "lemma": "aufbauen",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/ˈaʊf.baʊ.ən/",
+  "tl_simple": "Man stellt Teile zusammen, bis etwas steht oder fertig ist, zum Beispiel ein Zelt oder ein Regal.",
+  "tl_standard": "Aus Teilen zusammensetzen und errichten oder Schritt für Schritt entstehen lassen.",
+  "example": "Sie bauen das Zelt am See auf.",
+  "glosses": {
+   "en": {
+    "simple": "to build up; to set up",
+    "standard": "to build up; to set up — put parts together until it stands"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "baute auf",
+   "partizip2": "aufgebaut",
+   "auxiliary": "haben",
+   "separable": true,
+   "prefix": "auf",
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "begleiten",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/bə.ˈɡlaɪ.tən/",
+  "tl_simple": "Man geht mit einer Person mit, zum Beispiel zum Arzt oder nach Hause.",
+  "tl_standard": "Mit jemandem mitgehen oder bei einem Weg oder Vorhaben dabei sein.",
+  "example": "Er begleitet seine Mutter zum Arzt.",
+  "glosses": {
+   "en": {
+    "simple": "to accompany",
+    "standard": "to accompany — go along with someone somewhere"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "begleitete",
+   "partizip2": "begleitet",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "beides",
+  "pos": "pronoun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈbaɪ.dəs/",
+  "tl_simple": "Zwei Dinge sind gemeint, und beide zusammen sind wahr oder gelten.",
+  "tl_standard": "Bezeichnet zwei genannte Dinge zusammen.",
+  "example": "Beides gefällt mir sehr gut.",
+  "glosses": {
+   "en": {
+    "simple": "both",
+    "standard": "both — the two things mentioned together"
+   }
+  },
+  "lexical": {
+   "forms": {
+    "neuter": "beides",
+    "plural": "beide"
+   }
+  }
+ },
+ {
+  "lemma": "benötigen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/bə.ˈnøː.tɪ.ɡən/",
+  "tl_simple": "Man braucht etwas unbedingt, sonst geht etwas nicht oder fehlt etwas Wichtiges.",
+  "tl_standard": "Etwas als notwendig brauchen oder erfordern.",
+  "example": "Wir benötigen mehr Zeit für die Aufgabe.",
+  "glosses": {
+   "en": {
+    "simple": "to need; to require",
+    "standard": "to need; to require — have to have something necessary"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "benötigte",
+   "partizip2": "benötigt",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Besitzer",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/bə.ˈzɪt.sɐ/",
+  "tl_simple": "Das ist eine Person, der etwas gehört, zum Beispiel ein Haus oder ein Hund.",
+  "tl_standard": "Person, der eine Sache rechtlich gehört.",
+  "example": "Der Besitzer des Hauses wohnt hier.",
+  "glosses": {
+   "en": {
+    "simple": "owner",
+    "standard": "owner — a person to whom something belongs"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Besitzer",
+   "feminine": "Besitzerin"
+  }
+ },
+ {
+  "lemma": "Beteiligte",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/bə.ˈtaɪ.lɪç.tə/",
+  "tl_simple": "Das ist eine Person, die bei etwas dabei ist oder von etwas betroffen ist und eine Rolle darin hat.",
+  "tl_standard": "Person, die an einem Vorgang teilnimmt oder von ihm betroffen ist.",
+  "example": "Alle Beteiligten trafen sich im Büro.",
+  "glosses": {
+   "en": {
+    "simple": "person involved; participant",
+    "standard": "person involved; participant — someone taking part or affected"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Beteiligten",
+   "note": "masculine: der Beteiligte; declined like an adjective"
+  }
+ },
+ {
+  "lemma": "Blog",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/blɔk/",
+  "tl_simple": "Das ist eine Seite im Internet, auf der eine Person regelmäßig kurze Texte schreibt.",
+  "tl_standard": "Regelmäßig ergänzte Seite im Internet mit kurzen, oft persönlichen Beiträgen.",
+  "example": "Sie schreibt jeden Tag in ihrem Blog.",
+  "glosses": {
+   "en": {
+    "simple": "blog",
+    "standard": "blog — a regularly updated page of short online posts"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Blogs",
+   "note": "also das Blog"
+  }
+ },
+ {
+  "lemma": "Bundesrepublik",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ˈbʊn.dəs.ʁe.pu.bliːk/",
+  "tl_simple": "Das ist ein Land, das aus mehreren Teilen mit eigenen Regierungen besteht und zusammen einen Staat bildet.",
+  "tl_standard": "Staat, der aus mehreren Gliedstaaten mit eigenen Regierungen besteht.",
+  "example": "Die Bundesrepublik hat viele große Städte.",
+  "glosses": {
+   "en": {
+    "simple": "federal republic",
+    "standard": "federal republic — a state made up of self-governing parts"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Bundesrepubliken"
+  }
+ },
+ {
+  "lemma": "diskutieren",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/dɪs.ku.ˈtiː.ʁən/",
+  "tl_simple": "Menschen sprechen miteinander über eine Sache und sagen ihre Meinungen dazu, auch wenn sie nicht gleich sind.",
+  "tl_standard": "Mit anderen über ein Thema sprechen und Meinungen austauschen oder streiten.",
+  "example": "Wir diskutieren heute über den neuen Plan.",
+  "glosses": {
+   "en": {
+    "simple": "to discuss",
+    "standard": "to discuss — talk a topic over and exchange opinions"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "diskutierte",
+   "partizip2": "diskutiert",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "ermöglichen",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/ɛɐ̯.ˈmøːk.lɪ.çən/",
+  "tl_simple": "Etwas macht es so, dass man etwas tun kann, was vorher nicht ging.",
+  "tl_standard": "Die Voraussetzungen schaffen, sodass etwas geschehen oder getan werden kann.",
+  "example": "Das Geld ermöglicht den Bau der Schule.",
+  "glosses": {
+   "en": {
+    "simple": "to make possible; to enable",
+    "standard": "to make possible; to enable — allow something to happen"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "ermöglichte",
+   "partizip2": "ermöglicht",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Fakt",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/fakt/",
+  "tl_simple": "Das ist etwas, das wirklich so ist und das man prüfen kann. Es ist keine bloße Meinung.",
+  "tl_standard": "Tatsache, die wirklich besteht und nachprüfbar ist.",
+  "example": "Das ist ein klarer Fakt.",
+  "glosses": {
+   "en": {
+    "simple": "fact",
+    "standard": "fact — something true that can be checked"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Fakten"
+  }
+ },
+ {
+  "lemma": "Feuerwehr",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈfɔʏ.ɐ.veːɐ̯/",
+  "tl_simple": "Das sind Menschen mit besonderen Wagen und Wasser, die kommen, wenn es brennt oder ein Unfall passiert.",
+  "tl_standard": "Organisation und Mannschaft, die Brände löscht und bei Unfällen und Gefahren hilft.",
+  "example": "Die Feuerwehr kam schnell zum Haus.",
+  "glosses": {
+   "en": {
+    "simple": "fire brigade; fire service",
+    "standard": "fire brigade; fire service — people who put out fires and rescue"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Feuerwehren"
+  }
+ },
+ {
+  "lemma": "Flug",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/fluːk/",
+  "tl_simple": "Das ist eine Reise durch die Luft, zum Beispiel mit einem Flugzeug von einer Stadt zur anderen.",
+  "tl_standard": "Reise oder Bewegung durch die Luft, besonders mit einem Flugzeug.",
+  "example": "Der Flug nach Wien dauert eine Stunde.",
+  "glosses": {
+   "en": {
+    "simple": "flight",
+    "standard": "flight — a journey through the air, usually by plane"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Flüge"
+  }
+ },
+ {
+  "lemma": "Hochschule",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈhoːx.ʃuː.lə/",
+  "tl_simple": "Dort lernen Erwachsene nach der Schule weiter und können einen Abschluss für einen Beruf oder für Forschung machen.",
+  "tl_standard": "Bildungseinrichtung für Studium und Forschung nach dem Schulabschluss.",
+  "example": "Sie studiert Medizin an einer Hochschule.",
+  "glosses": {
+   "en": {
+    "simple": "university; college",
+    "standard": "university; college — a place for higher study after school"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Hochschulen"
+  }
+ },
+ {
+  "lemma": "Infrastruktur",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ˈɪn.fʁa.ʃtʁʊk.tuːɐ̯/",
+  "tl_simple": "Das sind Straßen, Wasserleitungen, Strom und andere wichtige Anlagen, die ein Ort zum Leben braucht.",
+  "tl_standard": "Gesamtheit der grundlegenden Anlagen und Einrichtungen eines Gebiets, etwa Straßen, Wasser und Strom.",
+  "example": "Die Stadt verbessert ihre Infrastruktur.",
+  "glosses": {
+   "en": {
+    "simple": "infrastructure",
+    "standard": "infrastructure — basic facilities such as roads, water and power"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Infrastrukturen"
+  }
+ },
+ {
+  "lemma": "Katze",
+  "pos": "noun",
+  "confidence": 0.98,
+  "pronunciation": "/ˈka.tsə/",
+  "tl_simple": "Das ist ein kleines Tier mit Fell und vier Beinen. Viele Menschen halten es zu Hause, und es fängt gern Mäuse.",
+  "tl_standard": "Kleines, meist als Haustier gehaltenes Säugetier mit Fell, Krallen und langem Schwanz.",
+  "example": "Die Katze schläft auf dem Sofa.",
+  "glosses": {
+   "en": {
+    "simple": "cat",
+    "standard": "cat — a small furry animal often kept as a pet"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Katzen"
+  }
+ },
+ {
+  "lemma": "kritisieren",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/kʁi.ti.ˈziː.ʁən/",
+  "tl_simple": "Man sagt, was an einer Sache oder Person nicht gut ist oder besser sein sollte.",
+  "tl_standard": "Fehler oder Schwächen an etwas oder jemandem offen benennen und beurteilen.",
+  "example": "Sie kritisiert den Plan offen.",
+  "glosses": {
+   "en": {
+    "simple": "to criticise",
+    "standard": "to criticise — point out faults or weaknesses openly"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "kritisierte",
+   "partizip2": "kritisiert",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Maß",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/maːs/",
+  "tl_simple": "Das sagt, wie groß, lang oder viel etwas ist, oder wie stark etwas ist.",
+  "tl_standard": "Größe, Menge oder Grad, an dem etwas gemessen oder beurteilt wird.",
+  "example": "Das Maß der Hilfe ist groß.",
+  "glosses": {
+   "en": {
+    "simple": "measure; degree; extent",
+    "standard": "measure; degree; extent — size, amount or level of something"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Maße"
+  }
+ },
+ {
+  "lemma": "Messer",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ˈmɛ.sɐ/",
+  "tl_simple": "Damit schneidet man Essen oder andere Dinge. Es hat eine scharfe Klinge und einen Griff.",
+  "tl_standard": "Werkzeug mit scharfer Klinge und Griff zum Schneiden.",
+  "example": "Er schneidet das Brot mit einem Messer.",
+  "glosses": {
+   "en": {
+    "simple": "knife",
+    "standard": "knife — a tool with a sharp blade for cutting"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Messer"
+  }
+ },
+ {
+  "lemma": "Nachfolger",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈnaːx.fɔl.ɡɐ/",
+  "tl_simple": "Das ist eine Person, die eine wichtige Aufgabe oder Stelle von einer anderen Person übernimmt, wenn diese aufhört.",
+  "tl_standard": "Person, die eine Stelle oder Aufgabe von einer anderen übernimmt.",
+  "example": "Sein Nachfolger beginnt im Mai.",
+  "glosses": {
+   "en": {
+    "simple": "successor",
+    "standard": "successor — a person who takes over a role from another"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Nachfolger",
+   "feminine": "Nachfolgerin"
+  }
+ },
+ {
+  "lemma": "Oma",
+  "pos": "noun",
+  "confidence": 0.98,
+  "pronunciation": "/ˈoː.ma/",
+  "tl_simple": "Das ist die Mutter von deiner Mutter oder von deinem Vater.",
+  "tl_standard": "Mutter der Mutter oder des Vaters, in vertrauter Anrede.",
+  "example": "Meine Oma kocht sehr gut.",
+  "glosses": {
+   "en": {
+    "simple": "grandma; grandmother",
+    "standard": "grandma; grandmother — the mother of a parent"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Omas"
+  }
+ },
+ {
+  "lemma": "Operation",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/o.pe.ʁa.ˈtsjoːn/",
+  "tl_simple": "Ein Arzt öffnet oder behandelt den Körper eines kranken Menschen mit Werkzeugen, damit er wieder gesund wird.",
+  "tl_standard": "Ärztlicher Eingriff am Körper, meist mit Instrumenten, zur Heilung oder Untersuchung.",
+  "example": "Die Operation im Krankenhaus ging gut.",
+  "glosses": {
+   "en": {
+    "simple": "operation; surgery",
+    "standard": "operation; surgery — a medical procedure on the body"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Operationen"
+  }
+ },
+ {
+  "lemma": "Pfarrer",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈpfa.ʁɐ/",
+  "tl_simple": "Das ist eine Person in einer Kirche, die Gottesdienste leitet und sich um die Menschen dort kümmert.",
+  "tl_standard": "Geistlicher, der eine Kirchengemeinde leitet und Gottesdienste hält.",
+  "example": "Der Pfarrer spricht mit den Familien.",
+  "glosses": {
+   "en": {
+    "simple": "pastor; parish priest",
+    "standard": "pastor; parish priest — a minister leading a church community"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Pfarrer",
+   "feminine": "Pfarrerin"
+  }
+ }
+]

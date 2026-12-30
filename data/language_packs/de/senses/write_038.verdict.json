@@ -1,0 +1,107 @@
+{
+  "ok": 13,
+  "fixed": 12,
+  "skipped": 0,
+  "items": {
+    "Auftrag": {
+      "v": "fix",
+      "note": "goods-order (Bestellung) sense unjoined"
+    },
+    "Ausland": {
+      "v": "ok",
+      "note": ""
+    },
+    "Behandlung": {
+      "v": "fix",
+      "note": "cure/recovery not required"
+    },
+    "böse": {
+      "v": "ok",
+      "note": ""
+    },
+    "diesmal": {
+      "v": "fix",
+      "note": "no contrast with a previous occasion required"
+    },
+    "Dorf": {
+      "v": "ok",
+      "note": ""
+    },
+    "handeln": {
+      "v": "ok",
+      "note": ""
+    },
+    "Herbst": {
+      "v": "ok",
+      "note": ""
+    },
+    "hoffentlich": {
+      "v": "fix",
+      "note": "hoped-for outcome need not be 'something good'"
+    },
+    "Konzept": {
+      "v": "fix",
+      "note": "not only a plan in one's head"
+    },
+    "kämpfen": {
+      "v": "fix",
+      "note": "goal need not be 'important'; struggle is broader than Streit"
+    },
+    "notwendig": {
+      "v": "ok",
+      "note": ""
+    },
+    "plus": {
+      "v": "ok",
+      "note": ""
+    },
+    "Professor": {
+      "v": "fix",
+      "note": "teaching and research both not required"
+    },
+    "Rat": {
+      "v": "ok",
+      "note": ""
+    },
+    "reichen": {
+      "v": "ok",
+      "note": ""
+    },
+    "Spiegel": {
+      "v": "fix",
+      "note": "not only one's own face"
+    },
+    "Spitze": {
+      "v": "ok",
+      "note": ""
+    },
+    "Star": {
+      "v": "fix",
+      "note": "field list made non-exhaustive"
+    },
+    "Test": {
+      "v": "ok",
+      "note": ""
+    },
+    "Tour": {
+      "v": "fix",
+      "note": "several stops/places not required"
+    },
+    "Verantwortung": {
+      "v": "fix",
+      "note": "responsibility is not the same as being to blame"
+    },
+    "wesentlich": {
+      "v": "fix",
+      "note": "'substantial/considerably' second sense removed from glosses"
+    },
+    "Wunsch": {
+      "v": "ok",
+      "note": ""
+    },
+    "Blut": {
+      "v": "ok",
+      "note": ""
+    }
+  }
+}

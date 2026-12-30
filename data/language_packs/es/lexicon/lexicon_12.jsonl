@@ -1,0 +1,600 @@
+{"lemma": "patinete", "pos": "noun", "level": "B1", "zipf": 2.3, "hint": "scooter", "gender": "m", "theme": "from the topic list", "level_evidence": "one rating only"}
+{"lemma": "palabrota", "pos": "noun", "level": "B1", "zipf": 2.28, "hint": "swear word", "gender": "f", "theme": "communication", "level_evidence": "both ratings"}
+{"lemma": "girarse", "pos": "verb", "level": "B1", "zipf": 2.27, "hint": "to turn round", "theme": "action-verbs", "level_evidence": "both ratings"}
+{"lemma": "reñir", "pos": "verb", "level": "B1", "zipf": 2.23, "hint": "to tell off, to quarrel", "theme": "communication", "level_evidence": "both ratings"}
+{"lemma": "albóndiga", "pos": "noun", "level": "B1", "zipf": 2.22, "hint": "meatball", "gender": "f", "theme": "food", "level_evidence": "both ratings"}
+{"lemma": "abrelatas", "pos": "noun", "level": "B1", "zipf": 2.21, "hint": "tin opener", "gender": "m", "theme": "food", "level_evidence": "both ratings"}
+{"lemma": "maquinilla de afeitar", "pos": "noun", "level": "B1", "zipf": 2.21, "hint": "razor", "gender": "f", "theme": "more-general", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "caloría", "pos": "noun", "level": "B1", "zipf": 2.2, "hint": "calorie", "gender": "f", "theme": "body-health", "level_evidence": "both ratings"}
+{"lemma": "fascinar", "pos": "verb", "level": "B1", "zipf": 2.16, "hint": "to fascinate", "theme": "feelings", "level_evidence": "both ratings"}
+{"lemma": "criarse", "pos": "verb", "level": "B1", "zipf": 2.06, "hint": "to grow up", "theme": "family-relationships", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "broncearse", "pos": "verb", "level": "B1", "zipf": 2.02, "hint": "to get a tan", "theme": "transport-travel", "level_evidence": "both ratings"}
+{"lemma": "marearse", "pos": "verb", "level": "B1", "zipf": 1.99, "hint": "to feel dizzy", "theme": "body-health", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "apetecer", "pos": "verb", "level": "B1", "zipf": 1.96, "hint": "to appeal, to fancy", "theme": "food", "level_evidence": "both ratings"}
+{"lemma": "estropearse", "pos": "verb", "level": "B1", "zipf": 1.95, "hint": "to break down", "theme": "action-verbs", "level_evidence": "both ratings"}
+{"lemma": "lentilla", "pos": "noun", "level": "B1", "zipf": 1.84, "hint": "contact lens (Spain)", "gender": "f", "theme": "daily-life-objects", "level_evidence": "both ratings"}
+{"lemma": "por más que", "pos": "idiom", "level": "B2", "zipf": 6.45, "hint": "however much", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "con todo", "pos": "idiom", "level": "B2", "zipf": 6.26, "hint": "even so", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "de no ser por", "pos": "idiom", "level": "B2", "zipf": 6.15, "hint": "if it weren't for", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "si bien", "pos": "idiom", "level": "B2", "zipf": 5.99, "hint": "although", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "por parte de", "pos": "preposition", "level": "B2", "zipf": 5.96, "hint": "on the part of", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "por mucho que", "pos": "idiom", "level": "B2", "zipf": 5.91, "hint": "however much", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "a menos que", "pos": "idiom", "level": "B2", "zipf": 5.82, "hint": "unless", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "ahora bien", "pos": "idiom", "level": "B2", "zipf": 5.78, "hint": "however, now then", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "tanto si", "pos": "idiom", "level": "B2", "zipf": 5.77, "hint": "whether (tanto si ... como si)", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "siempre y cuando", "pos": "idiom", "level": "B2", "zipf": 5.76, "hint": "provided that", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "por no decir", "pos": "idiom", "level": "B2", "zipf": 5.74, "hint": "not to say", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "cuando menos", "pos": "idiom", "level": "B2", "zipf": 5.71, "hint": "at least", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "ya sea", "pos": "idiom", "level": "B2", "zipf": 5.7, "hint": "whether", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "en caso de que", "pos": "idiom", "level": "B2", "zipf": 5.69, "hint": "in the event that", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "con tal de", "pos": "preposition", "level": "B2", "zipf": 5.62, "hint": "in order to, as long as", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "al por mayor", "pos": "idiom", "level": "B2", "zipf": 5.59, "hint": "wholesale", "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "así pues", "pos": "idiom", "level": "B2", "zipf": 5.55, "hint": "thus", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "a fin de que", "pos": "idiom", "level": "B2", "zipf": 5.54, "hint": "so that", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "a fin de", "pos": "preposition", "level": "B2", "zipf": 5.54, "hint": "in order to", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "de ahí que", "pos": "idiom", "level": "B2", "zipf": 5.52, "hint": "hence", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "sea como sea", "pos": "idiom", "level": "B2", "zipf": 5.49, "hint": "come what may", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "a saber", "pos": "idiom", "level": "B2", "zipf": 5.48, "hint": "namely, who knows", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "dar con", "pos": "idiom", "level": "B2", "zipf": 5.47, "hint": "to find", "theme": "verbs-B2", "level_evidence": "both ratings"}
+{"lemma": "cada cual", "pos": "pronoun", "level": "B2", "zipf": 5.46, "hint": "each person, everyone", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "estar al tanto", "pos": "idiom", "level": "B2", "zipf": 5.46, "hint": "to be in the know", "theme": "idioms-B2", "level_evidence": "both ratings"}
+{"lemma": "ni mucho menos", "pos": "idiom", "level": "B2", "zipf": 5.45, "hint": "far from it", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "al igual que", "pos": "idiom", "level": "B2", "zipf": 5.43, "hint": "just like", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "hoy por hoy", "pos": "idiom", "level": "B2", "zipf": 5.43, "hint": "at present", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "ante todo", "pos": "idiom", "level": "B2", "zipf": 5.42, "hint": "above all", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "de tal forma que", "pos": "idiom", "level": "B2", "zipf": 5.39, "hint": "in such a way that", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "visto que", "pos": "idiom", "level": "B2", "zipf": 5.36, "hint": "seeing that", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "hacer frente", "pos": "idiom", "level": "B2", "zipf": 5.32, "hint": "to face up to", "theme": "verbs-B2", "level_evidence": "both ratings"}
+{"lemma": "dar lugar a", "pos": "idiom", "level": "B2", "zipf": 5.31, "hint": "to give rise to", "theme": "verbs-B2", "level_evidence": "both ratings"}
+{"lemma": "dar por hecho", "pos": "idiom", "level": "B2", "zipf": 5.3, "hint": "to take for granted", "theme": "communication-argument", "level_evidence": "both ratings"}
+{"lemma": "mejor dicho", "pos": "idiom", "level": "B2", "zipf": 5.3, "hint": "or rather", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "seguro de vida", "pos": "noun", "level": "B2", "zipf": 5.28, "hint": "life insurance", "gender": "m", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "a base de", "pos": "preposition", "level": "B2", "zipf": 5.27, "hint": "by means of", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "con respecto a", "pos": "preposition", "level": "B2", "zipf": 5.25, "hint": "with regard to", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "dado que", "pos": "idiom", "level": "B2", "zipf": 5.23, "hint": "given that", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "orden del día", "pos": "noun", "level": "B2", "zipf": 5.21, "hint": "agenda", "gender": "m", "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "en vista de", "pos": "preposition", "level": "B2", "zipf": 5.2, "hint": "in view of", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "de la noche a la mañana", "pos": "idiom", "level": "B2", "zipf": 5.2, "hint": "overnight", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "de primera mano", "pos": "idiom", "level": "B2", "zipf": 5.2, "hint": "first-hand", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "de todo corazón", "pos": "idiom", "level": "B2", "zipf": 5.17, "hint": "wholeheartedly", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "en condiciones", "pos": "idiom", "level": "B2", "zipf": 5.13, "hint": "in good condition", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "aun cuando", "pos": "idiom", "level": "B2", "zipf": 5.12, "hint": "even though, even if", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "alta", "pos": "noun", "level": "B2", "zipf": 5.11, "hint": "discharge, registration", "gender": "f", "theme": "health", "level_evidence": "both ratings"}
+{"lemma": "tomar partido", "pos": "idiom", "level": "B2", "zipf": 5.11, "hint": "to take sides", "theme": "verbs-B2-second", "level_evidence": "both ratings"}
+{"lemma": "a mi modo de ver", "pos": "idiom", "level": "B2", "zipf": 5.1, "hint": "as I see it", "theme": "idioms-B2", "level_evidence": "both ratings"}
+{"lemma": "a medida que", "pos": "idiom", "level": "B2", "zipf": 5.08, "hint": "as", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "hasta cierto punto", "pos": "idiom", "level": "B2", "zipf": 5.08, "hint": "up to a point", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "supuesto", "pos": "noun", "level": "B2", "zipf": 5.04, "hint": "assumption", "gender": "m", "theme": "communication-argument", "level_evidence": "both ratings"}
+{"lemma": "mano de obra", "pos": "noun", "level": "B2", "zipf": 5.02, "hint": "labour, workforce", "gender": "f", "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "a costa de", "pos": "preposition", "level": "B2", "zipf": 5.02, "hint": "at the expense of", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "orden público", "pos": "noun", "level": "B2", "zipf": 5.02, "hint": "public order", "gender": "m", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "pasar por alto", "pos": "idiom", "level": "B2", "zipf": 5.01, "hint": "to overlook", "theme": "verbs-B2-second", "level_evidence": "both ratings"}
+{"lemma": "en gran medida", "pos": "idiom", "level": "B2", "zipf": 5.01, "hint": "to a large extent", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "fuera de lo común", "pos": "idiom", "level": "B2", "zipf": 5.0, "hint": "out of the ordinary", "theme": "adjectives-B2", "level_evidence": "both ratings"}
+{"lemma": "tan siquiera", "pos": "idiom", "level": "B2", "zipf": 5.0, "hint": "even, at least", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "tipo de interés", "pos": "noun", "level": "B2", "zipf": 4.99, "hint": "interest rate", "gender": "m", "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "de entrada", "pos": "idiom", "level": "B2", "zipf": 4.99, "hint": "to begin with", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "al fin y al cabo", "pos": "idiom", "level": "B2", "zipf": 4.98, "hint": "after all", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "pena de muerte", "pos": "noun", "level": "B2", "zipf": 4.97, "hint": "death penalty", "gender": "f", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "en cierto modo", "pos": "idiom", "level": "B2", "zipf": 4.97, "hint": "in a way", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "dicho de otro modo", "pos": "idiom", "level": "B2", "zipf": 4.93, "hint": "in other words", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "pasar página", "pos": "idiom", "level": "B2", "zipf": 4.93, "hint": "to turn the page", "theme": "idioms-B2", "level_evidence": "both ratings"}
+{"lemma": "pena capital", "pos": "noun", "level": "B2", "zipf": 4.9, "hint": "capital punishment", "gender": "f", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "dar a entender", "pos": "idiom", "level": "B2", "zipf": 4.89, "hint": "to imply", "theme": "communication-argument", "level_evidence": "both ratings"}
+{"lemma": "salir adelante", "pos": "idiom", "level": "B2", "zipf": 4.89, "hint": "to get through", "theme": "verbs-B2-second", "level_evidence": "both ratings"}
+{"lemma": "con motivo de", "pos": "preposition", "level": "B2", "zipf": 4.89, "hint": "on the occasion of", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "tener mucha cara", "pos": "idiom", "level": "B2", "zipf": 4.89, "hint": "to have a nerve", "theme": "idioms-B2", "level_evidence": "both ratings"}
+{"lemma": "poner en duda", "pos": "idiom", "level": "B2", "zipf": 4.87, "hint": "to call into question", "theme": "verbs-B2-second", "level_evidence": "both ratings"}
+{"lemma": "a fin de cuentas", "pos": "idiom", "level": "B2", "zipf": 4.87, "hint": "at the end of the day", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "en función de", "pos": "preposition", "level": "B2", "zipf": 4.87, "hint": "depending on", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "derechos de autor", "pos": "noun", "level": "B2", "zipf": 4.87, "hint": "copyright", "gender": "m", "plural_only": true, "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "pareja de hecho", "pos": "noun", "level": "B2", "zipf": 4.86, "hint": "unmarried couple", "gender": "f", "theme": "family-relationships", "level_evidence": "both ratings"}
+{"lemma": "fiscal", "pos": "noun", "level": "B2", "zipf": 4.86, "hint": "public prosecutor", "gender": "m/f", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "alto el fuego", "pos": "noun", "level": "B2", "zipf": 4.83, "hint": "ceasefire", "gender": "m", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "sacar partido", "pos": "idiom", "level": "B2", "zipf": 4.81, "hint": "to get the most out of", "theme": "verbs-B2-second", "level_evidence": "both ratings"}
+{"lemma": "tomar medidas", "pos": "idiom", "level": "B2", "zipf": 4.81, "hint": "to take steps", "theme": "verbs-B2-second", "level_evidence": "both ratings"}
+{"lemma": "perder de vista", "pos": "idiom", "level": "B2", "zipf": 4.8, "hint": "to lose sight of", "theme": "idioms-B2", "level_evidence": "both ratings"}
+{"lemma": "a medio plazo", "pos": "idiom", "level": "B2", "zipf": 4.79, "hint": "in the medium term", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "salvo que", "pos": "idiom", "level": "B2", "zipf": 4.79, "hint": "unless", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "golpe de estado", "pos": "noun", "level": "B2", "zipf": 4.78, "hint": "coup d'état", "gender": "m", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "vía pública", "pos": "noun", "level": "B2", "zipf": 4.77, "hint": "public highway", "gender": "f", "theme": "housing-city", "level_evidence": "both ratings"}
+{"lemma": "con objeto de", "pos": "preposition", "level": "B2", "zipf": 4.77, "hint": "with the aim of", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "de buena gana", "pos": "idiom", "level": "B2", "zipf": 4.74, "hint": "willingly", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "dar un paso atrás", "pos": "idiom", "level": "B2", "zipf": 4.74, "hint": "to take a step back", "theme": "idioms-B2", "level_evidence": "both ratings"}
+{"lemma": "poner verde", "pos": "idiom", "level": "B2", "zipf": 4.72, "hint": "to slag off", "theme": "idioms-B2", "level_evidence": "both ratings"}
+{"lemma": "a consecuencia de", "pos": "preposition", "level": "B2", "zipf": 4.71, "hint": "as a consequence of", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "ejecutivo", "pos": "adjective", "level": "B2", "zipf": 4.7, "hint": "executive", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "en lo que se refiere a", "pos": "idiom", "level": "B2", "zipf": 4.69, "hint": "as regards", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "bienes", "pos": "noun", "level": "B2", "zipf": 4.68, "hint": "goods, assets", "gender": "m", "plural_only": true, "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "sacar adelante", "pos": "idiom", "level": "B2", "zipf": 4.67, "hint": "to keep going, to bring up", "theme": "verbs-B2-second", "level_evidence": "both ratings"}
+{"lemma": "moral", "pos": "noun", "level": "B2", "zipf": 4.67, "hint": "morality, morale", "gender": "f", "theme": "adjectives-B2", "level_evidence": "both ratings"}
+{"lemma": "bajo ningún concepto", "pos": "idiom", "level": "B2", "zipf": 4.63, "hint": "under no circumstances", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "en torno a", "pos": "preposition", "level": "B2", "zipf": 4.62, "hint": "around, about", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "de mala gana", "pos": "idiom", "level": "B2", "zipf": 4.62, "hint": "reluctantly", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "Congreso de los Diputados", "pos": "noun", "level": "B2", "zipf": 4.61, "hint": "lower house of parliament (Spain)", "gender": "m", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "en suma", "pos": "idiom", "level": "B2", "zipf": 4.61, "hint": "in short", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "excepto que", "pos": "idiom", "level": "B2", "zipf": 4.59, "hint": "except that, unless", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "complejo", "pos": "noun", "level": "B2", "zipf": 4.58, "hint": "complex", "gender": "m", "theme": "character", "level_evidence": "both ratings"}
+{"lemma": "asistencia social", "pos": "noun", "level": "B2", "zipf": 4.57, "hint": "social care", "gender": "f", "theme": "society", "level_evidence": "both ratings"}
+{"lemma": "hacerse cargo", "pos": "idiom", "level": "B2", "zipf": 4.57, "hint": "to take charge", "theme": "verbs-B2", "level_evidence": "both ratings"}
+{"lemma": "pese a que", "pos": "idiom", "level": "B2", "zipf": 4.57, "hint": "even though", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "en cierta medida", "pos": "idiom", "level": "B2", "zipf": 4.56, "hint": "to some extent", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "a escala mundial", "pos": "idiom", "level": "B2", "zipf": 4.55, "hint": "on a world scale", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "senado", "pos": "noun", "level": "B2", "zipf": 4.53, "hint": "senate", "gender": "m", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "marina", "pos": "noun", "level": "B2", "zipf": 4.53, "hint": "navy", "gender": "f", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "procedimiento", "pos": "noun", "level": "B2", "zipf": 4.53, "hint": "procedure", "gender": "m", "theme": "verbs-B2-second", "level_evidence": "both ratings"}
+{"lemma": "federación", "pos": "noun", "level": "B2", "zipf": 4.52, "hint": "federation", "gender": "f", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "renta", "pos": "noun", "level": "B2", "zipf": 4.51, "hint": "income, rent", "gender": "f", "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "regular", "pos": "verb", "level": "B2", "zipf": 4.51, "hint": "to regulate", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "comunista", "pos": "adjective", "level": "B2", "zipf": 4.51, "hint": "communist", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "homenaje", "pos": "noun", "level": "B2", "zipf": 4.51, "hint": "tribute", "gender": "m", "theme": "media-culture-B2", "level_evidence": "both ratings"}
+{"lemma": "extensión", "pos": "noun", "level": "B2", "zipf": 4.51, "hint": "extension, area", "gender": "f", "theme": "verbs-B2", "level_evidence": "both ratings"}
+{"lemma": "potencial", "pos": "noun", "level": "B2", "zipf": 4.51, "hint": "potential", "gender": "m", "theme": "verbs-B2-second", "level_evidence": "both ratings"}
+{"lemma": "potencial", "pos": "adjective", "level": "B2", "zipf": 4.51, "hint": "potential", "theme": "verbs-B2-second", "level_evidence": "both ratings"}
+{"lemma": "ejecución", "pos": "noun", "level": "B2", "zipf": 4.51, "hint": "execution", "gender": "f", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "prensa rosa", "pos": "noun", "level": "B2", "zipf": 4.51, "hint": "gossip press", "gender": "f", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "intelectual", "pos": "noun", "level": "B2", "zipf": 4.5, "hint": "intellectual", "gender": "m/f", "theme": "adjectives-B2", "level_evidence": "both ratings"}
+{"lemma": "a corto plazo", "pos": "idiom", "level": "B2", "zipf": 4.5, "hint": "in the short term", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "entidad", "pos": "noun", "level": "B2", "zipf": 4.5, "hint": "entity, organisation", "gender": "f", "theme": "abstract-nouns-B2", "level_evidence": "both ratings"}
+{"lemma": "cooperación", "pos": "noun", "level": "B2", "zipf": 4.49, "hint": "cooperation", "gender": "f", "theme": "society", "level_evidence": "both ratings"}
+{"lemma": "infraestructura", "pos": "noun", "level": "B2", "zipf": 4.49, "hint": "infrastructure", "gender": "f", "theme": "housing-city", "level_evidence": "both ratings"}
+{"lemma": "legislación", "pos": "noun", "level": "B2", "zipf": 4.49, "hint": "legislation", "gender": "f", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "manejo", "pos": "noun", "level": "B2", "zipf": 4.49, "hint": "handling", "gender": "m", "theme": "verbs-B2-second", "level_evidence": "both ratings"}
+{"lemma": "conde", "pos": "noun", "level": "B2", "zipf": 4.48, "hint": "count", "gender": "m", "theme": "media-culture-B2", "level_evidence": "both ratings"}
+{"lemma": "aprobación", "pos": "noun", "level": "B2", "zipf": 4.48, "hint": "approval", "gender": "f", "theme": "communication-argument", "level_evidence": "both ratings"}
+{"lemma": "potencia", "pos": "noun", "level": "B2", "zipf": 4.48, "hint": "power", "gender": "f", "theme": "verbs-B2-second", "level_evidence": "both ratings"}
+{"lemma": "pleno", "pos": "adjective", "level": "B2", "zipf": 4.48, "hint": "full", "theme": "adjectives-B2", "level_evidence": "both ratings"}
+{"lemma": "por regla general", "pos": "idiom", "level": "B2", "zipf": 4.48, "hint": "as a rule", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "riesgo laboral", "pos": "noun", "level": "B2", "zipf": 4.47, "hint": "occupational risk", "gender": "m", "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "plazo de entrega", "pos": "noun", "level": "B2", "zipf": 4.47, "hint": "delivery time", "gender": "m", "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "determinar", "pos": "verb", "level": "B2", "zipf": 4.47, "hint": "to determine", "theme": "verbs-B2", "level_evidence": "both ratings"}
+{"lemma": "transmisión", "pos": "noun", "level": "B2", "zipf": 4.47, "hint": "transmission, broadcast", "gender": "f", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "promover", "pos": "verb", "level": "B2", "zipf": 4.46, "hint": "to promote", "theme": "verbs-B2-second", "level_evidence": "both ratings"}
+{"lemma": "a raíz de", "pos": "preposition", "level": "B2", "zipf": 4.46, "hint": "as a result of", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "antecedentes", "pos": "noun", "level": "B2", "zipf": 4.46, "hint": "background, record", "gender": "m", "plural_only": true, "theme": "abstract-nouns-B2", "level_evidence": "both ratings"}
+{"lemma": "organismo", "pos": "noun", "level": "B2", "zipf": 4.46, "hint": "organism, body", "gender": "m", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "estado del bienestar", "pos": "noun", "level": "B2", "zipf": 4.45, "hint": "welfare state", "gender": "m", "theme": "society", "level_evidence": "both ratings"}
+{"lemma": "difusión", "pos": "noun", "level": "B2", "zipf": 4.45, "hint": "spread, broadcasting", "gender": "f", "theme": "media-culture-B2", "level_evidence": "both ratings"}
+{"lemma": "cabe la posibilidad", "pos": "idiom", "level": "B2", "zipf": 4.45, "hint": "there is a chance", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "supremo", "pos": "adjective", "level": "B2", "zipf": 4.45, "hint": "supreme", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "hacienda", "pos": "noun", "level": "B2", "zipf": 4.44, "hint": "tax office, estate", "gender": "f", "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "senador", "pos": "noun", "level": "B2", "zipf": 4.44, "hint": "senator", "gender": "m", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "mandato", "pos": "noun", "level": "B2", "zipf": 4.44, "hint": "term, mandate", "gender": "m", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "tecnología punta", "pos": "noun", "level": "B2", "zipf": 4.44, "hint": "cutting-edge technology", "gender": "f", "theme": "environment-science", "level_evidence": "both ratings"}
+{"lemma": "al pie de la letra", "pos": "idiom", "level": "B2", "zipf": 4.44, "hint": "to the letter", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "liberación", "pos": "noun", "level": "B2", "zipf": 4.44, "hint": "release, liberation", "gender": "f", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "bienestar social", "pos": "noun", "level": "B2", "zipf": 4.43, "hint": "social welfare", "gender": "m", "theme": "society", "level_evidence": "both ratings"}
+{"lemma": "fraude", "pos": "noun", "level": "B2", "zipf": 4.43, "hint": "fraud", "gender": "m", "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "votación", "pos": "noun", "level": "B2", "zipf": 4.43, "hint": "vote, ballot", "gender": "f", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "comunicado", "pos": "noun", "level": "B2", "zipf": 4.42, "hint": "communiqué", "gender": "m", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "correr el riesgo", "pos": "idiom", "level": "B2", "zipf": 4.42, "hint": "to run the risk", "theme": "idioms-B2", "level_evidence": "both ratings"}
+{"lemma": "bienes de consumo", "pos": "noun", "level": "B2", "zipf": 4.42, "hint": "consumer goods", "gender": "m", "plural_only": true, "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "oferta y demanda", "pos": "noun", "level": "B2", "zipf": 4.41, "hint": "supply and demand", "gender": "f", "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "jurado", "pos": "noun", "level": "B2", "zipf": 4.41, "hint": "jury", "gender": "m", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "resistencia física", "pos": "noun", "level": "B2", "zipf": 4.41, "hint": "stamina", "gender": "f", "theme": "sport-travel-B2", "level_evidence": "both ratings"}
+{"lemma": "vigilancia", "pos": "noun", "level": "B2", "zipf": 4.41, "hint": "surveillance", "gender": "f", "theme": "verbs-B2-second", "level_evidence": "both ratings"}
+{"lemma": "en definitiva", "pos": "idiom", "level": "B2", "zipf": 4.41, "hint": "in short, ultimately", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "mayoría absoluta", "pos": "noun", "level": "B2", "zipf": 4.41, "hint": "absolute majority", "gender": "f", "theme": "abstract-nouns-B2", "level_evidence": "both ratings"}
+{"lemma": "rango", "pos": "noun", "level": "B2", "zipf": 4.41, "hint": "rank, range", "gender": "m", "theme": "abstract-nouns-B2", "level_evidence": "both ratings"}
+{"lemma": "rumbo", "pos": "noun", "level": "B2", "zipf": 4.41, "hint": "course, direction", "gender": "m", "theme": "abstract-nouns-B2", "level_evidence": "both ratings"}
+{"lemma": "cumplimiento", "pos": "noun", "level": "B2", "zipf": 4.41, "hint": "fulfilment, compliance", "gender": "m", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "oficialmente", "pos": "adverb", "level": "B2", "zipf": 4.4, "hint": "officially", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "concepción", "pos": "noun", "level": "B2", "zipf": 4.4, "hint": "conception", "gender": "f", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "presidencial", "pos": "adjective", "level": "B2", "zipf": 4.4, "hint": "presidential", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "explotación", "pos": "noun", "level": "B2", "zipf": 4.39, "hint": "exploitation", "gender": "f", "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "financiero", "pos": "adjective", "level": "B2", "zipf": 4.39, "hint": "financial", "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "pacto", "pos": "noun", "level": "B2", "zipf": 4.39, "hint": "pact", "gender": "m", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "transición", "pos": "noun", "level": "B2", "zipf": 4.39, "hint": "transition", "gender": "f", "theme": "media-culture-B2", "level_evidence": "both ratings"}
+{"lemma": "enfoque", "pos": "noun", "level": "B2", "zipf": 4.39, "hint": "approach, focus", "gender": "m", "theme": "communication-argument", "level_evidence": "both ratings"}
+{"lemma": "conforme", "pos": "adjective", "level": "B2", "zipf": 4.39, "hint": "satisfied, in agreement", "theme": "verbs-B2", "level_evidence": "both ratings"}
+{"lemma": "incremento", "pos": "noun", "level": "B2", "zipf": 4.39, "hint": "increase", "gender": "m", "theme": "verbs-B2", "level_evidence": "both ratings"}
+{"lemma": "realización", "pos": "noun", "level": "B2", "zipf": 4.39, "hint": "fulfilment, carrying out", "gender": "f", "theme": "verbs-B2-second", "level_evidence": "both ratings"}
+{"lemma": "conforme", "pos": "conjunction", "level": "B2", "zipf": 4.39, "hint": "as", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "echar a perder", "pos": "idiom", "level": "B2", "zipf": 4.39, "hint": "to spoil, to ruin", "theme": "idioms-B2", "level_evidence": "both ratings"}
+{"lemma": "aparición", "pos": "noun", "level": "B2", "zipf": 4.39, "hint": "appearance", "gender": "f", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "país en vías de desarrollo", "pos": "noun", "level": "B2", "zipf": 4.39, "hint": "developing country", "gender": "m", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "ejercer", "pos": "verb", "level": "B2", "zipf": 4.38, "hint": "to practise (a profession), to exert", "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "radical", "pos": "adjective", "level": "B2", "zipf": 4.38, "hint": "radical", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "emperador", "pos": "noun", "level": "B2", "zipf": 4.38, "hint": "emperor", "gender": "m", "theme": "media-culture-B2", "level_evidence": "both ratings"}
+{"lemma": "estabilidad", "pos": "noun", "level": "B2", "zipf": 4.38, "hint": "stability", "gender": "f", "theme": "adjectives-B2", "level_evidence": "both ratings"}
+{"lemma": "originalmente", "pos": "adverb", "level": "B2", "zipf": 4.38, "hint": "originally", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "supuestamente", "pos": "adverb", "level": "B2", "zipf": 4.37, "hint": "supposedly", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "previamente", "pos": "adverb", "level": "B2", "zipf": 4.37, "hint": "previously", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "aborto", "pos": "noun", "level": "B2", "zipf": 4.36, "hint": "abortion, miscarriage", "gender": "m", "theme": "health", "level_evidence": "both ratings"}
+{"lemma": "rendimiento", "pos": "noun", "level": "B2", "zipf": 4.36, "hint": "performance, yield", "gender": "m", "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "duque", "pos": "noun", "level": "B2", "zipf": 4.36, "hint": "duke", "gender": "m", "theme": "media-culture-B2", "level_evidence": "both ratings"}
+{"lemma": "equivalente", "pos": "adjective", "level": "B2", "zipf": 4.36, "hint": "equivalent", "theme": "verbs-B2", "level_evidence": "both ratings"}
+{"lemma": "equivalente", "pos": "noun", "level": "B2", "zipf": 4.36, "hint": "equivalent", "gender": "m", "theme": "verbs-B2", "level_evidence": "both ratings"}
+{"lemma": "al borde de", "pos": "preposition", "level": "B2", "zipf": 4.36, "hint": "on the verge of", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "patrón", "pos": "noun", "level": "B2", "zipf": 4.36, "hint": "pattern, boss", "gender": "m", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "vicepresidente", "pos": "noun", "level": "B2", "zipf": 4.36, "hint": "vice-president", "gender": "m", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "mecanismo", "pos": "noun", "level": "B2", "zipf": 4.35, "hint": "mechanism", "gender": "m", "theme": "environment-science", "level_evidence": "both ratings"}
+{"lemma": "asumir", "pos": "verb", "level": "B2", "zipf": 4.35, "hint": "to take on, to accept", "theme": "verbs-B2", "level_evidence": "both ratings"}
+{"lemma": "expansión", "pos": "noun", "level": "B2", "zipf": 4.35, "hint": "expansion", "gender": "f", "theme": "verbs-B2", "level_evidence": "both ratings"}
+{"lemma": "salir ganando", "pos": "idiom", "level": "B2", "zipf": 4.35, "hint": "to come out better off", "theme": "verbs-B2-second", "level_evidence": "both ratings"}
+{"lemma": "quedarse de piedra", "pos": "idiom", "level": "B2", "zipf": 4.35, "hint": "to be stunned", "theme": "idioms-B2", "level_evidence": "both ratings"}
+{"lemma": "tocar madera", "pos": "idiom", "level": "B2", "zipf": 4.35, "hint": "to touch wood", "theme": "idioms-B2", "level_evidence": "both ratings"}
+{"lemma": "previo", "pos": "adjective", "level": "B2", "zipf": 4.35, "hint": "previous, prior", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "red eléctrica", "pos": "noun", "level": "B2", "zipf": 4.35, "hint": "power grid", "gender": "f", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "condena", "pos": "noun", "level": "B2", "zipf": 4.34, "hint": "sentence, condemnation", "gender": "f", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "tráfico de drogas", "pos": "noun", "level": "B2", "zipf": 4.34, "hint": "drug trafficking", "gender": "m", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "autonomía", "pos": "noun", "level": "B2", "zipf": 4.34, "hint": "autonomy", "gender": "f", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "criterio", "pos": "noun", "level": "B2", "zipf": 4.34, "hint": "criterion, judgement", "gender": "m", "theme": "communication-argument", "level_evidence": "both ratings"}
+{"lemma": "respectivamente", "pos": "adverb", "level": "B2", "zipf": 4.34, "hint": "respectively", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "ciertamente", "pos": "adverb", "level": "B2", "zipf": 4.34, "hint": "certainly", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "creciente", "pos": "adjective", "level": "B2", "zipf": 4.34, "hint": "growing", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "gabinete", "pos": "noun", "level": "B2", "zipf": 4.34, "hint": "cabinet, office", "gender": "m", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "violación", "pos": "noun", "level": "B2", "zipf": 4.33, "hint": "violation, rape", "gender": "f", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "coalición", "pos": "noun", "level": "B2", "zipf": 4.33, "hint": "coalition", "gender": "f", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "combatir", "pos": "verb", "level": "B2", "zipf": 4.33, "hint": "to fight, to combat", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "dar por sentado", "pos": "idiom", "level": "B2", "zipf": 4.33, "hint": "to take for granted", "theme": "communication-argument", "level_evidence": "both ratings"}
+{"lemma": "coordinación", "pos": "noun", "level": "B2", "zipf": 4.33, "hint": "coordination", "gender": "f", "theme": "verbs-B2", "level_evidence": "both ratings"}
+{"lemma": "hacer el ridículo", "pos": "idiom", "level": "B2", "zipf": 4.33, "hint": "to make a fool of oneself", "theme": "verbs-B2", "level_evidence": "both ratings"}
+{"lemma": "en un abrir y cerrar de ojos", "pos": "idiom", "level": "B2", "zipf": 4.33, "hint": "in the blink of an eye", "theme": "idioms-B2", "level_evidence": "both ratings"}
+{"lemma": "culto", "pos": "noun", "level": "B2", "zipf": 4.33, "hint": "worship, cult", "gender": "m", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "culto", "pos": "adjective", "level": "B2", "zipf": 4.33, "hint": "cultured", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "flujo", "pos": "noun", "level": "B2", "zipf": 4.33, "hint": "flow", "gender": "m", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "totalidad", "pos": "noun", "level": "B2", "zipf": 4.33, "hint": "totality", "gender": "f", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "reglamento", "pos": "noun", "level": "B2", "zipf": 4.32, "hint": "regulations", "gender": "m", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "gráfico", "pos": "adjective", "level": "B2", "zipf": 4.32, "hint": "graphic", "theme": "environment-science", "level_evidence": "both ratings"}
+{"lemma": "ética", "pos": "noun", "level": "B2", "zipf": 4.32, "hint": "ethics", "gender": "f", "theme": "adjectives-B2", "level_evidence": "both ratings"}
+{"lemma": "posesión", "pos": "noun", "level": "B2", "zipf": 4.32, "hint": "possession", "gender": "f", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "declaración de la renta", "pos": "noun", "level": "B2", "zipf": 4.31, "hint": "tax return", "gender": "f", "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "tribunal supremo", "pos": "noun", "level": "B2", "zipf": 4.31, "hint": "supreme court", "gender": "m", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "reproducción", "pos": "noun", "level": "B2", "zipf": 4.31, "hint": "reproduction", "gender": "f", "theme": "verbs-B2-second", "level_evidence": "both ratings"}
+{"lemma": "uniforme", "pos": "adjective", "level": "B2", "zipf": 4.31, "hint": "uniform", "theme": "adjectives-B2", "level_evidence": "both ratings"}
+{"lemma": "inflación", "pos": "noun", "level": "B2", "zipf": 4.3, "hint": "inflation", "gender": "f", "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "ideología", "pos": "noun", "level": "B2", "zipf": 4.3, "hint": "ideology", "gender": "f", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "central nuclear", "pos": "noun", "level": "B2", "zipf": 4.3, "hint": "nuclear power station", "gender": "f", "theme": "environment-science", "level_evidence": "both ratings"}
+{"lemma": "conducir a", "pos": "idiom", "level": "B2", "zipf": 4.3, "hint": "to lead to", "theme": "verbs-B2", "level_evidence": "both ratings"}
+{"lemma": "a gritos", "pos": "idiom", "level": "B2", "zipf": 4.3, "hint": "shouting", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "específicamente", "pos": "adverb", "level": "B2", "zipf": 4.3, "hint": "specifically", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "censo", "pos": "noun", "level": "B2", "zipf": 4.29, "hint": "census", "gender": "m", "theme": "society", "level_evidence": "both ratings"}
+{"lemma": "finanzas", "pos": "noun", "level": "B2", "zipf": 4.29, "hint": "finances", "gender": "f", "plural_only": true, "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "revolucionario", "pos": "adjective", "level": "B2", "zipf": 4.29, "hint": "revolutionary", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "crónica", "pos": "noun", "level": "B2", "zipf": 4.29, "hint": "chronicle, report", "gender": "f", "theme": "media-culture-B2", "level_evidence": "both ratings"}
+{"lemma": "fortaleza", "pos": "noun", "level": "B2", "zipf": 4.29, "hint": "fortress, strength", "gender": "f", "theme": "media-culture-B2", "level_evidence": "both ratings"}
+{"lemma": "legado", "pos": "noun", "level": "B2", "zipf": 4.29, "hint": "legacy", "gender": "m", "theme": "media-culture-B2", "level_evidence": "both ratings"}
+{"lemma": "eje", "pos": "noun", "level": "B2", "zipf": 4.29, "hint": "axis, core", "gender": "m", "theme": "abstract-nouns-B2", "level_evidence": "both ratings"}
+{"lemma": "panorama", "pos": "noun", "level": "B2", "zipf": 4.29, "hint": "panorama, outlook", "gender": "m", "theme": "abstract-nouns-B2", "level_evidence": "both ratings"}
+{"lemma": "banca", "pos": "noun", "level": "B2", "zipf": 4.29, "hint": "banking", "gender": "f", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "delegación", "pos": "noun", "level": "B2", "zipf": 4.29, "hint": "delegation, local office", "gender": "f", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "liderazgo", "pos": "noun", "level": "B2", "zipf": 4.28, "hint": "leadership", "gender": "m", "theme": "character", "level_evidence": "both ratings"}
+{"lemma": "convenio", "pos": "noun", "level": "B2", "zipf": 4.28, "hint": "agreement (collective)", "gender": "m", "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "vigente", "pos": "adjective", "level": "B2", "zipf": 4.28, "hint": "in force", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "represión", "pos": "noun", "level": "B2", "zipf": 4.28, "hint": "repression", "gender": "f", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "institucional", "pos": "adjective", "level": "B2", "zipf": 4.28, "hint": "institutional", "theme": "adjectives-B2", "level_evidence": "both ratings"}
+{"lemma": "territorial", "pos": "adjective", "level": "B2", "zipf": 4.28, "hint": "territorial", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "regulación", "pos": "noun", "level": "B2", "zipf": 4.27, "hint": "regulation", "gender": "f", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "candidatura", "pos": "noun", "level": "B2", "zipf": 4.27, "hint": "candidacy", "gender": "f", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "censura", "pos": "noun", "level": "B2", "zipf": 4.27, "hint": "censorship", "gender": "f", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "emisión", "pos": "noun", "level": "B2", "zipf": 4.27, "hint": "emission, broadcast", "gender": "f", "theme": "environment-science", "level_evidence": "both ratings"}
+{"lemma": "notable", "pos": "adjective", "level": "B2", "zipf": 4.27, "hint": "notable", "theme": "adjectives-B2", "level_evidence": "both ratings"}
+{"lemma": "finalidad", "pos": "noun", "level": "B2", "zipf": 4.27, "hint": "purpose", "gender": "f", "theme": "abstract-nouns-B2", "level_evidence": "both ratings"}
+{"lemma": "mención", "pos": "noun", "level": "B2", "zipf": 4.27, "hint": "mention", "gender": "f", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "suspensión", "pos": "noun", "level": "B2", "zipf": 4.27, "hint": "suspension", "gender": "f", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "noble", "pos": "adjective", "level": "B2", "zipf": 4.26, "hint": "noble", "theme": "society", "level_evidence": "both ratings"}
+{"lemma": "materia prima", "pos": "noun", "level": "B2", "zipf": 4.26, "hint": "raw material", "gender": "f", "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "cobre", "pos": "noun", "level": "B2", "zipf": 4.26, "hint": "copper", "gender": "m", "theme": "environment-science", "level_evidence": "both ratings"}
+{"lemma": "circuito", "pos": "noun", "level": "B2", "zipf": 4.26, "hint": "circuit", "gender": "m", "theme": "environment-science", "level_evidence": "both ratings"}
+{"lemma": "difundir", "pos": "verb", "level": "B2", "zipf": 4.26, "hint": "to spread, to broadcast", "theme": "media-culture-B2", "level_evidence": "both ratings"}
+{"lemma": "soporte", "pos": "noun", "level": "B2", "zipf": 4.26, "hint": "medium, support", "gender": "m", "theme": "media-culture-B2", "level_evidence": "both ratings"}
+{"lemma": "instancia", "pos": "noun", "level": "B2", "zipf": 4.26, "hint": "application form, request", "gender": "f", "theme": "communication-argument", "level_evidence": "both ratings"}
+{"lemma": "impulso", "pos": "noun", "level": "B2", "zipf": 4.26, "hint": "impulse, boost", "gender": "m", "theme": "verbs-B2", "level_evidence": "both ratings"}
+{"lemma": "percepción", "pos": "noun", "level": "B2", "zipf": 4.26, "hint": "perception", "gender": "f", "theme": "verbs-B2-second", "level_evidence": "both ratings"}
+{"lemma": "esencia", "pos": "noun", "level": "B2", "zipf": 4.26, "hint": "essence", "gender": "f", "theme": "abstract-nouns-B2", "level_evidence": "both ratings"}
+{"lemma": "dinámica", "pos": "noun", "level": "B2", "zipf": 4.26, "hint": "dynamics", "gender": "f", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "financiación", "pos": "noun", "level": "B2", "zipf": 4.25, "hint": "funding", "gender": "f", "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "legislativo", "pos": "adjective", "level": "B2", "zipf": 4.25, "hint": "legislative", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "socialismo", "pos": "noun", "level": "B2", "zipf": 4.25, "hint": "socialism", "gender": "m", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "polémica", "pos": "noun", "level": "B2", "zipf": 4.25, "hint": "controversy", "gender": "f", "theme": "communication-argument", "level_evidence": "both ratings"}
+{"lemma": "convocatoria", "pos": "noun", "level": "B2", "zipf": 4.25, "hint": "call, announcement", "gender": "f", "theme": "communication-argument", "level_evidence": "both ratings"}
+{"lemma": "captura", "pos": "noun", "level": "B2", "zipf": 4.25, "hint": "capture", "gender": "f", "theme": "verbs-B2", "level_evidence": "both ratings"}
+{"lemma": "volumen de ventas", "pos": "noun", "level": "B2", "zipf": 4.25, "hint": "sales volume", "gender": "m", "theme": "abstract-nouns-B2", "level_evidence": "both ratings"}
+{"lemma": "convención", "pos": "noun", "level": "B2", "zipf": 4.25, "hint": "convention", "gender": "f", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "eliminación", "pos": "noun", "level": "B2", "zipf": 4.25, "hint": "elimination", "gender": "f", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "excelencia", "pos": "noun", "level": "B2", "zipf": 4.25, "hint": "excellence", "gender": "f", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "planificación", "pos": "noun", "level": "B2", "zipf": 4.25, "hint": "planning", "gender": "f", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "dependencia", "pos": "noun", "level": "B2", "zipf": 4.24, "hint": "dependence", "gender": "f", "theme": "health", "level_evidence": "both ratings"}
+{"lemma": "trayectoria", "pos": "noun", "level": "B2", "zipf": 4.24, "hint": "career path", "gender": "f", "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "invasión", "pos": "noun", "level": "B2", "zipf": 4.24, "hint": "invasion", "gender": "f", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "gravedad", "pos": "noun", "level": "B2", "zipf": 4.24, "hint": "gravity, seriousness", "gender": "f", "theme": "environment-science", "level_evidence": "both ratings"}
+{"lemma": "maldito", "pos": "adjective", "level": "B2", "zipf": 4.24, "hint": "damned", "theme": "communication-argument", "level_evidence": "both ratings"}
+{"lemma": "magnitud", "pos": "noun", "level": "B2", "zipf": 4.24, "hint": "magnitude", "gender": "f", "theme": "abstract-nouns-B2", "level_evidence": "both ratings"}
+{"lemma": "utilización", "pos": "noun", "level": "B2", "zipf": 4.24, "hint": "use", "gender": "f", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "desempeño", "pos": "noun", "level": "B2", "zipf": 4.23, "hint": "performance", "gender": "m", "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "aporte", "pos": "noun", "level": "B2", "zipf": 4.23, "hint": "contribution", "gender": "m", "theme": "communication-argument", "level_evidence": "both ratings"}
+{"lemma": "bloqueo", "pos": "noun", "level": "B2", "zipf": 4.23, "hint": "block, blockade", "gender": "m", "theme": "verbs-B2", "level_evidence": "both ratings"}
+{"lemma": "defensor", "pos": "noun", "level": "B2", "zipf": 4.23, "hint": "defender", "gender": "m", "theme": "verbs-B2", "level_evidence": "both ratings"}
+{"lemma": "ampliamente", "pos": "adverb", "level": "B2", "zipf": 4.23, "hint": "widely", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "referente", "pos": "noun", "level": "B2", "zipf": 4.23, "hint": "role model, reference point", "gender": "m", "theme": "abstract-nouns-B2", "level_evidence": "both ratings"}
+{"lemma": "capacitación", "pos": "noun", "level": "B2", "zipf": 4.23, "hint": "training", "gender": "f", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "costado", "pos": "noun", "level": "B2", "zipf": 4.22, "hint": "side (of the body)", "gender": "m", "theme": "health", "level_evidence": "both ratings"}
+{"lemma": "acta", "pos": "noun", "level": "B2", "zipf": 4.22, "hint": "minutes, record", "gender": "f", "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "pozo", "pos": "noun", "level": "B2", "zipf": 4.22, "hint": "well (for water)", "gender": "m", "theme": "environment-science", "level_evidence": "both ratings"}
+{"lemma": "imponer", "pos": "verb", "level": "B2", "zipf": 4.22, "hint": "to impose", "theme": "verbs-B2", "level_evidence": "both ratings"}
+{"lemma": "persecución", "pos": "noun", "level": "B2", "zipf": 4.22, "hint": "pursuit, persecution", "gender": "f", "theme": "verbs-B2-second", "level_evidence": "both ratings"}
+{"lemma": "hacerse el tonto", "pos": "idiom", "level": "B2", "zipf": 4.22, "hint": "to play dumb", "theme": "idioms-B2", "level_evidence": "both ratings"}
+{"lemma": "núcleo", "pos": "noun", "level": "B2", "zipf": 4.22, "hint": "core, nucleus", "gender": "m", "theme": "abstract-nouns-B2", "level_evidence": "both ratings"}
+{"lemma": "presa", "pos": "noun", "level": "B2", "zipf": 4.21, "hint": "dam, prey", "gender": "f", "theme": "environment-science", "level_evidence": "both ratings"}
+{"lemma": "relevante", "pos": "adjective", "level": "B2", "zipf": 4.21, "hint": "relevant", "theme": "adjectives-B2", "level_evidence": "both ratings"}
+{"lemma": "digno", "pos": "adjective", "level": "B2", "zipf": 4.21, "hint": "worthy, decent", "theme": "abstract-nouns-B2", "level_evidence": "both ratings"}
+{"lemma": "operativo", "pos": "adjective", "level": "B2", "zipf": 4.21, "hint": "operational", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "operativo", "pos": "noun", "level": "B2", "zipf": 4.21, "hint": "police operation", "gender": "m", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "fuga", "pos": "noun", "level": "B2", "zipf": 4.2, "hint": "leak, escape", "gender": "f", "theme": "housing-city", "level_evidence": "both ratings"}
+{"lemma": "plan de pensiones", "pos": "noun", "level": "B2", "zipf": 4.2, "hint": "pension plan", "gender": "m", "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "asalto", "pos": "noun", "level": "B2", "zipf": 4.2, "hint": "assault", "gender": "m", "theme": "verbs-B2", "level_evidence": "both ratings"}
+{"lemma": "fomentar", "pos": "verb", "level": "B2", "zipf": 4.2, "hint": "to encourage, to promote", "theme": "verbs-B2", "level_evidence": "both ratings"}
+{"lemma": "apartado", "pos": "noun", "level": "B2", "zipf": 4.2, "hint": "section", "gender": "m", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "apartado", "pos": "adjective", "level": "B2", "zipf": 4.2, "hint": "remote", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "consentimiento", "pos": "noun", "level": "B2", "zipf": 4.2, "hint": "consent", "gender": "m", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "corporación", "pos": "noun", "level": "B2", "zipf": 4.2, "hint": "corporation", "gender": "f", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "flota", "pos": "noun", "level": "B2", "zipf": 4.2, "hint": "fleet", "gender": "f", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "sagrado", "pos": "adjective", "level": "B2", "zipf": 4.2, "hint": "sacred", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "minería", "pos": "noun", "level": "B2", "zipf": 4.19, "hint": "mining", "gender": "f", "theme": "more-general", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "ADN", "pos": "noun", "level": "B2", "zipf": 4.19, "hint": "DNA", "gender": "m", "theme": "health", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "capitalismo", "pos": "noun", "level": "B2", "zipf": 4.19, "hint": "capitalism", "gender": "m", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "arma nuclear", "pos": "noun", "level": "B2", "zipf": 4.19, "hint": "nuclear weapon", "gender": "f", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "servidor", "pos": "noun", "level": "B2", "zipf": 4.19, "hint": "server", "gender": "m", "theme": "media-culture-B2", "level_evidence": "both ratings"}
+{"lemma": "poner de manifiesto", "pos": "idiom", "level": "B2", "zipf": 4.19, "hint": "to make clear", "theme": "communication-argument", "level_evidence": "both ratings"}
+{"lemma": "ocultar", "pos": "verb", "level": "B2", "zipf": 4.19, "hint": "to hide", "theme": "communication-argument", "level_evidence": "both ratings"}
+{"lemma": "mérito", "pos": "noun", "level": "B2", "zipf": 4.19, "hint": "merit", "gender": "m", "theme": "adjectives-B2", "level_evidence": "both ratings"}
+{"lemma": "aceptación", "pos": "noun", "level": "B2", "zipf": 4.19, "hint": "acceptance", "gender": "f", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "directiva", "pos": "noun", "level": "B2", "zipf": 4.19, "hint": "board of directors, directive", "gender": "f", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "retorno", "pos": "noun", "level": "B2", "zipf": 4.19, "hint": "return", "gender": "m", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "déficit", "pos": "noun", "level": "B2", "zipf": 4.18, "hint": "deficit", "gender": "m", "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "jurídico", "pos": "adjective", "level": "B2", "zipf": 4.18, "hint": "legal", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "detención", "pos": "noun", "level": "B2", "zipf": 4.18, "hint": "arrest", "gender": "f", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "respaldo", "pos": "noun", "level": "B2", "zipf": 4.18, "hint": "backing", "gender": "m", "theme": "verbs-B2-second", "level_evidence": "both ratings"}
+{"lemma": "cabe destacar", "pos": "idiom", "level": "B2", "zipf": 4.18, "hint": "it is worth noting", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "estar en las nubes", "pos": "idiom", "level": "B2", "zipf": 4.18, "hint": "to have one's head in the clouds", "theme": "idioms-B2", "level_evidence": "both ratings"}
+{"lemma": "continental", "pos": "adjective", "level": "B2", "zipf": 4.18, "hint": "continental", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "inclusión", "pos": "noun", "level": "B2", "zipf": 4.17, "hint": "inclusion", "gender": "f", "theme": "society", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "caridad", "pos": "noun", "level": "B2", "zipf": 4.17, "hint": "charity", "gender": "f", "theme": "society", "level_evidence": "both ratings"}
+{"lemma": "traición", "pos": "noun", "level": "B2", "zipf": 4.17, "hint": "betrayal", "gender": "f", "theme": "family-relationships", "level_evidence": "both ratings"}
+{"lemma": "coraje", "pos": "noun", "level": "B2", "zipf": 4.17, "hint": "courage, anger", "gender": "m", "theme": "character", "level_evidence": "both ratings"}
+{"lemma": "plaza fija", "pos": "noun", "level": "B2", "zipf": 4.17, "hint": "permanent post", "gender": "f", "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "asesor", "pos": "noun", "level": "B2", "zipf": 4.17, "hint": "consultant, adviser", "gender": "m", "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "trama", "pos": "noun", "level": "B2", "zipf": 4.17, "hint": "plot", "gender": "f", "theme": "media-culture-B2", "level_evidence": "both ratings"}
+{"lemma": "estética", "pos": "noun", "level": "B2", "zipf": 4.17, "hint": "aesthetics", "gender": "f", "theme": "media-culture-B2", "level_evidence": "both ratings"}
+{"lemma": "ajuste", "pos": "noun", "level": "B2", "zipf": 4.17, "hint": "adjustment", "gender": "m", "theme": "verbs-B2", "level_evidence": "both ratings"}
+{"lemma": "inauguración", "pos": "noun", "level": "B2", "zipf": 4.17, "hint": "opening", "gender": "f", "theme": "verbs-B2", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "legalmente", "pos": "adverb", "level": "B2", "zipf": 4.17, "hint": "legally", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "gama", "pos": "noun", "level": "B2", "zipf": 4.17, "hint": "range", "gender": "f", "theme": "abstract-nouns-B2", "level_evidence": "both ratings"}
+{"lemma": "adaptación", "pos": "noun", "level": "B2", "zipf": 4.17, "hint": "adaptation", "gender": "f", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "empresarial", "pos": "adjective", "level": "B2", "zipf": 4.17, "hint": "business", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "inseguridad", "pos": "noun", "level": "B2", "zipf": 4.17, "hint": "insecurity", "gender": "f", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "sabiduría", "pos": "noun", "level": "B2", "zipf": 4.17, "hint": "wisdom", "gender": "f", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "lealtad", "pos": "noun", "level": "B2", "zipf": 4.16, "hint": "loyalty", "gender": "f", "theme": "family-relationships", "level_evidence": "both ratings"}
+{"lemma": "integridad", "pos": "noun", "level": "B2", "zipf": 4.16, "hint": "integrity", "gender": "f", "theme": "character", "level_evidence": "both ratings"}
+{"lemma": "suministro", "pos": "noun", "level": "B2", "zipf": 4.16, "hint": "supply", "gender": "m", "theme": "housing-city", "level_evidence": "both ratings"}
+{"lemma": "trayectoria profesional", "pos": "noun", "level": "B2", "zipf": 4.16, "hint": "career", "gender": "f", "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "balance", "pos": "noun", "level": "B2", "zipf": 4.16, "hint": "balance sheet, assessment", "gender": "m", "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "hipótesis", "pos": "noun", "level": "B2", "zipf": 4.16, "hint": "hypothesis", "gender": "f", "theme": "environment-science", "level_evidence": "both ratings"}
+{"lemma": "adquisición", "pos": "noun", "level": "B2", "zipf": 4.16, "hint": "acquisition", "gender": "f", "theme": "verbs-B2", "level_evidence": "both ratings"}
+{"lemma": "disputa", "pos": "noun", "level": "B2", "zipf": 4.16, "hint": "dispute", "gender": "f", "theme": "verbs-B2", "level_evidence": "both ratings"}
+{"lemma": "asociado", "pos": "adjective", "level": "B2", "zipf": 4.16, "hint": "associated", "theme": "adjectives-B2", "level_evidence": "both ratings"}
+{"lemma": "considerable", "pos": "adjective", "level": "B2", "zipf": 4.16, "hint": "considerable", "theme": "adjectives-B2", "level_evidence": "both ratings"}
+{"lemma": "inicialmente", "pos": "adverb", "level": "B2", "zipf": 4.16, "hint": "initially", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "abandono", "pos": "noun", "level": "B2", "zipf": 4.15, "hint": "abandonment", "gender": "m", "theme": "action-verbs", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "azar", "pos": "noun", "level": "B2", "zipf": 4.15, "hint": "chance", "gender": "m", "theme": "abstract-general", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "acoso", "pos": "noun", "level": "B2", "zipf": 4.15, "hint": "harassment", "gender": "m", "theme": "society", "level_evidence": "both ratings"}
+{"lemma": "sensibilidad", "pos": "noun", "level": "B2", "zipf": 4.15, "hint": "sensitivity", "gender": "f", "theme": "character", "level_evidence": "both ratings"}
+{"lemma": "al vapor", "pos": "idiom", "level": "B2", "zipf": 4.15, "hint": "steamed", "theme": "food-leisure-B2", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "exclusiva", "pos": "noun", "level": "B2", "zipf": 4.15, "hint": "exclusive, scoop", "gender": "f", "theme": "media-culture-B2", "level_evidence": "both ratings"}
+{"lemma": "consenso", "pos": "noun", "level": "B2", "zipf": 4.15, "hint": "consensus", "gender": "m", "theme": "communication-argument", "level_evidence": "both ratings"}
+{"lemma": "aportar", "pos": "verb", "level": "B2", "zipf": 4.15, "hint": "to contribute, to provide", "theme": "communication-argument", "level_evidence": "both ratings"}
+{"lemma": "perfección", "pos": "noun", "level": "B2", "zipf": 4.15, "hint": "perfection", "gender": "f", "theme": "verbs-B2-second", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "eficiencia", "pos": "noun", "level": "B2", "zipf": 4.15, "hint": "efficiency", "gender": "f", "theme": "adjectives-B2", "level_evidence": "both ratings"}
+{"lemma": "al azar", "pos": "idiom", "level": "B2", "zipf": 4.15, "hint": "at random", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "continuidad", "pos": "noun", "level": "B2", "zipf": 4.15, "hint": "continuity", "gender": "f", "theme": "abstract-nouns-B2", "level_evidence": "both ratings"}
+{"lemma": "precisión", "pos": "noun", "level": "B2", "zipf": 4.15, "hint": "precision", "gender": "f", "theme": "abstract-nouns-B2", "level_evidence": "both ratings"}
+{"lemma": "consideración", "pos": "noun", "level": "B2", "zipf": 4.15, "hint": "consideration", "gender": "f", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "majestad", "pos": "noun", "level": "B2", "zipf": 4.15, "hint": "majesty", "gender": "f", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "vapor", "pos": "noun", "level": "B2", "zipf": 4.15, "hint": "steam", "gender": "m", "theme": "more-B2", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "agresión", "pos": "noun", "level": "B2", "zipf": 4.14, "hint": "assault", "gender": "f", "theme": "society", "level_evidence": "both ratings"}
+{"lemma": "consejero", "pos": "noun", "level": "B2", "zipf": 4.14, "hint": "adviser, board member", "gender": "m", "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "escasez", "pos": "noun", "level": "B2", "zipf": 4.14, "hint": "shortage", "gender": "f", "theme": "environment-science", "level_evidence": "both ratings"}
+{"lemma": "grabado", "pos": "noun", "level": "B2", "zipf": 4.14, "hint": "engraving", "gender": "m", "theme": "media-culture-B2", "level_evidence": "both ratings"}
+{"lemma": "sacar conclusiones", "pos": "idiom", "level": "B2", "zipf": 4.14, "hint": "to draw conclusions", "theme": "communication-argument", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "dirigente", "pos": "noun", "level": "B2", "zipf": 4.14, "hint": "leader", "gender": "m/f", "theme": "communication-argument", "level_evidence": "both ratings"}
+{"lemma": "lamentable", "pos": "adjective", "level": "B2", "zipf": 4.14, "hint": "regrettable", "theme": "verbs-B2-second", "level_evidence": "both ratings"}
+{"lemma": "reconstrucción", "pos": "noun", "level": "B2", "zipf": 4.14, "hint": "reconstruction", "gender": "f", "theme": "verbs-B2-second", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "significativo", "pos": "adjective", "level": "B2", "zipf": 4.14, "hint": "significant", "theme": "adjectives-B2", "level_evidence": "both ratings"}
+{"lemma": "a estas alturas", "pos": "idiom", "level": "B2", "zipf": 4.14, "hint": "by now", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "de sobra", "pos": "idiom", "level": "B2", "zipf": 4.14, "hint": "more than enough", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "dimensión", "pos": "noun", "level": "B2", "zipf": 4.14, "hint": "dimension", "gender": "f", "theme": "abstract-nouns-B2", "level_evidence": "both ratings"}
+{"lemma": "impunidad", "pos": "noun", "level": "B2", "zipf": 4.14, "hint": "impunity", "gender": "f", "theme": "abstract-nouns-B2", "level_evidence": "both ratings"}
+{"lemma": "disminución", "pos": "noun", "level": "B2", "zipf": 4.14, "hint": "decrease", "gender": "f", "theme": "more-B2", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "implementación", "pos": "noun", "level": "B2", "zipf": 4.14, "hint": "implementation", "gender": "f", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "piedad", "pos": "noun", "level": "B2", "zipf": 4.14, "hint": "mercy, pity", "gender": "f", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "cima", "pos": "noun", "level": "B2", "zipf": 4.13, "hint": "summit", "gender": "f", "theme": "town-geography", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "productividad", "pos": "noun", "level": "B2", "zipf": 4.13, "hint": "productivity", "gender": "f", "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "trono", "pos": "noun", "level": "B2", "zipf": 4.13, "hint": "throne", "gender": "m", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "tortura", "pos": "noun", "level": "B2", "zipf": 4.13, "hint": "torture", "gender": "f", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "reparto", "pos": "noun", "level": "B2", "zipf": 4.13, "hint": "cast, distribution", "gender": "m", "theme": "media-culture-B2", "level_evidence": "both ratings"}
+{"lemma": "banda sonora", "pos": "noun", "level": "B2", "zipf": 4.13, "hint": "soundtrack", "gender": "f", "theme": "media-culture-B2", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "turismo de masas", "pos": "noun", "level": "B2", "zipf": 4.13, "hint": "mass tourism", "gender": "m", "theme": "sport-travel-B2", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "expedición", "pos": "noun", "level": "B2", "zipf": 4.13, "hint": "expedition", "gender": "f", "theme": "sport-travel-B2", "level_evidence": "both ratings"}
+{"lemma": "descenso", "pos": "noun", "level": "B2", "zipf": 4.13, "hint": "descent, drop", "gender": "m", "theme": "verbs-B2", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "satisfacer", "pos": "verb", "level": "B2", "zipf": 4.13, "hint": "to satisfy", "theme": "verbs-B2-second", "level_evidence": "both ratings"}
+{"lemma": "eficacia", "pos": "noun", "level": "B2", "zipf": 4.13, "hint": "effectiveness", "gender": "f", "theme": "adjectives-B2", "level_evidence": "both ratings"}
+{"lemma": "estar harto de", "pos": "idiom", "level": "B2", "zipf": 4.13, "hint": "to be fed up with", "theme": "idioms-B2", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "guardar cola", "pos": "idiom", "level": "B2", "zipf": 4.13, "hint": "to queue", "theme": "idioms-B2", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "alza", "pos": "noun", "level": "B2", "zipf": 4.13, "hint": "rise", "gender": "f", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "cardenal", "pos": "noun", "level": "B2", "zipf": 4.13, "hint": "cardinal, bruise", "gender": "m", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "custodia", "pos": "noun", "level": "B2", "zipf": 4.12, "hint": "custody", "gender": "f", "theme": "family-relationships", "level_evidence": "both ratings"}
+{"lemma": "exportación", "pos": "noun", "level": "B2", "zipf": 4.12, "hint": "export", "gender": "f", "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "maquinaria", "pos": "noun", "level": "B2", "zipf": 4.12, "hint": "machinery", "gender": "f", "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "vigor", "pos": "noun", "level": "B2", "zipf": 4.12, "hint": "force, vigour", "gender": "m", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "referéndum", "pos": "noun", "level": "B2", "zipf": 4.12, "hint": "referendum", "gender": "m", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "portavoz", "pos": "noun", "level": "B2", "zipf": 4.12, "hint": "spokesperson", "gender": "m/f", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "creatividad", "pos": "noun", "level": "B2", "zipf": 4.12, "hint": "creativity", "gender": "f", "theme": "media-culture-B2", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "evaluar", "pos": "verb", "level": "B2", "zipf": 4.12, "hint": "to assess", "theme": "verbs-B2", "level_evidence": "both ratings"}
+{"lemma": "cometer un error", "pos": "idiom", "level": "B2", "zipf": 4.12, "hint": "to make a mistake", "theme": "idioms-B2", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "certeza", "pos": "noun", "level": "B2", "zipf": 4.12, "hint": "certainty", "gender": "f", "theme": "abstract-nouns-B2", "level_evidence": "both ratings"}
+{"lemma": "expediente", "pos": "noun", "level": "B2", "zipf": 4.12, "hint": "file, record", "gender": "m", "theme": "abstract-nouns-B2", "level_evidence": "both ratings"}
+{"lemma": "aliento", "pos": "noun", "level": "B2", "zipf": 4.12, "hint": "breath, encouragement", "gender": "m", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "fortalecer", "pos": "verb", "level": "B2", "zipf": 4.12, "hint": "to strengthen", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "navegación", "pos": "noun", "level": "B2", "zipf": 4.12, "hint": "navigation", "gender": "f", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "supervivencia", "pos": "noun", "level": "B2", "zipf": 4.11, "hint": "survival", "gender": "f", "theme": "news-politics-law", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "bronce", "pos": "noun", "level": "B2", "zipf": 4.11, "hint": "bronze", "gender": "m", "theme": "more-general", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "determinación", "pos": "noun", "level": "B2", "zipf": 4.11, "hint": "determination", "gender": "f", "theme": "character", "level_evidence": "both ratings"}
+{"lemma": "IVA", "pos": "noun", "level": "B2", "zipf": 4.11, "hint": "VAT", "gender": "m", "theme": "work-economy", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "retirada", "pos": "noun", "level": "B2", "zipf": 4.11, "hint": "withdrawal", "gender": "f", "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "patente", "pos": "noun", "level": "B2", "zipf": 4.11, "hint": "patent", "gender": "f", "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "legislatura", "pos": "noun", "level": "B2", "zipf": 4.11, "hint": "term of office", "gender": "f", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "bala", "pos": "noun", "level": "B2", "zipf": 4.11, "hint": "bullet", "gender": "f", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "manipulación", "pos": "noun", "level": "B2", "zipf": 4.11, "hint": "manipulation", "gender": "f", "theme": "media-culture-B2", "level_evidence": "both ratings"}
+{"lemma": "bellas artes", "pos": "noun", "level": "B2", "zipf": 4.11, "hint": "fine arts", "gender": "f", "plural_only": true, "theme": "media-culture-B2", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "enfrentamiento", "pos": "noun", "level": "B2", "zipf": 4.11, "hint": "confrontation", "gender": "m", "theme": "verbs-B2", "level_evidence": "both ratings"}
+{"lemma": "prestar atención", "pos": "idiom", "level": "B2", "zipf": 4.11, "hint": "to pay attention", "theme": "verbs-B2-second", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "a grandes rasgos", "pos": "idiom", "level": "B2", "zipf": 4.11, "hint": "in broad terms", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "ampliación", "pos": "noun", "level": "B2", "zipf": 4.11, "hint": "extension", "gender": "f", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "proporción", "pos": "noun", "level": "B2", "zipf": 4.11, "hint": "proportion", "gender": "f", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "esclavitud", "pos": "noun", "level": "B2", "zipf": 4.1, "hint": "slavery", "gender": "f", "theme": "history", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "sumamente", "pos": "adverb", "level": "B2", "zipf": 4.1, "hint": "extremely", "theme": "adverbs-connectors", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "convenio colectivo", "pos": "noun", "level": "B2", "zipf": 4.1, "hint": "collective agreement", "gender": "m", "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "homicidio", "pos": "noun", "level": "B2", "zipf": 4.1, "hint": "homicide", "gender": "m", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "nacionalismo", "pos": "noun", "level": "B2", "zipf": 4.1, "hint": "nationalism", "gender": "m", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "ola de calor", "pos": "noun", "level": "B2", "zipf": 4.1, "hint": "heat wave", "gender": "f", "theme": "environment-science", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "variable", "pos": "noun", "level": "B2", "zipf": 4.1, "hint": "variable", "gender": "f", "theme": "environment-science", "level_evidence": "both ratings"}
+{"lemma": "narrativa", "pos": "noun", "level": "B2", "zipf": 4.1, "hint": "fiction, narrative", "gender": "f", "theme": "media-culture-B2", "level_evidence": "both ratings"}
+{"lemma": "verificar", "pos": "verb", "level": "B2", "zipf": 4.1, "hint": "to verify", "theme": "verbs-B2-second", "level_evidence": "both ratings"}
+{"lemma": "interacción", "pos": "noun", "level": "B2", "zipf": 4.1, "hint": "interaction", "gender": "f", "theme": "abstract-nouns-B2", "level_evidence": "both ratings"}
+{"lemma": "acusación", "pos": "noun", "level": "B2", "zipf": 4.1, "hint": "accusation", "gender": "f", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "armonía", "pos": "noun", "level": "B2", "zipf": 4.1, "hint": "harmony", "gender": "f", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "mentalidad", "pos": "noun", "level": "B2", "zipf": 4.1, "hint": "mentality", "gender": "f", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "síndrome", "pos": "noun", "level": "B2", "zipf": 4.09, "hint": "syndrome", "gender": "m", "theme": "more-general", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "tolerancia", "pos": "noun", "level": "B2", "zipf": 4.09, "hint": "tolerance", "gender": "f", "theme": "society", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "fuga de gas", "pos": "noun", "level": "B2", "zipf": 4.09, "hint": "gas leak", "gender": "f", "theme": "housing-city", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "recurrir", "pos": "verb", "level": "B2", "zipf": 4.09, "hint": "to resort, to appeal", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "arresto", "pos": "noun", "level": "B2", "zipf": 4.09, "hint": "arrest", "gender": "m", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "nacionalista", "pos": "adjective", "level": "B2", "zipf": 4.09, "hint": "nationalist", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "ola de frío", "pos": "noun", "level": "B2", "zipf": 4.09, "hint": "cold spell", "gender": "f", "theme": "environment-science", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "carbono", "pos": "noun", "level": "B2", "zipf": 4.09, "hint": "carbon", "gender": "m", "theme": "environment-science", "level_evidence": "both ratings"}
+{"lemma": "boletín", "pos": "noun", "level": "B2", "zipf": 4.09, "hint": "bulletin, newsletter", "gender": "m", "theme": "media-culture-B2", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "atlético", "pos": "adjective", "level": "B2", "zipf": 4.09, "hint": "athletic", "theme": "adjectives-B2", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "poner de los nervios", "pos": "idiom", "level": "B2", "zipf": 4.09, "hint": "to get on one's nerves", "theme": "idioms-B2", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "prestigio", "pos": "noun", "level": "B2", "zipf": 4.09, "hint": "prestige", "gender": "m", "theme": "abstract-nouns-B2", "level_evidence": "both ratings"}
+{"lemma": "jugada", "pos": "noun", "level": "B2", "zipf": 4.09, "hint": "move (in a game)", "gender": "f", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "lateral", "pos": "adjective", "level": "B2", "zipf": 4.09, "hint": "side", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "testamento", "pos": "noun", "level": "B2", "zipf": 4.09, "hint": "will (document)", "gender": "m", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "ángulo", "pos": "noun", "level": "B2", "zipf": 4.09, "hint": "angle", "gender": "m", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "engaño", "pos": "noun", "level": "B2", "zipf": 4.08, "hint": "deception", "gender": "m", "theme": "communication", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "exilio", "pos": "noun", "level": "B2", "zipf": 4.08, "hint": "exile", "gender": "m", "theme": "society", "level_evidence": "both ratings"}
+{"lemma": "constancia", "pos": "noun", "level": "B2", "zipf": 4.08, "hint": "perseverance", "gender": "f", "theme": "character", "level_evidence": "both ratings"}
+{"lemma": "lema", "pos": "noun", "level": "B2", "zipf": 4.08, "hint": "slogan, motto", "gender": "m", "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "rebelión", "pos": "noun", "level": "B2", "zipf": 4.08, "hint": "rebellion", "gender": "f", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "oxígeno", "pos": "noun", "level": "B2", "zipf": 4.08, "hint": "oxygen", "gender": "m", "theme": "environment-science", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "arroyo", "pos": "noun", "level": "B2", "zipf": 4.08, "hint": "stream", "gender": "m", "theme": "environment-science", "level_evidence": "both ratings"}
+{"lemma": "énfasis", "pos": "noun", "level": "B2", "zipf": 4.08, "hint": "emphasis", "gender": "m", "theme": "communication-argument", "level_evidence": "both ratings"}
+{"lemma": "concesión", "pos": "noun", "level": "B2", "zipf": 4.08, "hint": "concession", "gender": "f", "theme": "verbs-B2", "level_evidence": "both ratings"}
+{"lemma": "localización", "pos": "noun", "level": "B2", "zipf": 4.08, "hint": "location", "gender": "f", "theme": "verbs-B2-second", "level_evidence": "both ratings"}
+{"lemma": "hacer la vista gorda", "pos": "idiom", "level": "B2", "zipf": 4.08, "hint": "to turn a blind eye", "theme": "idioms-B2", "level_evidence": "both ratings"}
+{"lemma": "de carne y hueso", "pos": "idiom", "level": "B2", "zipf": 4.08, "hint": "of flesh and blood", "theme": "idioms-B2", "level_evidence": "both ratings"}
+{"lemma": "despedida", "pos": "noun", "level": "B2", "zipf": 4.08, "hint": "farewell", "gender": "f", "theme": "more-B2", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "entendimiento", "pos": "noun", "level": "B2", "zipf": 4.08, "hint": "understanding", "gender": "m", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "literal", "pos": "adjective", "level": "B2", "zipf": 4.08, "hint": "literal", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "ruptura", "pos": "noun", "level": "B2", "zipf": 4.07, "hint": "break-up", "gender": "f", "theme": "family-relationships", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "restauración", "pos": "noun", "level": "B2", "zipf": 4.07, "hint": "restoration, catering", "gender": "f", "theme": "housing-city", "level_evidence": "both ratings"}
+{"lemma": "proveedor", "pos": "noun", "level": "B2", "zipf": 4.07, "hint": "supplier", "gender": "m", "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "saldo", "pos": "noun", "level": "B2", "zipf": 4.07, "hint": "balance", "gender": "m", "theme": "work-economy", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "rendir", "pos": "verb", "level": "B2", "zipf": 4.07, "hint": "to perform, to yield", "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "entrar en vigor", "pos": "idiom", "level": "B2", "zipf": 4.07, "hint": "to come into force", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "sanción", "pos": "noun", "level": "B2", "zipf": 4.07, "hint": "penalty", "gender": "f", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "mafia", "pos": "noun", "level": "B2", "zipf": 4.07, "hint": "mafia", "gender": "f", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "tanque", "pos": "noun", "level": "B2", "zipf": 4.07, "hint": "tank", "gender": "m", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "movilidad", "pos": "noun", "level": "B2", "zipf": 4.07, "hint": "mobility", "gender": "f", "theme": "sport-travel-B2", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "distinción", "pos": "noun", "level": "B2", "zipf": 4.07, "hint": "distinction", "gender": "f", "theme": "verbs-B2", "level_evidence": "both ratings"}
+{"lemma": "impulsar", "pos": "verb", "level": "B2", "zipf": 4.07, "hint": "to drive, to promote", "theme": "verbs-B2", "level_evidence": "both ratings"}
+{"lemma": "nombramiento", "pos": "noun", "level": "B2", "zipf": 4.07, "hint": "appointment", "gender": "m", "theme": "verbs-B2-second", "level_evidence": "both ratings"}
+{"lemma": "relevancia", "pos": "noun", "level": "B2", "zipf": 4.07, "hint": "relevance", "gender": "f", "theme": "adjectives-B2", "level_evidence": "both ratings"}
+{"lemma": "parcialmente", "pos": "adverb", "level": "B2", "zipf": 4.07, "hint": "partly", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "estatus", "pos": "noun", "level": "B2", "zipf": 4.07, "hint": "status", "gender": "m", "theme": "abstract-nouns-B2", "level_evidence": "both ratings"}
+{"lemma": "acorde", "pos": "adjective", "level": "B2", "zipf": 4.07, "hint": "in keeping with", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "bestia", "pos": "noun", "level": "B2", "zipf": 4.07, "hint": "beast", "gender": "f", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "mora", "pos": "noun", "level": "B2", "zipf": 4.07, "hint": "blackberry", "gender": "f", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "proyección", "pos": "noun", "level": "B2", "zipf": 4.07, "hint": "projection", "gender": "f", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "recinto", "pos": "noun", "level": "B2", "zipf": 4.07, "hint": "enclosure, venue", "gender": "m", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "dominante", "pos": "adjective", "level": "B2", "zipf": 4.06, "hint": "dominant", "theme": "character", "level_evidence": "both ratings"}
+{"lemma": "rehabilitación", "pos": "noun", "level": "B2", "zipf": 4.06, "hint": "renovation, rehabilitation", "gender": "f", "theme": "housing-city", "level_evidence": "both ratings"}
+{"lemma": "aislamiento", "pos": "noun", "level": "B2", "zipf": 4.06, "hint": "isolation, insulation", "gender": "m", "theme": "housing-city", "level_evidence": "both ratings"}
+{"lemma": "burla", "pos": "noun", "level": "B2", "zipf": 4.06, "hint": "mockery", "gender": "f", "theme": "communication-argument", "level_evidence": "both ratings"}
+{"lemma": "incorporación", "pos": "noun", "level": "B2", "zipf": 4.06, "hint": "incorporation, joining", "gender": "f", "theme": "verbs-B2", "level_evidence": "both ratings"}
+{"lemma": "intervenir", "pos": "verb", "level": "B2", "zipf": 4.06, "hint": "to intervene, to take part", "theme": "verbs-B2", "level_evidence": "both ratings"}
+{"lemma": "recompensa", "pos": "noun", "level": "B2", "zipf": 4.06, "hint": "reward", "gender": "f", "theme": "verbs-B2-second", "level_evidence": "both ratings"}
+{"lemma": "sucesión", "pos": "noun", "level": "B2", "zipf": 4.06, "hint": "succession", "gender": "f", "theme": "verbs-B2-second", "level_evidence": "both ratings"}
+{"lemma": "ejemplar", "pos": "adjective", "level": "B2", "zipf": 4.06, "hint": "exemplary", "theme": "adjectives-B2", "level_evidence": "both ratings"}
+{"lemma": "fundamentalmente", "pos": "adverb", "level": "B2", "zipf": 4.06, "hint": "fundamentally", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "políticamente", "pos": "adverb", "level": "B2", "zipf": 4.06, "hint": "politically", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "ir al grano", "pos": "idiom", "level": "B2", "zipf": 4.06, "hint": "to get to the point", "theme": "idioms-B2", "level_evidence": "both ratings"}
+{"lemma": "implementar", "pos": "verb", "level": "B2", "zipf": 4.06, "hint": "to implement", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "espectro", "pos": "noun", "level": "B2", "zipf": 4.06, "hint": "spectrum", "gender": "m", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "fusión", "pos": "noun", "level": "B2", "zipf": 4.06, "hint": "merger, fusion", "gender": "f", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "modalidad", "pos": "noun", "level": "B2", "zipf": 4.06, "hint": "form, type", "gender": "f", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "monasterio", "pos": "noun", "level": "B2", "zipf": 4.06, "hint": "monastery", "gender": "m", "theme": "more-B2", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "techo de cristal", "pos": "noun", "level": "B2", "zipf": 4.06, "hint": "glass ceiling", "gender": "m", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "silla de ruedas", "pos": "noun", "level": "B2", "zipf": 4.05, "hint": "wheelchair", "gender": "f", "theme": "health", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "financiar", "pos": "verb", "level": "B2", "zipf": 4.05, "hint": "to finance", "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "masacre", "pos": "noun", "level": "B2", "zipf": 4.05, "hint": "massacre", "gender": "f", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "estrecho", "pos": "noun", "level": "B2", "zipf": 4.05, "hint": "strait", "gender": "m", "theme": "environment-science", "level_evidence": "both ratings"}
+{"lemma": "vanguardia", "pos": "noun", "level": "B2", "zipf": 4.05, "hint": "avant-garde", "gender": "f", "theme": "media-culture-B2", "level_evidence": "both ratings"}
+{"lemma": "coordinador", "pos": "noun", "level": "B2", "zipf": 4.05, "hint": "coordinator", "gender": "m", "theme": "verbs-B2", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "fomento", "pos": "noun", "level": "B2", "zipf": 4.05, "hint": "promotion", "gender": "m", "theme": "verbs-B2", "level_evidence": "both ratings"}
+{"lemma": "inspección", "pos": "noun", "level": "B2", "zipf": 4.05, "hint": "inspection", "gender": "f", "theme": "verbs-B2", "level_evidence": "both ratings"}
+{"lemma": "incertidumbre", "pos": "noun", "level": "B2", "zipf": 4.05, "hint": "uncertainty", "gender": "f", "theme": "adjectives-B2", "level_evidence": "both ratings"}
+{"lemma": "componente", "pos": "noun", "level": "B2", "zipf": 4.05, "hint": "component", "gender": "m", "theme": "abstract-nouns-B2", "level_evidence": "both ratings"}
+{"lemma": "divino", "pos": "adjective", "level": "B2", "zipf": 4.05, "hint": "divine", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "exploración", "pos": "noun", "level": "B2", "zipf": 4.05, "hint": "exploration", "gender": "f", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "horizonte", "pos": "noun", "level": "B2", "zipf": 4.05, "hint": "horizon", "gender": "m", "theme": "more-B2", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "fallecimiento", "pos": "noun", "level": "B2", "zipf": 4.04, "hint": "death", "gender": "m", "theme": "family-relationships", "level_evidence": "both ratings"}
+{"lemma": "ironía", "pos": "noun", "level": "B2", "zipf": 4.04, "hint": "irony", "gender": "f", "theme": "character", "level_evidence": "both ratings"}
+{"lemma": "franquicia", "pos": "noun", "level": "B2", "zipf": 4.04, "hint": "franchise", "gender": "f", "theme": "work-economy", "level_evidence": "both ratings"}
+{"lemma": "inocencia", "pos": "noun", "level": "B2", "zipf": 4.04, "hint": "innocence", "gender": "f", "theme": "law-politics", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "capitalista", "pos": "adjective", "level": "B2", "zipf": 4.04, "hint": "capitalist", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "sostenible", "pos": "adjective", "level": "B2", "zipf": 4.04, "hint": "sustainable", "theme": "environment-science", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "inteligencia artificial", "pos": "noun", "level": "B2", "zipf": 4.04, "hint": "artificial intelligence", "gender": "f", "theme": "environment-science", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "coincidencia", "pos": "noun", "level": "B2", "zipf": 4.04, "hint": "coincidence", "gender": "f", "theme": "communication-argument", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "atracción", "pos": "noun", "level": "B2", "zipf": 4.04, "hint": "attraction", "gender": "f", "theme": "verbs-B2", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "exponer", "pos": "verb", "level": "B2", "zipf": 4.04, "hint": "to expose, to set out", "theme": "verbs-B2", "level_evidence": "both ratings"}
+{"lemma": "expuesto", "pos": "adjective", "level": "B2", "zipf": 4.04, "hint": "exposed", "theme": "verbs-B2", "level_evidence": "both ratings"}
+{"lemma": "extracción", "pos": "noun", "level": "B2", "zipf": 4.04, "hint": "extraction", "gender": "f", "theme": "verbs-B2", "level_evidence": "both ratings"}
+{"lemma": "especialidad", "pos": "noun", "level": "B2", "zipf": 4.04, "hint": "speciality", "gender": "f", "theme": "abstract-nouns-B2", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "relativo", "pos": "adjective", "level": "B2", "zipf": 4.04, "hint": "relative", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "movilización", "pos": "noun", "level": "B2", "zipf": 4.04, "hint": "mobilisation", "gender": "f", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "parroquia", "pos": "noun", "level": "B2", "zipf": 4.04, "hint": "parish", "gender": "f", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "sustitución", "pos": "noun", "level": "B2", "zipf": 4.04, "hint": "replacement", "gender": "f", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "altar", "pos": "noun", "level": "B2", "zipf": 4.04, "hint": "altar", "gender": "m", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "delantero", "pos": "noun", "level": "B2", "zipf": 4.03, "hint": "forward", "gender": "m", "theme": "sport", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "provisional", "pos": "adjective", "level": "B2", "zipf": 4.03, "hint": "provisional", "theme": "description", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "efecto secundario", "pos": "noun", "level": "B2", "zipf": 4.03, "hint": "side effect", "gender": "m", "theme": "health", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "normativa", "pos": "noun", "level": "B2", "zipf": 4.03, "hint": "regulations", "gender": "f", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "comunismo", "pos": "noun", "level": "B2", "zipf": 4.03, "hint": "communism", "gender": "m", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "radiación", "pos": "noun", "level": "B2", "zipf": 4.03, "hint": "radiation", "gender": "f", "theme": "environment-science", "level_evidence": "both ratings"}
+{"lemma": "director de orquesta", "pos": "noun", "level": "B2", "zipf": 4.03, "hint": "conductor", "gender": "m", "theme": "media-culture-B2", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "bando", "pos": "noun", "level": "B2", "zipf": 4.03, "hint": "side, faction", "gender": "m", "theme": "media-culture-B2", "level_evidence": "both ratings"}
+{"lemma": "involucrado", "pos": "adjective", "level": "B2", "zipf": 4.03, "hint": "involved", "theme": "verbs-B2", "level_evidence": "both ratings"}
+{"lemma": "sorteo", "pos": "noun", "level": "B2", "zipf": 4.03, "hint": "draw, raffle", "gender": "m", "theme": "verbs-B2-second", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "densidad", "pos": "noun", "level": "B2", "zipf": 4.03, "hint": "density", "gender": "f", "theme": "adjectives-B2", "level_evidence": "both ratings"}
+{"lemma": "funcional", "pos": "adjective", "level": "B2", "zipf": 4.03, "hint": "functional", "theme": "adjectives-B2", "level_evidence": "both ratings"}
+{"lemma": "masivo", "pos": "adjective", "level": "B2", "zipf": 4.03, "hint": "mass, massive", "theme": "adjectives-B2", "level_evidence": "both ratings"}
+{"lemma": "complejidad", "pos": "noun", "level": "B2", "zipf": 4.03, "hint": "complexity", "gender": "f", "theme": "abstract-nouns-B2", "level_evidence": "both ratings"}
+{"lemma": "credibilidad", "pos": "noun", "level": "B2", "zipf": 4.03, "hint": "credibility", "gender": "f", "theme": "abstract-nouns-B2", "level_evidence": "both ratings"}
+{"lemma": "ritual", "pos": "noun", "level": "B2", "zipf": 4.03, "hint": "ritual", "gender": "m", "theme": "abstract-nouns-B2", "level_evidence": "both ratings"}
+{"lemma": "secuencia", "pos": "noun", "level": "B2", "zipf": 4.03, "hint": "sequence", "gender": "f", "theme": "abstract-nouns-B2", "level_evidence": "both ratings"}
+{"lemma": "temática", "pos": "noun", "level": "B2", "zipf": 4.03, "hint": "subject matter", "gender": "f", "theme": "abstract-nouns-B2", "level_evidence": "both ratings"}
+{"lemma": "denominación", "pos": "noun", "level": "B2", "zipf": 4.03, "hint": "name, designation", "gender": "f", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "republicano", "pos": "adjective", "level": "B2", "zipf": 4.03, "hint": "republican", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "rector", "pos": "noun", "level": "B2", "zipf": 4.02, "hint": "university head", "gender": "m", "theme": "education", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "hueco", "pos": "noun", "level": "B2", "zipf": 4.02, "hint": "gap, hollow", "gender": "m", "theme": "description", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "bibliografía", "pos": "noun", "level": "B2", "zipf": 4.02, "hint": "bibliography", "gender": "f", "theme": "more-general", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "narcotráfico", "pos": "noun", "level": "B2", "zipf": 4.02, "hint": "drug trafficking", "gender": "m", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "gubernamental", "pos": "adjective", "level": "B2", "zipf": 4.02, "hint": "government", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "desarrollo sostenible", "pos": "noun", "level": "B2", "zipf": 4.02, "hint": "sustainable development", "gender": "m", "theme": "environment-science", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "tripulación", "pos": "noun", "level": "B2", "zipf": 4.02, "hint": "crew", "gender": "f", "theme": "sport-travel-B2", "level_evidence": "both ratings"}
+{"lemma": "incrementar", "pos": "verb", "level": "B2", "zipf": 4.02, "hint": "to increase", "theme": "verbs-B2", "level_evidence": "both ratings"}
+{"lemma": "económicamente", "pos": "adverb", "level": "B2", "zipf": 4.02, "hint": "economically", "theme": "adverbs-connectors-B2", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "plenamente", "pos": "adverb", "level": "B2", "zipf": 4.02, "hint": "fully", "theme": "adverbs-connectors-B2", "level_evidence": "both ratings"}
+{"lemma": "bronca", "pos": "noun", "level": "B2", "zipf": 4.02, "hint": "telling-off, row", "gender": "f", "theme": "idioms-B2", "level_evidence": "both ratings"}
+{"lemma": "incapacidad", "pos": "noun", "level": "B2", "zipf": 4.02, "hint": "inability, disability", "gender": "f", "theme": "abstract-nouns-B2", "level_evidence": "both ratings"}

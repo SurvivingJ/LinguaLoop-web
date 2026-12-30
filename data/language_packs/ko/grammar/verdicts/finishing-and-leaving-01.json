@@ -1,0 +1,36 @@
+{
+ "flagged": 0,
+ "fixed": 6,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "finishing-and-leaving-01-002": {
+   "v": "fix",
+   "note": "meaningless option 나서요; 잊어버리다 is one word"
+  },
+  "finishing-and-leaving-01-009": {
+   "v": "fix",
+   "note": "켜 버리고 is grammatical and 버리고는 odd"
+  },
+  "finishing-and-leaving-01-027": {
+   "v": "fix",
+   "note": "missing natural orders"
+  },
+  "finishing-and-leaving-01-030": {
+   "v": "fix",
+   "note": "missing natural order"
+  },
+  "finishing-and-leaving-01-032": {
+   "v": "fix",
+   "note": "잃어버리다 is one word, so 잃어 / 버렸어요 taught a spacing error; the source also lacked 지하철에서"
+  },
+  "finishing-and-leaving-01-033": {
+   "v": "fix",
+   "note": "task did not say where 미리 comes from; missing orders"
+  }
+ },
+ "guide_notes": [
+  "-고 말다: it happened in the end, although nobody wanted it. -> -고 말다: it happened in the end, usually although nobody wanted it.",
+  "The -아/어 form + 버리다. -> The -아/어 form + 버리다; 잊어버리다 (forget) and 잃어버리다 (lose) are written as one word."
+ ]
+}

@@ -1,0 +1,143 @@
+{
+ "topic": "estar-and-gerund",
+ "summary": "Estar plus a gerund shows an action in the middle of happening: estoy leyendo, estaban comiendo. It is for what is going on now, these days or at that past moment, not for plans, so I'm leaving tomorrow is salgo mañana. And where English uses -ing as a noun, Spanish uses the infinitive: nadar es sano.",
+ "subs": [
+  {
+   "key": "form",
+   "label": "-ando, -iendo",
+   "focus": "hablando, comiendo; typical errors: hablendo, estoy hablar, soy comiendo."
+  },
+  {
+   "key": "irregular",
+   "label": "leyendo, durmiendo, pidiendo, diciendo",
+   "focus": "typical errors: leiendo, dormiendo, deciendo."
+  },
+  {
+   "key": "pronoun",
+   "label": "me estoy duchando, estoy duchándome",
+   "focus": "before estar or joined; typical errors: estoy me duchando."
+  },
+  {
+   "key": "limits",
+   "label": "no future, no states",
+   "focus": "salgo mañana, llevo gafas; typical errors: estoy saliendo mañana, estoy sabiendo."
+  },
+  {
+   "key": "infinitive",
+   "label": "nadar es sano",
+   "focus": "-ing as a noun is an infinitive; typical errors: nadando es sano."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "form",
+   "rule": "Use estar plus -ando for -ar verbs and -iendo for the rest; in the past use estaba, or estuvo for a stretch that is over.",
+   "examples": [
+    {
+     "tl": "Estoy cocinando.",
+     "en": "I'm cooking."
+    },
+    {
+     "tl": "Estaban comiendo.",
+     "en": "They were eating."
+    }
+   ]
+  },
+  {
+   "sub": "irregular",
+   "rule": "Between vowels write y: leyendo; stem-changing verbs in -ir turn e into i and o into u: pidiendo, durmiendo.",
+   "examples": [
+    {
+     "tl": "El bebé está durmiendo.",
+     "en": "The baby is sleeping."
+    },
+    {
+     "tl": "¿Qué estás leyendo?",
+     "en": "What are you reading?"
+    }
+   ]
+  },
+  {
+   "sub": "pronoun",
+   "rule": "The pronoun goes before estar or on the end of the gerund, with an accent.",
+   "examples": [
+    {
+     "tl": "Me estoy vistiendo.",
+     "en": "I'm getting dressed."
+    },
+    {
+     "tl": "Estoy vistiéndome.",
+     "en": "I'm getting dressed."
+    }
+   ]
+  },
+  {
+   "sub": "limits",
+   "rule": "For plans use the present or ir a, and for states such as knowing, having or wearing use the simple tense.",
+   "examples": [
+    {
+     "tl": "Mañana viajo a Roma.",
+     "en": "I'm travelling to Rome tomorrow."
+    },
+    {
+     "tl": "Lleva un abrigo rojo.",
+     "en": "She's wearing a red coat."
+    }
+   ]
+  },
+  {
+   "sub": "infinitive",
+   "rule": "As a subject or after a preposition, -ing is an infinitive; after seguir it is a gerund.",
+   "examples": [
+    {
+     "tl": "Fumar es malo.",
+     "en": "Smoking is bad."
+    },
+    {
+     "tl": "Sigue lloviendo.",
+     "en": "It's still raining."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Soy estudiando para el examen.",
+   "right": {
+    "tl": "Estoy estudiando para el examen.",
+    "en": "I'm studying for the exam."
+   },
+   "why": "The gerund goes with estar."
+  },
+  {
+   "wrong": "El niño está dormiendo.",
+   "right": {
+    "tl": "El niño está durmiendo.",
+    "en": "The boy is sleeping."
+   },
+   "why": "Dormir changes o to u in the gerund."
+  },
+  {
+   "wrong": "Estoy volando a Miami el sábado.",
+   "right": {
+    "tl": "Vuelo a Miami el sábado.",
+    "en": "I'm flying to Miami on Saturday."
+   },
+   "why": "A plan takes the present, not estar plus gerund."
+  },
+  {
+   "wrong": "Cocinando me relaja.",
+   "right": {
+    "tl": "Cocinar me relaja.",
+    "en": "Cooking relaxes me."
+   },
+   "why": "An activity as the subject is an infinitive."
+  }
+ ],
+ "cheat": [
+  "Right now: estoy plus -ando, -iendo.",
+  "Tomorrow: salgo or voy a salir, never estoy saliendo.",
+  "leyendo, oyendo, durmiendo, pidiendo, diciendo.",
+  "Swimming is healthy: nadar es sano."
+ ]
+}

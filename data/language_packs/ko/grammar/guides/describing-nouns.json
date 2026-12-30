@@ -1,0 +1,158 @@
+{
+ "topic": "describing-nouns",
+ "summary": "A clause that describes a noun stands in front of it, and the verb shows the time: 먹는 for now, 먹은 for the past, 먹을 for the future. Adjectives take -(으)ㄴ for the present: 큰 집, 좋은 날. 있다 and 없다 take 는 for the present: 맛있는 빵.",
+ "subs": [
+  {
+   "key": "now",
+   "label": "-는 for present actions, 있는, 없는",
+   "focus": "typical errors: 먹은 for now, 맛있은, 없은."
+  },
+  {
+   "key": "adj",
+   "label": "-(으)ㄴ for adjectives",
+   "focus": "typical errors: 크는 집, 좋는 날, 예쁘은."
+  },
+  {
+   "key": "past",
+   "label": "-(으)ㄴ for past actions",
+   "focus": "typical errors: 어제 보는 영화, 먹었은."
+  },
+  {
+   "key": "future",
+   "label": "-(으)ㄹ for what is still to come",
+   "focus": "typical errors: 내일 입는 옷 for clothes to wear tomorrow, 하는 일 for things to do."
+  },
+  {
+   "key": "stems",
+   "label": "ㄹ and ㅂ stems",
+   "focus": "사는 곳, 긴 머리, 추운 날, 만든 빵; typical errors: 살는, 길은, 춥은."
+  },
+  {
+   "key": "inside",
+   "label": "이/가 inside the clause",
+   "focus": "typical errors: 저는 for 제가, 는 inside the clause."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "now",
+   "rule": "Action verbs, 있다 and 없다 take 는.",
+   "examples": [
+    {
+     "tl": "지금 읽는 책이 뭐예요?",
+     "en": "What's the book you're reading now?"
+    },
+    {
+     "tl": "재미있는 영화를 봤어요.",
+     "en": "I saw a good film."
+    }
+   ]
+  },
+  {
+   "sub": "adj",
+   "rule": "Adjectives take ㄴ after a vowel and 은 after a consonant.",
+   "examples": [
+    {
+     "tl": "큰 가방을 샀어요.",
+     "en": "I bought a big bag."
+    },
+    {
+     "tl": "좋은 생각이에요.",
+     "en": "It's a good idea."
+    }
+   ]
+  },
+  {
+   "sub": "past",
+   "rule": "For a past action, add ㄴ after a vowel and 은 after a consonant.",
+   "examples": [
+    {
+     "tl": "어제 본 영화가 재미있었어요.",
+     "en": "The film I saw yesterday was good."
+    },
+    {
+     "tl": "아까 먹은 빵이 맛있었어요.",
+     "en": "The bread I had earlier was good."
+    }
+   ]
+  },
+  {
+   "sub": "future",
+   "rule": "For what is planned or still to do, add ㄹ or 을.",
+   "examples": [
+    {
+     "tl": "내일 입을 옷을 골랐어요.",
+     "en": "I chose the clothes to wear tomorrow."
+    },
+    {
+     "tl": "할 일이 많아요.",
+     "en": "I have a lot to do."
+    }
+   ]
+  },
+  {
+   "sub": "stems",
+   "rule": "ㄹ drops before 는 and ㄴ; ㅂ becomes 우.",
+   "examples": [
+    {
+     "tl": "제가 사는 동네예요.",
+     "en": "It's the area where I live."
+    },
+    {
+     "tl": "추운 날에는 집에 있어요.",
+     "en": "On cold days I stay at home."
+    },
+    {
+     "tl": "긴 바지를 샀어요.",
+     "en": "I bought long trousers."
+    }
+   ]
+  },
+  {
+   "sub": "inside",
+   "rule": "The subject inside the clause takes 이/가.",
+   "examples": [
+    {
+     "tl": "제가 만든 케이크예요.",
+     "en": "It's a cake I made."
+    },
+    {
+     "tl": "친구가 준 책을 읽었어요.",
+     "en": "I read the book a friend gave me."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "어제 만나는 사람은 누구예요?",
+   "right": {
+    "tl": "어제 만난 사람은 누구예요?",
+    "en": "Who's the person you met yesterday?"
+   },
+   "why": "A past action takes -(으)ㄴ."
+  },
+  {
+   "wrong": "저는 맛있은 음식을 좋아해요.",
+   "right": {
+    "tl": "저는 맛있는 음식을 좋아해요.",
+    "en": "I like tasty food."
+   },
+   "why": "있다 and words with 있다 take 는."
+  },
+  {
+   "wrong": "제가 살는 집은 작아요.",
+   "right": {
+    "tl": "제가 사는 집은 작아요.",
+    "en": "The house I live in is small."
+   },
+   "why": "ㄹ drops before 는."
+  }
+ ],
+ "cheat": [
+  "Doing now: -는. Done: -(으)ㄴ. To do: -(으)ㄹ.",
+  "Adjective: -(으)ㄴ. 있다, 없다: -는.",
+  "살다: 사는. 만들다: 만든. 춥다: 추운.",
+  "Inside the clause: 이/가."
+ ]
+}

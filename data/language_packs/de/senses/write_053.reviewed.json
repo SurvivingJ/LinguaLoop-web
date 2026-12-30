@@ -1,0 +1,502 @@
+[
+ {
+  "lemma": "Rock",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ˈʁɔk/",
+  "tl_simple": "Es ist ein Kleidungsstück für den unteren Teil des Körpers. Es hängt von der Hüfte nach unten.",
+  "tl_standard": "Kleidungsstück, das von der Hüfte oder Taille nach unten hängt und die Beine teilweise bedeckt.",
+  "example": "Sie trägt heute einen blauen Rock.",
+  "glosses": {
+   "en": {
+    "simple": "skirt",
+    "standard": "skirt; garment hanging from the waist over the legs"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Röcke"
+  }
+ },
+ {
+  "lemma": "Staffel",
+  "pos": "noun",
+  "confidence": 0.85,
+  "pronunciation": "/ˈʃta.fəl/",
+  "tl_simple": "Es ist eine Gruppe von Folgen einer Serie, die zusammen gehören.",
+  "tl_standard": "Zusammengehörende Reihe von Folgen einer Serie.",
+  "example": "Die neue Staffel der Serie beginnt im Herbst.",
+  "glosses": {
+   "en": {
+    "simple": "season",
+    "standard": "season; set of episodes of a series"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Staffeln"
+  }
+ },
+ {
+  "lemma": "stammen",
+  "pos": "verb",
+  "confidence": 0.93,
+  "pronunciation": "/ˈʃta.mən/",
+  "tl_simple": "Eine Person oder Sache kommt von einem Ort, aus einer Familie oder von etwas anderem.",
+  "tl_standard": "Seinen Ursprung an einem Ort, in einer Familie, in einer Zeit oder in etwas anderem haben.",
+  "example": "Sie stammt aus einer kleinen Stadt im Norden.",
+  "glosses": {
+   "en": {
+    "simple": "to come from; to originate",
+    "standard": "to come from; to originate from a source"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "stammte",
+   "partizip2": "gestammt",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Untersuchung",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/ʊn.tɐ.ˈzuː.xʊŋ/",
+  "tl_simple": "Man prüft eine Sache genau, um etwas darüber zu wissen.",
+  "tl_standard": "Genaue Prüfung einer Sache oder Person, um etwas festzustellen.",
+  "example": "Die Untersuchung beim Arzt dauert nicht lange.",
+  "glosses": {
+   "en": {
+    "simple": "examination; investigation",
+    "standard": "examination; investigation, a close check to find something out"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Untersuchungen"
+  }
+ },
+ {
+  "lemma": "übertragen",
+  "pos": "verb",
+  "confidence": 0.9,
+  "pronunciation": "/yː.bɐ.ˈtʁaː.ɡən/",
+  "tl_simple": "Man gibt etwas von einer Stelle an eine andere weiter.",
+  "tl_standard": "Etwas von einer Person oder Stelle auf eine andere übergehen lassen.",
+  "example": "Er überträgt die Daten auf den neuen Computer.",
+  "glosses": {
+   "en": {
+    "simple": "to transfer; to transmit",
+    "standard": "to transfer; to pass something to another person or place"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "übertrug",
+   "partizip2": "übertragen",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false,
+   "present_er": "überträgt"
+  }
+ },
+ {
+  "lemma": "Anhänger",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ˈan.hɛŋ.ɐ/",
+  "tl_simple": "Diese Person findet eine Gruppe oder eine Idee gut und steht zu ihr.",
+  "tl_standard": "Person, die eine Gruppe, Partei oder Idee unterstützt und zu ihr hält.",
+  "example": "Die Anhänger des Vereins singen laut im Stadion.",
+  "glosses": {
+   "en": {
+    "simple": "supporter; follower",
+    "standard": "supporter; follower of a group, party or idea"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Anhänger",
+   "feminine": "Anhängerin"
+  }
+ },
+ {
+  "lemma": "Anlass",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ˈan.las/",
+  "tl_simple": "Es ist der Grund, warum man etwas tut oder warum Menschen zusammen kommen.",
+  "tl_standard": "Grund oder Gelegenheit, aus der etwas geschieht.",
+  "example": "Der Anlass für die Feier ist ihr Geburtstag.",
+  "glosses": {
+   "en": {
+    "simple": "occasion; reason",
+    "standard": "occasion; reason for something"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Anlässe"
+  }
+ },
+ {
+  "lemma": "Dach",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈdax/",
+  "tl_simple": "Es ist ganz oben auf einem Haus und bedeckt es.",
+  "tl_standard": "Oberer Teil, der ein Gebäude oder etwas anderes oben bedeckt.",
+  "example": "Das Dach des Hauses ist rot und alt.",
+  "glosses": {
+   "en": {
+    "simple": "roof",
+    "standard": "roof; top covering of a building or other structure"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Dächer"
+  }
+ },
+ {
+  "lemma": "darstellen",
+  "pos": "verb",
+  "confidence": 0.9,
+  "pronunciation": "/ˈdaːɐ.ʃtɛ.lən/",
+  "tl_simple": "Man zeigt eine Person oder eine Sache in einem Bild, Film oder Text.",
+  "tl_standard": "Eine Person, Sache oder einen Vorgang in Bild, Wort oder Spiel zeigen.",
+  "example": "Der Film stellt das Leben in der Stadt dar.",
+  "glosses": {
+   "en": {
+    "simple": "to represent; to portray",
+    "standard": "to represent; to portray someone or something in words or images"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "stellte dar",
+   "partizip2": "dargestellt",
+   "auxiliary": "haben",
+   "separable": true,
+   "reflexive": false,
+   "prefix": "dar"
+  }
+ },
+ {
+  "lemma": "Dauer",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈdaʊ.ɐ/",
+  "tl_simple": "Es ist die Zeit, die etwas von Anfang bis Ende braucht.",
+  "tl_standard": "Zeitspanne, die ein Vorgang oder Zustand vom Anfang bis zum Ende einnimmt.",
+  "example": "Die Dauer der Fahrt beträgt zwei Stunden.",
+  "glosses": {
+   "en": {
+    "simple": "duration",
+    "standard": "duration; length of time something lasts"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die"
+  }
+ },
+ {
+  "lemma": "demnach",
+  "pos": "adverb",
+  "confidence": 0.92,
+  "pronunciation": "/ˈdeːm.naːx/",
+  "tl_simple": "Darum ist es so: Aus dem ersten Satz folgt der zweite.",
+  "tl_standard": "Als Folge des zuvor Gesagten; deshalb.",
+  "example": "Sie hat kein Geld, demnach kann sie nicht reisen.",
+  "glosses": {
+   "en": {
+    "simple": "therefore; accordingly",
+    "standard": "therefore; accordingly, as a result of what was said"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Einheit",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ˈaɪn.haɪt/",
+  "tl_simple": "Es ist ein festes Maß, zum Beispiel für Länge, Gewicht oder Zeit.",
+  "tl_standard": "Festgelegte Größe, mit der man etwas misst, etwa Länge oder Gewicht.",
+  "example": "Der Meter ist eine Einheit für die Länge.",
+  "glosses": {
+   "en": {
+    "simple": "unit",
+    "standard": "unit; fixed quantity used for measuring"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Einheiten"
+  }
+ },
+ {
+  "lemma": "eng",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/ˈɛŋ/",
+  "tl_simple": "Es gibt nur wenig Platz. Man kann sich dort kaum bewegen.",
+  "tl_standard": "Wenig Raum bietend und von den Seiten her dicht begrenzt.",
+  "example": "Die Straße in der Altstadt ist sehr eng.",
+  "glosses": {
+   "en": {
+    "simple": "narrow; tight",
+    "standard": "narrow; tight, with little space between the sides"
+   }
+  },
+  "lexical": {
+   "comparative": "enger",
+   "superlative": "am engsten"
+  }
+ },
+ {
+  "lemma": "Gewicht",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ɡə.ˈvɪçt/",
+  "tl_simple": "Es sagt, wie schwer eine Sache ist.",
+  "tl_standard": "Maß dafür, wie schwer ein Körper ist, meist in Kilogramm angegeben.",
+  "example": "Das Gewicht des Koffers ist zu groß.",
+  "glosses": {
+   "en": {
+    "simple": "weight",
+    "standard": "weight; how heavy something is"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das"
+  }
+ },
+ {
+  "lemma": "Hersteller",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈhɛɐ.ʃtɛ.lɐ/",
+  "tl_simple": "Diese Firma oder Person macht Waren oder andere Produkte.",
+  "tl_standard": "Firma oder Person, die Waren oder Produkte produziert.",
+  "example": "Der Hersteller gibt zwei Jahre Garantie.",
+  "glosses": {
+   "en": {
+    "simple": "manufacturer",
+    "standard": "manufacturer; company or person that produces products"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Hersteller",
+   "feminine": "Herstellerin"
+  }
+ },
+ {
+  "lemma": "jemals",
+  "pos": "adverb",
+  "confidence": 0.94,
+  "pronunciation": "/ˈjeː.maːls/",
+  "tl_simple": "Es fragt oder sagt, ob etwas zu irgendeiner Zeit so ist oder war.",
+  "tl_standard": "Zu irgendeinem Zeitpunkt in der Vergangenheit oder Zukunft.",
+  "example": "Warst du jemals in dieser Stadt?",
+  "glosses": {
+   "en": {
+    "simple": "ever",
+    "standard": "ever; at any time in the past or future"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "kaputt",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ka.ˈpʊt/",
+  "tl_simple": "Eine Sache ist nicht mehr ganz oder geht nicht mehr.",
+  "tl_standard": "Beschädigt, sodass etwas nicht mehr ganz ist oder nicht mehr geht.",
+  "example": "Mein Handy ist seit gestern kaputt.",
+  "glosses": {
+   "en": {
+    "simple": "broken",
+    "standard": "broken; damaged or no longer working"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Minister",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/mi.ˈnɪs.tɐ/",
+  "tl_simple": "Diese Person führt einen Teil der Regierung, zum Beispiel für Schulen oder Geld.",
+  "tl_standard": "Mitglied einer Regierung, das einen bestimmten Sachbereich leitet.",
+  "example": "Der Minister spricht heute vor dem Parlament.",
+  "glosses": {
+   "en": {
+    "simple": "minister",
+    "standard": "minister; member of a government in charge of one area"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Minister",
+   "feminine": "Ministerin"
+  }
+ },
+ {
+  "lemma": "mittels",
+  "pos": "preposition",
+  "confidence": 0.92,
+  "pronunciation": "/ˈmɪ.təls/",
+  "tl_simple": "Man nimmt eine Sache als Hilfe, um etwas zu tun.",
+  "tl_standard": "Unter Verwendung einer Sache als Mittel oder Werkzeug.",
+  "example": "Er öffnet die Tür mittels eines Schlüssels.",
+  "glosses": {
+   "en": {
+    "simple": "by means of",
+    "standard": "by means of; using something as a tool or method"
+   }
+  },
+  "lexical": {
+   "case": "genitive"
+  }
+ },
+ {
+  "lemma": "Niveau",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ni.ˈvoː/",
+  "tl_simple": "Es sagt, wie gut oder wie hoch etwas ist, zum Beispiel beim Lernen.",
+  "tl_standard": "Grad der Qualität oder Höhe, den etwas erreicht hat.",
+  "example": "Das Niveau des Kurses ist für Anfänger gut.",
+  "glosses": {
+   "en": {
+    "simple": "level; standard",
+    "standard": "level; standard, the degree of quality reached"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Niveaus"
+  }
+ },
+ {
+  "lemma": "Philosophie",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/fi.lo.zo.ˈfiː/",
+  "tl_simple": "Man denkt über große Fragen nach: Was ist gut? Was ist wahr? Warum leben wir?",
+  "tl_standard": "Wissenschaft, die grundlegende Fragen des Seins, Erkennens und Handelns untersucht.",
+  "example": "Sie studiert Philosophie an der Universität.",
+  "glosses": {
+   "en": {
+    "simple": "philosophy",
+    "standard": "philosophy; study of fundamental questions about existence and knowledge"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die"
+  }
+ },
+ {
+  "lemma": "präsentieren",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/pʁɛ.zɛn.ˈtiː.ʁən/",
+  "tl_simple": "Man zeigt anderen eine Sache.",
+  "tl_standard": "Etwas vor anderen zeigen.",
+  "example": "Sie präsentiert ihre Arbeit vor der Klasse.",
+  "glosses": {
+   "en": {
+    "simple": "to present",
+    "standard": "to present; to show something to others"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "präsentierte",
+   "partizip2": "präsentiert",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "rechnen",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/ˈʁɛç.nən/",
+  "tl_simple": "Man arbeitet mit Zahlen, zum Beispiel plus und minus.",
+  "tl_standard": "Mit Zahlen arbeiten und ein Ergebnis finden.",
+  "example": "Er rechnet schnell mit großen Zahlen.",
+  "glosses": {
+   "en": {
+    "simple": "to calculate; to reckon",
+    "standard": "to calculate; to reckon, to work with numbers"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "rechnete",
+   "partizip2": "gerechnet",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Software",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈsɔft.vɛːɐ/",
+  "tl_simple": "Es sind die Programme auf einem Computer oder Handy, die man nicht anfassen kann.",
+  "tl_standard": "Gesamtheit der Programme, die auf einem Computer oder Gerät laufen.",
+  "example": "Die neue Software läuft auf meinem Computer gut.",
+  "glosses": {
+   "en": {
+    "simple": "software",
+    "standard": "software; programs that run on a computer or device"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die"
+  }
+ },
+ {
+  "lemma": "Süden",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈzyː.dən/",
+  "tl_simple": "Es ist eine Richtung. Auf den meisten Karten ist sie unten.",
+  "tl_standard": "Himmelsrichtung, die dem Norden gegenüberliegt.",
+  "example": "Im Süden des Landes ist es heute warm.",
+  "glosses": {
+   "en": {
+    "simple": "south",
+    "standard": "south; direction opposite north"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der"
+  }
+ }
+]

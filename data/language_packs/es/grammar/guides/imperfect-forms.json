@@ -1,0 +1,135 @@
+{
+ "topic": "imperfect-forms",
+ "summary": "The imperfect describes how things were and what people used to do: vivía, era, jugábamos. Its endings are the easiest in Spanish, -aba for -ar verbs and -ía for the rest, and only three verbs are irregular: ser, ir and ver. Había is there was and there were.",
+ "subs": [
+  {
+   "key": "ar",
+   "label": "-aba",
+   "focus": "hablaba, hablábamos; typical errors: hablava, hablabamos."
+  },
+  {
+   "key": "er-ir",
+   "label": "-ía",
+   "focus": "comía, vivían; typical errors: comia, viviba."
+  },
+  {
+   "key": "irregular",
+   "label": "era, iba, veía",
+   "focus": "the only three; typical errors: sía, ía, vía for I used to see."
+  },
+  {
+   "key": "habia",
+   "label": "there was, there were",
+   "focus": "había un, había dos; typical errors: habían dos coches."
+  },
+  {
+   "key": "uses",
+   "label": "habit, description, age, time",
+   "focus": "tenía diez años, eran las dos; typical errors: fue las dos, era diez años."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "ar",
+   "rule": "Verbs in -ar take -aba, -abas, -aba, -ábamos, -abais, -aban.",
+   "examples": [
+    {
+     "tl": "Mi abuela cocinaba muy bien.",
+     "en": "My grandmother used to cook very well."
+    },
+    {
+     "tl": "Jugábamos en la calle.",
+     "en": "We used to play in the street."
+    }
+   ]
+  },
+  {
+   "sub": "er-ir",
+   "rule": "Verbs in -er and -ir take -ía, -ías, -ía, -íamos, -íais, -ían, always with an accent.",
+   "examples": [
+    {
+     "tl": "Vivía cerca del mar.",
+     "en": "I used to live near the sea."
+    },
+    {
+     "tl": "No querían salir.",
+     "en": "They didn't want to go out."
+    }
+   ]
+  },
+  {
+   "sub": "irregular",
+   "rule": "Ser gives era, ir gives iba and ver gives veía.",
+   "examples": [
+    {
+     "tl": "Éramos muy pobres.",
+     "en": "We were very poor."
+    },
+    {
+     "tl": "Iban a la iglesia los domingos.",
+     "en": "They used to go to church on Sundays."
+    }
+   ]
+  },
+  {
+   "sub": "habia",
+   "rule": "Había is both there was and there were.",
+   "examples": [
+    {
+     "tl": "Había mucha gente.",
+     "en": "There were a lot of people."
+    },
+    {
+     "tl": "Antes había dos cines.",
+     "en": "There used to be two cinemas."
+    }
+   ]
+  },
+  {
+   "sub": "uses",
+   "rule": "Use it for habits, descriptions, age, the time and the weather in the past.",
+   "examples": [
+    {
+     "tl": "Tenía ocho años.",
+     "en": "I was eight."
+    },
+    {
+     "tl": "Eran las diez y hacía frío.",
+     "en": "It was ten o'clock and it was cold."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Antes habían muchos árboles aquí.",
+   "right": {
+    "tl": "Antes había muchos árboles aquí.",
+    "en": "There used to be many trees here."
+   },
+   "why": "Había does not change for the plural."
+  },
+  {
+   "wrong": "De niño ía a la escuela a pie.",
+   "right": {
+    "tl": "De niño iba a la escuela a pie.",
+    "en": "As a child I used to walk to school."
+   },
+   "why": "Ir is irregular: iba."
+  },
+  {
+   "wrong": "En aquel tiempo era quince años.",
+   "right": {
+    "tl": "En aquel tiempo tenía quince años.",
+    "en": "At that time I was fifteen."
+   },
+   "why": "Age takes tener in the past too."
+  }
+ ],
+ "cheat": [
+  "-ar: -aba. -er, -ir: -ía.",
+  "Only era, iba, veía are irregular.",
+  "había: one form for one and for many.",
+  "Accent on every -ía, and on -ábamos."
+ ]
+}

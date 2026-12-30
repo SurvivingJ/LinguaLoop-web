@@ -1,0 +1,495 @@
+[
+ {
+  "lemma": "Behörde",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/bə.ˈhøːɐ.də/",
+  "tl_simple": "Eine öffentliche Stelle, die für bestimmte Aufgaben und Regeln zuständig ist.",
+  "tl_standard": "Eine öffentliche Einrichtung, die öffentliche Aufgaben wahrnimmt.",
+  "example": "Die Behörde schickt einen Brief.",
+  "glosses": {
+   "en": {
+    "simple": "authority; public agency",
+    "standard": "authority; public agency — public office with official duties"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Behörden"
+  }
+ },
+ {
+  "lemma": "beteiligt",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/bə.ˈtaɪ.lɪçt/",
+  "tl_simple": "Man macht bei etwas mit oder ist ein Teil davon.",
+  "tl_standard": "An einer Sache teilnehmend oder mitwirkend.",
+  "example": "Viele Leute waren an dem Projekt beteiligt.",
+  "glosses": {
+   "en": {
+    "simple": "involved",
+    "standard": "involved — taking part in something"
+   }
+  },
+  "lexical": {
+   "note": "predicative, usually with sein and an plus dative"
+  }
+ },
+ {
+  "lemma": "Brücke",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈbʁʏ.kə/",
+  "tl_simple": "Etwas Gebautes, über das man über Wasser, eine Straße oder ein Tal kommt.",
+  "tl_standard": "Ein Bauwerk, das einen Fluss, eine Straße oder ein Tal überspannt und einen Übergang schafft.",
+  "example": "Die Brücke führt über den Fluss.",
+  "glosses": {
+   "en": {
+    "simple": "bridge",
+    "standard": "bridge — structure crossing water, a road or a valley"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Brücken"
+  }
+ },
+ {
+  "lemma": "erfüllen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ɛɐ.ˈfʏ.lən/",
+  "tl_simple": "Etwas so machen, wie es gewünscht oder verlangt wird.",
+  "tl_standard": "Einen Wunsch, eine Aufgabe oder eine Bedingung verwirklichen oder einhalten.",
+  "example": "Er erfüllt alle Bedingungen.",
+  "glosses": {
+   "en": {
+    "simple": "fulfil",
+    "standard": "fulfil — carry out a wish, task or condition"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "erfüllte",
+   "partizip2": "erfüllt",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "ergeben",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ɛɐ.ˈɡeː.bən/",
+  "tl_simple": "Etwas bringt am Ende ein Ergebnis.",
+  "tl_standard": "Etwas als Ergebnis einer Rechnung, Prüfung oder Entwicklung hervorbringen.",
+  "example": "Die Rechnung ergibt eine große Summe.",
+  "glosses": {
+   "en": {
+    "simple": "yield; result in",
+    "standard": "yield; result in — produce as an outcome"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "ergab",
+   "partizip2": "ergeben",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false,
+   "present_er": "ergibt"
+  }
+ },
+ {
+  "lemma": "Förderung",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈfœʁ.də.ʁʊŋ/",
+  "tl_simple": "Hilfe, oft mit Geld, für eine Person oder Sache.",
+  "tl_standard": "Unterstützung einer Person oder Sache, häufig durch Geldmittel oder Maßnahmen.",
+  "example": "Die Förderung hilft jungen Künstlern.",
+  "glosses": {
+   "en": {
+    "simple": "support; funding",
+    "standard": "support; funding — help, often money, for a person or cause"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Förderungen"
+  }
+ },
+ {
+  "lemma": "genießen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ɡə.ˈniː.sən/",
+  "tl_simple": "Etwas Schönes mit Freude erleben, zum Beispiel gutes Essen.",
+  "tl_standard": "Etwas Angenehmes mit Freude erleben oder zu sich nehmen.",
+  "example": "Sie genießt die Sonne im Garten.",
+  "glosses": {
+   "en": {
+    "simple": "enjoy",
+    "standard": "enjoy — take pleasure in something"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "genoss",
+   "partizip2": "genossen",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "geschickt",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ɡə.ˈʃɪkt/",
+  "tl_simple": "So, dass man etwas sehr gut und gewandt kann.",
+  "tl_standard": "Fähig und gewandt in einer Tätigkeit oder im Umgang mit Menschen und Dingen.",
+  "example": "Er ist geschickt mit Werkzeug.",
+  "glosses": {
+   "en": {
+    "simple": "skillful; clever",
+    "standard": "skillful; clever — able and deft at doing things"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "töten",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈtøː.tən/",
+  "tl_simple": "Dafür sorgen, dass ein Lebewesen stirbt.",
+  "tl_standard": "Einem Lebewesen das Leben nehmen.",
+  "example": "Das Gift kann einen Menschen töten.",
+  "glosses": {
+   "en": {
+    "simple": "kill",
+    "standard": "kill — cause a person or animal to die"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "tötete",
+   "partizip2": "getötet",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Glas",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ɡlaːs/",
+  "tl_simple": "Ein Gefäß, aus dem man trinkt.",
+  "tl_standard": "Ein Trinkgefäß, meist aus durchsichtigem Material.",
+  "example": "Das Glas ist voll Wasser.",
+  "glosses": {
+   "en": {
+    "simple": "glass",
+    "standard": "glass — container for drinking from"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Gläser"
+  }
+ },
+ {
+  "lemma": "heiß",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/haɪs/",
+  "tl_simple": "Sehr warm.",
+  "tl_standard": "Von sehr hoher Temperatur.",
+  "example": "Die Suppe ist noch sehr heiß.",
+  "glosses": {
+   "en": {
+    "simple": "hot",
+    "standard": "hot — very warm, of high temperature"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "hierbei",
+  "pos": "adverb",
+  "confidence": 0.9,
+  "pronunciation": "/hiːɐ.ˈbaɪ/",
+  "tl_simple": "Bei dieser Sache oder während man das tut.",
+  "tl_standard": "Bei diesem Vorgang oder in diesem Zusammenhang.",
+  "example": "Hierbei ist Vorsicht wichtig.",
+  "glosses": {
+   "en": {
+    "simple": "in this; hereby",
+    "standard": "in this; hereby — in this matter or process"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Konzert",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/kɔn.ˈtsɛʁt/",
+  "tl_simple": "Eine Aufführung, bei der Musik vor Publikum gespielt oder gesungen wird.",
+  "tl_standard": "Eine musikalische Aufführung vor Publikum.",
+  "example": "Das Konzert beginnt um acht Uhr.",
+  "glosses": {
+   "en": {
+    "simple": "concert",
+    "standard": "concert — performance of music before an audience"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Konzerte"
+  }
+ },
+ {
+  "lemma": "Nachbar",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈnax.baːɐ/",
+  "tl_simple": "Ein Mensch, der neben einem wohnt.",
+  "tl_standard": "Eine Person, die in der Nähe oder nebenan wohnt.",
+  "example": "Unser Nachbar hilft uns oft.",
+  "glosses": {
+   "en": {
+    "simple": "neighbour; neighbor",
+    "standard": "neighbour; neighbor — person living nearby or next door"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Nachbarn",
+   "feminine": "Nachbarin"
+  }
+ },
+ {
+  "lemma": "Publikum",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈpuː.bli.kʊm/",
+  "tl_simple": "Alle Menschen, die bei einer Aufführung zusehen oder zuhören.",
+  "tl_standard": "Die Gesamtheit der Zuschauer oder Zuhörer einer Veranstaltung.",
+  "example": "Das Publikum klatscht am Ende laut.",
+  "glosses": {
+   "en": {
+    "simple": "audience",
+    "standard": "audience — people watching or listening together"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das"
+  }
+ },
+ {
+  "lemma": "real",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ʁe.ˈaːl/",
+  "tl_simple": "Wirklich da und nicht nur gedacht oder erfunden.",
+  "tl_standard": "In der Wirklichkeit bestehend und nicht nur vorgestellt.",
+  "example": "Die Gefahr ist real.",
+  "glosses": {
+   "en": {
+    "simple": "real",
+    "standard": "real — actually existing, not imagined"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Rechnung",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈʁɛç.nʊŋ/",
+  "tl_simple": "Eine Mitteilung, auf der steht, wie viel Geld man für etwas zahlen muss.",
+  "tl_standard": "Eine schriftliche Aufstellung des zu zahlenden Betrags für Waren oder Leistungen.",
+  "example": "Die Rechnung liegt auf dem Tisch.",
+  "glosses": {
+   "en": {
+    "simple": "bill; invoice",
+    "standard": "bill; invoice — statement of money to be paid"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Rechnungen"
+  }
+ },
+ {
+  "lemma": "Sammlung",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈzam.lʊŋ/",
+  "tl_simple": "Dinge, die jemand zusammengetragen hat und zusammen aufbewahrt.",
+  "tl_standard": "Eine zusammengehörende Menge gesammelter Dinge oder Werke.",
+  "example": "Seine Sammlung von Münzen ist groß.",
+  "glosses": {
+   "en": {
+    "simple": "collection",
+    "standard": "collection — set of gathered objects"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Sammlungen"
+  }
+ },
+ {
+  "lemma": "Service",
+  "pos": "noun",
+  "confidence": 0.85,
+  "pronunciation": "/ˈsøːɐ.vɪs/",
+  "tl_simple": "Hilfe und Betreuung für Kunden oder Gäste.",
+  "tl_standard": "Die Betreuung und Hilfe für Kunden durch eine Firma oder Einrichtung.",
+  "example": "Der Service in diesem Hotel ist gut.",
+  "glosses": {
+   "en": {
+    "simple": "service",
+    "standard": "service — help given to customers"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Services"
+  }
+ },
+ {
+  "lemma": "Standard",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈʃtan.daʁt/",
+  "tl_simple": "Das Maß für die Qualität von etwas oder eine anerkannte Regel.",
+  "tl_standard": "Eine anerkannte Norm oder ein Maß für Qualität.",
+  "example": "Der Standard der Arbeit ist hoch.",
+  "glosses": {
+   "en": {
+    "simple": "standard",
+    "standard": "standard — accepted norm or level of quality"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Standards"
+  }
+ },
+ {
+  "lemma": "Streit",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ʃtʁaɪt/",
+  "tl_simple": "Wenn Menschen sich über etwas stark nicht einig sind.",
+  "tl_standard": "Eine Auseinandersetzung zwischen Personen mit gegensätzlichen Meinungen oder Interessen.",
+  "example": "Der Streit zwischen den Brüdern war laut.",
+  "glosses": {
+   "en": {
+    "simple": "argument; dispute",
+    "standard": "argument; dispute — serious disagreement between people"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Streite"
+  }
+ },
+ {
+  "lemma": "Theorie",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/te.o.ˈʁiː/",
+  "tl_simple": "Eine Erklärung dafür, wie oder warum etwas so ist.",
+  "tl_standard": "Ein System von Aussagen, das einen Bereich der Wirklichkeit erklären soll.",
+  "example": "Seine Theorie erklärt den Vorgang gut.",
+  "glosses": {
+   "en": {
+    "simple": "theory",
+    "standard": "theory — explanation of how or why something is"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Theorien"
+  }
+ },
+ {
+  "lemma": "Umgang",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈʊm.ɡaŋ/",
+  "tl_simple": "Die Art, wie man Menschen behandelt oder mit Dingen arbeitet.",
+  "tl_standard": "Die Art der Behandlung von Personen oder Dingen.",
+  "example": "Der Umgang mit Kindern braucht Geduld.",
+  "glosses": {
+   "en": {
+    "simple": "dealings; handling",
+    "standard": "dealings; handling — way of treating people or things"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der"
+  }
+ },
+ {
+  "lemma": "Verkauf",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/fɛɐ.ˈkaʊf/",
+  "tl_simple": "Wenn man etwas für Geld an einen anderen gibt.",
+  "tl_standard": "Die Abgabe einer Sache oder Leistung gegen Bezahlung an einen Käufer.",
+  "example": "Der Verkauf des Hauses dauert lange.",
+  "glosses": {
+   "en": {
+    "simple": "sale",
+    "standard": "sale — giving something in exchange for payment"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Verkäufe"
+  }
+ },
+ {
+  "lemma": "Verständnis",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/fɛɐ.ˈʃtɛnt.nɪs/",
+  "tl_simple": "Wenn man etwas begreift und weiß, was es bedeutet.",
+  "tl_standard": "Die Fähigkeit oder der Zustand, etwas zu begreifen und seine Bedeutung zu erfassen.",
+  "example": "Sie hat ein gutes Verständnis von Musik.",
+  "glosses": {
+   "en": {
+    "simple": "understanding",
+    "standard": "understanding — grasp of meaning or how something works"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das"
+  }
+ }
+]

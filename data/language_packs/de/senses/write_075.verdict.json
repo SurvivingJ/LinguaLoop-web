@@ -1,0 +1,107 @@
+{
+ "ok": 17,
+ "fixed": 8,
+ "skipped": 0,
+ "items": {
+  "Wesen": {
+   "v": "ok",
+   "note": ""
+  },
+  "wofür": {
+   "v": "ok",
+   "note": ""
+  },
+  "Überblick": {
+   "v": "ok",
+   "note": ""
+  },
+  "überwiegend": {
+   "v": "fix",
+   "note": "breadth: predominantly means most, not almost all"
+  },
+  "Anerkennung": {
+   "v": "ok",
+   "note": ""
+  },
+  "Ansatz": {
+   "v": "ok",
+   "note": ""
+  },
+  "Ausbau": {
+   "v": "ok",
+   "note": ""
+  },
+  "Beamte": {
+   "v": "ok",
+   "note": ""
+  },
+  "bestehend": {
+   "v": "fix",
+   "note": "breadth: existing buildings/rules need not be 'in force'"
+  },
+  "Chat": {
+   "v": "fix",
+   "note": "breadth: voice/video and AI chats, replies need not be instant"
+  },
+  "Chemie": {
+   "v": "fix",
+   "note": "chemistry is a science, not only a school subject"
+  },
+  "damalig": {
+   "v": "ok",
+   "note": ""
+  },
+  "dick": {
+   "v": "ok",
+   "note": ""
+  },
+  "einschließlich": {
+   "v": "ok",
+   "note": ""
+  },
+  "Erwachsene": {
+   "v": "ok",
+   "note": ""
+  },
+  "ferner": {
+   "v": "ok",
+   "note": ""
+  },
+  "Flasche": {
+   "v": "ok",
+   "note": ""
+  },
+  "Format": {
+   "v": "fix",
+   "note": "removed Datei: a file's format is its type/structure, a second sense"
+  },
+  "Gedanke": {
+   "v": "fix",
+   "note": "completed mixed declension (accusative den Gedanken)"
+  },
+  "gelangen": {
+   "v": "ok",
+   "note": ""
+  },
+  "Geschlecht": {
+   "v": "fix",
+   "note": "breadth: official sex/gender categories include divers, not only male/female"
+  },
+  "hinterher": {
+   "v": "ok",
+   "note": ""
+  },
+  "Kandidat": {
+   "v": "ok",
+   "note": ""
+  },
+  "Mischung": {
+   "v": "ok",
+   "note": ""
+  },
+  "Mittelpunkt": {
+   "v": "fix",
+   "note": "breadth: a centre need not be equidistant from all sides"
+  }
+ }
+}

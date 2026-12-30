@@ -1,0 +1,483 @@
+[
+ {
+  "confidence": 0.95,
+  "example": "Deine Antwort stimmt genau.",
+  "glosses": {
+   "en": {
+    "simple": "to be correct; to be true",
+    "standard": "to be correct; to be true — to match the facts"
+   }
+  },
+  "lemma": "stimmen",
+  "lexical": {
+   "auxiliary": "haben",
+   "class": "weak",
+   "partizip2": "gestimmt",
+   "praeteritum": "stimmte",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "verb",
+  "pronunciation": "/ˈʃtɪ.mən/",
+  "tl_simple": "Etwas ist richtig und wahr.",
+  "tl_standard": "Richtig, zutreffend oder mit den Tatsachen übereinstimmend sein."
+ },
+ {
+  "confidence": 0.98,
+  "example": "Am Wochenende besuchen wir unsere Freunde.",
+  "glosses": {
+   "en": {
+    "simple": "weekend",
+    "standard": "weekend — Saturday and Sunday"
+   }
+  },
+  "lemma": "Wochenende",
+  "lexical": {
+   "article": "das",
+   "gender": "n",
+   "plural": "Wochenenden"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈvɔ.xən.ɛn.də/",
+  "tl_simple": "Samstag und Sonntag.",
+  "tl_standard": "Zeit von Samstag bis Sonntag am Ende der Woche."
+ },
+ {
+  "confidence": 0.88,
+  "example": "Jetzt bist du dran, wirf den Ball!",
+  "glosses": {
+   "en": {
+    "simple": "it's someone's turn",
+    "standard": "it's someone's turn — said when a person is next to act"
+   }
+  },
+  "lemma": "dran",
+  "lexical": {
+   "construction": "dran sein",
+   "register": "colloquial",
+   "variant": "daran"
+  },
+  "pos": "adverb",
+  "pronunciation": "/dʁan/",
+  "tl_simple": "Jetzt kommt diese Person an die Reihe und darf oder muss etwas tun.",
+  "tl_standard": "Umgangssprachlich dafür, dass eine Person nun an der Reihe ist."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Das ist durchaus möglich, wir versuchen es.",
+  "glosses": {
+   "en": {
+    "simple": "quite; definitely",
+    "standard": "quite; definitely — really so or really possible"
+   }
+  },
+  "lemma": "durchaus",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/dʊʁç.ˈaʊs/",
+  "tl_simple": "Ja, wirklich; das kann gut so sein.",
+  "tl_standard": "Wirklich und ohne Einschränkung zutreffend oder möglich."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Pass auf, das Glas fällt gleich vom Tisch.",
+  "glosses": {
+   "en": {
+    "simple": "to fall",
+    "standard": "to fall — to drop down through gravity"
+   }
+  },
+  "lemma": "fallen",
+  "lexical": {
+   "auxiliary": "sein",
+   "class": "strong",
+   "imperative_du": "fall",
+   "partizip2": "gefallen",
+   "praeteritum": "fiel",
+   "present_er": "fällt",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "verb",
+  "pronunciation": "/ˈfa.lən/",
+  "tl_simple": "Jemand oder etwas kommt von oben nach unten und landet unten.",
+  "tl_standard": "Sich durch die Schwerkraft nach unten bewegen."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Ich koche, inzwischen deckt er den Tisch.",
+  "glosses": {
+   "en": {
+    "simple": "meanwhile; in the meantime",
+    "standard": "meanwhile; in the meantime — during the time something else happens"
+   }
+  },
+  "lemma": "inzwischen",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/ɪn.ˈtsvɪ.ʃən/",
+  "tl_simple": "In der Zeit, in der etwas anderes passiert.",
+  "tl_standard": "Während einer anderen Handlung oder in der Zwischenzeit."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Die Liste ist jetzt komplett.",
+  "glosses": {
+   "en": {
+    "simple": "complete; whole",
+    "standard": "complete; whole — with nothing missing"
+   }
+  },
+  "lemma": "komplett",
+  "lexical": {},
+  "pos": "adjective",
+  "pronunciation": "/kɔm.ˈplɛt/",
+  "tl_simple": "Alles ist da, nichts fehlt.",
+  "tl_standard": "Vollständig vorhanden, ohne dass ein Teil fehlt."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Das werde ich niemals vergessen.",
+  "glosses": {
+   "en": {
+    "simple": "never",
+    "standard": "never — at no time, not once"
+   }
+  },
+  "lemma": "niemals",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/ˈniː.maːls/",
+  "tl_simple": "Zu keiner Zeit, nicht ein einziges Mal.",
+  "tl_standard": "Zu keiner Zeit und unter keinen Umständen."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Mach einen kleinen Schritt nach vorne.",
+  "glosses": {
+   "en": {
+    "simple": "step",
+    "standard": "step — one movement of the foot when walking"
+   }
+  },
+  "lemma": "Schritt",
+  "lexical": {
+   "article": "der",
+   "gender": "m",
+   "plural": "Schritte"
+  },
+  "pos": "noun",
+  "pronunciation": "/ʃʁɪt/",
+  "tl_simple": "Man bewegt einen Fuß beim Gehen oder Tanzen.",
+  "tl_standard": "Einzelne Bewegung eines Fußes beim Gehen."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Vielen Dank für deine Unterstützung.",
+  "glosses": {
+   "en": {
+    "simple": "support; assistance",
+    "standard": "support; assistance — help given by others"
+   }
+  },
+  "lemma": "Unterstützung",
+  "lexical": {
+   "article": "die",
+   "gender": "f"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈʊn.tɐ.ʃtʏ.tsʊŋ/",
+  "tl_simple": "Hilfe von anderen Menschen.",
+  "tl_standard": "Hilfe oder Beistand, den jemand von anderen erhält."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Das Auto steht uns heute zur Verfügung.",
+  "glosses": {
+   "en": {
+    "simple": "availability; disposal",
+    "standard": "availability; disposal — being ready for use when needed"
+   }
+  },
+  "lemma": "Verfügung",
+  "lexical": {
+   "article": "die",
+   "construction": "zur Verfügung stehen; zur Verfügung stellen",
+   "gender": "f"
+  },
+  "pos": "noun",
+  "pronunciation": "/fɛɐ.ˈfyː.ɡʊŋ/",
+  "tl_simple": "Etwas ist da und man kann es benutzen, wenn man es braucht.",
+  "tl_standard": "Zustand, in dem etwas für einen Zweck bereitsteht und genutzt werden kann."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Sie verlässt das Haus um acht Uhr.",
+  "glosses": {
+   "en": {
+    "simple": "to leave",
+    "standard": "to leave — to go away from a place or person"
+   }
+  },
+  "lemma": "verlassen",
+  "lexical": {
+   "auxiliary": "haben",
+   "class": "strong",
+   "imperative_du": "verlass",
+   "partizip2": "verlassen",
+   "praeteritum": "verließ",
+   "present_er": "verlässt",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "verb",
+  "pronunciation": "/fɛɐ.ˈla.sən/",
+  "tl_simple": "Man geht weg von einem Ort oder von einem Menschen.",
+  "tl_standard": "Einen Ort oder eine Person zurücklassen und weggehen."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Wenige Leute waren heute im Park.",
+  "glosses": {
+   "en": {
+    "simple": "few; not many",
+    "standard": "few; not many — only a small number"
+   }
+  },
+  "lemma": "wenige",
+  "lexical": {
+   "forms": "wenig (singular, uncountable), wenige (plural); weniger, am wenigsten; declined like an adjective"
+  },
+  "pos": "determiner",
+  "pronunciation": "/ˈveː.nɪ.ɡə/",
+  "tl_simple": "Nur eine kleine Zahl von Menschen oder Dingen.",
+  "tl_standard": "Eine geringe Anzahl von Personen oder Dingen."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Sie wählt ein rotes Kleid für das Fest.",
+  "glosses": {
+   "en": {
+    "simple": "to choose; to pick",
+    "standard": "to choose; to pick — to decide on one of several options"
+   }
+  },
+  "lemma": "wählen",
+  "lexical": {
+   "auxiliary": "haben",
+   "class": "weak",
+   "partizip2": "gewählt",
+   "praeteritum": "wählte",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "verb",
+  "pronunciation": "/ˈvɛː.lən/",
+  "tl_simple": "Man entscheidet sich für eine von mehreren Sachen oder Möglichkeiten.",
+  "tl_standard": "Sich aus mehreren Möglichkeiten für eine entscheiden."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Sein Angebot, uns zu helfen, war sehr freundlich.",
+  "glosses": {
+   "en": {
+    "simple": "offer",
+    "standard": "offer — a proposal to give, sell or do something"
+   }
+  },
+  "lemma": "Angebot",
+  "lexical": {
+   "article": "das",
+   "gender": "n",
+   "plural": "Angebote"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈan.ɡə.boːt/",
+  "tl_simple": "Jemand schlägt vor, dir etwas zu geben, zu verkaufen oder für dich zu tun.",
+  "tl_standard": "Vorschlag, jemandem etwas zu geben, zu verkaufen oder für ihn zu tun."
+ },
+ {
+  "confidence": 0.98,
+  "example": "Das Bett ist frisch gemacht.",
+  "glosses": {
+   "en": {
+    "simple": "bed",
+    "standard": "bed — furniture with a mattress for sleeping or resting"
+   }
+  },
+  "lemma": "Bett",
+  "lexical": {
+   "article": "das",
+   "gender": "n",
+   "plural": "Betten"
+  },
+  "pos": "noun",
+  "pronunciation": "/bɛt/",
+  "tl_simple": "Darin schläft oder ruht man.",
+  "tl_standard": "Möbelstück mit Matratze, in dem man schläft oder ruht."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Er hat es erneut versucht.",
+  "glosses": {
+   "en": {
+    "simple": "again; once more",
+    "standard": "again; once more — one more time"
+   }
+  },
+  "lemma": "erneut",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/ɛɐ.ˈnɔʏt/",
+  "tl_simple": "Noch einmal, ein weiteres Mal.",
+  "tl_standard": "Ein weiteres Mal; von Neuem."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Auf der Straße besteht große Gefahr für Kinder.",
+  "glosses": {
+   "en": {
+    "simple": "danger",
+    "standard": "danger — the possibility of harm to someone or something"
+   }
+  },
+  "lemma": "Gefahr",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Gefahren"
+  },
+  "pos": "noun",
+  "pronunciation": "/ɡə.ˈfaːɐ/",
+  "tl_simple": "Etwas kann einem Menschen oder einer Sache schaden.",
+  "tl_standard": "Möglichkeit, dass jemandem oder etwas Schaden zustößt."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Diese Linie fährt direkt zum Bahnhof.",
+  "glosses": {
+   "en": {
+    "simple": "line; route",
+    "standard": "line; route — a fixed path for public transport vehicles"
+   }
+  },
+  "lemma": "Linie",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Linien"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈliː.ni.ə/",
+  "tl_simple": "Ein Bus, ein Zug oder eine Bahn fährt auf einem festen Weg.",
+  "tl_standard": "Festgelegte Strecke, auf der Busse, Bahnen oder Züge verkehren."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Wir gehen am Sonntag in die Natur.",
+  "glosses": {
+   "en": {
+    "simple": "nature",
+    "standard": "nature — the world of plants, animals and landscape"
+   }
+  },
+  "lemma": "Natur",
+  "lexical": {
+   "article": "die",
+   "gender": "f"
+  },
+  "pos": "noun",
+  "pronunciation": "/na.ˈtuːɐ/",
+  "tl_simple": "Alles draußen, was nicht von Menschen gemacht ist: Bäume, Tiere, Berge.",
+  "tl_standard": "Gesamtheit der nicht vom Menschen geschaffenen Welt mit Pflanzen, Tieren und Landschaft."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Es ist nicht deine Schuld, mach dir keine Sorgen.",
+  "glosses": {
+   "en": {
+    "simple": "guilt; blame; fault",
+    "standard": "guilt; blame; fault — responsibility for a wrong or mistake"
+   }
+  },
+  "lemma": "Schuld",
+  "lexical": {
+   "article": "die",
+   "gender": "f"
+  },
+  "pos": "noun",
+  "pronunciation": "/ʃʊlt/",
+  "tl_simple": "Man ist für einen Fehler oder etwas Schlechtes verantwortlich.",
+  "tl_standard": "Verantwortung für ein Unrecht oder einen Fehler, den man begangen hat."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Sag mir bitte die Wahrheit.",
+  "glosses": {
+   "en": {
+    "simple": "truth",
+    "standard": "truth — what is really so, not a lie"
+   }
+  },
+  "lemma": "Wahrheit",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Wahrheiten"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈvaːɐ.haɪt/",
+  "tl_simple": "Das, was wirklich so ist und nicht gelogen.",
+  "tl_standard": "Übereinstimmung einer Aussage mit den wirklichen Tatsachen."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Hey, warte bitte kurz auf mich!",
+  "glosses": {
+   "en": {
+    "simple": "hey",
+    "standard": "hey — a call to get someone's attention"
+   }
+  },
+  "lemma": "hey",
+  "lexical": {
+   "register": "informal"
+  },
+  "pos": "interjection",
+  "pronunciation": "/heɪ/",
+  "tl_simple": "Das ruft man, wenn man die Aufmerksamkeit von jemandem will.",
+  "tl_standard": "Ruf, mit dem man jemanden anspricht oder auf sich aufmerksam macht."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Die Zeit ist knapp, wir müssen uns beeilen.",
+  "glosses": {
+   "en": {
+    "simple": "scarce; tight",
+    "standard": "scarce; tight — barely enough in amount or time"
+   }
+  },
+  "lemma": "knapp",
+  "lexical": {},
+  "pos": "adjective",
+  "pronunciation": "/knap/",
+  "tl_simple": "Es ist nur ganz wenig da, fast zu wenig.",
+  "tl_standard": "Nur in geringer Menge vorhanden oder kaum ausreichend."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Das Konzert wird heute live gezeigt.",
+  "glosses": {
+   "en": {
+    "simple": "live",
+    "standard": "live — broadcast or performed as it happens"
+   }
+  },
+  "lemma": "live",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/laɪf/",
+  "tl_simple": "Man sieht oder hört etwas genau dann, wenn es passiert.",
+  "tl_standard": "Zeitgleich mit dem Geschehen übertragen oder aufgeführt."
+ }
+]

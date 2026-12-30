@@ -1,0 +1,143 @@
+{
+ "topic": "place-particles",
+ "summary": "에 marks where something is and where someone is going. 에서 marks where an action happens, and where someone comes from. (으)로 marks a direction or the means: by bus, with chopsticks. Ask whether the verb is about being, going or doing.",
+ "subs": [
+  {
+   "key": "static",
+   "label": "에 for being and for arriving",
+   "focus": "있다, 없다, 가다, 오다; typical errors: 집에서 있어요, 학교에서 가요 for going to school."
+  },
+  {
+   "key": "action",
+   "label": "에서 for where something happens",
+   "focus": "typical errors: 도서관에 공부해요."
+  },
+  {
+   "key": "origin",
+   "label": "에서 for from",
+   "focus": "한국에서 왔어요; typical errors: 미국에 왔어요 for from America."
+  },
+  {
+   "key": "means",
+   "label": "(으)로 for direction, means and material",
+   "focus": "버스로, 오른쪽으로; typical errors: 버스에 가다 for going by bus."
+  },
+  {
+   "key": "form",
+   "label": "으로 or 로",
+   "focus": "로 after a vowel and after ㄹ; typical errors: 지하철으로, 손로."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "static",
+   "rule": "에 goes with 있다, 없다 and with where you go or arrive.",
+   "examples": [
+    {
+     "tl": "동생은 방에 있어요.",
+     "en": "My brother is in his room."
+    },
+    {
+     "tl": "내일 학교에 가요.",
+     "en": "I'm going to school tomorrow."
+    }
+   ]
+  },
+  {
+   "sub": "action",
+   "rule": "에서 goes with what people do in a place.",
+   "examples": [
+    {
+     "tl": "도서관에서 공부해요.",
+     "en": "I study in the library."
+    },
+    {
+     "tl": "식당에서 밥을 먹었어요.",
+     "en": "We ate at a restaurant."
+    }
+   ]
+  },
+  {
+   "sub": "origin",
+   "rule": "에서 also means from.",
+   "examples": [
+    {
+     "tl": "저는 캐나다에서 왔어요.",
+     "en": "I'm from Canada."
+    },
+    {
+     "tl": "집에서 회사까지 걸어요.",
+     "en": "I walk from home to work."
+    }
+   ]
+  },
+  {
+   "sub": "means",
+   "rule": "(으)로 names the way, the tool or the direction.",
+   "examples": [
+    {
+     "tl": "버스로 가요.",
+     "en": "I go by bus."
+    },
+    {
+     "tl": "왼쪽으로 가세요.",
+     "en": "Go left."
+    },
+    {
+     "tl": "젓가락으로 먹어요.",
+     "en": "I eat with chopsticks."
+    }
+   ]
+  },
+  {
+   "sub": "form",
+   "rule": "Use 으로 after a consonant, 로 after a vowel and after ㄹ.",
+   "examples": [
+    {
+     "tl": "손으로 만들었어요.",
+     "en": "I made it by hand."
+    },
+    {
+     "tl": "지하철로 왔어요.",
+     "en": "I came by underground."
+    },
+    {
+     "tl": "비행기로 갔어요.",
+     "en": "I went by plane."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "저는 회사에 일해요.",
+   "right": {
+    "tl": "저는 회사에서 일해요.",
+    "en": "I work at a company."
+   },
+   "why": "Working is an action, so the place takes 에서."
+  },
+  {
+   "wrong": "친구가 집에서 있어요.",
+   "right": {
+    "tl": "친구가 집에 있어요.",
+    "en": "My friend is at home."
+   },
+   "why": "있다 for being somewhere takes 에."
+  },
+  {
+   "wrong": "지하철으로 가세요.",
+   "right": {
+    "tl": "지하철로 가세요.",
+    "en": "Go by underground."
+   },
+   "why": "After ㄹ the form is 로."
+  }
+ ],
+ "cheat": [
+  "Being or going: 에. Doing: 에서.",
+  "From a place: 에서.",
+  "By, with, towards: (으)로.",
+  "ㄹ behaves like a vowel: 지하철로."
+ ]
+}

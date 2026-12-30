@@ -1,0 +1,486 @@
+[
+ {
+  "lemma": "erstmal",
+  "pos": "adverb",
+  "confidence": 0.92,
+  "pronunciation": "/ˈeːɐst.maːl/",
+  "tl_simple": "Man tut etwas jetzt zuerst und denkt später über den Rest nach.",
+  "tl_standard": "Umgangssprachlich für zunächst und für die nächste Zeit, bevor Weiteres folgt.",
+  "example": "Ich trinke erstmal einen Kaffee.",
+  "glosses": {
+   "en": {
+    "simple": "for now; first of all",
+    "standard": "for now; first of all — to begin with, colloquially expressed"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Größe",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈɡʁøː.sə/",
+  "tl_simple": "Das sagt, wie groß oder klein etwas ist.",
+  "tl_standard": "Ausmaß eines Dinges, einer Person oder eines Raumes.",
+  "example": "Die Größe des Tisches passt gut ins Zimmer.",
+  "glosses": {
+   "en": {
+    "simple": "size",
+    "standard": "size — how large or small something is"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Größen"
+  }
+ },
+ {
+  "lemma": "Hintergrund",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈhɪn.tɐ.ɡʁʊnt/",
+  "tl_simple": "Das ist der Teil eines Bildes, den man ganz hinten sieht.",
+  "tl_standard": "Teil eines Bildes oder einer Szene, der sich am weitesten hinten befindet.",
+  "example": "Im Hintergrund des Fotos sieht man Berge.",
+  "glosses": {
+   "en": {
+    "simple": "background",
+    "standard": "background — the part of a picture furthest back"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Hintergründe"
+  }
+ },
+ {
+  "lemma": "immerhin",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈɪ.mɐ.hɪn/",
+  "tl_simple": "Etwas ist nicht ideal, aber wenigstens diese gute Sache bleibt.",
+  "tl_standard": "Trotz ungünstiger Umstände wenigstens als positiver Punkt zu werten.",
+  "example": "Er ist krank, aber immerhin kann er gut schlafen.",
+  "glosses": {
+   "en": {
+    "simple": "after all; at least",
+    "standard": "after all; at least — at any rate, despite the drawbacks"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Karte",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈkaʁ.tə/",
+  "tl_simple": "Das ist ein Stück Papier mit einem Bild oder Worten darauf, das man jemandem schickt.",
+  "tl_standard": "Stück Papier oder Karton mit Bild oder Text, das man jemandem schickt.",
+  "example": "Sie schreibt eine Karte an ihre Freundin.",
+  "glosses": {
+   "en": {
+    "simple": "card",
+    "standard": "card — a piece of paper with a picture or message sent to someone"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Karten"
+  }
+ },
+ {
+  "lemma": "Lust",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/lʊst/",
+  "tl_simple": "Man möchte etwas gern tun.",
+  "tl_standard": "Wunsch und Neigung, etwas Bestimmtes zu tun.",
+  "example": "Ich habe heute Lust auf einen Spaziergang.",
+  "glosses": {
+   "en": {
+    "simple": "desire; inclination",
+    "standard": "desire; inclination — a wish to do something"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die"
+  }
+ },
+ {
+  "lemma": "Meister",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈmaɪs.tɐ/",
+  "tl_simple": "Das ist eine Person, die in einem Sport oder Spiel gewonnen hat und den ersten Platz hat.",
+  "tl_standard": "Person, die in einem Sport oder Wettkampf den ersten Platz errungen hat.",
+  "example": "Er wurde Meister im Schach.",
+  "glosses": {
+   "en": {
+    "simple": "champion",
+    "standard": "champion — the person who has won first place in a contest"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Meister",
+   "feminine": "Meisterin"
+  }
+ },
+ {
+  "lemma": "regeln",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈʁeː.ɡəln/",
+  "tl_simple": "Man bringt eine Sache in Ordnung und entscheidet, wie es weitergeht.",
+  "tl_standard": "Eine Angelegenheit ordnen und verbindlich festlegen, wie sie ablaufen soll.",
+  "example": "Wir müssen das Problem heute regeln.",
+  "glosses": {
+   "en": {
+    "simple": "settle; sort out",
+    "standard": "settle; sort out — put a matter in order and decide how it proceeds"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "regelte",
+   "partizip2": "geregelt",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "sobald",
+  "pos": "conjunction",
+  "confidence": 0.95,
+  "pronunciation": "/zo.ˈbalt/",
+  "tl_simple": "Etwas geschieht gleich in dem Moment, in dem etwas anderes geschehen ist.",
+  "tl_standard": "Leitet einen Nebensatz ein, dessen Geschehen unmittelbar vor dem des Hauptsatzes liegt.",
+  "example": "Sobald er kommt, essen wir.",
+  "glosses": {
+   "en": {
+    "simple": "as soon as",
+    "standard": "as soon as — immediately after something happens"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "solange",
+  "pos": "conjunction",
+  "confidence": 0.95,
+  "pronunciation": "/zo.ˈlaŋ.ə/",
+  "tl_simple": "Etwas dauert die ganze Zeit, in der auch etwas anderes geschieht.",
+  "tl_standard": "Leitet einen Nebensatz ein, dessen Dauer mit der des Hauptsatzes zusammenfällt.",
+  "example": "Solange es regnet, bleiben wir hier.",
+  "glosses": {
+   "en": {
+    "simple": "as long as",
+    "standard": "as long as — for the whole time that something lasts"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Sonne",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈzɔ.nə/",
+  "tl_simple": "Das ist der helle Stern am Himmel, der uns am Tag Licht und Wärme gibt.",
+  "tl_standard": "Stern im Zentrum unseres Planetensystems, der der Erde Licht und Wärme spendet.",
+  "example": "Die Sonne scheint heute den ganzen Tag.",
+  "glosses": {
+   "en": {
+    "simple": "sun",
+    "standard": "sun — the star that gives the earth light and warmth"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die"
+  }
+ },
+ {
+  "lemma": "Volk",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/fɔlk/",
+  "tl_simple": "Das sind alle Menschen, die in einem Land leben und zusammengehören.",
+  "tl_standard": "Gesamtheit der Menschen eines Landes.",
+  "example": "Das Volk wählt eine neue Regierung.",
+  "glosses": {
+   "en": {
+    "simple": "people; nation",
+    "standard": "people; nation — all the inhabitants of a country as a whole"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Völker"
+  }
+ },
+ {
+  "lemma": "Website",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈvɛp.saɪt/",
+  "tl_simple": "Das sind Seiten im Internet, die man unter einer gemeinsamen Adresse öffnen kann.",
+  "tl_standard": "Zusammenhängende Seiten im Internet, die unter einer gemeinsamen Adresse aufgerufen werden.",
+  "example": "Die Website der Schule ist neu.",
+  "glosses": {
+   "en": {
+    "simple": "website",
+    "standard": "website — connected pages on the internet under one address"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Websites"
+  }
+ },
+ {
+  "lemma": "Arsch",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/aʁʃ/",
+  "tl_simple": "Das ist ein grobes Wort für den Körperteil, auf dem man sitzt.",
+  "tl_standard": "Derbes Wort für das Gesäß eines Menschen.",
+  "example": "Er fiel auf den Arsch.",
+  "glosses": {
+   "en": {
+    "simple": "arse; ass (vulgar)",
+    "standard": "arse; ass — a vulgar word for the buttocks"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Ärsche"
+  }
+ },
+ {
+  "lemma": "außerhalb",
+  "pos": "preposition",
+  "confidence": 0.95,
+  "pronunciation": "/ˈaʊ.sɐ.halp/",
+  "tl_simple": "Etwas ist nicht in einem Ort oder Raum, sondern draußen vor seinen Grenzen.",
+  "tl_standard": "Präposition, die eine Lage jenseits der Grenzen eines Ortes oder Bereichs bezeichnet.",
+  "example": "Außerhalb der Stadt ist es ruhig.",
+  "glosses": {
+   "en": {
+    "simple": "outside",
+    "standard": "outside — beyond the limits of a place or area"
+   }
+  },
+  "lexical": {
+   "case": "genitive"
+  }
+ },
+ {
+  "lemma": "bestehen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/bə.ˈʃteː.ən/",
+  "tl_simple": "Man schafft eine Prüfung oder einen Test.",
+  "tl_standard": "Eine Prüfung oder einen Test erfolgreich abschließen.",
+  "example": "Sie hat die Prüfung gut bestanden.",
+  "glosses": {
+   "en": {
+    "simple": "pass",
+    "standard": "pass — succeed in an examination or test"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "bestand",
+   "partizip2": "bestanden",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Grenze",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈɡʁɛn.tsə/",
+  "tl_simple": "Das ist die Linie, wo ein Land oder Gebiet endet und ein anderes beginnt.",
+  "tl_standard": "Linie oder Bereich, der ein Land oder Gebiet von einem anderen trennt.",
+  "example": "Die Grenze zwischen den Ländern ist hier.",
+  "glosses": {
+   "en": {
+    "simple": "border",
+    "standard": "border — the line separating one country or area from another"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Grenzen"
+  }
+ },
+ {
+  "lemma": "Handy",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈhɛn.di/",
+  "tl_simple": "Das ist ein Telefon, das man überallhin mitnehmen kann.",
+  "tl_standard": "Tragbares Telefon, mit dem man unterwegs telefonieren kann.",
+  "example": "Mein Handy liegt auf dem Tisch.",
+  "glosses": {
+   "en": {
+    "simple": "mobile phone",
+    "standard": "mobile phone — a portable telephone carried everywhere"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Handys"
+  }
+ },
+ {
+  "lemma": "Kaffee",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈka.feː/",
+  "tl_simple": "Das ist ein dunkles Getränk aus gerösteten Bohnen.",
+  "tl_standard": "Dunkles Getränk aus gerösteten und gemahlenen Bohnen einer tropischen Pflanze.",
+  "example": "Ich trinke morgens gern Kaffee.",
+  "glosses": {
+   "en": {
+    "simple": "coffee",
+    "standard": "coffee — a dark drink made from roasted beans"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der"
+  }
+ },
+ {
+  "lemma": "Kontakt",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/kɔn.ˈtakt/",
+  "tl_simple": "Man spricht mit jemandem, schreibt ihm oder trifft sich mit ihm.",
+  "tl_standard": "Verbindung zu einer Person, mit der man spricht, schreibt oder sich trifft.",
+  "example": "Ich habe Kontakt zu alten Freunden.",
+  "glosses": {
+   "en": {
+    "simple": "contact",
+    "standard": "contact — communication or connection with a person"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Kontakte"
+  }
+ },
+ {
+  "lemma": "Laden",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈlaː.dən/",
+  "tl_simple": "Dort kann man Dinge kaufen, zum Beispiel Brot, Kleider oder Bücher.",
+  "tl_standard": "Geschäft, in dem Waren an Kunden verkauft werden.",
+  "example": "Der Laden an der Ecke ist noch offen.",
+  "glosses": {
+   "en": {
+    "simple": "shop; store",
+    "standard": "shop; store — a place where goods are sold to customers"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Läden"
+  }
+ },
+ {
+  "lemma": "lustig",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈlʊs.tɪç/",
+  "tl_simple": "So ist etwas, das einen zum Lachen bringt.",
+  "tl_standard": "Zum Lachen anregend und heiter stimmend.",
+  "example": "Der Film war sehr lustig.",
+  "glosses": {
+   "en": {
+    "simple": "funny",
+    "standard": "funny — causing laughter and amusement"
+   }
+  },
+  "lexical": {
+   "comparative": "lustiger",
+   "superlative": "am lustigsten"
+  }
+ },
+ {
+  "lemma": "Mittel",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈmɪ.təl/",
+  "tl_simple": "Das benutzt man, um ein Ziel zu erreichen oder etwas zu schaffen.",
+  "tl_standard": "Sache oder Vorgehen, das dazu dient, ein bestimmtes Ziel zu erreichen.",
+  "example": "Das Telefon ist ein Mittel zur Kommunikation.",
+  "glosses": {
+   "en": {
+    "simple": "means",
+    "standard": "means — something used to achieve a particular purpose"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Mittel"
+  }
+ },
+ {
+  "lemma": "perfekt",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/pɛʁ.ˈfɛkt/",
+  "tl_simple": "So ist etwas, das ganz ohne Fehler und genau richtig ist.",
+  "tl_standard": "Völlig fehlerfrei und in jeder Hinsicht genau richtig.",
+  "example": "Das Essen war perfekt.",
+  "glosses": {
+   "en": {
+    "simple": "perfect",
+    "standard": "perfect — completely without fault and exactly right"
+   }
+  },
+  "lexical": {
+   "comparative": "perfekter",
+   "superlative": "am perfektesten"
+  }
+ },
+ {
+  "lemma": "Position",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/po.zi.ˈtsi̯oːn/",
+  "tl_simple": "Das ist der Platz, an dem eine Person oder Sache ist oder steht.",
+  "tl_standard": "Stelle, die eine Person oder Sache in einem Zusammenhang einnimmt.",
+  "example": "Seine Position auf dem Feld ist wichtig.",
+  "glosses": {
+   "en": {
+    "simple": "position",
+    "standard": "position — the place occupied by someone or something"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Positionen"
+  }
+ }
+]

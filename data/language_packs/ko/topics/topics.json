@@ -1,0 +1,4413 @@
+{
+ "language": "ko",
+ "exam": "TOPIK",
+ "counts": {
+  "A1": 50,
+  "A2": 60,
+  "B1": 75,
+  "B2": 90
+ },
+ "note": "Test topics only: no passage or question is written yet. category and lens use the names the app already has.",
+ "topics": [
+  {
+   "id": "ko-a1-001",
+   "level": "A1",
+   "category": "Language & Literature",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "short dialogue",
+   "topic": "Two new neighbours meet at the lift",
+   "keywords": [
+    "안녕하세요",
+    "이름",
+    "이웃",
+    "만나다",
+    "반갑다"
+   ]
+  },
+  {
+   "id": "ko-a1-002",
+   "level": "A1",
+   "category": "Education",
+   "lens": "practical",
+   "domain": "educational",
+   "text_type": "form and short text",
+   "topic": "Signing up for a Korean class",
+   "keywords": [
+    "이름",
+    "나라",
+    "주소",
+    "전화번호",
+    "수업"
+   ]
+  },
+  {
+   "id": "ko-a1-003",
+   "level": "A1",
+   "category": "Language & Literature",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "email",
+   "topic": "A first message to a language partner",
+   "keywords": [
+    "한국어",
+    "공부하다",
+    "친구",
+    "영어",
+    "나이"
+   ]
+  },
+  {
+   "id": "ko-a1-004",
+   "level": "A1",
+   "category": "Family",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "description",
+   "topic": "Sunday at my grandmother's house",
+   "keywords": [
+    "할머니",
+    "일요일",
+    "점심",
+    "가족",
+    "이야기"
+   ]
+  },
+  {
+   "id": "ko-a1-005",
+   "level": "A1",
+   "category": "Family",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "short dialogue",
+   "topic": "What present for Dad?",
+   "keywords": [
+    "선물",
+    "생일",
+    "아버지",
+    "사다",
+    "책"
+   ]
+  },
+  {
+   "id": "ko-a1-006",
+   "level": "A1",
+   "category": "Family",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "description",
+   "topic": "My cat sleeps all day",
+   "keywords": [
+    "고양이",
+    "자다",
+    "의자",
+    "먹다",
+    "집"
+   ]
+  },
+  {
+   "id": "ko-a1-007",
+   "level": "A1",
+   "category": "Family",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "photo caption and text",
+   "topic": "Who is who in our family photo",
+   "keywords": [
+    "사진",
+    "형",
+    "누나",
+    "동생",
+    "부모님"
+   ]
+  },
+  {
+   "id": "ko-a1-008",
+   "level": "A1",
+   "category": "Cuisine & Food",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "dialogue at a counter",
+   "topic": "One coffee to go",
+   "keywords": [
+    "커피",
+    "잔",
+    "원",
+    "주문하다",
+    "빵"
+   ]
+  },
+  {
+   "id": "ko-a1-009",
+   "level": "A1",
+   "category": "Cuisine & Food",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "dialogue",
+   "topic": "Lunch for two at a gimbap place",
+   "keywords": [
+    "김밥",
+    "라면",
+    "물",
+    "식당",
+    "주다"
+   ]
+  },
+  {
+   "id": "ko-a1-010",
+   "level": "A1",
+   "category": "Cuisine & Food",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "shopping list and note",
+   "topic": "A note on the fridge",
+   "keywords": [
+    "우유",
+    "계란",
+    "냉장고",
+    "사다",
+    "과일"
+   ]
+  },
+  {
+   "id": "ko-a1-011",
+   "level": "A1",
+   "category": "Cuisine & Food",
+   "lens": "cultural",
+   "domain": "personal",
+   "text_type": "short article",
+   "topic": "What do Koreans eat in the morning?",
+   "keywords": [
+    "밥",
+    "국",
+    "김치",
+    "아침",
+    "먹다"
+   ]
+  },
+  {
+   "id": "ko-a1-012",
+   "level": "A1",
+   "category": "Cuisine & Food",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "sign and prices",
+   "topic": "At the fruit stall",
+   "keywords": [
+    "사과",
+    "바나나",
+    "개",
+    "시장",
+    "싸다"
+   ]
+  },
+  {
+   "id": "ko-a1-013",
+   "level": "A1",
+   "category": "Architecture",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "classified ad",
+   "topic": "A small room near the university",
+   "keywords": [
+    "방",
+    "대학교",
+    "침대",
+    "책상",
+    "화장실"
+   ]
+  },
+  {
+   "id": "ko-a1-014",
+   "level": "A1",
+   "category": "Architecture",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "description",
+   "topic": "A tour of my flat",
+   "keywords": [
+    "아파트",
+    "부엌",
+    "거실",
+    "창문",
+    "넓다"
+   ]
+  },
+  {
+   "id": "ko-a1-015",
+   "level": "A1",
+   "category": "Architecture",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "text messages",
+   "topic": "Which floor do you live on?",
+   "keywords": [
+    "층",
+    "문",
+    "집",
+    "오다",
+    "어디"
+   ]
+  },
+  {
+   "id": "ko-a1-016",
+   "level": "A1",
+   "category": "Transportation",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "announcement",
+   "topic": "The next stop is Seoul Station",
+   "keywords": [
+    "역",
+    "지하철",
+    "내리다",
+    "문",
+    "다음"
+   ]
+  },
+  {
+   "id": "ko-a1-017",
+   "level": "A1",
+   "category": "Transportation",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "dialogue",
+   "topic": "Where is the bus stop?",
+   "keywords": [
+    "버스",
+    "정류장",
+    "오른쪽",
+    "왼쪽",
+    "길"
+   ]
+  },
+  {
+   "id": "ko-a1-018",
+   "level": "A1",
+   "category": "Transportation",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "dialogue",
+   "topic": "Two train tickets to Busan, please",
+   "keywords": [
+    "기차",
+    "표",
+    "내일",
+    "시간",
+    "가다"
+   ]
+  },
+  {
+   "id": "ko-a1-019",
+   "level": "A1",
+   "category": "Transportation",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "text messages",
+   "topic": "Picking up a friend at the airport",
+   "keywords": [
+    "공항",
+    "비행기",
+    "도착하다",
+    "기다리다",
+    "가방"
+   ]
+  },
+  {
+   "id": "ko-a1-020",
+   "level": "A1",
+   "category": "Transportation",
+   "lens": "environmental",
+   "domain": "personal",
+   "text_type": "short survey",
+   "topic": "How do you go to school?",
+   "keywords": [
+    "자전거",
+    "걷다",
+    "학교",
+    "버스",
+    "분"
+   ]
+  },
+  {
+   "id": "ko-a1-021",
+   "level": "A1",
+   "category": "Transportation",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "dialogue",
+   "topic": "Please stop in front of the hospital",
+   "keywords": [
+    "택시",
+    "앞",
+    "병원",
+    "내리다",
+    "아저씨"
+   ]
+  },
+  {
+   "id": "ko-a1-022",
+   "level": "A1",
+   "category": "Work & Careers",
+   "lens": "social",
+   "domain": "occupational",
+   "text_type": "short portrait",
+   "topic": "A day with a waiter in Myeongdong",
+   "keywords": [
+    "식당",
+    "일하다",
+    "저녁",
+    "손님",
+    "바쁘다"
+   ]
+  },
+  {
+   "id": "ko-a1-023",
+   "level": "A1",
+   "category": "Work & Careers",
+   "lens": "practical",
+   "domain": "occupational",
+   "text_type": "message",
+   "topic": "A message for the new colleague",
+   "keywords": [
+    "회사",
+    "컴퓨터",
+    "월요일",
+    "전화",
+    "사무실"
+   ]
+  },
+  {
+   "id": "ko-a1-024",
+   "level": "A1",
+   "category": "Work & Careers",
+   "lens": "social",
+   "domain": "occupational",
+   "text_type": "short portrait",
+   "topic": "A taxi driver who knows every street",
+   "keywords": [
+    "운전하다",
+    "길",
+    "밤",
+    "사람",
+    "재미있다"
+   ]
+  },
+  {
+   "id": "ko-a1-025",
+   "level": "A1",
+   "category": "Work & Careers",
+   "lens": "practical",
+   "domain": "occupational",
+   "text_type": "dialogue",
+   "topic": "What do you do?",
+   "keywords": [
+    "직업",
+    "회사원",
+    "의사",
+    "선생님",
+    "학생"
+   ]
+  },
+  {
+   "id": "ko-a1-026",
+   "level": "A1",
+   "category": "Education",
+   "lens": "practical",
+   "domain": "educational",
+   "text_type": "timetable",
+   "topic": "A school week from Monday to Friday",
+   "keywords": [
+    "월요일",
+    "수학",
+    "시간",
+    "교실",
+    "금요일"
+   ]
+  },
+  {
+   "id": "ko-a1-027",
+   "level": "A1",
+   "category": "Education",
+   "lens": "social",
+   "domain": "educational",
+   "text_type": "dialogue",
+   "topic": "The first lesson: names and spelling",
+   "keywords": [
+    "쓰다",
+    "읽다",
+    "선생님",
+    "다시",
+    "알다"
+   ]
+  },
+  {
+   "id": "ko-a1-028",
+   "level": "A1",
+   "category": "Education",
+   "lens": "practical",
+   "domain": "educational",
+   "text_type": "notice",
+   "topic": "What to bring to the exam",
+   "keywords": [
+    "시험",
+    "연필",
+    "시계",
+    "교실",
+    "가져오다"
+   ]
+  },
+  {
+   "id": "ko-a1-029",
+   "level": "A1",
+   "category": "Education",
+   "lens": "cultural",
+   "domain": "educational",
+   "text_type": "short article",
+   "topic": "Twenty-four letters called Hangul",
+   "keywords": [
+    "한글",
+    "쉽다",
+    "배우다",
+    "읽다",
+    "한국"
+   ]
+  },
+  {
+   "id": "ko-a1-030",
+   "level": "A1",
+   "category": "Sports & Recreation",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "short survey",
+   "topic": "What do you do on Saturday evening?",
+   "keywords": [
+    "영화",
+    "친구",
+    "토요일",
+    "노래",
+    "만나다"
+   ]
+  },
+  {
+   "id": "ko-a1-031",
+   "level": "A1",
+   "category": "Sports & Recreation",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "leaflet",
+   "topic": "Swimming lessons for children",
+   "keywords": [
+    "수영장",
+    "수영",
+    "아이",
+    "배우다",
+    "돈"
+   ]
+  },
+  {
+   "id": "ko-a1-032",
+   "level": "A1",
+   "category": "Sports & Recreation",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "text messages",
+   "topic": "Watching the match together",
+   "keywords": [
+    "축구",
+    "텔레비전",
+    "같이",
+    "보다",
+    "치킨"
+   ]
+  },
+  {
+   "id": "ko-a1-033",
+   "level": "A1",
+   "category": "Sports & Recreation",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "postcard",
+   "topic": "A postcard from Jeju",
+   "keywords": [
+    "바다",
+    "섬",
+    "여행",
+    "호텔",
+    "아름답다"
+   ]
+  },
+  {
+   "id": "ko-a1-034",
+   "level": "A1",
+   "category": "Health & Medicine",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "phone call",
+   "topic": "Calling the dentist",
+   "keywords": [
+    "치과",
+    "이",
+    "아프다",
+    "오후",
+    "오다"
+   ]
+  },
+  {
+   "id": "ko-a1-035",
+   "level": "A1",
+   "category": "Health & Medicine",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "dialogue",
+   "topic": "Something for a cold",
+   "keywords": [
+    "감기",
+    "약",
+    "약국",
+    "머리",
+    "하루"
+   ]
+  },
+  {
+   "id": "ko-a1-036",
+   "level": "A1",
+   "category": "Health & Medicine",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "text messages",
+   "topic": "I'm not coming to school today",
+   "keywords": [
+    "아프다",
+    "학교",
+    "쉬다",
+    "병원",
+    "자다"
+   ]
+  },
+  {
+   "id": "ko-a1-037",
+   "level": "A1",
+   "category": "Fashion",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "dialogue",
+   "topic": "Trying on a pair of trousers",
+   "keywords": [
+    "바지",
+    "입다",
+    "색",
+    "작다",
+    "크다"
+   ]
+  },
+  {
+   "id": "ko-a1-038",
+   "level": "A1",
+   "category": "Fashion",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "description",
+   "topic": "Packing for a weekend in the mountains",
+   "keywords": [
+    "산",
+    "옷",
+    "모자",
+    "신발",
+    "춥다"
+   ]
+  },
+  {
+   "id": "ko-a1-039",
+   "level": "A1",
+   "category": "Business & Commerce",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "shop notice",
+   "topic": "New opening hours at the bookshop",
+   "keywords": [
+    "서점",
+    "열다",
+    "닫다",
+    "시",
+    "일요일"
+   ]
+  },
+  {
+   "id": "ko-a1-040",
+   "level": "A1",
+   "category": "Business & Commerce",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "dialogue",
+   "topic": "How would you like to pay?",
+   "keywords": [
+    "카드",
+    "돈",
+    "얼마",
+    "봉투",
+    "비싸다"
+   ]
+  },
+  {
+   "id": "ko-a1-041",
+   "level": "A1",
+   "category": "Environment",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "weather forecast",
+   "topic": "Rain in Seoul, sun in Busan",
+   "keywords": [
+    "비",
+    "날씨",
+    "맑다",
+    "바람",
+    "내일"
+   ]
+  },
+  {
+   "id": "ko-a1-042",
+   "level": "A1",
+   "category": "Environment",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "description",
+   "topic": "My favourite season",
+   "keywords": [
+    "가을",
+    "좋아하다",
+    "시원하다",
+    "꽃",
+    "계절"
+   ]
+  },
+  {
+   "id": "ko-a1-043",
+   "level": "A1",
+   "category": "Environment",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "short article",
+   "topic": "A park by the Han River",
+   "keywords": [
+    "강",
+    "공원",
+    "나무",
+    "앉다",
+    "저녁"
+   ]
+  },
+  {
+   "id": "ko-a1-044",
+   "level": "A1",
+   "category": "Music & Performance",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "text messages",
+   "topic": "Two tickets for a concert",
+   "keywords": [
+    "표",
+    "음악",
+    "가수",
+    "주말",
+    "좋다"
+   ]
+  },
+  {
+   "id": "ko-a1-045",
+   "level": "A1",
+   "category": "Music & Performance",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "short portrait",
+   "topic": "My friend plays the piano",
+   "keywords": [
+    "피아노",
+    "치다",
+    "노래",
+    "듣다",
+    "잘"
+   ]
+  },
+  {
+   "id": "ko-a1-046",
+   "level": "A1",
+   "category": "Science & Technology",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "dialogue",
+   "topic": "I can't find my phone",
+   "keywords": [
+    "휴대폰",
+    "책상",
+    "위",
+    "찾다",
+    "전화하다"
+   ]
+  },
+  {
+   "id": "ko-a1-047",
+   "level": "A1",
+   "category": "Science & Technology",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "sign",
+   "topic": "How to buy from the machine",
+   "keywords": [
+    "돈",
+    "누르다",
+    "음료수",
+    "나오다",
+    "번호"
+   ]
+  },
+  {
+   "id": "ko-a1-048",
+   "level": "A1",
+   "category": "History",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "leaflet",
+   "topic": "A palace in the middle of Seoul",
+   "keywords": [
+    "왕",
+    "옛날",
+    "사진",
+    "시간",
+    "크다"
+   ]
+  },
+  {
+   "id": "ko-a1-049",
+   "level": "A1",
+   "category": "Art & Design",
+   "lens": "social",
+   "domain": "educational",
+   "text_type": "description",
+   "topic": "A picture of my town",
+   "keywords": [
+    "그림",
+    "그리다",
+    "색깔",
+    "집",
+    "나무"
+   ]
+  },
+  {
+   "id": "ko-a1-050",
+   "level": "A1",
+   "category": "Agriculture",
+   "lens": "environmental",
+   "domain": "personal",
+   "text_type": "short text",
+   "topic": "My grandfather grows vegetables",
+   "keywords": [
+    "나무",
+    "할아버지",
+    "물",
+    "시골",
+    "많다"
+   ]
+  },
+  {
+   "id": "ko-a2-001",
+   "level": "A2",
+   "category": "Transportation",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "dialogue",
+   "topic": "The wrong direction on line two",
+   "keywords": [
+    "갈아타다",
+    "반대쪽",
+    "지하철역",
+    "방향",
+    "출구"
+   ]
+  },
+  {
+   "id": "ko-a2-002",
+   "level": "A2",
+   "category": "Transportation",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "announcement",
+   "topic": "The flight is late because of fog",
+   "keywords": [
+    "비행기",
+    "늦다",
+    "안내",
+    "출발",
+    "공항"
+   ]
+  },
+  {
+   "id": "ko-a2-003",
+   "level": "A2",
+   "category": "Transportation",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "text messages",
+   "topic": "Stuck in traffic on a holiday",
+   "keywords": [
+    "고속도로",
+    "막히다",
+    "명절",
+    "고향",
+    "도착"
+   ]
+  },
+  {
+   "id": "ko-a2-004",
+   "level": "A2",
+   "category": "Transportation",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "instructions",
+   "topic": "Topping up a transport card",
+   "keywords": [
+    "교통카드",
+    "편의점",
+    "충전하다",
+    "기계",
+    "넣다"
+   ]
+  },
+  {
+   "id": "ko-a2-005",
+   "level": "A2",
+   "category": "Transportation",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "dialogue",
+   "topic": "I left my bag on the bus",
+   "keywords": [
+    "잃어버리다",
+    "주머니",
+    "버스",
+    "까만색",
+    "찾다"
+   ]
+  },
+  {
+   "id": "ko-a2-006",
+   "level": "A2",
+   "category": "Transportation",
+   "lens": "environmental",
+   "domain": "personal",
+   "text_type": "short article",
+   "topic": "City bikes by the river",
+   "keywords": [
+    "자전거",
+    "빌리다",
+    "강",
+    "무료",
+    "돌려주다"
+   ]
+  },
+  {
+   "id": "ko-a2-007",
+   "level": "A2",
+   "category": "Work & Careers",
+   "lens": "practical",
+   "domain": "occupational",
+   "text_type": "notice",
+   "topic": "Part-time staff wanted at a convenience store",
+   "keywords": [
+    "아르바이트",
+    "편의점",
+    "구하다",
+    "시간",
+    "연락하다"
+   ]
+  },
+  {
+   "id": "ko-a2-008",
+   "level": "A2",
+   "category": "Work & Careers",
+   "lens": "practical",
+   "domain": "occupational",
+   "text_type": "dialogue",
+   "topic": "A first job interview",
+   "keywords": [
+    "면접",
+    "경험",
+    "회사",
+    "긴장하다",
+    "준비하다"
+   ]
+  },
+  {
+   "id": "ko-a2-009",
+   "level": "A2",
+   "category": "Work & Careers",
+   "lens": "social",
+   "domain": "occupational",
+   "text_type": "email",
+   "topic": "Dinner with the whole team",
+   "keywords": [
+    "회식",
+    "직원",
+    "고기",
+    "참석하다",
+    "부장"
+   ]
+  },
+  {
+   "id": "ko-a2-010",
+   "level": "A2",
+   "category": "Work & Careers",
+   "lens": "practical",
+   "domain": "occupational",
+   "text_type": "phone message",
+   "topic": "The meeting has moved to three o'clock",
+   "keywords": [
+    "회의",
+    "시간",
+    "바뀌다",
+    "자료",
+    "확인하다"
+   ]
+  },
+  {
+   "id": "ko-a2-011",
+   "level": "A2",
+   "category": "Work & Careers",
+   "lens": "social",
+   "domain": "occupational",
+   "text_type": "short portrait",
+   "topic": "A hairdresser and her regular customers",
+   "keywords": [
+    "미용실",
+    "머리",
+    "자르다",
+    "손님",
+    "친절하다"
+   ]
+  },
+  {
+   "id": "ko-a2-012",
+   "level": "A2",
+   "category": "Family",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "description",
+   "topic": "My older sister is getting married",
+   "keywords": [
+    "결혼식",
+    "언니",
+    "한복",
+    "초대하다",
+    "축하하다"
+   ]
+  },
+  {
+   "id": "ko-a2-013",
+   "level": "A2",
+   "category": "Family",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "text messages",
+   "topic": "Who does the washing-up?",
+   "keywords": [
+    "설거지",
+    "청소",
+    "빨래",
+    "돕다",
+    "순서"
+   ]
+  },
+  {
+   "id": "ko-a2-014",
+   "level": "A2",
+   "category": "Family",
+   "lens": "cultural",
+   "domain": "personal",
+   "text_type": "short article",
+   "topic": "A baby's first birthday",
+   "keywords": [
+    "돌",
+    "아기",
+    "잔치",
+    "선물",
+    "모이다"
+   ]
+  },
+  {
+   "id": "ko-a2-015",
+   "level": "A2",
+   "category": "Family",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "letter",
+   "topic": "A letter to my parents on Parents' Day",
+   "keywords": [
+    "부모님",
+    "편지",
+    "감사하다",
+    "꽃",
+    "건강"
+   ]
+  },
+  {
+   "id": "ko-a2-016",
+   "level": "A2",
+   "category": "Family",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "dialogue",
+   "topic": "A puppy for the family?",
+   "keywords": [
+    "강아지",
+    "키우다",
+    "산책",
+    "약속하다",
+    "귀엽다"
+   ]
+  },
+  {
+   "id": "ko-a2-017",
+   "level": "A2",
+   "category": "Sports & Recreation",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "leaflet",
+   "topic": "A gym with a free first week",
+   "keywords": [
+    "운동",
+    "무료",
+    "회원",
+    "요가",
+    "등록하다"
+   ]
+  },
+  {
+   "id": "ko-a2-018",
+   "level": "A2",
+   "category": "Sports & Recreation",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "description",
+   "topic": "Up the mountain on a Sunday",
+   "keywords": [
+    "등산",
+    "정상",
+    "경치",
+    "힘들다",
+    "도시락"
+   ]
+  },
+  {
+   "id": "ko-a2-019",
+   "level": "A2",
+   "category": "Sports & Recreation",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "short article",
+   "topic": "A night at the baseball stadium",
+   "keywords": [
+    "야구",
+    "응원하다",
+    "경기",
+    "팀",
+    "이기다"
+   ]
+  },
+  {
+   "id": "ko-a2-020",
+   "level": "A2",
+   "category": "Sports & Recreation",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "booking email",
+   "topic": "Two nights in a guesthouse",
+   "keywords": [
+    "예약하다",
+    "숙소",
+    "방",
+    "조식",
+    "가격"
+   ]
+  },
+  {
+   "id": "ko-a2-021",
+   "level": "A2",
+   "category": "Health & Medicine",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "dialogue",
+   "topic": "At the doctor's with a sore throat",
+   "keywords": [
+    "목",
+    "열",
+    "기침",
+    "주사",
+    "약"
+   ]
+  },
+  {
+   "id": "ko-a2-022",
+   "level": "A2",
+   "category": "Health & Medicine",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "instructions",
+   "topic": "How to take this medicine",
+   "keywords": [
+    "식사",
+    "알",
+    "하루",
+    "물",
+    "졸리다"
+   ]
+  },
+  {
+   "id": "ko-a2-023",
+   "level": "A2",
+   "category": "Health & Medicine",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "advice column",
+   "topic": "I can't sleep at night",
+   "keywords": [
+    "잠",
+    "스트레스",
+    "커피",
+    "습관",
+    "운동"
+   ]
+  },
+  {
+   "id": "ko-a2-024",
+   "level": "A2",
+   "category": "Health & Medicine",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "dialogue",
+   "topic": "A twisted ankle",
+   "keywords": [
+    "다리",
+    "다치다",
+    "넘어지다",
+    "아프다",
+    "걷다"
+   ]
+  },
+  {
+   "id": "ko-a2-025",
+   "level": "A2",
+   "category": "Environment",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "notice",
+   "topic": "Rubbish goes out after eight",
+   "keywords": [
+    "쓰레기",
+    "봉투",
+    "버리다",
+    "재활용",
+    "저녁"
+   ]
+  },
+  {
+   "id": "ko-a2-026",
+   "level": "A2",
+   "category": "Environment",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "weather warning",
+   "topic": "Heavy snow this weekend",
+   "keywords": [
+    "눈",
+    "조심하다",
+    "미끄럽다",
+    "기온",
+    "주말"
+   ]
+  },
+  {
+   "id": "ko-a2-027",
+   "level": "A2",
+   "category": "Environment",
+   "lens": "scientific",
+   "domain": "public",
+   "text_type": "short article",
+   "topic": "Yellow dust in spring",
+   "keywords": [
+    "봄",
+    "먼지",
+    "마스크",
+    "바람",
+    "하늘"
+   ]
+  },
+  {
+   "id": "ko-a2-028",
+   "level": "A2",
+   "category": "Environment",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "short article",
+   "topic": "When the leaves turn red",
+   "keywords": [
+    "단풍",
+    "가을",
+    "산",
+    "빨갛다",
+    "관광객"
+   ]
+  },
+  {
+   "id": "ko-a2-029",
+   "level": "A2",
+   "category": "Education",
+   "lens": "practical",
+   "domain": "educational",
+   "text_type": "email",
+   "topic": "Asking the teacher for more time",
+   "keywords": [
+    "숙제",
+    "선생님",
+    "늦다",
+    "이유",
+    "부탁하다"
+   ]
+  },
+  {
+   "id": "ko-a2-030",
+   "level": "A2",
+   "category": "Education",
+   "lens": "practical",
+   "domain": "educational",
+   "text_type": "notice",
+   "topic": "New rules in the library",
+   "keywords": [
+    "도서관",
+    "빌리다",
+    "조용히",
+    "음식",
+    "학생증"
+   ]
+  },
+  {
+   "id": "ko-a2-031",
+   "level": "A2",
+   "category": "Education",
+   "lens": "social",
+   "domain": "educational",
+   "text_type": "dialogue",
+   "topic": "Choosing a club at university",
+   "keywords": [
+    "동아리",
+    "신입생",
+    "관심",
+    "춤",
+    "모임"
+   ]
+  },
+  {
+   "id": "ko-a2-032",
+   "level": "A2",
+   "category": "Education",
+   "lens": "social",
+   "domain": "educational",
+   "text_type": "description",
+   "topic": "A year as an exchange student",
+   "keywords": [
+    "유학생",
+    "기숙사",
+    "문화",
+    "외롭다",
+    "친해지다"
+   ]
+  },
+  {
+   "id": "ko-a2-033",
+   "level": "A2",
+   "category": "Cuisine & Food",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "recipe",
+   "topic": "Kimchi stew in twenty minutes",
+   "keywords": [
+    "김치",
+    "끓이다",
+    "돼지고기",
+    "두부",
+    "맵다"
+   ]
+  },
+  {
+   "id": "ko-a2-034",
+   "level": "A2",
+   "category": "Cuisine & Food",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "phone call",
+   "topic": "Fried chicken to your door",
+   "keywords": [
+    "배달",
+    "주문",
+    "주소",
+    "치킨",
+    "도착하다"
+   ]
+  },
+  {
+   "id": "ko-a2-035",
+   "level": "A2",
+   "category": "Cuisine & Food",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "short article",
+   "topic": "Side dishes that cost nothing",
+   "keywords": [
+    "반찬",
+    "식당",
+    "무료",
+    "더",
+    "문화"
+   ]
+  },
+  {
+   "id": "ko-a2-036",
+   "level": "A2",
+   "category": "Cuisine & Food",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "review",
+   "topic": "A noodle place worth the wait",
+   "keywords": [
+    "국수",
+    "맛",
+    "줄",
+    "기다리다",
+    "추천하다"
+   ]
+  },
+  {
+   "id": "ko-a2-037",
+   "level": "A2",
+   "category": "Science & Technology",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "dialogue",
+   "topic": "My screen is broken",
+   "keywords": [
+    "휴대폰",
+    "고장",
+    "고치다",
+    "화면",
+    "수리비"
+   ]
+  },
+  {
+   "id": "ko-a2-038",
+   "level": "A2",
+   "category": "Science & Technology",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "instructions",
+   "topic": "Sending photos from your phone",
+   "keywords": [
+    "사진",
+    "보내다",
+    "누르다",
+    "앱",
+    "저장하다"
+   ]
+  },
+  {
+   "id": "ko-a2-039",
+   "level": "A2",
+   "category": "Science & Technology",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "short survey",
+   "topic": "How long are you online each day?",
+   "keywords": [
+    "인터넷",
+    "하루",
+    "시간",
+    "게임",
+    "줄이다"
+   ]
+  },
+  {
+   "id": "ko-a2-040",
+   "level": "A2",
+   "category": "Music & Performance",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "review",
+   "topic": "My first musical",
+   "keywords": [
+    "뮤지컬",
+    "배우",
+    "무대",
+    "감동하다",
+    "노래"
+   ]
+  },
+  {
+   "id": "ko-a2-041",
+   "level": "A2",
+   "category": "Music & Performance",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "notice",
+   "topic": "How to get concert tickets",
+   "keywords": [
+    "콘서트",
+    "예매하다",
+    "좌석",
+    "표",
+    "날짜"
+   ]
+  },
+  {
+   "id": "ko-a2-042",
+   "level": "A2",
+   "category": "Music & Performance",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "dialogue",
+   "topic": "An evening of karaoke",
+   "keywords": [
+    "노래방",
+    "부르다",
+    "신나다",
+    "친구",
+    "노래"
+   ]
+  },
+  {
+   "id": "ko-a2-043",
+   "level": "A2",
+   "category": "Language & Literature",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "advice column",
+   "topic": "How I learned a hundred words a week",
+   "keywords": [
+    "단어",
+    "외우다",
+    "매일",
+    "공책",
+    "방법"
+   ]
+  },
+  {
+   "id": "ko-a2-044",
+   "level": "A2",
+   "category": "Language & Literature",
+   "lens": "cultural",
+   "domain": "personal",
+   "text_type": "folk tale",
+   "topic": "The tiger and the persimmon",
+   "keywords": [
+    "호랑이",
+    "무섭다",
+    "아기",
+    "울다",
+    "옛날이야기"
+   ]
+  },
+  {
+   "id": "ko-a2-045",
+   "level": "A2",
+   "category": "Language & Literature",
+   "lens": "practical",
+   "domain": "educational",
+   "text_type": "short article",
+   "topic": "What do you call people at work?",
+   "keywords": [
+    "이름",
+    "부르다",
+    "존댓말",
+    "나이",
+    "예의"
+   ]
+  },
+  {
+   "id": "ko-a2-046",
+   "level": "A2",
+   "category": "History",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "leaflet",
+   "topic": "Trying on a hanbok at the palace",
+   "keywords": [
+    "한복",
+    "박물관",
+    "입다",
+    "빌리다",
+    "전통"
+   ]
+  },
+  {
+   "id": "ko-a2-047",
+   "level": "A2",
+   "category": "History",
+   "lens": "historical",
+   "domain": "public",
+   "text_type": "short article",
+   "topic": "The king who made an alphabet",
+   "keywords": [
+    "왕",
+    "한글",
+    "만들다",
+    "사람",
+    "글자"
+   ]
+  },
+  {
+   "id": "ko-a2-048",
+   "level": "A2",
+   "category": "History",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "description",
+   "topic": "A village of old houses",
+   "keywords": [
+    "한옥",
+    "마을",
+    "지붕",
+    "관광",
+    "옛날"
+   ]
+  },
+  {
+   "id": "ko-a2-049",
+   "level": "A2",
+   "category": "Business & Commerce",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "dialogue",
+   "topic": "Changing a jumper that is too small",
+   "keywords": [
+    "교환",
+    "영수증",
+    "사이즈",
+    "스웨터",
+    "가능하다"
+   ]
+  },
+  {
+   "id": "ko-a2-050",
+   "level": "A2",
+   "category": "Business & Commerce",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "leaflet",
+   "topic": "Three days of sales",
+   "keywords": [
+    "할인",
+    "백화점",
+    "기간",
+    "물건",
+    "싸다"
+   ]
+  },
+  {
+   "id": "ko-a2-051",
+   "level": "A2",
+   "category": "Business & Commerce",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "dialogue",
+   "topic": "Opening a bank account",
+   "keywords": [
+    "은행",
+    "통장",
+    "신분증",
+    "만들다",
+    "외국인"
+   ]
+  },
+  {
+   "id": "ko-a2-052",
+   "level": "A2",
+   "category": "Architecture",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "dialogue",
+   "topic": "Renting a room for one year",
+   "keywords": [
+    "월세",
+    "계약",
+    "이사하다",
+    "주인",
+    "역"
+   ]
+  },
+  {
+   "id": "ko-a2-053",
+   "level": "A2",
+   "category": "Architecture",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "email",
+   "topic": "The heating doesn't work",
+   "keywords": [
+    "난방",
+    "고장",
+    "춥다",
+    "주인",
+    "연락하다"
+   ]
+  },
+  {
+   "id": "ko-a2-054",
+   "level": "A2",
+   "category": "Architecture",
+   "lens": "cultural",
+   "domain": "personal",
+   "text_type": "short article",
+   "topic": "Warm floors, shoes at the door",
+   "keywords": [
+    "바닥",
+    "따뜻하다",
+    "신발",
+    "벗다",
+    "겨울"
+   ]
+  },
+  {
+   "id": "ko-a2-055",
+   "level": "A2",
+   "category": "Fashion",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "dialogue",
+   "topic": "What do I wear to a wedding?",
+   "keywords": [
+    "정장",
+    "어울리다",
+    "구두",
+    "색깔",
+    "결혼식"
+   ]
+  },
+  {
+   "id": "ko-a2-056",
+   "level": "A2",
+   "category": "Fashion",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "sign and prices",
+   "topic": "At the dry cleaner's",
+   "keywords": [
+    "세탁소",
+    "맡기다",
+    "코트",
+    "얼룩",
+    "찾다"
+   ]
+  },
+  {
+   "id": "ko-a2-057",
+   "level": "A2",
+   "category": "Art & Design",
+   "lens": "practical",
+   "domain": "educational",
+   "text_type": "leaflet",
+   "topic": "A pottery class for beginners",
+   "keywords": [
+    "그릇",
+    "만들다",
+    "수업",
+    "재료",
+    "흙"
+   ]
+  },
+  {
+   "id": "ko-a2-058",
+   "level": "A2",
+   "category": "Art & Design",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "notice",
+   "topic": "Free entry on the last Wednesday",
+   "keywords": [
+    "미술관",
+    "입장료",
+    "무료",
+    "전시회",
+    "수요일"
+   ]
+  },
+  {
+   "id": "ko-a2-059",
+   "level": "A2",
+   "category": "Agriculture",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "leaflet",
+   "topic": "Pick your own strawberries",
+   "keywords": [
+    "딸기",
+    "시골",
+    "맛있다",
+    "아이",
+    "따다"
+   ]
+  },
+  {
+   "id": "ko-a2-060",
+   "level": "A2",
+   "category": "Agriculture",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "short article",
+   "topic": "Why cabbages cost more this year",
+   "keywords": [
+    "배추",
+    "값",
+    "오르다",
+    "비",
+    "비싸다"
+   ]
+  },
+  {
+   "id": "ko-b1-001",
+   "level": "B1",
+   "category": "Work & Careers",
+   "lens": "social",
+   "domain": "occupational",
+   "text_type": "interview",
+   "topic": "From office worker to baker",
+   "keywords": [
+    "그만두다",
+    "꿈",
+    "빵집",
+    "용기",
+    "후회하다"
+   ]
+  },
+  {
+   "id": "ko-b1-002",
+   "level": "B1",
+   "category": "Work & Careers",
+   "lens": "practical",
+   "domain": "occupational",
+   "text_type": "article",
+   "topic": "How to write a good covering letter",
+   "keywords": [
+    "자기소개서",
+    "장점",
+    "지원하다",
+    "구체적",
+    "경력"
+   ]
+  },
+  {
+   "id": "ko-b1-003",
+   "level": "B1",
+   "category": "Work & Careers",
+   "lens": "social",
+   "domain": "occupational",
+   "text_type": "opinion piece",
+   "topic": "Does everyone have to come to the staff dinner?",
+   "keywords": [
+    "회식",
+    "분위기",
+    "부담",
+    "참석",
+    "문화"
+   ]
+  },
+  {
+   "id": "ko-b1-004",
+   "level": "B1",
+   "category": "Work & Careers",
+   "lens": "economic",
+   "domain": "occupational",
+   "text_type": "report",
+   "topic": "Working from home, one year on",
+   "keywords": [
+    "재택근무",
+    "효율",
+    "출퇴근",
+    "장단점",
+    "만족하다"
+   ]
+  },
+  {
+   "id": "ko-b1-005",
+   "level": "B1",
+   "category": "Work & Careers",
+   "lens": "social",
+   "domain": "occupational",
+   "text_type": "advice column",
+   "topic": "My boss calls me at ten at night",
+   "keywords": [
+    "상사",
+    "스트레스",
+    "연락",
+    "퇴근",
+    "거절하다"
+   ]
+  },
+  {
+   "id": "ko-b1-006",
+   "level": "B1",
+   "category": "Work & Careers",
+   "lens": "practical",
+   "domain": "occupational",
+   "text_type": "email",
+   "topic": "Asking for a day off",
+   "keywords": [
+    "휴가",
+    "신청하다",
+    "업무",
+    "미리",
+    "양해"
+   ]
+  },
+  {
+   "id": "ko-b1-007",
+   "level": "B1",
+   "category": "Health & Medicine",
+   "lens": "scientific",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Why a short nap helps",
+   "keywords": [
+    "낮잠",
+    "집중력",
+    "피로",
+    "효과",
+    "연구"
+   ]
+  },
+  {
+   "id": "ko-b1-008",
+   "level": "B1",
+   "category": "Health & Medicine",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "leaflet",
+   "topic": "Free check-ups for the over-forties",
+   "keywords": [
+    "건강 검진",
+    "대상",
+    "검사",
+    "예약",
+    "무료"
+   ]
+  },
+  {
+   "id": "ko-b1-009",
+   "level": "B1",
+   "category": "Health & Medicine",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "interview",
+   "topic": "How I gave up smoking",
+   "keywords": [
+    "담배",
+    "끊다",
+    "습관",
+    "의지",
+    "가족"
+   ]
+  },
+  {
+   "id": "ko-b1-010",
+   "level": "B1",
+   "category": "Health & Medicine",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "First aid in the kitchen",
+   "keywords": [
+    "화상",
+    "상처",
+    "응급",
+    "찬물",
+    "병원"
+   ]
+  },
+  {
+   "id": "ko-b1-011",
+   "level": "B1",
+   "category": "Health & Medicine",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Oriental medicine or a hospital?",
+   "keywords": [
+    "한의원",
+    "침",
+    "치료",
+    "증상",
+    "선택하다"
+   ]
+  },
+  {
+   "id": "ko-b1-012",
+   "level": "B1",
+   "category": "Health & Medicine",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "forum post",
+   "topic": "Living with an allergy",
+   "keywords": [
+    "알레르기",
+    "재료",
+    "확인하다",
+    "피하다",
+    "증상"
+   ]
+  },
+  {
+   "id": "ko-b1-013",
+   "level": "B1",
+   "category": "Transportation",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "The dawn bus and its passengers",
+   "keywords": [
+    "새벽",
+    "승객",
+    "노선",
+    "청소",
+    "첫차"
+   ]
+  },
+  {
+   "id": "ko-b1-014",
+   "level": "B1",
+   "category": "Transportation",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "dialogue",
+   "topic": "Changing a plane ticket",
+   "keywords": [
+    "항공권",
+    "취소",
+    "수수료",
+    "변경하다",
+    "환불"
+   ]
+  },
+  {
+   "id": "ko-b1-015",
+   "level": "B1",
+   "category": "Transportation",
+   "lens": "environmental",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "A city that closes its streets to cars",
+   "keywords": [
+    "도로",
+    "보행자",
+    "공기",
+    "시민",
+    "행사"
+   ]
+  },
+  {
+   "id": "ko-b1-016",
+   "level": "B1",
+   "category": "Transportation",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "opinion piece",
+   "topic": "The seats nobody sits in",
+   "keywords": [
+    "노약자",
+    "자리",
+    "양보하다",
+    "임산부",
+    "배려"
+   ]
+  },
+  {
+   "id": "ko-b1-017",
+   "level": "B1",
+   "category": "Transportation",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "travel diary",
+   "topic": "Around the island by bicycle",
+   "keywords": [
+    "여행",
+    "자전거",
+    "해안",
+    "체력",
+    "풍경"
+   ]
+  },
+  {
+   "id": "ko-b1-018",
+   "level": "B1",
+   "category": "Science & Technology",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "article",
+   "topic": "A robot that brings your soup",
+   "keywords": [
+    "로봇",
+    "식당",
+    "손님",
+    "편리하다",
+    "직원"
+   ]
+  },
+  {
+   "id": "ko-b1-019",
+   "level": "B1",
+   "category": "Science & Technology",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "article",
+   "topic": "Four ways to spot a fraud message",
+   "keywords": [
+    "사기",
+    "문자",
+    "개인 정보",
+    "주의하다",
+    "신고"
+   ]
+  },
+  {
+   "id": "ko-b1-020",
+   "level": "B1",
+   "category": "Science & Technology",
+   "lens": "social",
+   "domain": "educational",
+   "text_type": "opinion piece",
+   "topic": "Paper books or a screen?",
+   "keywords": [
+    "종이",
+    "전자책",
+    "집중",
+    "편리하다",
+    "눈"
+   ]
+  },
+  {
+   "id": "ko-b1-021",
+   "level": "B1",
+   "category": "Science & Technology",
+   "lens": "scientific",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "How a weather satellite sees rain",
+   "keywords": [
+    "우주",
+    "기상",
+    "예보",
+    "구름",
+    "정확하다"
+   ]
+  },
+  {
+   "id": "ko-b1-022",
+   "level": "B1",
+   "category": "Science & Technology",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "interview",
+   "topic": "A grandmother with a million followers",
+   "keywords": [
+    "인터넷",
+    "영상",
+    "할머니",
+    "인기",
+    "도전"
+   ]
+  },
+  {
+   "id": "ko-b1-023",
+   "level": "B1",
+   "category": "Language & Literature",
+   "lens": "cultural",
+   "domain": "personal",
+   "text_type": "article",
+   "topic": "Words that came from other countries",
+   "keywords": [
+    "외래어",
+    "의미",
+    "발음",
+    "바뀌다",
+    "사용하다"
+   ]
+  },
+  {
+   "id": "ko-b1-024",
+   "level": "B1",
+   "category": "Language & Literature",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "book review",
+   "topic": "A novel that made me miss my train",
+   "keywords": [
+    "소설",
+    "주인공",
+    "작가",
+    "감동",
+    "결말"
+   ]
+  },
+  {
+   "id": "ko-b1-025",
+   "level": "B1",
+   "category": "Language & Literature",
+   "lens": "cultural",
+   "domain": "personal",
+   "text_type": "article",
+   "topic": "Four-syllable proverbs in daily talk",
+   "keywords": [
+    "속담",
+    "표현",
+    "뜻",
+    "교훈",
+    "조상"
+   ]
+  },
+  {
+   "id": "ko-b1-026",
+   "level": "B1",
+   "category": "Language & Literature",
+   "lens": "social",
+   "domain": "educational",
+   "text_type": "interview",
+   "topic": "She learned Korean from dramas",
+   "keywords": [
+    "드라마",
+    "자막",
+    "따라 하다",
+    "표현",
+    "실력"
+   ]
+  },
+  {
+   "id": "ko-b1-027",
+   "level": "B1",
+   "category": "Language & Literature",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "advice column",
+   "topic": "When may I stop using polite speech?",
+   "keywords": [
+    "반말",
+    "존댓말",
+    "친하다",
+    "나이",
+    "실수"
+   ]
+  },
+  {
+   "id": "ko-b1-028",
+   "level": "B1",
+   "category": "Family",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "article",
+   "topic": "One in three lives alone",
+   "keywords": [
+    "혼자",
+    "가구",
+    "증가하다",
+    "외로움",
+    "자유"
+   ]
+  },
+  {
+   "id": "ko-b1-029",
+   "level": "B1",
+   "category": "Family",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "forum post",
+   "topic": "New Year at whose parents' house?",
+   "keywords": [
+    "설날",
+    "시댁",
+    "갈등",
+    "의논하다",
+    "양보"
+   ]
+  },
+  {
+   "id": "ko-b1-030",
+   "level": "B1",
+   "category": "Family",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "interview",
+   "topic": "A father on parental leave",
+   "keywords": [
+    "육아",
+    "휴직",
+    "아빠",
+    "집안일",
+    "시간"
+   ]
+  },
+  {
+   "id": "ko-b1-031",
+   "level": "B1",
+   "category": "Family",
+   "lens": "cultural",
+   "domain": "personal",
+   "text_type": "article",
+   "topic": "Names for every relative",
+   "keywords": [
+    "친척",
+    "호칭",
+    "삼촌",
+    "이모",
+    "복잡하다"
+   ]
+  },
+  {
+   "id": "ko-b1-032",
+   "level": "B1",
+   "category": "Family",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "short story",
+   "topic": "A letter found in a drawer",
+   "keywords": [
+    "서랍",
+    "편지",
+    "추억",
+    "어머니",
+    "비밀"
+   ]
+  },
+  {
+   "id": "ko-b1-033",
+   "level": "B1",
+   "category": "Environment",
+   "lens": "environmental",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "A café without paper cups",
+   "keywords": [
+    "일회용품",
+    "컵",
+    "줄이다",
+    "환경",
+    "불편하다"
+   ]
+  },
+  {
+   "id": "ko-b1-034",
+   "level": "B1",
+   "category": "Environment",
+   "lens": "environmental",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "The beach we cleaned in one morning",
+   "keywords": [
+    "바닷가",
+    "쓰레기",
+    "봉사",
+    "플라스틱",
+    "모으다"
+   ]
+  },
+  {
+   "id": "ko-b1-035",
+   "level": "B1",
+   "category": "Environment",
+   "lens": "scientific",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Summers are getting longer",
+   "keywords": [
+    "여름",
+    "기온",
+    "지구",
+    "변화",
+    "더위"
+   ]
+  },
+  {
+   "id": "ko-b1-036",
+   "level": "B1",
+   "category": "Environment",
+   "lens": "environmental",
+   "domain": "personal",
+   "text_type": "article",
+   "topic": "Growing a forest on a roof",
+   "keywords": [
+    "옥상",
+    "정원",
+    "식물",
+    "온도",
+    "건물"
+   ]
+  },
+  {
+   "id": "ko-b1-037",
+   "level": "B1",
+   "category": "Environment",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "leaflet",
+   "topic": "Sort it right the first time",
+   "keywords": [
+    "분리수거",
+    "병",
+    "비닐",
+    "헹구다",
+    "종류"
+   ]
+  },
+  {
+   "id": "ko-b1-038",
+   "level": "B1",
+   "category": "Education",
+   "lens": "social",
+   "domain": "educational",
+   "text_type": "article",
+   "topic": "After school, more school",
+   "keywords": [
+    "학원",
+    "학부모",
+    "경쟁",
+    "성적",
+    "피곤하다"
+   ]
+  },
+  {
+   "id": "ko-b1-039",
+   "level": "B1",
+   "category": "Education",
+   "lens": "practical",
+   "domain": "educational",
+   "text_type": "article",
+   "topic": "How to remember what you read",
+   "keywords": [
+    "기억",
+    "복습",
+    "정리하다",
+    "요약",
+    "방법"
+   ]
+  },
+  {
+   "id": "ko-b1-040",
+   "level": "B1",
+   "category": "Education",
+   "lens": "social",
+   "domain": "educational",
+   "text_type": "opinion piece",
+   "topic": "Should pupils wear uniforms?",
+   "keywords": [
+    "교복",
+    "자유",
+    "개성",
+    "규칙",
+    "찬성"
+   ]
+  },
+  {
+   "id": "ko-b1-041",
+   "level": "B1",
+   "category": "Education",
+   "lens": "social",
+   "domain": "educational",
+   "text_type": "interview",
+   "topic": "Back to university at sixty",
+   "keywords": [
+    "대학",
+    "입학하다",
+    "나이",
+    "도전",
+    "졸업"
+   ]
+  },
+  {
+   "id": "ko-b1-042",
+   "level": "B1",
+   "category": "Education",
+   "lens": "cultural",
+   "domain": "educational",
+   "text_type": "article",
+   "topic": "The day the whole country is quiet",
+   "keywords": [
+    "수능",
+    "시험",
+    "비행기",
+    "수험생",
+    "응원"
+   ]
+  },
+  {
+   "id": "ko-b1-043",
+   "level": "B1",
+   "category": "Cuisine & Food",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Making kimchi for the whole winter",
+   "keywords": [
+    "김장",
+    "배추",
+    "양념",
+    "이웃",
+    "나누다"
+   ]
+  },
+  {
+   "id": "ko-b1-044",
+   "level": "B1",
+   "category": "Cuisine & Food",
+   "lens": "scientific",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "What happens inside a jar of soybean paste",
+   "keywords": [
+    "된장",
+    "발효",
+    "콩",
+    "냄새",
+    "건강"
+   ]
+  },
+  {
+   "id": "ko-b1-045",
+   "level": "B1",
+   "category": "Cuisine & Food",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Dinner from the convenience store",
+   "keywords": [
+    "도시락",
+    "편의점",
+    "인기",
+    "가격",
+    "간편하다"
+   ]
+  },
+  {
+   "id": "ko-b1-046",
+   "level": "B1",
+   "category": "Cuisine & Food",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "recipe and story",
+   "topic": "My grandmother's seaweed soup",
+   "keywords": [
+    "미역국",
+    "생일",
+    "참기름",
+    "볶다",
+    "정성"
+   ]
+  },
+  {
+   "id": "ko-b1-047",
+   "level": "B1",
+   "category": "Cuisine & Food",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "review",
+   "topic": "A restaurant with one table",
+   "keywords": [
+    "식탁",
+    "주방장",
+    "예약",
+    "특별하다",
+    "분위기"
+   ]
+  },
+  {
+   "id": "ko-b1-048",
+   "level": "B1",
+   "category": "Business & Commerce",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Selling what you no longer use",
+   "keywords": [
+    "중고",
+    "거래",
+    "물건",
+    "직접",
+    "가격"
+   ]
+  },
+  {
+   "id": "ko-b1-049",
+   "level": "B1",
+   "category": "Business & Commerce",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "A market that opens only at night",
+   "keywords": [
+    "야시장",
+    "상인",
+    "관광객",
+    "간식",
+    "골목"
+   ]
+  },
+  {
+   "id": "ko-b1-050",
+   "level": "B1",
+   "category": "Business & Commerce",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "complaint email",
+   "topic": "The sofa arrived with a scratch",
+   "keywords": [
+    "배송",
+    "고장",
+    "환불",
+    "요구하다",
+    "사진"
+   ]
+  },
+  {
+   "id": "ko-b1-051",
+   "level": "B1",
+   "category": "Business & Commerce",
+   "lens": "economic",
+   "domain": "personal",
+   "text_type": "article",
+   "topic": "Saving a third of your salary",
+   "keywords": [
+    "저축",
+    "월급",
+    "지출",
+    "목표",
+    "아끼다"
+   ]
+  },
+  {
+   "id": "ko-b1-052",
+   "level": "B1",
+   "category": "Business & Commerce",
+   "lens": "social",
+   "domain": "occupational",
+   "text_type": "interview",
+   "topic": "Two friends and a food truck",
+   "keywords": [
+    "창업",
+    "메뉴",
+    "실패",
+    "동료",
+    "손님"
+   ]
+  },
+  {
+   "id": "ko-b1-053",
+   "level": "B1",
+   "category": "Sports & Recreation",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "interview",
+   "topic": "Running my first marathon at fifty",
+   "keywords": [
+    "마라톤",
+    "연습",
+    "포기하다",
+    "도전",
+    "기록"
+   ]
+  },
+  {
+   "id": "ko-b1-054",
+   "level": "B1",
+   "category": "Sports & Recreation",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Taekwondo is more than kicking",
+   "keywords": [
+    "태권도",
+    "정신",
+    "예절",
+    "자세",
+    "훈련"
+   ]
+  },
+  {
+   "id": "ko-b1-055",
+   "level": "B1",
+   "category": "Sports & Recreation",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "article",
+   "topic": "Camping for beginners",
+   "keywords": [
+    "캠핑",
+    "텐트",
+    "준비",
+    "불",
+    "주의하다"
+   ]
+  },
+  {
+   "id": "ko-b1-056",
+   "level": "B1",
+   "category": "Sports & Recreation",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "article",
+   "topic": "A hobby club for people who hate mornings",
+   "keywords": [
+    "취미",
+    "동호회",
+    "모임",
+    "밤",
+    "가입하다"
+   ]
+  },
+  {
+   "id": "ko-b1-057",
+   "level": "B1",
+   "category": "Architecture",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "An old bathhouse becomes a gallery",
+   "keywords": [
+    "목욕탕",
+    "변하다",
+    "공간",
+    "동네",
+    "전시"
+   ]
+  },
+  {
+   "id": "ko-b1-058",
+   "level": "B1",
+   "category": "Architecture",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "article",
+   "topic": "Four strangers, one kitchen",
+   "keywords": [
+    "공동",
+    "부엌",
+    "청소",
+    "규칙",
+    "절약"
+   ]
+  },
+  {
+   "id": "ko-b1-059",
+   "level": "B1",
+   "category": "Architecture",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "article",
+   "topic": "Making a small room look bigger",
+   "keywords": [
+    "가구",
+    "거울",
+    "정리",
+    "조명",
+    "공간"
+   ]
+  },
+  {
+   "id": "ko-b1-060",
+   "level": "B1",
+   "category": "Architecture",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "forum post",
+   "topic": "The noise from upstairs",
+   "keywords": [
+    "층간 소음",
+    "위층",
+    "이웃",
+    "항의하다",
+    "해결"
+   ]
+  },
+  {
+   "id": "ko-b1-061",
+   "level": "B1",
+   "category": "Music & Performance",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "One singer, one drummer, five hours",
+   "keywords": [
+    "판소리",
+    "북",
+    "관객",
+    "목소리",
+    "전통"
+   ]
+  },
+  {
+   "id": "ko-b1-062",
+   "level": "B1",
+   "category": "Music & Performance",
+   "lens": "economic",
+   "domain": "occupational",
+   "text_type": "interview",
+   "topic": "Seven years of training before the first song",
+   "keywords": [
+    "연습생",
+    "가수",
+    "무대",
+    "춤",
+    "노력"
+   ]
+  },
+  {
+   "id": "ko-b1-063",
+   "level": "B1",
+   "category": "Music & Performance",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "review",
+   "topic": "A street musician everyone stops for",
+   "keywords": [
+    "거리",
+    "공연",
+    "기타",
+    "박수",
+    "재능"
+   ]
+  },
+  {
+   "id": "ko-b1-064",
+   "level": "B1",
+   "category": "History",
+   "lens": "historical",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "The palace that was built twice",
+   "keywords": [
+    "궁궐",
+    "화재",
+    "짓다",
+    "시대",
+    "복원"
+   ]
+  },
+  {
+   "id": "ko-b1-065",
+   "level": "B1",
+   "category": "History",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Letters on the back of a turtle",
+   "keywords": [
+    "글자",
+    "거북",
+    "전설",
+    "절",
+    "역사"
+   ]
+  },
+  {
+   "id": "ko-b1-066",
+   "level": "B1",
+   "category": "History",
+   "lens": "historical",
+   "domain": "personal",
+   "text_type": "interview",
+   "topic": "My mother remembers the first subway",
+   "keywords": [
+    "교통",
+    "지하철",
+    "기억",
+    "풍경",
+    "변화"
+   ]
+  },
+  {
+   "id": "ko-b1-067",
+   "level": "B1",
+   "category": "Fashion",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "The hanbok comes back to the street",
+   "keywords": [
+    "한복",
+    "유행",
+    "젊은이",
+    "편하다",
+    "디자인"
+   ]
+  },
+  {
+   "id": "ko-b1-068",
+   "level": "B1",
+   "category": "Fashion",
+   "lens": "environmental",
+   "domain": "personal",
+   "text_type": "article",
+   "topic": "A year without buying clothes",
+   "keywords": [
+    "옷장",
+    "소비",
+    "결심",
+    "바꾸다",
+    "낭비"
+   ]
+  },
+  {
+   "id": "ko-b1-069",
+   "level": "B1",
+   "category": "Fashion",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "opinion piece",
+   "topic": "Does a suit make the worker?",
+   "keywords": [
+    "양복",
+    "인상",
+    "자유롭다",
+    "면접",
+    "단정하다"
+   ]
+  },
+  {
+   "id": "ko-b1-070",
+   "level": "B1",
+   "category": "Art & Design",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "The man who paints on fans",
+   "keywords": [
+    "부채",
+    "붓",
+    "화가",
+    "선",
+    "전통"
+   ]
+  },
+  {
+   "id": "ko-b1-071",
+   "level": "B1",
+   "category": "Art & Design",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "A village saved by wall paintings",
+   "keywords": [
+    "벽화",
+    "마을",
+    "관광객",
+    "주민",
+    "소음"
+   ]
+  },
+  {
+   "id": "ko-b1-072",
+   "level": "B1",
+   "category": "Art & Design",
+   "lens": "practical",
+   "domain": "educational",
+   "text_type": "leaflet",
+   "topic": "Learn to write beautifully with a brush",
+   "keywords": [
+    "서예",
+    "붓",
+    "종이",
+    "글씨",
+    "집중하다"
+   ]
+  },
+  {
+   "id": "ko-b1-073",
+   "level": "B1",
+   "category": "Agriculture",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "interview",
+   "topic": "A young couple moves to the country",
+   "keywords": [
+    "시골",
+    "농사",
+    "부부",
+    "적응하다",
+    "이웃"
+   ]
+  },
+  {
+   "id": "ko-b1-074",
+   "level": "B1",
+   "category": "Agriculture",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Tangerines straight from the farmer",
+   "keywords": [
+    "귤",
+    "주문",
+    "농부",
+    "택배",
+    "소비자"
+   ]
+  },
+  {
+   "id": "ko-b1-075",
+   "level": "B1",
+   "category": "Agriculture",
+   "lens": "scientific",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Bees in the city",
+   "keywords": [
+    "벌",
+    "꿀",
+    "옥상",
+    "꽃",
+    "감소하다"
+   ]
+  },
+  {
+   "id": "ko-b2-001",
+   "level": "B2",
+   "category": "Work & Careers",
+   "lens": "economic",
+   "domain": "occupational",
+   "text_type": "opinion article",
+   "topic": "Four days of work, five days of pay?",
+   "keywords": [
+    "근무",
+    "생산성",
+    "임금",
+    "제도",
+    "복지"
+   ]
+  },
+  {
+   "id": "ko-b2-002",
+   "level": "B2",
+   "category": "Work & Careers",
+   "lens": "social",
+   "domain": "occupational",
+   "text_type": "report",
+   "topic": "Why young people leave a job after one year",
+   "keywords": [
+    "퇴사",
+    "세대",
+    "가치관",
+    "조직",
+    "보상"
+   ]
+  },
+  {
+   "id": "ko-b2-003",
+   "level": "B2",
+   "category": "Work & Careers",
+   "lens": "social",
+   "domain": "occupational",
+   "text_type": "opinion article",
+   "topic": "Hiring without names or photos",
+   "keywords": [
+    "채용",
+    "편견",
+    "공정하다",
+    "지원자",
+    "능력"
+   ]
+  },
+  {
+   "id": "ko-b2-004",
+   "level": "B2",
+   "category": "Work & Careers",
+   "lens": "economic",
+   "domain": "occupational",
+   "text_type": "analysis",
+   "topic": "Raising the retirement age",
+   "keywords": [
+    "정년",
+    "연장",
+    "고령화",
+    "일자리",
+    "부담"
+   ]
+  },
+  {
+   "id": "ko-b2-005",
+   "level": "B2",
+   "category": "Work & Careers",
+   "lens": "social",
+   "domain": "occupational",
+   "text_type": "report",
+   "topic": "The people who bring your parcels at dawn",
+   "keywords": [
+    "택배",
+    "과로",
+    "배송",
+    "노동자",
+    "보호"
+   ]
+  },
+  {
+   "id": "ko-b2-006",
+   "level": "B2",
+   "category": "Work & Careers",
+   "lens": "social",
+   "domain": "occupational",
+   "text_type": "analysis",
+   "topic": "Women, careers and the gap in the middle",
+   "keywords": [
+    "경력",
+    "육아",
+    "단절",
+    "제도",
+    "승진"
+   ]
+  },
+  {
+   "id": "ko-b2-007",
+   "level": "B2",
+   "category": "Work & Careers",
+   "lens": "comparative",
+   "domain": "occupational",
+   "text_type": "opinion article",
+   "topic": "Seniority or performance?",
+   "keywords": [
+    "성과",
+    "연봉",
+    "경쟁",
+    "평가",
+    "경력"
+   ]
+  },
+  {
+   "id": "ko-b2-008",
+   "level": "B2",
+   "category": "Science & Technology",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "Who answers for a machine's mistake?",
+   "keywords": [
+    "인공지능",
+    "책임",
+    "오류",
+    "판단",
+    "법"
+   ]
+  },
+  {
+   "id": "ko-b2-009",
+   "level": "B2",
+   "category": "Science & Technology",
+   "lens": "scientific",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "Reading a scan faster than a doctor",
+   "keywords": [
+    "진단",
+    "영상",
+    "정확도",
+    "의료",
+    "한계"
+   ]
+  },
+  {
+   "id": "ko-b2-010",
+   "level": "B2",
+   "category": "Science & Technology",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "A town full of cameras",
+   "keywords": [
+    "감시",
+    "범죄",
+    "사생활",
+    "예방",
+    "침해"
+   ]
+  },
+  {
+   "id": "ko-b2-011",
+   "level": "B2",
+   "category": "Science & Technology",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "Batteries: the race for the next material",
+   "keywords": [
+    "배터리",
+    "원료",
+    "기술",
+    "수출",
+    "투자"
+   ]
+  },
+  {
+   "id": "ko-b2-012",
+   "level": "B2",
+   "category": "Science & Technology",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "opinion article",
+   "topic": "Shops without staff, customers without help",
+   "keywords": [
+    "무인",
+    "노인",
+    "소외",
+    "기계",
+    "배려"
+   ]
+  },
+  {
+   "id": "ko-b2-013",
+   "level": "B2",
+   "category": "Science & Technology",
+   "lens": "scientific",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "A rocket of its own",
+   "keywords": [
+    "발사",
+    "우주",
+    "성공",
+    "개발",
+    "예산"
+   ]
+  },
+  {
+   "id": "ko-b2-014",
+   "level": "B2",
+   "category": "Science & Technology",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "analysis",
+   "topic": "False news travels faster",
+   "keywords": [
+    "가짜",
+    "정보",
+    "확산",
+    "언론",
+    "사실"
+   ]
+  },
+  {
+   "id": "ko-b2-015",
+   "level": "B2",
+   "category": "Environment",
+   "lens": "environmental",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "Should we pay more for electricity?",
+   "keywords": [
+    "전기",
+    "요금",
+    "절약",
+    "에너지",
+    "인상"
+   ]
+  },
+  {
+   "id": "ko-b2-016",
+   "level": "B2",
+   "category": "Environment",
+   "lens": "environmental",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "The tidal flats that clean the sea",
+   "keywords": [
+    "바다",
+    "환경",
+    "보존",
+    "개발",
+    "새"
+   ]
+  },
+  {
+   "id": "ko-b2-017",
+   "level": "B2",
+   "category": "Environment",
+   "lens": "scientific",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "Fine dust: where does it come from?",
+   "keywords": [
+    "미세먼지",
+    "원인",
+    "배출",
+    "측정",
+    "대책"
+   ]
+  },
+  {
+   "id": "ko-b2-018",
+   "level": "B2",
+   "category": "Environment",
+   "lens": "environmental",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "The fish that moved north",
+   "keywords": [
+    "온도",
+    "생선",
+    "상승",
+    "바다",
+    "변화"
+   ]
+  },
+  {
+   "id": "ko-b2-019",
+   "level": "B2",
+   "category": "Environment",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "Nobody wants the incinerator next door",
+   "keywords": [
+    "시설",
+    "주민",
+    "반대",
+    "갈등",
+    "합의"
+   ]
+  },
+  {
+   "id": "ko-b2-020",
+   "level": "B2",
+   "category": "Environment",
+   "lens": "environmental",
+   "domain": "personal",
+   "text_type": "analysis",
+   "topic": "Is an electric car really clean?",
+   "keywords": [
+    "전기차",
+    "배터리",
+    "폐기물",
+    "효과",
+    "친환경"
+   ]
+  },
+  {
+   "id": "ko-b2-021",
+   "level": "B2",
+   "category": "Environment",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "A deposit on every cup",
+   "keywords": [
+    "보증금",
+    "제도",
+    "재활용",
+    "매장",
+    "시행"
+   ]
+  },
+  {
+   "id": "ko-b2-022",
+   "level": "B2",
+   "category": "Education",
+   "lens": "social",
+   "domain": "educational",
+   "text_type": "analysis",
+   "topic": "What private lessons cost a family",
+   "keywords": [
+    "사교육",
+    "비용",
+    "격차",
+    "불안",
+    "입시"
+   ]
+  },
+  {
+   "id": "ko-b2-023",
+   "level": "B2",
+   "category": "Education",
+   "lens": "social",
+   "domain": "educational",
+   "text_type": "opinion article",
+   "topic": "Homework written by a machine",
+   "keywords": [
+    "과제",
+    "창의력",
+    "활용",
+    "금지",
+    "학습"
+   ]
+  },
+  {
+   "id": "ko-b2-024",
+   "level": "B2",
+   "category": "Education",
+   "lens": "social",
+   "domain": "educational",
+   "text_type": "report",
+   "topic": "A village school with six pupils",
+   "keywords": [
+    "교육",
+    "농촌",
+    "인구",
+    "공동체",
+    "위기"
+   ]
+  },
+  {
+   "id": "ko-b2-025",
+   "level": "B2",
+   "category": "Education",
+   "lens": "social",
+   "domain": "educational",
+   "text_type": "opinion article",
+   "topic": "Should schools ban mobile phones?",
+   "keywords": [
+    "금지",
+    "수업",
+    "집중",
+    "자유",
+    "규정"
+   ]
+  },
+  {
+   "id": "ko-b2-026",
+   "level": "B2",
+   "category": "Education",
+   "lens": "comparative",
+   "domain": "educational",
+   "text_type": "analysis",
+   "topic": "One exam that decides a life?",
+   "keywords": [
+    "입시",
+    "기회",
+    "평등",
+    "압박",
+    "개선"
+   ]
+  },
+  {
+   "id": "ko-b2-027",
+   "level": "B2",
+   "category": "Education",
+   "lens": "cultural",
+   "domain": "educational",
+   "text_type": "report",
+   "topic": "Children between two languages",
+   "keywords": [
+    "다문화",
+    "정체성",
+    "언어",
+    "적응",
+    "지원"
+   ]
+  },
+  {
+   "id": "ko-b2-028",
+   "level": "B2",
+   "category": "Education",
+   "lens": "social",
+   "domain": "educational",
+   "text_type": "opinion article",
+   "topic": "Do we still need to learn languages?",
+   "keywords": [
+    "외국어",
+    "번역",
+    "소통",
+    "필요성",
+    "문화"
+   ]
+  },
+  {
+   "id": "ko-b2-029",
+   "level": "B2",
+   "category": "Business & Commerce",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "How a song sells a face cream",
+   "keywords": [
+    "한류",
+    "화장품",
+    "수출",
+    "영향",
+    "소비자"
+   ]
+  },
+  {
+   "id": "ko-b2-030",
+   "level": "B2",
+   "category": "Business & Commerce",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "The street where rents drove out the artists",
+   "keywords": [
+    "임대료",
+    "거리",
+    "상승",
+    "예술가",
+    "떠나다"
+   ]
+  },
+  {
+   "id": "ko-b2-031",
+   "level": "B2",
+   "category": "Business & Commerce",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "Reviews that somebody paid for",
+   "keywords": [
+    "후기",
+    "광고",
+    "신뢰",
+    "규제",
+    "속이다"
+   ]
+  },
+  {
+   "id": "ko-b2-032",
+   "level": "B2",
+   "category": "Business & Commerce",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "Traditional markets against the big chains",
+   "keywords": [
+    "전통",
+    "대형",
+    "경쟁력",
+    "상인",
+    "보호"
+   ]
+  },
+  {
+   "id": "ko-b2-033",
+   "level": "B2",
+   "category": "Business & Commerce",
+   "lens": "economic",
+   "domain": "personal",
+   "text_type": "analysis",
+   "topic": "Buying now, paying for years",
+   "keywords": [
+    "할부",
+    "빚",
+    "신용",
+    "소비",
+    "충동"
+   ]
+  },
+  {
+   "id": "ko-b2-034",
+   "level": "B2",
+   "category": "Business & Commerce",
+   "lens": "social",
+   "domain": "occupational",
+   "text_type": "report",
+   "topic": "A company that hires only over-sixties",
+   "keywords": [
+    "고용",
+    "노인",
+    "사회적",
+    "이익",
+    "보람"
+   ]
+  },
+  {
+   "id": "ko-b2-035",
+   "level": "B2",
+   "category": "Business & Commerce",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "Smaller packets, same price",
+   "keywords": [
+    "포장",
+    "용량",
+    "가격",
+    "소비자",
+    "표시"
+   ]
+  },
+  {
+   "id": "ko-b2-036",
+   "level": "B2",
+   "category": "Language & Literature",
+   "lens": "cultural",
+   "domain": "personal",
+   "text_type": "opinion article",
+   "topic": "Is Korean being spoiled by short forms?",
+   "keywords": [
+    "줄임말",
+    "파괴",
+    "세대",
+    "소통",
+    "변화"
+   ]
+  },
+  {
+   "id": "ko-b2-037",
+   "level": "B2",
+   "category": "Language & Literature",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "The last speakers on the island",
+   "keywords": [
+    "사투리",
+    "사라지다",
+    "기록",
+    "보존",
+    "세대"
+   ]
+  },
+  {
+   "id": "ko-b2-038",
+   "level": "B2",
+   "category": "Language & Literature",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "interview",
+   "topic": "What a translator cannot carry across",
+   "keywords": [
+    "번역",
+    "감정",
+    "원작",
+    "문장",
+    "고민"
+   ]
+  },
+  {
+   "id": "ko-b2-039",
+   "level": "B2",
+   "category": "Language & Literature",
+   "lens": "cultural",
+   "domain": "personal",
+   "text_type": "essay",
+   "topic": "Reading slowly in a fast country",
+   "keywords": [
+    "독서",
+    "여유",
+    "속도",
+    "생각",
+    "습관"
+   ]
+  },
+  {
+   "id": "ko-b2-040",
+   "level": "B2",
+   "category": "Language & Literature",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "Polite forms for a cup of coffee",
+   "keywords": [
+    "높임말",
+    "잘못",
+    "서비스",
+    "표현",
+    "지나치다"
+   ]
+  },
+  {
+   "id": "ko-b2-041",
+   "level": "B2",
+   "category": "Language & Literature",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "book review",
+   "topic": "A novel about an ordinary woman",
+   "keywords": [
+    "소설",
+    "차별",
+    "공감",
+    "논란",
+    "현실"
+   ]
+  },
+  {
+   "id": "ko-b2-042",
+   "level": "B2",
+   "category": "Health & Medicine",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "Doctors for the countryside",
+   "keywords": [
+    "의사",
+    "지방",
+    "부족",
+    "의무",
+    "대책"
+   ]
+  },
+  {
+   "id": "ko-b2-043",
+   "level": "B2",
+   "category": "Health & Medicine",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "report",
+   "topic": "The young and burn-out",
+   "keywords": [
+    "우울",
+    "피로",
+    "상담",
+    "원인",
+    "휴식"
+   ]
+  },
+  {
+   "id": "ko-b2-044",
+   "level": "B2",
+   "category": "Health & Medicine",
+   "lens": "scientific",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "Does sugar need a tax?",
+   "keywords": [
+    "설탕",
+    "세금",
+    "비만",
+    "섭취",
+    "효과"
+   ]
+  },
+  {
+   "id": "ko-b2-045",
+   "level": "B2",
+   "category": "Health & Medicine",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "Who looks after the carers?",
+   "keywords": [
+    "간병",
+    "치매",
+    "가족",
+    "부담",
+    "지원"
+   ]
+  },
+  {
+   "id": "ko-b2-046",
+   "level": "B2",
+   "category": "Health & Medicine",
+   "lens": "scientific",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "Sleep as a national problem",
+   "keywords": [
+    "수면",
+    "부족",
+    "질병",
+    "생산성",
+    "조사"
+   ]
+  },
+  {
+   "id": "ko-b2-047",
+   "level": "B2",
+   "category": "Health & Medicine",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "Plastic surgery and the mirror",
+   "keywords": [
+    "성형",
+    "외모",
+    "기준",
+    "사회",
+    "자신감"
+   ]
+  },
+  {
+   "id": "ko-b2-048",
+   "level": "B2",
+   "category": "Transportation",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "Free rides for the over-sixty-fives?",
+   "keywords": [
+    "지하철",
+    "적자",
+    "노인",
+    "복지",
+    "연령"
+   ]
+  },
+  {
+   "id": "ko-b2-049",
+   "level": "B2",
+   "category": "Transportation",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "A bus stop without a bus",
+   "keywords": [
+    "농촌",
+    "노선",
+    "없애다",
+    "이동",
+    "대안"
+   ]
+  },
+  {
+   "id": "ko-b2-050",
+   "level": "B2",
+   "category": "Transportation",
+   "lens": "scientific",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "Taxis without drivers",
+   "keywords": [
+    "자율 주행",
+    "안전",
+    "시험",
+    "사고",
+    "기술"
+   ]
+  },
+  {
+   "id": "ko-b2-051",
+   "level": "B2",
+   "category": "Transportation",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "Scooters on every pavement",
+   "keywords": [
+    "위험하다",
+    "보행자",
+    "안전",
+    "단속",
+    "규정"
+   ]
+  },
+  {
+   "id": "ko-b2-052",
+   "level": "B2",
+   "category": "Transportation",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "Another airport for the region?",
+   "keywords": [
+    "공항",
+    "건설",
+    "예산",
+    "효과",
+    "지역"
+   ]
+  },
+  {
+   "id": "ko-b2-053",
+   "level": "B2",
+   "category": "Sports & Recreation",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "Gold medals and lost childhoods",
+   "keywords": [
+    "선수",
+    "훈련",
+    "인권",
+    "성적",
+    "폭력"
+   ]
+  },
+  {
+   "id": "ko-b2-054",
+   "level": "B2",
+   "category": "Sports & Recreation",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "When the stadium stays empty",
+   "keywords": [
+    "경기장",
+    "적자",
+    "활용",
+    "대회",
+    "유지비"
+   ]
+  },
+  {
+   "id": "ko-b2-055",
+   "level": "B2",
+   "category": "Sports & Recreation",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "analysis",
+   "topic": "Why everybody is running",
+   "keywords": [
+    "달리기",
+    "유행",
+    "건강",
+    "모임",
+    "스트레스"
+   ]
+  },
+  {
+   "id": "ko-b2-056",
+   "level": "B2",
+   "category": "Sports & Recreation",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "Professional gamers are athletes too",
+   "keywords": [
+    "프로",
+    "게임",
+    "산업",
+    "인식",
+    "훈련"
+   ]
+  },
+  {
+   "id": "ko-b2-057",
+   "level": "B2",
+   "category": "Sports & Recreation",
+   "lens": "environmental",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "Closing the mountain to save it",
+   "keywords": [
+    "등산객",
+    "훼손",
+    "금지",
+    "복구",
+    "자연"
+   ]
+  },
+  {
+   "id": "ko-b2-058",
+   "level": "B2",
+   "category": "Family",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "analysis",
+   "topic": "A country with empty classrooms",
+   "keywords": [
+    "출산율",
+    "인구",
+    "감소",
+    "정책",
+    "양육"
+   ]
+  },
+  {
+   "id": "ko-b2-059",
+   "level": "B2",
+   "category": "Family",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "report",
+   "topic": "Dogs in prams",
+   "keywords": [
+    "반려동물",
+    "가족",
+    "산업",
+    "인식",
+    "책임"
+   ]
+  },
+  {
+   "id": "ko-b2-060",
+   "level": "B2",
+   "category": "Family",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "opinion article",
+   "topic": "Must the eldest son hold the rites?",
+   "keywords": [
+    "제사",
+    "전통",
+    "줄이다",
+    "세대",
+    "평등"
+   ]
+  },
+  {
+   "id": "ko-b2-061",
+   "level": "B2",
+   "category": "Family",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "report",
+   "topic": "Dying alone in a big city",
+   "keywords": [
+    "고독",
+    "노인",
+    "이웃",
+    "복지",
+    "관심"
+   ]
+  },
+  {
+   "id": "ko-b2-062",
+   "level": "B2",
+   "category": "Family",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "analysis",
+   "topic": "What makes a family in the eyes of the law?",
+   "keywords": [
+    "법",
+    "결혼",
+    "권리",
+    "인정하다",
+    "다양하다"
+   ]
+  },
+  {
+   "id": "ko-b2-063",
+   "level": "B2",
+   "category": "Architecture",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "A nation in tower blocks",
+   "keywords": [
+    "아파트",
+    "단지",
+    "똑같다",
+    "투자",
+    "주택"
+   ]
+  },
+  {
+   "id": "ko-b2-064",
+   "level": "B2",
+   "category": "Architecture",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "Below street level",
+   "keywords": [
+    "지하",
+    "홍수",
+    "주택",
+    "빈곤",
+    "대책"
+   ]
+  },
+  {
+   "id": "ko-b2-065",
+   "level": "B2",
+   "category": "Architecture",
+   "lens": "environmental",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "Pull it down after thirty years?",
+   "keywords": [
+    "건설",
+    "주민",
+    "자원",
+    "안전",
+    "이익"
+   ]
+  },
+  {
+   "id": "ko-b2-066",
+   "level": "B2",
+   "category": "Architecture",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "Factories that became cafés",
+   "keywords": [
+    "공장",
+    "변화",
+    "낡다",
+    "공간",
+    "관광"
+   ]
+  },
+  {
+   "id": "ko-b2-067",
+   "level": "B2",
+   "category": "Architecture",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "What the old houses knew about wind",
+   "keywords": [
+    "한옥",
+    "바람",
+    "구조",
+    "지혜",
+    "자연"
+   ]
+  },
+  {
+   "id": "ko-b2-068",
+   "level": "B2",
+   "category": "Music & Performance",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "Who earns when a song is streamed?",
+   "keywords": [
+    "음악",
+    "저작권",
+    "수익",
+    "분배",
+    "가수"
+   ]
+  },
+  {
+   "id": "ko-b2-069",
+   "level": "B2",
+   "category": "Music & Performance",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "Fans who go too far",
+   "keywords": [
+    "팬",
+    "사생활",
+    "연예인",
+    "피해",
+    "존중"
+   ]
+  },
+  {
+   "id": "ko-b2-070",
+   "level": "B2",
+   "category": "Music & Performance",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "Mask dance meets the club",
+   "keywords": [
+    "탈춤",
+    "현대적",
+    "전통",
+    "관객",
+    "젊은이"
+   ]
+  },
+  {
+   "id": "ko-b2-071",
+   "level": "B2",
+   "category": "Music & Performance",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "Small theatres, big debts",
+   "keywords": [
+    "무대",
+    "폐업",
+    "임대료",
+    "연극",
+    "지원"
+   ]
+  },
+  {
+   "id": "ko-b2-072",
+   "level": "B2",
+   "category": "History",
+   "lens": "historical",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "Who owns the books taken by war?",
+   "keywords": [
+    "문화재",
+    "전쟁",
+    "반환",
+    "협상",
+    "주장"
+   ]
+  },
+  {
+   "id": "ko-b2-073",
+   "level": "B2",
+   "category": "History",
+   "lens": "historical",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "From poor country to donor",
+   "keywords": [
+    "경제 성장",
+    "기부",
+    "전쟁",
+    "발전",
+    "세계"
+   ]
+  },
+  {
+   "id": "ko-b2-074",
+   "level": "B2",
+   "category": "History",
+   "lens": "historical",
+   "domain": "personal",
+   "text_type": "interview",
+   "topic": "Families divided by a line",
+   "keywords": [
+    "통일",
+    "가족",
+    "만남",
+    "세월",
+    "그리움"
+   ]
+  },
+  {
+   "id": "ko-b2-075",
+   "level": "B2",
+   "category": "History",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "Should the old city wall be rebuilt?",
+   "keywords": [
+    "성",
+    "복원",
+    "논쟁",
+    "가치",
+    "도로"
+   ]
+  },
+  {
+   "id": "ko-b2-076",
+   "level": "B2",
+   "category": "Cuisine & Food",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "Kimchi at home, kimchi from abroad",
+   "keywords": [
+    "수입",
+    "원산지",
+    "가격",
+    "표시",
+    "품질"
+   ]
+  },
+  {
+   "id": "ko-b2-077",
+   "level": "B2",
+   "category": "Cuisine & Food",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "Royal food, street food",
+   "keywords": [
+    "왕",
+    "대중",
+    "요리",
+    "상품",
+    "세계화"
+   ]
+  },
+  {
+   "id": "ko-b2-078",
+   "level": "B2",
+   "category": "Cuisine & Food",
+   "lens": "environmental",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "Side dishes and what we throw away",
+   "keywords": [
+    "음식물",
+    "낭비",
+    "반찬",
+    "비용",
+    "인식"
+   ]
+  },
+  {
+   "id": "ko-b2-079",
+   "level": "B2",
+   "category": "Cuisine & Food",
+   "lens": "scientific",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "Meat grown in a laboratory",
+   "keywords": [
+    "연구",
+    "실험실",
+    "대신하다",
+    "논란",
+    "안전성"
+   ]
+  },
+  {
+   "id": "ko-b2-080",
+   "level": "B2",
+   "category": "Art & Design",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "Is a banana on a wall art?",
+   "keywords": [
+    "미술",
+    "가치",
+    "관객",
+    "해석",
+    "논란"
+   ]
+  },
+  {
+   "id": "ko-b2-081",
+   "level": "B2",
+   "category": "Art & Design",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "Paintings as savings accounts",
+   "keywords": [
+    "투자",
+    "작품",
+    "경매",
+    "거품",
+    "수집"
+   ]
+  },
+  {
+   "id": "ko-b2-082",
+   "level": "B2",
+   "category": "Art & Design",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "The beauty of an imperfect jar",
+   "keywords": [
+    "도자기",
+    "자연스럽다",
+    "아름답다",
+    "완벽하다",
+    "전통"
+   ]
+  },
+  {
+   "id": "ko-b2-083",
+   "level": "B2",
+   "category": "Art & Design",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "Pictures made in ten seconds",
+   "keywords": [
+    "인공지능",
+    "작품",
+    "저작권",
+    "화가",
+    "위협"
+   ]
+  },
+  {
+   "id": "ko-b2-084",
+   "level": "B2",
+   "category": "Agriculture",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "Who will farm when the farmers are gone?",
+   "keywords": [
+    "농촌",
+    "고령화",
+    "젊은이",
+    "기계",
+    "농산물"
+   ]
+  },
+  {
+   "id": "ko-b2-085",
+   "level": "B2",
+   "category": "Agriculture",
+   "lens": "scientific",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "Lettuce that never sees the sun",
+   "keywords": [
+    "채소",
+    "농장",
+    "조명",
+    "재배",
+    "효율"
+   ]
+  },
+  {
+   "id": "ko-b2-086",
+   "level": "B2",
+   "category": "Agriculture",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "Do we still need to grow our own rice?",
+   "keywords": [
+    "쌀",
+    "소비",
+    "생산",
+    "수입",
+    "보조금"
+   ]
+  },
+  {
+   "id": "ko-b2-087",
+   "level": "B2",
+   "category": "Agriculture",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "Hands from abroad for the harvest",
+   "keywords": [
+    "외국인",
+    "노동자",
+    "수확",
+    "숙소",
+    "권리"
+   ]
+  },
+  {
+   "id": "ko-b2-088",
+   "level": "B2",
+   "category": "Fashion",
+   "lens": "environmental",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "Where clothes go to die",
+   "keywords": [
+    "의류",
+    "쓰레기",
+    "수출",
+    "유행",
+    "생산"
+   ]
+  },
+  {
+   "id": "ko-b2-089",
+   "level": "B2",
+   "category": "Fashion",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "Why teenagers want the same coat",
+   "keywords": [
+    "청소년",
+    "유행",
+    "친구",
+    "상표",
+    "소비"
+   ]
+  },
+  {
+   "id": "ko-b2-090",
+   "level": "B2",
+   "category": "Fashion",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "Who may wear the hanbok, and how?",
+   "keywords": [
+    "한복",
+    "변형",
+    "전통",
+    "논란",
+    "존중"
+   ]
+  }
+ ]
+}

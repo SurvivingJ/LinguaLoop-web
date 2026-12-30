@@ -1,0 +1,490 @@
+[
+ {
+  "confidence": 0.95,
+  "example": "Wir schwimmen im See hinter dem Dorf.",
+  "glosses": {
+   "en": {
+    "simple": "lake",
+    "standard": "lake — large body of inland water"
+   }
+  },
+  "lemma": "See",
+  "lexical": {
+   "article": "der",
+   "gender": "m",
+   "plural": "Seen"
+  },
+  "pos": "noun",
+  "pronunciation": "/zeː/",
+  "tl_simple": "Ein großes Wasser im Land, kleiner als ein Meer und von Land umgeben.",
+  "tl_standard": "Größeres stehendes Gewässer im Binnenland."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Das Tor zum Garten steht offen.",
+  "glosses": {
+   "en": {
+    "simple": "gate",
+    "standard": "gate — large door in a wall or fence"
+   }
+  },
+  "lemma": "Tor",
+  "lexical": {
+   "article": "das",
+   "gender": "n",
+   "plural": "Tore"
+  },
+  "pos": "noun",
+  "pronunciation": "/toːɐ/",
+  "tl_simple": "Eine große Tür in einer Mauer oder einem Zaun, durch die man hineingeht.",
+  "tl_standard": "Große Öffnung mit Tür in einer Mauer, einem Zaun oder Gebäude."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Sie macht täglich einen Spaziergang.",
+  "glosses": {
+   "en": {
+    "simple": "daily",
+    "standard": "daily — happening every day"
+   }
+  },
+  "lemma": "täglich",
+  "lexical": {},
+  "pos": "adjective",
+  "pronunciation": "/ˈtɛːk.lɪç/",
+  "tl_simple": "Es passiert an jedem Tag oder gehört zu jedem Tag.",
+  "tl_standard": "Jeden Tag stattfindend oder für jeden Tag bestimmt."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Ich habe meinen Schlüssel verloren.",
+  "glosses": {
+   "en": {
+    "simple": "to lose",
+    "standard": "to lose — to no longer have something because it is gone"
+   }
+  },
+  "lemma": "verlieren",
+  "lexical": {
+   "auxiliary": "haben",
+   "class": "strong",
+   "partizip2": "verloren",
+   "praeteritum": "verlor",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "verb",
+  "pronunciation": "/fɛɐ̯.ˈliː.ʁən/",
+  "tl_simple": "Man hat eine Sache nicht mehr, weil sie weg ist und man nicht weiß, wo.",
+  "tl_standard": "Etwas nicht mehr besitzen, weil es abhandengekommen ist."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Die Geschichte ist wirklich wahr.",
+  "glosses": {
+   "en": {
+    "simple": "true",
+    "standard": "true — agreeing with reality, not invented"
+   }
+  },
+  "lemma": "wahr",
+  "lexical": {},
+  "pos": "adjective",
+  "pronunciation": "/vaːɐ/",
+  "tl_simple": "Es stimmt wirklich und ist keine Lüge.",
+  "tl_standard": "Mit der Wirklichkeit übereinstimmend und nicht erfunden."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Die Aktion hilft Kindern in Not.",
+  "glosses": {
+   "en": {
+    "simple": "campaign; action",
+    "standard": "campaign; action — organised activity aimed at a goal"
+   }
+  },
+  "lemma": "Aktion",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Aktionen"
+  },
+  "pos": "noun",
+  "pronunciation": "/ak.ˈtsjoːn/",
+  "tl_simple": "Etwas, das eine Gruppe für ein bestimmtes Ziel tut oder plant.",
+  "tl_standard": "Geplante Tätigkeit einer Gruppe zur Erreichung eines bestimmten Ziels."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Sein Anteil am Gewinn ist groß.",
+  "glosses": {
+   "en": {
+    "simple": "share; proportion",
+    "standard": "share; proportion — part of a whole belonging to someone"
+   }
+  },
+  "lemma": "Anteil",
+  "lexical": {
+   "article": "der",
+   "gender": "m",
+   "plural": "Anteile"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈan.taɪl/",
+  "tl_simple": "Ein Teil von einem Ganzen, der jemandem gehört oder auf ihn kommt.",
+  "tl_standard": "Teil eines Ganzen, der einer Person zusteht oder zufällt."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Die App zeigt das Wetter an.",
+  "glosses": {
+   "en": {
+    "simple": "app",
+    "standard": "app — small program on a phone or computer"
+   }
+  },
+  "lemma": "App",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Apps"
+  },
+  "pos": "noun",
+  "pronunciation": "/ɛp/",
+  "tl_simple": "Ein kleines Programm auf dem Handy oder Computer für eine bestimmte Aufgabe.",
+  "tl_standard": "Anwendungsprogramm für ein Mobilgerät oder einen Computer."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Der Kurs ist ausschließlich für Anfänger.",
+  "glosses": {
+   "en": {
+    "simple": "exclusively; solely",
+    "standard": "exclusively; solely — only, and nothing else"
+   }
+  },
+  "lemma": "ausschließlich",
+  "lexical": {
+   "invariable": true
+  },
+  "pos": "adverb",
+  "pronunciation": "/ˈaʊs.ʃliːs.lɪç/",
+  "tl_simple": "Nur das und nichts anderes.",
+  "tl_standard": "Nur und ohne jede andere Möglichkeit oder Ausnahme."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Ihre Beziehung dauert schon fünf Jahre.",
+  "glosses": {
+   "en": {
+    "simple": "relationship",
+    "standard": "relationship — personal connection between people, often partners"
+   }
+  },
+  "lemma": "Beziehung",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Beziehungen"
+  },
+  "pos": "noun",
+  "pronunciation": "/bə.ˈtsiː.ʊŋ/",
+  "tl_simple": "Die Verbindung zwischen zwei Menschen, die sich gut kennen oder lieben.",
+  "tl_standard": "Persönliche Verbindung zwischen Menschen, oft als Partnerschaft."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Deine neue Jacke ist echt cool.",
+  "glosses": {
+   "en": {
+    "simple": "cool",
+    "standard": "cool — stylish and appealing, in informal speech"
+   }
+  },
+  "lemma": "cool",
+  "lexical": {},
+  "pos": "adjective",
+  "pronunciation": "/kuːl/",
+  "tl_simple": "Es gefällt jungen Leuten sehr und wirkt lässig und modern.",
+  "tl_standard": "In lässiger Weise ansprechend und von jungen Leuten geschätzt."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Ich bin froh über deine Hilfe.",
+  "glosses": {
+   "en": {
+    "simple": "glad; pleased",
+    "standard": "glad; pleased — happy about something"
+   }
+  },
+  "lemma": "froh",
+  "lexical": {
+   "comparative": "froher",
+   "superlative": "am frohesten"
+  },
+  "pos": "adjective",
+  "pronunciation": "/fʁoː/",
+  "tl_simple": "Man freut sich über etwas und fühlt sich gut.",
+  "tl_standard": "Über etwas erfreut und innerlich zufrieden."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Welche Funktion hat dieser Knopf?",
+  "glosses": {
+   "en": {
+    "simple": "function",
+    "standard": "function — the job something does within a whole"
+   }
+  },
+  "lemma": "Funktion",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Funktionen"
+  },
+  "pos": "noun",
+  "pronunciation": "/fʊŋk.ˈtsjoːn/",
+  "tl_simple": "Die Aufgabe, die eine Sache oder ein Teil von einem Gerät hat.",
+  "tl_standard": "Aufgabe oder Wirkungsweise einer Sache innerhalb eines Ganzen."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Ihre Haut ist sehr empfindlich.",
+  "glosses": {
+   "en": {
+    "simple": "skin",
+    "standard": "skin — outer layer covering and protecting the body"
+   }
+  },
+  "lemma": "Haut",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Häute"
+  },
+  "pos": "noun",
+  "pronunciation": "/haʊt/",
+  "tl_simple": "Die Schicht außen am Körper, die alles innen schützt.",
+  "tl_standard": "Äußere Schicht des Körpers, die ihn bedeckt und schützt."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Die Tasche liegt hinten im Auto.",
+  "glosses": {
+   "en": {
+    "simple": "at the back; behind",
+    "standard": "at the back; behind — in the rear part of something"
+   }
+  },
+  "lemma": "hinten",
+  "lexical": {
+   "invariable": true
+  },
+  "pos": "adverb",
+  "pronunciation": "/ˈhɪn.tən/",
+  "tl_simple": "Am Ende oder auf der Rückseite von etwas.",
+  "tl_standard": "Im hinteren Teil oder an der Rückseite von etwas."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Der Inhalt des Briefes ist wichtig.",
+  "glosses": {
+   "en": {
+    "simple": "content; contents",
+    "standard": "content; contents — what is inside something or a text"
+   }
+  },
+  "lemma": "Inhalt",
+  "lexical": {
+   "article": "der",
+   "gender": "m",
+   "plural": "Inhalte"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈɪn.halt/",
+  "tl_simple": "Das, was in einer Sache, einem Text oder einem Film drin ist.",
+  "tl_standard": "Gesamtheit dessen, was in etwas enthalten ist oder wovon ein Text handelt."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Die Kontrolle am Eingang dauert lange.",
+  "glosses": {
+   "en": {
+    "simple": "check; inspection",
+    "standard": "check; inspection — examination of whether everything is in order"
+   }
+  },
+  "lemma": "Kontrolle",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Kontrollen"
+  },
+  "pos": "noun",
+  "pronunciation": "/kɔn.ˈtʁɔ.lə/",
+  "tl_simple": "Man prüft genau, ob alles richtig und in Ordnung ist.",
+  "tl_standard": "Überprüfung, ob etwas richtig, vollständig oder ordnungsgemäß ist."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Das Team hat gute Arbeit geleistet.",
+  "glosses": {
+   "en": {
+    "simple": "to achieve; to perform",
+    "standard": "to achieve; to perform — to carry out work successfully"
+   }
+  },
+  "lemma": "leisten",
+  "lexical": {
+   "auxiliary": "haben",
+   "class": "weak",
+   "partizip2": "geleistet",
+   "praeteritum": "leistete",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "verb",
+  "pronunciation": "/ˈlaɪs.tən/",
+  "tl_simple": "Man schafft eine Aufgabe oder Arbeit gut und mit Erfolg.",
+  "tl_standard": "Eine Arbeit oder Aufgabe erfolgreich ausführen und ein Ergebnis erreichen."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Mein Rücken tut nach der Arbeit weh.",
+  "glosses": {
+   "en": {
+    "simple": "back",
+    "standard": "back — rear side of the body from neck to hips"
+   }
+  },
+  "lemma": "Rücken",
+  "lexical": {
+   "article": "der",
+   "gender": "m",
+   "plural": "Rücken"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈʁʏ.kən/",
+  "tl_simple": "Die Rückseite vom Körper, vom Hals bis unten zum Po.",
+  "tl_standard": "Hintere Seite des menschlichen Körpers vom Nacken bis zum Gesäß."
+ },
+ {
+  "confidence": 0.95,
+  "example": "In der Vergangenheit war hier ein Markt.",
+  "glosses": {
+   "en": {
+    "simple": "past",
+    "standard": "past — the time that has already gone by"
+   }
+  },
+  "lemma": "Vergangenheit",
+  "lexical": {
+   "article": "die",
+   "gender": "f"
+  },
+  "pos": "noun",
+  "pronunciation": "/fɛɐ̯.ˈɡaŋ.ən.haɪt/",
+  "tl_simple": "Die Zeit, die schon vorbei ist.",
+  "tl_standard": "Zeitraum, der vor der Gegenwart liegt und abgeschlossen ist."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Ich habe großes Vertrauen in dich.",
+  "glosses": {
+   "en": {
+    "simple": "trust; confidence",
+    "standard": "trust; confidence — firm belief that someone is reliable"
+   }
+  },
+  "lemma": "Vertrauen",
+  "lexical": {
+   "article": "das",
+   "gender": "n"
+  },
+  "pos": "noun",
+  "pronunciation": "/fɛɐ̯.ˈtʁaʊ.ən/",
+  "tl_simple": "Man glaubt fest, dass ein Mensch ehrlich ist und einem hilft.",
+  "tl_standard": "Feste Überzeugung, dass man sich auf eine Person oder Sache verlassen kann."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Das Haus ist in einem guten Zustand.",
+  "glosses": {
+   "en": {
+    "simple": "state; condition",
+    "standard": "state; condition — how a person or thing is at a time"
+   }
+  },
+  "lemma": "Zustand",
+  "lexical": {
+   "article": "der",
+   "gender": "m",
+   "plural": "Zustände"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈtsuː.ʃtant/",
+  "tl_simple": "Wie eine Sache oder ein Mensch gerade ist, zum Beispiel gut oder schlecht.",
+  "tl_standard": "Beschaffenheit oder Verfassung einer Person oder Sache zu einem Zeitpunkt."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Du siehst heute müde aus.",
+  "glosses": {
+   "en": {
+    "simple": "to look; to appear",
+    "standard": "to look; to appear — to have a certain outward appearance"
+   }
+  },
+  "lemma": "aussehen",
+  "lexical": {
+   "auxiliary": "haben",
+   "class": "strong",
+   "partizip2": "ausgesehen",
+   "praeteritum": "sah aus",
+   "prefix": "aus",
+   "present_er": "sieht aus",
+   "reflexive": false,
+   "separable": true
+  },
+  "pos": "verb",
+  "pronunciation": "/ˈaʊs.zeː.ən/",
+  "tl_simple": "So wirkt ein Mensch oder eine Sache auf andere, wenn sie ihn ansehen.",
+  "tl_standard": "Ein bestimmtes äußeres Erscheinungsbild haben oder einen Eindruck machen."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Sie ist sich der Gefahr bewusst.",
+  "glosses": {
+   "en": {
+    "simple": "aware; conscious",
+    "standard": "aware; conscious — clearly knowing or perceiving something"
+   }
+  },
+  "lemma": "bewusst",
+  "lexical": {},
+  "pos": "adjective",
+  "pronunciation": "/bə.ˈvʊst/",
+  "tl_simple": "Man weiß genau von etwas und denkt klar darüber nach.",
+  "tl_standard": "Etwas klar wahrnehmend und sich dessen gewiss."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Die Diskussion dauerte zwei Stunden.",
+  "glosses": {
+   "en": {
+    "simple": "discussion",
+    "standard": "discussion — talk exchanging different opinions on a topic"
+   }
+  },
+  "lemma": "Diskussion",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Diskussionen"
+  },
+  "pos": "noun",
+  "pronunciation": "/dɪs.kʊ.ˈsi̯oːn/",
+  "tl_simple": "Menschen reden über ein Thema und sagen ihre verschiedenen Meinungen.",
+  "tl_standard": "Gespräch, in dem verschiedene Meinungen zu einem Thema ausgetauscht werden."
+ }
+]

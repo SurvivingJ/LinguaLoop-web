@@ -1,0 +1,119 @@
+{
+ "topic": "and-but-so",
+ "summary": "-고 joins two facts or two actions in order, -지만 sets one against the other. Between sentences use 그리고, 하지만, 그래서, 그런데, 그러면. Between nouns use 와/과 in writing, 하고 in speech and (이)랑 with friends; 그리고 mainly joins sentences, so between two nouns these sound more natural.",
+ "subs": [
+  {
+   "key": "go",
+   "label": "-고",
+   "focus": "and, and then; typical errors: 먹어고, tense on both parts when one is enough."
+  },
+  {
+   "key": "but",
+   "label": "-지만",
+   "focus": "but; typical errors: 비싸는지만, 좋아지만."
+  },
+  {
+   "key": "openers",
+   "label": "그리고, 하지만, 그래서, 그런데, 그러면",
+   "focus": "the first word of the next sentence; typical errors: 그래서 for because."
+  },
+  {
+   "key": "nouns",
+   "label": "와/과, 하고, (이)랑",
+   "focus": "and between nouns; typical errors: 책와; 빵 그리고 우유를 where 빵하고 우유를 sounds more natural."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "go",
+   "rule": "Add 고 to the plain stem; the last verb usually carries the tense.",
+   "examples": [
+    {
+     "tl": "이 방은 크고 밝아요.",
+     "en": "This room is big and bright."
+    },
+    {
+     "tl": "손을 씻고 밥을 먹었어요.",
+     "en": "I washed my hands and ate."
+    }
+   ]
+  },
+  {
+   "sub": "but",
+   "rule": "Add 지만 to the stem; the past is 았지만 or 었지만.",
+   "examples": [
+    {
+     "tl": "비싸지만 맛있어요.",
+     "en": "It's expensive but good."
+    },
+    {
+     "tl": "공부했지만 어려웠어요.",
+     "en": "I studied, but it was hard."
+    }
+   ]
+  },
+  {
+   "sub": "openers",
+   "rule": "Pick the opener by the link: more, contrast, result, a turn, then.",
+   "examples": [
+    {
+     "tl": "배가 아파요. 그래서 병원에 가요.",
+     "en": "I have a stomach ache. So I'm going to the doctor."
+    },
+    {
+     "tl": "좋아요. 그러면 내일 만나요.",
+     "en": "Good. Then let's meet tomorrow."
+    }
+   ]
+  },
+  {
+   "sub": "nouns",
+   "rule": "와 after a vowel, 과 after a consonant; 하고 never changes; 랑 after a vowel, 이랑 after a consonant.",
+   "examples": [
+    {
+     "tl": "사과와 배를 샀어요.",
+     "en": "I bought apples and pears."
+    },
+    {
+     "tl": "친구하고 놀았어요.",
+     "en": "I hung out with a friend."
+    },
+    {
+     "tl": "동생이랑 싸웠어요.",
+     "en": "I had a fight with my brother."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "저는 피곤해요. 그래서 못 잤어요.",
+   "right": {
+    "tl": "저는 못 잤어요. 그래서 피곤해요.",
+    "en": "I couldn't sleep. So I'm tired."
+   },
+   "why": "그래서 comes before the result, not the reason."
+  },
+  {
+   "wrong": "이 가방은 예뻐지만 비싸요.",
+   "right": {
+    "tl": "이 가방은 예쁘지만 비싸요.",
+    "en": "This bag is pretty but expensive."
+   },
+   "why": "지만 is added to the plain stem."
+  },
+  {
+   "wrong": "연필와 종이가 있어요.",
+   "right": {
+    "tl": "연필과 종이가 있어요.",
+    "en": "There's a pencil and paper."
+   },
+   "why": "연필 ends in a consonant, so 과."
+  }
+ ],
+ "cheat": [
+  "And: -고. But: -지만.",
+  "Reason. 그래서 result.",
+  "Nouns: 와/과 written, 하고 spoken, (이)랑 with friends."
+ ]
+}

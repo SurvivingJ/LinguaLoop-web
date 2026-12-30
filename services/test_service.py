@@ -76,9 +76,14 @@ def find_active_test(db, identifier, columns: str) -> Optional[Dict]:
 
 
 def find_active_test_by_slug(db, slug, columns: str = 'id, language_id') -> Optional[Dict]:
-    """The single active test with this slug (submit paths)."""
-    return db.table('tests').select(columns).eq('slug', slug).eq('is_active', True) \
-        .single().execute().data
+    """The single active test with this slug (submit paths), or None.
+
+    Not ``.single()``: that raises when no row matches, so an unknown slug
+    answered 500 instead of the caller's 404 (TASK-1220).
+    """
+    rows = db.table('tests').select(columns).eq('slug', slug).eq('is_active', True) \
+        .limit(1).execute().data
+    return rows[0] if rows else None
 
 
 class TTLCache:

@@ -1,0 +1,475 @@
+[
+ {
+  "lemma": "online",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈɔn.laɪn/",
+  "tl_simple": "Mit dem Internet verbunden oder im Internet zu finden.",
+  "tl_standard": "Mit dem Internet verbunden oder im Internet verfügbar.",
+  "example": "Ich bin gerade online.",
+  "glosses": {
+   "en": {
+    "simple": "online",
+    "standard": "online — connected to or available on the internet"
+   }
+  },
+  "lexical": {
+   "note": "mostly predicative and indeclinable; attributive usually with hyphen"
+  }
+ },
+ {
+  "lemma": "stellen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈʃtɛ.lən/",
+  "tl_simple": "Etwas aufrecht an einen Ort bringen, sodass es dort steht.",
+  "tl_standard": "Etwas aufrecht an einen bestimmten Ort bringen, sodass es dort steht.",
+  "example": "Sie stellt die Flasche auf den Tisch.",
+  "glosses": {
+   "en": {
+    "simple": "put; place",
+    "standard": "put; place — set something upright somewhere"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "stellte",
+   "partizip2": "gestellt",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Unternehmen",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ʊn.tɐ.ˈneː.mən/",
+  "tl_simple": "Eine Firma, die Waren oder Dienste anbietet.",
+  "tl_standard": "Wirtschaftliche Organisation, die Waren oder Dienstleistungen anbietet.",
+  "example": "Das Unternehmen hat viele Mitarbeiter.",
+  "glosses": {
+   "en": {
+    "simple": "company; business",
+    "standard": "company; business; enterprise — firm offering goods or services"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Unternehmen"
+  }
+ },
+ {
+  "lemma": "Woche",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈvɔ.xə/",
+  "tl_simple": "Sieben Tage zusammen.",
+  "tl_standard": "Zeitraum von sieben Tagen, meist von Montag bis Sonntag.",
+  "example": "Die Woche beginnt am Montag.",
+  "glosses": {
+   "en": {
+    "simple": "week",
+    "standard": "week — period of seven days"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Wochen"
+  }
+ },
+ {
+  "lemma": "daher",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/da.ˈheːɐ/",
+  "tl_simple": "Darum geschieht etwas als Folge von dem, was vorher war.",
+  "tl_standard": "Aus dem vorher genannten Grund, als Folge davon.",
+  "example": "Er war krank, daher blieb er im Bett.",
+  "glosses": {
+   "en": {
+    "simple": "therefore; hence",
+    "standard": "therefore; hence — for that reason, as a result"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Grund",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ɡʁʊnt/",
+  "tl_simple": "Etwas, das erklärt, warum etwas geschieht oder warum man etwas tut.",
+  "tl_standard": "Ursache oder Anlass, der erklärt, warum etwas geschieht oder getan wird.",
+  "example": "Das ist ein guter Grund.",
+  "glosses": {
+   "en": {
+    "simple": "reason; cause",
+    "standard": "reason; cause — explanation of why something happens"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Gründe"
+  }
+ },
+ {
+  "lemma": "kaum",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/kaʊm/",
+  "tl_simple": "Fast gar nicht oder nur sehr wenig.",
+  "tl_standard": "Fast nicht oder nur in sehr geringem Maß.",
+  "example": "Ich kann dich kaum hören.",
+  "glosses": {
+   "en": {
+    "simple": "hardly; barely",
+    "standard": "hardly; barely; scarcely — almost not at all"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Name",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈnaː.mə/",
+  "tl_simple": "Das Wort, mit dem man eine Person, einen Ort oder eine Sache nennt.",
+  "tl_standard": "Wort, mit dem eine Person, ein Ort oder eine Sache bezeichnet wird.",
+  "example": "Mein Name ist Anna.",
+  "glosses": {
+   "en": {
+    "simple": "name",
+    "standard": "name — word used to call a person or thing"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Namen",
+   "genitive_singular": "Namens"
+  }
+ },
+ {
+  "lemma": "Problem",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/pʁo.ˈbleːm/",
+  "tl_simple": "Etwas Schwieriges, das stört oder eine Lösung braucht.",
+  "tl_standard": "Schwierige Aufgabe oder Lage, die eine Lösung braucht.",
+  "example": "Das ist kein Problem.",
+  "glosses": {
+   "en": {
+    "simple": "problem",
+    "standard": "problem — difficult matter or situation"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Probleme"
+  }
+ },
+ {
+  "lemma": "daran",
+  "pos": "adverb",
+  "confidence": 0.88,
+  "pronunciation": "/da.ˈʁan/",
+  "tl_simple": "Eine schon genannte Sache ist gemeint.",
+  "tl_standard": "Pronominaladverb, das auf eine vorher genannte Sache verweist.",
+  "example": "Ich denke oft daran.",
+  "glosses": {
+   "en": {
+    "simple": "of it; about it",
+    "standard": "of it; about it — referring to a thing already mentioned"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "halt",
+  "pos": "adverb",
+  "confidence": 0.9,
+  "pronunciation": "/halt/",
+  "tl_simple": "Man sagt das, wenn etwas einfach so ist und man es hinnimmt.",
+  "tl_standard": "Modalpartikel, die ausdrückt, dass etwas einfach so ist und hingenommen wird.",
+  "example": "Das ist halt so.",
+  "glosses": {
+   "en": {
+    "simple": "just; simply",
+    "standard": "just; simply — particle showing acceptance of a fact"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Nacht",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/naxt/",
+  "tl_simple": "Die Zeit zwischen Abend und Morgen.",
+  "tl_standard": "Zeit zwischen Abend und Morgen.",
+  "example": "Die Nacht ist kalt.",
+  "glosses": {
+   "en": {
+    "simple": "night",
+    "standard": "night — time between evening and morning"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Nächte"
+  }
+ },
+ {
+  "lemma": "Stunde",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈʃtʊn.də/",
+  "tl_simple": "Eine Zeit von sechzig Minuten.",
+  "tl_standard": "Zeiteinheit von sechzig Minuten.",
+  "example": "Die Fahrt dauert eine Stunde.",
+  "glosses": {
+   "en": {
+    "simple": "hour",
+    "standard": "hour — unit of time of sixty minutes"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Stunden"
+  }
+ },
+ {
+  "lemma": "Thema",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈteː.ma/",
+  "tl_simple": "Das, worüber man spricht, schreibt oder lernt.",
+  "tl_standard": "Gegenstand, über den gesprochen, geschrieben oder gelernt wird.",
+  "example": "Das Thema ist interessant.",
+  "glosses": {
+   "en": {
+    "simple": "topic; subject",
+    "standard": "topic; subject; theme — matter discussed or studied"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Themen"
+  }
+ },
+ {
+  "lemma": "Beispiel",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈbaɪ.ʃpiːl/",
+  "tl_simple": "Etwas Einzelnes, das zeigt, wie eine Sache allgemein ist.",
+  "tl_standard": "Einzelner Fall, der einen allgemeinen Sachverhalt veranschaulicht.",
+  "example": "Das ist ein gutes Beispiel.",
+  "glosses": {
+   "en": {
+    "simple": "example",
+    "standard": "example — single case illustrating a general point"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Beispiele"
+  }
+ },
+ {
+  "lemma": "genug",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ɡə.ˈnuːk/",
+  "tl_simple": "So viel, wie man braucht, nicht zu wenig.",
+  "tl_standard": "In ausreichender Menge, so viel wie nötig.",
+  "example": "Wir haben genug Zeit.",
+  "glosses": {
+   "en": {
+    "simple": "enough",
+    "standard": "enough — as much as is needed"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "allein",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/a.ˈlaɪn/",
+  "tl_simple": "Ohne andere, nur man selbst.",
+  "tl_standard": "Ohne andere, nur für sich.",
+  "example": "Sie wohnt allein.",
+  "glosses": {
+   "en": {
+    "simple": "alone",
+    "standard": "alone — without others, by oneself"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "direkt",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/di.ˈʁɛkt/",
+  "tl_simple": "Ohne Umweg oder ohne Zwischenschritt.",
+  "tl_standard": "Ohne Umweg oder Zwischenschritt auf ein Ziel gerichtet.",
+  "example": "Der Zug fährt direkt nach Berlin.",
+  "glosses": {
+   "en": {
+    "simple": "direct; directly",
+    "standard": "direct; directly — without detour or intermediate step"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "echt",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ɛçt/",
+  "tl_simple": "Wirklich so, nicht falsch oder nur vorgetäuscht.",
+  "tl_standard": "Wirklich, nicht gefälscht oder vorgetäuscht.",
+  "example": "Das ist echtes Gold.",
+  "glosses": {
+   "en": {
+    "simple": "real; genuine",
+    "standard": "real; genuine — truly what it appears to be"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "halten",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈhal.tən/",
+  "tl_simple": "Etwas in der Hand oder an einem Ort fest haben.",
+  "tl_standard": "Etwas mit der Hand oder an einem Ort festhalten und nicht loslassen.",
+  "example": "Sie hält ein Buch in der Hand.",
+  "glosses": {
+   "en": {
+    "simple": "hold; keep",
+    "standard": "hold; keep — grasp something and not let go"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "hielt",
+   "partizip2": "gehalten",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false,
+   "present_er": "hält"
+  }
+ },
+ {
+  "lemma": "Schule",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈʃuː.lə/",
+  "tl_simple": "Eine Stelle, an der Menschen lernen.",
+  "tl_standard": "Einrichtung, in der Menschen unterrichtet werden.",
+  "example": "Die Schule beginnt um acht.",
+  "glosses": {
+   "en": {
+    "simple": "school",
+    "standard": "school — institution where people are taught"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Schulen"
+  }
+ },
+ {
+  "lemma": "solch",
+  "pos": "determiner",
+  "confidence": 0.95,
+  "pronunciation": "/zɔlç/",
+  "tl_simple": "Von dieser Art, wie man sie gerade nennt.",
+  "tl_standard": "Von der genannten oder gezeigten Art.",
+  "example": "Solche Bücher mag ich.",
+  "glosses": {
+   "en": {
+    "simple": "such",
+    "standard": "such — of the kind just mentioned or shown"
+   }
+  },
+  "lexical": {
+   "forms": {
+    "masculine": "solcher",
+    "feminine": "solche",
+    "neuter": "solches",
+    "plural": "solche"
+   },
+   "note": "der-word endings; also solch ein"
+  }
+ },
+ {
+  "lemma": "zeigen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈtsaɪ.ɡən/",
+  "tl_simple": "Etwas so machen, dass andere es sehen oder erkennen.",
+  "tl_standard": "Etwas sichtbar machen oder darauf hinweisen.",
+  "example": "Sie zeigt mir ein Foto.",
+  "glosses": {
+   "en": {
+    "simple": "show; point",
+    "standard": "show; point to — make something visible to others"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "zeigte",
+   "partizip2": "gezeigt",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "überhaupt",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/yː.bɐ.ˈhaʊpt/",
+  "tl_simple": "Es macht ein Nein oder eine Frage noch stärker und meint: in keiner Weise.",
+  "tl_standard": "Verstärkung einer Verneinung oder Frage im Sinn von in keiner Weise.",
+  "example": "Das stimmt überhaupt nicht.",
+  "glosses": {
+   "en": {
+    "simple": "at all",
+    "standard": "at all — in no way, strengthening a negation or question"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "anders",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈan.dɐs/",
+  "tl_simple": "Nicht gleich, sondern verschieden.",
+  "tl_standard": "Nicht gleich, sondern in verschiedener Weise.",
+  "example": "Heute ist alles anders.",
+  "glosses": {
+   "en": {
+    "simple": "different; differently",
+    "standard": "different; differently — not the same, in another way"
+   }
+  },
+  "lexical": {}
+ }
+]

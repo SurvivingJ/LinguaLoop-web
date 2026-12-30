@@ -1,0 +1,33 @@
+{
+ "flagged": 0,
+ "fixed": 5,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "hanja-word-building-01-009": {
+   "v": "fix",
+   "note": "a TV drama is not made into a film; sentence did not fit the English"
+  },
+  "hanja-word-building-01-028": {
+   "v": "fix",
+   "note": "불공개 is a doubtful distractor"
+  },
+  "hanja-word-building-01-030": {
+   "v": "fix",
+   "note": "다시 재충전하다 says again twice"
+  },
+  "hanja-word-building-01-034": {
+   "v": "fix",
+   "note": "매일 was missing from the source; missing natural order"
+  },
+  "hanja-word-building-01-040": {
+   "v": "fix",
+   "note": "도서실장 is a real word for a head of a reading room"
+  }
+ },
+ "guide_notes": [
+  "typical errors: 기자가 formed as 기가, 소방자. -> typical errors: 소설인, 소방자, 외국원.",
+  "typical errors: 비가능, 불성년, 무편. -> typical errors: 비가능, 불성년자, 불책임.",
+  "적인 before a noun, 적으로 before a verb. -> 적인 before a noun, 적으로 before a verb or describing word."
+ ]
+}

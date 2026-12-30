@@ -1,0 +1,4413 @@
+{
+ "language": "es",
+ "exam": "DELE",
+ "counts": {
+  "A1": 50,
+  "A2": 60,
+  "B1": 75,
+  "B2": 90
+ },
+ "note": "Test topics only: no passage or question is written yet. category and lens use the names the app already has.",
+ "topics": [
+  {
+   "id": "es-a1-001",
+   "level": "A1",
+   "category": "Language & Literature",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "short dialogue",
+   "topic": "Two new neighbours meet in the lift",
+   "keywords": [
+    "hola",
+    "llamarse",
+    "amigo",
+    "piso",
+    "ascensor"
+   ]
+  },
+  {
+   "id": "es-a1-002",
+   "level": "A1",
+   "category": "Education",
+   "lens": "practical",
+   "domain": "educational",
+   "text_type": "form and short text",
+   "topic": "Signing up for a Spanish course",
+   "keywords": [
+    "nombre",
+    "apellido",
+    "nacionalidad",
+    "dirección",
+    "curso"
+   ]
+  },
+  {
+   "id": "es-a1-003",
+   "level": "A1",
+   "category": "Language & Literature",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "email",
+   "topic": "A first message to a language partner",
+   "keywords": [
+    "edad",
+    "ciudad",
+    "estudiar",
+    "idioma",
+    "amigo"
+   ]
+  },
+  {
+   "id": "es-a1-004",
+   "level": "A1",
+   "category": "Family",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "description",
+   "topic": "Sunday lunch with twelve people",
+   "keywords": [
+    "abuelo",
+    "abuela",
+    "domingo",
+    "comida",
+    "familia"
+   ]
+  },
+  {
+   "id": "es-a1-005",
+   "level": "A1",
+   "category": "Family",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "short dialogue",
+   "topic": "What shall we give Mum?",
+   "keywords": [
+    "regalo",
+    "cumpleaños",
+    "madre",
+    "comprar",
+    "libro"
+   ]
+  },
+  {
+   "id": "es-a1-006",
+   "level": "A1",
+   "category": "Family",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "description",
+   "topic": "My dog sleeps on the sofa",
+   "keywords": [
+    "perro",
+    "dormir",
+    "sofá",
+    "comer",
+    "casa"
+   ]
+  },
+  {
+   "id": "es-a1-007",
+   "level": "A1",
+   "category": "Cuisine & Food",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "dialogue at a counter",
+   "topic": "Breakfast at the bar in Seville",
+   "keywords": [
+    "café",
+    "leche",
+    "pan",
+    "tomate",
+    "camarero"
+   ]
+  },
+  {
+   "id": "es-a1-008",
+   "level": "A1",
+   "category": "Cuisine & Food",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "dialogue",
+   "topic": "A table for two",
+   "keywords": [
+    "mesa",
+    "menú",
+    "agua",
+    "cuenta",
+    "restaurante"
+   ]
+  },
+  {
+   "id": "es-a1-009",
+   "level": "A1",
+   "category": "Cuisine & Food",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "shopping list and note",
+   "topic": "A note on the fridge",
+   "keywords": [
+    "leche",
+    "huevo",
+    "pan",
+    "nevera",
+    "comprar"
+   ]
+  },
+  {
+   "id": "es-a1-010",
+   "level": "A1",
+   "category": "Cuisine & Food",
+   "lens": "cultural",
+   "domain": "personal",
+   "text_type": "short article",
+   "topic": "What time do people have dinner?",
+   "keywords": [
+    "cenar",
+    "hora",
+    "noche",
+    "desayuno",
+    "almuerzo"
+   ]
+  },
+  {
+   "id": "es-a1-011",
+   "level": "A1",
+   "category": "Cuisine & Food",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "sign and prices",
+   "topic": "At the market in Oaxaca",
+   "keywords": [
+    "manzana",
+    "tomate",
+    "kilo",
+    "mercado",
+    "fruta"
+   ]
+  },
+  {
+   "id": "es-a1-012",
+   "level": "A1",
+   "category": "Architecture",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "classified ad",
+   "topic": "A room to rent near the university",
+   "keywords": [
+    "habitación",
+    "universidad",
+    "baño",
+    "cocina",
+    "euro"
+   ]
+  },
+  {
+   "id": "es-a1-013",
+   "level": "A1",
+   "category": "Architecture",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "description",
+   "topic": "A tour of my flat",
+   "keywords": [
+    "salón",
+    "dormitorio",
+    "ventana",
+    "jardín",
+    "planta"
+   ]
+  },
+  {
+   "id": "es-a1-014",
+   "level": "A1",
+   "category": "Architecture",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "text messages",
+   "topic": "Which door is yours?",
+   "keywords": [
+    "puerta",
+    "calle",
+    "número",
+    "llegar",
+    "casa"
+   ]
+  },
+  {
+   "id": "es-a1-015",
+   "level": "A1",
+   "category": "Transportation",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "announcement",
+   "topic": "The train to Valencia leaves from another platform",
+   "keywords": [
+    "tren",
+    "estación",
+    "salir",
+    "minuto",
+    "número"
+   ]
+  },
+  {
+   "id": "es-a1-016",
+   "level": "A1",
+   "category": "Transportation",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "dialogue",
+   "topic": "Where is the bus stop?",
+   "keywords": [
+    "parada",
+    "derecha",
+    "izquierda",
+    "autobús",
+    "calle"
+   ]
+  },
+  {
+   "id": "es-a1-017",
+   "level": "A1",
+   "category": "Transportation",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "dialogue",
+   "topic": "Two tickets to Córdoba, please",
+   "keywords": [
+    "billete",
+    "costar",
+    "mañana",
+    "tren",
+    "tarde"
+   ]
+  },
+  {
+   "id": "es-a1-018",
+   "level": "A1",
+   "category": "Transportation",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "text messages",
+   "topic": "Picking up a friend at the airport",
+   "keywords": [
+    "aeropuerto",
+    "llegar",
+    "avión",
+    "maleta",
+    "esperar"
+   ]
+  },
+  {
+   "id": "es-a1-019",
+   "level": "A1",
+   "category": "Transportation",
+   "lens": "environmental",
+   "domain": "personal",
+   "text_type": "short survey",
+   "topic": "How do you get to class?",
+   "keywords": [
+    "bicicleta",
+    "pie",
+    "coche",
+    "clase",
+    "minuto"
+   ]
+  },
+  {
+   "id": "es-a1-020",
+   "level": "A1",
+   "category": "Work & Careers",
+   "lens": "social",
+   "domain": "professional",
+   "text_type": "short portrait",
+   "topic": "A day with a waiter in Buenos Aires",
+   "keywords": [
+    "camarero",
+    "trabajar",
+    "noche",
+    "restaurante",
+    "turista"
+   ]
+  },
+  {
+   "id": "es-a1-021",
+   "level": "A1",
+   "category": "Work & Careers",
+   "lens": "practical",
+   "domain": "professional",
+   "text_type": "message",
+   "topic": "A message for the new colleague",
+   "keywords": [
+    "compañero",
+    "oficina",
+    "ordenador",
+    "lunes",
+    "teléfono"
+   ]
+  },
+  {
+   "id": "es-a1-022",
+   "level": "A1",
+   "category": "Work & Careers",
+   "lens": "social",
+   "domain": "professional",
+   "text_type": "short portrait",
+   "topic": "A taxi driver who knows every street",
+   "keywords": [
+    "taxi",
+    "calle",
+    "ciudad",
+    "noche",
+    "hablar"
+   ]
+  },
+  {
+   "id": "es-a1-023",
+   "level": "A1",
+   "category": "Education",
+   "lens": "practical",
+   "domain": "educational",
+   "text_type": "timetable",
+   "topic": "A school week from Monday to Friday",
+   "keywords": [
+    "lunes",
+    "clase",
+    "viernes",
+    "inglés",
+    "hora"
+   ]
+  },
+  {
+   "id": "es-a1-024",
+   "level": "A1",
+   "category": "Education",
+   "lens": "social",
+   "domain": "educational",
+   "text_type": "dialogue",
+   "topic": "The first lesson: names and spelling",
+   "keywords": [
+    "letra",
+    "escribir",
+    "repetir",
+    "profesora",
+    "entender"
+   ]
+  },
+  {
+   "id": "es-a1-025",
+   "level": "A1",
+   "category": "Education",
+   "lens": "practical",
+   "domain": "educational",
+   "text_type": "notice",
+   "topic": "What to bring to the exam",
+   "keywords": [
+    "examen",
+    "bolígrafo",
+    "pasaporte",
+    "papel",
+    "hora"
+   ]
+  },
+  {
+   "id": "es-a1-026",
+   "level": "A1",
+   "category": "Sports & Recreation",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "short survey",
+   "topic": "What do you do on Saturday night?",
+   "keywords": [
+    "cine",
+    "amigo",
+    "bailar",
+    "salir",
+    "sábado"
+   ]
+  },
+  {
+   "id": "es-a1-027",
+   "level": "A1",
+   "category": "Sports & Recreation",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "leaflet",
+   "topic": "Swimming lessons for children",
+   "keywords": [
+    "piscina",
+    "nadar",
+    "niño",
+    "curso",
+    "precio"
+   ]
+  },
+  {
+   "id": "es-a1-028",
+   "level": "A1",
+   "category": "Sports & Recreation",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "text messages",
+   "topic": "Watching the match together",
+   "keywords": [
+    "partido",
+    "fútbol",
+    "televisión",
+    "casa",
+    "cerveza"
+   ]
+  },
+  {
+   "id": "es-a1-029",
+   "level": "A1",
+   "category": "Sports & Recreation",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "postcard",
+   "topic": "A postcard from Cartagena",
+   "keywords": [
+    "playa",
+    "mar",
+    "sol",
+    "vacaciones",
+    "hotel"
+   ]
+  },
+  {
+   "id": "es-a1-030",
+   "level": "A1",
+   "category": "Health & Medicine",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "phone call",
+   "topic": "Calling the dentist",
+   "keywords": [
+    "diente",
+    "dentista",
+    "doler",
+    "tarde",
+    "venir"
+   ]
+  },
+  {
+   "id": "es-a1-031",
+   "level": "A1",
+   "category": "Health & Medicine",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "dialogue",
+   "topic": "Something for a headache",
+   "keywords": [
+    "cabeza",
+    "farmacia",
+    "medicina",
+    "fiebre",
+    "día"
+   ]
+  },
+  {
+   "id": "es-a1-032",
+   "level": "A1",
+   "category": "Health & Medicine",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "text messages",
+   "topic": "I'm not coming to class today",
+   "keywords": [
+    "enfermo",
+    "cama",
+    "médico",
+    "dormir",
+    "cansado"
+   ]
+  },
+  {
+   "id": "es-a1-033",
+   "level": "A1",
+   "category": "Fashion",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "dialogue",
+   "topic": "Trying on a pair of trousers",
+   "keywords": [
+    "pantalón",
+    "talla",
+    "color",
+    "tienda",
+    "negro"
+   ]
+  },
+  {
+   "id": "es-a1-034",
+   "level": "A1",
+   "category": "Fashion",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "description",
+   "topic": "Packing for a weekend in the mountains",
+   "keywords": [
+    "jersey",
+    "abrigo",
+    "zapato",
+    "frío",
+    "montaña"
+   ]
+  },
+  {
+   "id": "es-a1-035",
+   "level": "A1",
+   "category": "Business & Commerce",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "shop notice",
+   "topic": "New opening hours at the shop",
+   "keywords": [
+    "tienda",
+    "abrir",
+    "cerrar",
+    "sábado",
+    "domingo"
+   ]
+  },
+  {
+   "id": "es-a1-036",
+   "level": "A1",
+   "category": "Business & Commerce",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "dialogue",
+   "topic": "Cash or card?",
+   "keywords": [
+    "tarjeta",
+    "dinero",
+    "caja",
+    "pagar",
+    "bolsa"
+   ]
+  },
+  {
+   "id": "es-a1-037",
+   "level": "A1",
+   "category": "Environment",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "weather forecast",
+   "topic": "Rain in the north, sun in the south",
+   "keywords": [
+    "lluvia",
+    "norte",
+    "sur",
+    "temperatura",
+    "viento"
+   ]
+  },
+  {
+   "id": "es-a1-038",
+   "level": "A1",
+   "category": "Environment",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "description",
+   "topic": "My favourite month",
+   "keywords": [
+    "abril",
+    "primavera",
+    "flor",
+    "calor",
+    "favorito"
+   ]
+  },
+  {
+   "id": "es-a1-039",
+   "level": "A1",
+   "category": "Environment",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "short article",
+   "topic": "A lake between mountains in Chile",
+   "keywords": [
+    "montaña",
+    "agua",
+    "cielo",
+    "pájaro",
+    "nieve"
+   ]
+  },
+  {
+   "id": "es-a1-040",
+   "level": "A1",
+   "category": "Science & Technology",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "text messages",
+   "topic": "Where are my keys?",
+   "keywords": [
+    "llave",
+    "bolso",
+    "mesa",
+    "buscar",
+    "chaqueta"
+   ]
+  },
+  {
+   "id": "es-a1-041",
+   "level": "A1",
+   "category": "Science & Technology",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "instructions",
+   "topic": "The hotel's Wi-Fi and breakfast times",
+   "keywords": [
+    "internet",
+    "habitación",
+    "desayuno",
+    "teléfono",
+    "hotel"
+   ]
+  },
+  {
+   "id": "es-a1-042",
+   "level": "A1",
+   "category": "Music & Performance",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "short portrait",
+   "topic": "A girl who sings in the shower",
+   "keywords": [
+    "cantar",
+    "ducha",
+    "canción",
+    "guitarra",
+    "música"
+   ]
+  },
+  {
+   "id": "es-a1-043",
+   "level": "A1",
+   "category": "Music & Performance",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "poster",
+   "topic": "A free concert in the square",
+   "keywords": [
+    "concierto",
+    "plaza",
+    "julio",
+    "noche",
+    "música"
+   ]
+  },
+  {
+   "id": "es-a1-044",
+   "level": "A1",
+   "category": "Art & Design",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "leaflet",
+   "topic": "One hour in the museum",
+   "keywords": [
+    "museo",
+    "entrada",
+    "turista",
+    "foto",
+    "cerrado"
+   ]
+  },
+  {
+   "id": "es-a1-045",
+   "level": "A1",
+   "category": "History",
+   "lens": "cultural",
+   "domain": "educational",
+   "text_type": "short article",
+   "topic": "Three famous squares",
+   "keywords": [
+    "plaza",
+    "iglesia",
+    "viejo",
+    "visitar",
+    "centro"
+   ]
+  },
+  {
+   "id": "es-a1-046",
+   "level": "A1",
+   "category": "Agriculture",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "short portrait",
+   "topic": "Picking oranges with the family",
+   "keywords": [
+    "naranja",
+    "árbol",
+    "campo",
+    "familia",
+    "noviembre"
+   ]
+  },
+  {
+   "id": "es-a1-047",
+   "level": "A1",
+   "category": "Agriculture",
+   "lens": "environmental",
+   "domain": "personal",
+   "text_type": "description",
+   "topic": "My uncle has forty cows",
+   "keywords": [
+    "vaca",
+    "campo",
+    "tío",
+    "leche",
+    "trabajo"
+   ]
+  },
+  {
+   "id": "es-a1-048",
+   "level": "A1",
+   "category": "Family",
+   "lens": "cultural",
+   "domain": "personal",
+   "text_type": "description",
+   "topic": "Two surnames, one family",
+   "keywords": [
+    "apellido",
+    "padre",
+    "madre",
+    "hijo",
+    "nombre"
+   ]
+  },
+  {
+   "id": "es-a1-049",
+   "level": "A1",
+   "category": "Language & Literature",
+   "lens": "cultural",
+   "domain": "educational",
+   "text_type": "short article",
+   "topic": "Twenty countries, one language",
+   "keywords": [
+    "país",
+    "español",
+    "hablar",
+    "mundo",
+    "lengua"
+   ]
+  },
+  {
+   "id": "es-a1-050",
+   "level": "A1",
+   "category": "Work & Careers",
+   "lens": "practical",
+   "domain": "professional",
+   "text_type": "job advert",
+   "topic": "Wanted: a cook for the summer",
+   "keywords": [
+    "cocinero",
+    "verano",
+    "hotel",
+    "trabajo",
+    "llamar"
+   ]
+  },
+  {
+   "id": "es-a2-001",
+   "level": "A2",
+   "category": "Language & Literature",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "email",
+   "topic": "What I did in my first week in Madrid",
+   "keywords": [
+    "semana",
+    "piso",
+    "conocer",
+    "clase",
+    "cenar"
+   ]
+  },
+  {
+   "id": "es-a2-002",
+   "level": "A2",
+   "category": "Language & Literature",
+   "lens": "practical",
+   "domain": "educational",
+   "text_type": "web page",
+   "topic": "Five ways to remember new words",
+   "keywords": [
+    "recordar",
+    "vocabulario",
+    "tarjeta",
+    "repetir",
+    "canción"
+   ]
+  },
+  {
+   "id": "es-a2-003",
+   "level": "A2",
+   "category": "Family",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "story",
+   "topic": "The day my sister got married",
+   "keywords": [
+    "boda",
+    "invitado",
+    "vestido",
+    "bailar",
+    "llorar"
+   ]
+  },
+  {
+   "id": "es-a2-004",
+   "level": "A2",
+   "category": "Family",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "description",
+   "topic": "When my grandmother was a girl",
+   "keywords": [
+    "pasado",
+    "pueblo",
+    "escuela",
+    "jugar",
+    "pobre"
+   ]
+  },
+  {
+   "id": "es-a2-005",
+   "level": "A2",
+   "category": "Family",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "short article",
+   "topic": "A party for a fifteenth birthday",
+   "keywords": [
+    "celebrar",
+    "vestido",
+    "invitar",
+    "tradición",
+    "baile"
+   ]
+  },
+  {
+   "id": "es-a2-006",
+   "level": "A2",
+   "category": "Family",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "text messages",
+   "topic": "Who is looking after the children?",
+   "keywords": [
+    "cuidar",
+    "ayudar",
+    "cena",
+    "sobrino",
+    "tarde"
+   ]
+  },
+  {
+   "id": "es-a2-007",
+   "level": "A2",
+   "category": "Cuisine & Food",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "recipe",
+   "topic": "Potato omelette in six steps",
+   "keywords": [
+    "cebolla",
+    "aceite",
+    "huevo",
+    "cortar",
+    "freír"
+   ]
+  },
+  {
+   "id": "es-a2-008",
+   "level": "A2",
+   "category": "Cuisine & Food",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "online review",
+   "topic": "Lovely food, slow service",
+   "keywords": [
+    "camarero",
+    "plato",
+    "caro",
+    "propina",
+    "delicioso"
+   ]
+  },
+  {
+   "id": "es-a2-009",
+   "level": "A2",
+   "category": "Cuisine & Food",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "short article",
+   "topic": "What goes into a taco?",
+   "keywords": [
+    "maíz",
+    "carne",
+    "picante",
+    "tomate",
+    "calle"
+   ]
+  },
+  {
+   "id": "es-a2-010",
+   "level": "A2",
+   "category": "Cuisine & Food",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "dialogue",
+   "topic": "A nut allergy at the restaurant",
+   "keywords": [
+    "alergia",
+    "leche",
+    "postre",
+    "menú",
+    "preguntar"
+   ]
+  },
+  {
+   "id": "es-a2-011",
+   "level": "A2",
+   "category": "Cuisine & Food",
+   "lens": "cultural",
+   "domain": "personal",
+   "text_type": "description",
+   "topic": "Tapas on a Friday evening",
+   "keywords": [
+    "tapa",
+    "aceituna",
+    "gamba",
+    "bar",
+    "compartir"
+   ]
+  },
+  {
+   "id": "es-a2-012",
+   "level": "A2",
+   "category": "Architecture",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "email",
+   "topic": "The heating does not work",
+   "keywords": [
+    "calefacción",
+    "dueño",
+    "arreglar",
+    "frío",
+    "roto"
+   ]
+  },
+  {
+   "id": "es-a2-013",
+   "level": "A2",
+   "category": "Architecture",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "classified ad",
+   "topic": "A flat to share with two students",
+   "keywords": [
+    "alquiler",
+    "compartir",
+    "luz",
+    "lavadora",
+    "tranquilo"
+   ]
+  },
+  {
+   "id": "es-a2-014",
+   "level": "A2",
+   "category": "Architecture",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "story",
+   "topic": "Moving house with one small van",
+   "keywords": [
+    "mudarse",
+    "mueble",
+    "caja",
+    "amigo",
+    "escalera"
+   ]
+  },
+  {
+   "id": "es-a2-015",
+   "level": "A2",
+   "category": "Architecture",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "leaflet",
+   "topic": "A walk through the old town",
+   "keywords": [
+    "catedral",
+    "torre",
+    "castillo",
+    "estrecho",
+    "plaza"
+   ]
+  },
+  {
+   "id": "es-a2-016",
+   "level": "A2",
+   "category": "Transportation",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "dialogue",
+   "topic": "A lost suitcase",
+   "keywords": [
+    "maleta",
+    "equipaje",
+    "perder",
+    "formulario",
+    "vuelo"
+   ]
+  },
+  {
+   "id": "es-a2-017",
+   "level": "A2",
+   "category": "Transportation",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "notice",
+   "topic": "No underground this weekend",
+   "keywords": [
+    "metro",
+    "línea",
+    "cerrado",
+    "autobús",
+    "gratis"
+   ]
+  },
+  {
+   "id": "es-a2-018",
+   "level": "A2",
+   "category": "Transportation",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "story",
+   "topic": "The night bus to Mendoza",
+   "keywords": [
+    "asiento",
+    "dormir",
+    "pasajero",
+    "noche",
+    "retraso"
+   ]
+  },
+  {
+   "id": "es-a2-019",
+   "level": "A2",
+   "category": "Transportation",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "web page",
+   "topic": "Hiring a bike by the hour",
+   "keywords": [
+    "alquilar",
+    "bicicleta",
+    "casco",
+    "tarjeta",
+    "aplicación"
+   ]
+  },
+  {
+   "id": "es-a2-020",
+   "level": "A2",
+   "category": "Transportation",
+   "lens": "environmental",
+   "domain": "public",
+   "text_type": "short article",
+   "topic": "A cable car instead of a bus",
+   "keywords": [
+    "subir",
+    "barrio",
+    "montaña",
+    "rápido",
+    "billete"
+   ]
+  },
+  {
+   "id": "es-a2-021",
+   "level": "A2",
+   "category": "Work & Careers",
+   "lens": "practical",
+   "domain": "professional",
+   "text_type": "email",
+   "topic": "Applying for a summer job",
+   "keywords": [
+    "experiencia",
+    "currículum",
+    "entrevista",
+    "hotel",
+    "idioma"
+   ]
+  },
+  {
+   "id": "es-a2-022",
+   "level": "A2",
+   "category": "Work & Careers",
+   "lens": "social",
+   "domain": "professional",
+   "text_type": "interview",
+   "topic": "A nurse who works at night",
+   "keywords": [
+    "enfermero",
+    "hospital",
+    "noche",
+    "cansado",
+    "paciente"
+   ]
+  },
+  {
+   "id": "es-a2-023",
+   "level": "A2",
+   "category": "Work & Careers",
+   "lens": "practical",
+   "domain": "professional",
+   "text_type": "message",
+   "topic": "The meeting has been moved",
+   "keywords": [
+    "reunión",
+    "sala",
+    "retraso",
+    "mensaje",
+    "jefe"
+   ]
+  },
+  {
+   "id": "es-a2-024",
+   "level": "A2",
+   "category": "Work & Careers",
+   "lens": "social",
+   "domain": "professional",
+   "text_type": "short portrait",
+   "topic": "From office to bakery",
+   "keywords": [
+    "panadería",
+    "negocio",
+    "temprano",
+    "cambiar",
+    "sueldo"
+   ]
+  },
+  {
+   "id": "es-a2-025",
+   "level": "A2",
+   "category": "Education",
+   "lens": "practical",
+   "domain": "educational",
+   "text_type": "email",
+   "topic": "I missed the exam",
+   "keywords": [
+    "examen",
+    "enfermo",
+    "profesor",
+    "nota",
+    "perdón"
+   ]
+  },
+  {
+   "id": "es-a2-026",
+   "level": "A2",
+   "category": "Education",
+   "lens": "social",
+   "domain": "educational",
+   "text_type": "short article",
+   "topic": "Children who walk to school together",
+   "keywords": [
+    "recreo",
+    "acompañar",
+    "seguro",
+    "vecino",
+    "mochila"
+   ]
+  },
+  {
+   "id": "es-a2-027",
+   "level": "A2",
+   "category": "Education",
+   "lens": "practical",
+   "domain": "educational",
+   "text_type": "web page",
+   "topic": "A month of Spanish in Salamanca",
+   "keywords": [
+    "curso",
+    "precio",
+    "alojamiento",
+    "excursión",
+    "nivel"
+   ]
+  },
+  {
+   "id": "es-a2-028",
+   "level": "A2",
+   "category": "Education",
+   "lens": "social",
+   "domain": "educational",
+   "text_type": "story",
+   "topic": "My worst day at school",
+   "keywords": [
+    "recordar",
+    "vergüenza",
+    "maestro",
+    "llorar",
+    "compañero"
+   ]
+  },
+  {
+   "id": "es-a2-029",
+   "level": "A2",
+   "category": "Sports & Recreation",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "leaflet",
+   "topic": "Rules at the swimming pool",
+   "keywords": [
+    "ducharse",
+    "prohibido",
+    "gorro",
+    "correr",
+    "toalla"
+   ]
+  },
+  {
+   "id": "es-a2-030",
+   "level": "A2",
+   "category": "Sports & Recreation",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "text messages",
+   "topic": "Shall we go hiking on Sunday?",
+   "keywords": [
+    "excursión",
+    "bota",
+    "agua",
+    "levantarse",
+    "lluvia"
+   ]
+  },
+  {
+   "id": "es-a2-031",
+   "level": "A2",
+   "category": "Sports & Recreation",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "short article",
+   "topic": "The oldest player in the team",
+   "keywords": [
+    "jugador",
+    "gimnasio",
+    "equipo",
+    "edad",
+    "ganar"
+   ]
+  },
+  {
+   "id": "es-a2-032",
+   "level": "A2",
+   "category": "Sports & Recreation",
+   "lens": "cultural",
+   "domain": "personal",
+   "text_type": "description",
+   "topic": "Ball games in the street",
+   "keywords": [
+    "pelota",
+    "calle",
+    "gol",
+    "vecino",
+    "recuerdo"
+   ]
+  },
+  {
+   "id": "es-a2-033",
+   "level": "A2",
+   "category": "Health & Medicine",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "dialogue",
+   "topic": "At the doctor's with a sore throat",
+   "keywords": [
+    "garganta",
+    "pastilla",
+    "receta",
+    "tos",
+    "descansar"
+   ]
+  },
+  {
+   "id": "es-a2-034",
+   "level": "A2",
+   "category": "Health & Medicine",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "leaflet",
+   "topic": "Seven habits for sleeping better",
+   "keywords": [
+    "dormir",
+    "pantalla",
+    "cena",
+    "café",
+    "tranquilo"
+   ]
+  },
+  {
+   "id": "es-a2-035",
+   "level": "A2",
+   "category": "Health & Medicine",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "phone call",
+   "topic": "I've hurt my ankle",
+   "keywords": [
+    "caerse",
+    "urgencias",
+    "dolor",
+    "pierna",
+    "ambulancia"
+   ]
+  },
+  {
+   "id": "es-a2-036",
+   "level": "A2",
+   "category": "Health & Medicine",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "diary entry",
+   "topic": "A month without sugar",
+   "keywords": [
+    "azúcar",
+    "dieta",
+    "fruta",
+    "difícil",
+    "adelgazar"
+   ]
+  },
+  {
+   "id": "es-a2-037",
+   "level": "A2",
+   "category": "Fashion",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "dialogue",
+   "topic": "Returning a jumper",
+   "keywords": [
+    "devolver",
+    "recibo",
+    "talla",
+    "cambiar",
+    "dinero"
+   ]
+  },
+  {
+   "id": "es-a2-038",
+   "level": "A2",
+   "category": "Fashion",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "short survey",
+   "topic": "What do you wear to work?",
+   "keywords": [
+    "traje",
+    "corbata",
+    "cómodo",
+    "zapatilla",
+    "oficina"
+   ]
+  },
+  {
+   "id": "es-a2-039",
+   "level": "A2",
+   "category": "Business & Commerce",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "advert",
+   "topic": "Sales start on Thursday",
+   "keywords": [
+    "rebajas",
+    "descuento",
+    "precio",
+    "oferta",
+    "zapatería"
+   ]
+  },
+  {
+   "id": "es-a2-040",
+   "level": "A2",
+   "category": "Business & Commerce",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "dialogue",
+   "topic": "Buying a present in the craft market",
+   "keywords": [
+    "collar",
+    "plata",
+    "regalo",
+    "barato",
+    "vendedor"
+   ]
+  },
+  {
+   "id": "es-a2-041",
+   "level": "A2",
+   "category": "Business & Commerce",
+   "lens": "social",
+   "domain": "professional",
+   "text_type": "short portrait",
+   "topic": "The shop that sells only buttons",
+   "keywords": [
+    "botón",
+    "tienda",
+    "antiguo",
+    "cliente",
+    "abuelo"
+   ]
+  },
+  {
+   "id": "es-a2-042",
+   "level": "A2",
+   "category": "Business & Commerce",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "email",
+   "topic": "The parcel never arrived",
+   "keywords": [
+    "paquete",
+    "enviar",
+    "dirección",
+    "pagar",
+    "esperar"
+   ]
+  },
+  {
+   "id": "es-a2-043",
+   "level": "A2",
+   "category": "Environment",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "leaflet",
+   "topic": "Which bin does it go in?",
+   "keywords": [
+    "basura",
+    "lata",
+    "plástico",
+    "papel",
+    "reciclar"
+   ]
+  },
+  {
+   "id": "es-a2-044",
+   "level": "A2",
+   "category": "Environment",
+   "lens": "environmental",
+   "domain": "public",
+   "text_type": "short article",
+   "topic": "The islands of the giant tortoises",
+   "keywords": [
+    "isla",
+    "animal",
+    "turista",
+    "naturaleza",
+    "lento"
+   ]
+  },
+  {
+   "id": "es-a2-045",
+   "level": "A2",
+   "category": "Environment",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "story",
+   "topic": "Two days without electricity",
+   "keywords": [
+    "tormenta",
+    "oscuridad",
+    "apagar",
+    "vecino",
+    "nevera"
+   ]
+  },
+  {
+   "id": "es-a2-046",
+   "level": "A2",
+   "category": "Environment",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "weather forecast",
+   "topic": "Snow on the mountain roads",
+   "keywords": [
+    "nieve",
+    "carretera",
+    "conducir",
+    "grado",
+    "peligroso"
+   ]
+  },
+  {
+   "id": "es-a2-047",
+   "level": "A2",
+   "category": "Science & Technology",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "instructions",
+   "topic": "Setting up your new phone",
+   "keywords": [
+    "contraseña",
+    "pantalla",
+    "conectar",
+    "batería",
+    "marcar"
+   ]
+  },
+  {
+   "id": "es-a2-048",
+   "level": "A2",
+   "category": "Science & Technology",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "short survey",
+   "topic": "How many hours a day on your phone?",
+   "keywords": [
+    "móvil",
+    "red social",
+    "mensaje",
+    "aburrido",
+    "vídeo"
+   ]
+  },
+  {
+   "id": "es-a2-049",
+   "level": "A2",
+   "category": "Science & Technology",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "dialogue",
+   "topic": "Grandad's first video call",
+   "keywords": [
+    "cámara",
+    "abuelo",
+    "contento",
+    "oír",
+    "enseñar"
+   ]
+  },
+  {
+   "id": "es-a2-050",
+   "level": "A2",
+   "category": "Music & Performance",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "interview",
+   "topic": "A singer on her first tour",
+   "keywords": [
+    "cantante",
+    "ciudad",
+    "viajar",
+    "público",
+    "nervioso"
+   ]
+  },
+  {
+   "id": "es-a2-051",
+   "level": "A2",
+   "category": "Music & Performance",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "short article",
+   "topic": "Learning to dance tango at sixty",
+   "keywords": [
+    "baile",
+    "pareja",
+    "profesor",
+    "tímido",
+    "música"
+   ]
+  },
+  {
+   "id": "es-a2-052",
+   "level": "A2",
+   "category": "Music & Performance",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "web page",
+   "topic": "What's on this weekend",
+   "keywords": [
+    "teatro",
+    "exposición",
+    "entrada",
+    "gratis",
+    "niño"
+   ]
+  },
+  {
+   "id": "es-a2-053",
+   "level": "A2",
+   "category": "Art & Design",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "short portrait",
+   "topic": "A painter who paints only doors",
+   "keywords": [
+    "pintor",
+    "puerta",
+    "color",
+    "cuadro",
+    "pueblo"
+   ]
+  },
+  {
+   "id": "es-a2-054",
+   "level": "A2",
+   "category": "Art & Design",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "audio guide text",
+   "topic": "The blue house of Frida Kahlo",
+   "keywords": [
+    "pintora",
+    "casa",
+    "vida",
+    "jardín",
+    "visitar"
+   ]
+  },
+  {
+   "id": "es-a2-055",
+   "level": "A2",
+   "category": "History",
+   "lens": "cultural",
+   "domain": "educational",
+   "text_type": "short article",
+   "topic": "A city on top of a mountain",
+   "keywords": [
+    "piedra",
+    "montaña",
+    "antiguo",
+    "camino",
+    "construir"
+   ]
+  },
+  {
+   "id": "es-a2-056",
+   "level": "A2",
+   "category": "History",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "story",
+   "topic": "A letter found behind a wall",
+   "keywords": [
+    "carta",
+    "pared",
+    "encontrar",
+    "muerte",
+    "abuela"
+   ]
+  },
+  {
+   "id": "es-a2-057",
+   "level": "A2",
+   "category": "Agriculture",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "description",
+   "topic": "A weekend on my grandparents' farm",
+   "keywords": [
+    "granja",
+    "gallina",
+    "huevo",
+    "vaca",
+    "temprano"
+   ]
+  },
+  {
+   "id": "es-a2-058",
+   "level": "A2",
+   "category": "Agriculture",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "leaflet",
+   "topic": "Growing tomatoes on a balcony",
+   "keywords": [
+    "planta",
+    "balcón",
+    "sol",
+    "tierra",
+    "agua"
+   ]
+  },
+  {
+   "id": "es-a2-059",
+   "level": "A2",
+   "category": "Language & Literature",
+   "lens": "cultural",
+   "domain": "educational",
+   "text_type": "short article",
+   "topic": "A knight, a donkey and some windmills",
+   "keywords": [
+    "novela",
+    "caballo",
+    "amigo",
+    "loco",
+    "famoso"
+   ]
+  },
+  {
+   "id": "es-a2-060",
+   "level": "A2",
+   "category": "Work & Careers",
+   "lens": "practical",
+   "domain": "professional",
+   "text_type": "notice",
+   "topic": "House rules in a shared office",
+   "keywords": [
+    "cocina",
+    "limpio",
+    "ruido",
+    "llave",
+    "reunión"
+   ]
+  },
+  {
+   "id": "es-b1-001",
+   "level": "B1",
+   "category": "Language & Literature",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Same thing, five different words",
+   "keywords": [
+    "significado",
+    "país",
+    "acento",
+    "confundir",
+    "expresión"
+   ]
+  },
+  {
+   "id": "es-b1-002",
+   "level": "B1",
+   "category": "Language & Literature",
+   "lens": "social",
+   "domain": "educational",
+   "text_type": "interview",
+   "topic": "Raising a child in two languages",
+   "keywords": [
+    "bilingüe",
+    "mezclar",
+    "lengua materna",
+    "abuelos",
+    "ventaja"
+   ]
+  },
+  {
+   "id": "es-b1-003",
+   "level": "B1",
+   "category": "Language & Literature",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "The library that travels by donkey",
+   "keywords": [
+    "biblioteca",
+    "pueblo",
+    "lector",
+    "maestro",
+    "camino"
+   ]
+  },
+  {
+   "id": "es-b1-004",
+   "level": "B1",
+   "category": "Language & Literature",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "blog post",
+   "topic": "Why I started writing letters again",
+   "keywords": [
+    "carta",
+    "sobre",
+    "paciencia",
+    "sello",
+    "emoción"
+   ]
+  },
+  {
+   "id": "es-b1-005",
+   "level": "B1",
+   "category": "Family",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "article",
+   "topic": "Three generations under one roof",
+   "keywords": [
+    "convivir",
+    "abuelos",
+    "espacio",
+    "ventaja",
+    "discutir"
+   ]
+  },
+  {
+   "id": "es-b1-006",
+   "level": "B1",
+   "category": "Family",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "interview",
+   "topic": "An only child looks after two parents",
+   "keywords": [
+    "hijo único",
+    "cuidar",
+    "vejez",
+    "ayuda",
+    "cansancio"
+   ]
+  },
+  {
+   "id": "es-b1-007",
+   "level": "B1",
+   "category": "Family",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "Grandparents at the school gate",
+   "keywords": [
+    "abuelos",
+    "recoger",
+    "conciliar",
+    "horario",
+    "guardería"
+   ]
+  },
+  {
+   "id": "es-b1-008",
+   "level": "B1",
+   "category": "Family",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "The day the dead come to dinner",
+   "keywords": [
+    "muerte",
+    "cementerio",
+    "flor",
+    "tradición",
+    "recuerdo"
+   ]
+  },
+  {
+   "id": "es-b1-009",
+   "level": "B1",
+   "category": "Family",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "online forum",
+   "topic": "My flatmates never clean",
+   "keywords": [
+    "convivencia",
+    "limpieza",
+    "turno",
+    "enfadarse",
+    "norma"
+   ]
+  },
+  {
+   "id": "es-b1-010",
+   "level": "B1",
+   "category": "Cuisine & Food",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "The potato and its thousand varieties",
+   "keywords": [
+    "variedad",
+    "agricultor",
+    "montaña",
+    "color",
+    "conservar"
+   ]
+  },
+  {
+   "id": "es-b1-011",
+   "level": "B1",
+   "category": "Cuisine & Food",
+   "lens": "environmental",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "The supermarket's ugly fruit",
+   "keywords": [
+    "desperdicio",
+    "fruta",
+    "tirar",
+    "precio",
+    "consumidor"
+   ]
+  },
+  {
+   "id": "es-b1-012",
+   "level": "B1",
+   "category": "Cuisine & Food",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "blog post",
+   "topic": "I gave up meat for a year",
+   "keywords": [
+    "vegetariano",
+    "proteína",
+    "costumbre",
+    "familia",
+    "salud"
+   ]
+  },
+  {
+   "id": "es-b1-013",
+   "level": "B1",
+   "category": "Cuisine & Food",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Why coffee farmers earn so little",
+   "keywords": [
+    "café",
+    "campesino",
+    "precio",
+    "exportar",
+    "justo"
+   ]
+  },
+  {
+   "id": "es-b1-014",
+   "level": "B1",
+   "category": "Cuisine & Food",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Is it still a paella?",
+   "keywords": [
+    "arroz",
+    "ingrediente",
+    "receta",
+    "original",
+    "discusión"
+   ]
+  },
+  {
+   "id": "es-b1-015",
+   "level": "B1",
+   "category": "Architecture",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "A village for sale",
+   "keywords": [
+    "pueblo",
+    "abandonado",
+    "habitante",
+    "comprar",
+    "vivienda"
+   ]
+  },
+  {
+   "id": "es-b1-016",
+   "level": "B1",
+   "category": "Architecture",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "article",
+   "topic": "Living in forty square metres",
+   "keywords": [
+    "espacio",
+    "mueble",
+    "orden",
+    "alquiler",
+    "luminoso"
+   ]
+  },
+  {
+   "id": "es-b1-017",
+   "level": "B1",
+   "category": "Architecture",
+   "lens": "practical",
+   "domain": "personal",
+   "text_type": "formal letter",
+   "topic": "Complaint about noise after midnight",
+   "keywords": [
+    "ruido",
+    "vecino",
+    "comunidad de vecinos",
+    "queja",
+    "norma"
+   ]
+  },
+  {
+   "id": "es-b1-018",
+   "level": "B1",
+   "category": "Architecture",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Houses built inside caves",
+   "keywords": [
+    "cueva",
+    "temperatura",
+    "blanco",
+    "barrio",
+    "turista"
+   ]
+  },
+  {
+   "id": "es-b1-019",
+   "level": "B1",
+   "category": "Transportation",
+   "lens": "environmental",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "A Sunday without cars",
+   "keywords": [
+    "coche",
+    "avenida",
+    "bicicleta",
+    "peatón",
+    "aire"
+   ]
+  },
+  {
+   "id": "es-b1-020",
+   "level": "B1",
+   "category": "Transportation",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Learning to drive at fifty",
+   "keywords": [
+    "autoescuela",
+    "volante",
+    "miedo",
+    "aprobar",
+    "carné de conducir"
+   ]
+  },
+  {
+   "id": "es-b1-021",
+   "level": "B1",
+   "category": "Transportation",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "blog post",
+   "topic": "Hitch-hiking through Patagonia",
+   "keywords": [
+    "autostop",
+    "camionero",
+    "viento",
+    "confiar",
+    "ruta"
+   ]
+  },
+  {
+   "id": "es-b1-022",
+   "level": "B1",
+   "category": "Transportation",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "complaint form",
+   "topic": "Six hours in the airport",
+   "keywords": [
+    "retraso",
+    "reclamación",
+    "aerolínea",
+    "comida",
+    "reembolso"
+   ]
+  },
+  {
+   "id": "es-b1-023",
+   "level": "B1",
+   "category": "Transportation",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Sharing the car, sharing the cost",
+   "keywords": [
+    "compartir",
+    "gasolina",
+    "aplicación",
+    "viaje",
+    "confianza"
+   ]
+  },
+  {
+   "id": "es-b1-024",
+   "level": "B1",
+   "category": "Transportation",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Walking to Santiago",
+   "keywords": [
+    "peregrino",
+    "camino",
+    "mochila",
+    "ampolla",
+    "catedral"
+   ]
+  },
+  {
+   "id": "es-b1-025",
+   "level": "B1",
+   "category": "Work & Careers",
+   "lens": "social",
+   "domain": "professional",
+   "text_type": "article",
+   "topic": "Working from a beach",
+   "keywords": [
+    "teletrabajo",
+    "conexión",
+    "horario",
+    "playa",
+    "soledad"
+   ]
+  },
+  {
+   "id": "es-b1-026",
+   "level": "B1",
+   "category": "Work & Careers",
+   "lens": "practical",
+   "domain": "professional",
+   "text_type": "cover letter",
+   "topic": "Applying to work in a museum",
+   "keywords": [
+    "solicitud",
+    "experiencia",
+    "formación",
+    "puesto",
+    "idioma"
+   ]
+  },
+  {
+   "id": "es-b1-027",
+   "level": "B1",
+   "category": "Work & Careers",
+   "lens": "social",
+   "domain": "professional",
+   "text_type": "interview",
+   "topic": "She drives a lorry across the Andes",
+   "keywords": [
+    "camionero",
+    "carretera",
+    "peligro",
+    "nieve",
+    "orgullo"
+   ]
+  },
+  {
+   "id": "es-b1-028",
+   "level": "B1",
+   "category": "Work & Careers",
+   "lens": "social",
+   "domain": "professional",
+   "text_type": "report",
+   "topic": "Changing career at forty-five",
+   "keywords": [
+    "despido",
+    "formación",
+    "valiente",
+    "decisión",
+    "sueldo"
+   ]
+  },
+  {
+   "id": "es-b1-029",
+   "level": "B1",
+   "category": "Work & Careers",
+   "lens": "social",
+   "domain": "professional",
+   "text_type": "article",
+   "topic": "Is the siesta over?",
+   "keywords": [
+    "siesta",
+    "horario",
+    "jornada",
+    "productor",
+    "costumbre"
+   ]
+  },
+  {
+   "id": "es-b1-030",
+   "level": "B1",
+   "category": "Work & Careers",
+   "lens": "economic",
+   "domain": "professional",
+   "text_type": "article",
+   "topic": "Young people who open their own business",
+   "keywords": [
+    "empresa",
+    "préstamo",
+    "riesgo",
+    "cliente",
+    "ilusión"
+   ]
+  },
+  {
+   "id": "es-b1-031",
+   "level": "B1",
+   "category": "Education",
+   "lens": "social",
+   "domain": "educational",
+   "text_type": "report",
+   "topic": "A school in a boat",
+   "keywords": [
+    "río",
+    "alumno",
+    "maestro",
+    "lluvia",
+    "comunidad"
+   ]
+  },
+  {
+   "id": "es-b1-032",
+   "level": "B1",
+   "category": "Education",
+   "lens": "social",
+   "domain": "educational",
+   "text_type": "article",
+   "topic": "What a gap year taught me",
+   "keywords": [
+    "viaje",
+    "independiente",
+    "trabajo",
+    "madurar",
+    "decisión"
+   ]
+  },
+  {
+   "id": "es-b1-033",
+   "level": "B1",
+   "category": "Education",
+   "lens": "practical",
+   "domain": "educational",
+   "text_type": "article",
+   "topic": "How to prepare for an oral exam",
+   "keywords": [
+    "concentrarse",
+    "nervios",
+    "practicar",
+    "tema",
+    "tribunal"
+   ]
+  },
+  {
+   "id": "es-b1-034",
+   "level": "B1",
+   "category": "Education",
+   "lens": "social",
+   "domain": "educational",
+   "text_type": "online forum",
+   "topic": "Too much homework?",
+   "keywords": [
+    "deberes",
+    "tarde",
+    "padres",
+    "estrés",
+    "aprendizaje"
+   ]
+  },
+  {
+   "id": "es-b1-035",
+   "level": "B1",
+   "category": "Education",
+   "lens": "comparative",
+   "domain": "educational",
+   "text_type": "article",
+   "topic": "Uniforms: for and against",
+   "keywords": [
+    "uniforme",
+    "igualdad",
+    "colegio",
+    "elegir",
+    "precio"
+   ]
+  },
+  {
+   "id": "es-b1-036",
+   "level": "B1",
+   "category": "Sports & Recreation",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "Women who play football at altitude",
+   "keywords": [
+    "futbolista",
+    "montaña",
+    "respeto",
+    "equipo",
+    "falda"
+   ]
+  },
+  {
+   "id": "es-b1-037",
+   "level": "B1",
+   "category": "Sports & Recreation",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "A wall, a ball and a fast hand",
+   "keywords": [
+    "pelota",
+    "pared",
+    "tradición",
+    "jugador",
+    "apostar"
+   ]
+  },
+  {
+   "id": "es-b1-038",
+   "level": "B1",
+   "category": "Sports & Recreation",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "article",
+   "topic": "Board games are back",
+   "keywords": [
+    "juego de mesa",
+    "pantalla",
+    "reunirse",
+    "risa",
+    "café"
+   ]
+  },
+  {
+   "id": "es-b1-039",
+   "level": "B1",
+   "category": "Sports & Recreation",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Your first ten kilometres",
+   "keywords": [
+    "correr",
+    "entrenamiento",
+    "zapatilla",
+    "meta",
+    "descanso"
+   ]
+  },
+  {
+   "id": "es-b1-040",
+   "level": "B1",
+   "category": "Sports & Recreation",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "interview",
+   "topic": "The referee nobody thanks",
+   "keywords": [
+    "árbitro",
+    "insulto",
+    "decisión",
+    "respetar",
+    "partido"
+   ]
+  },
+  {
+   "id": "es-b1-041",
+   "level": "B1",
+   "category": "Health & Medicine",
+   "lens": "scientific",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "What happens when we sleep too little",
+   "keywords": [
+    "sueño",
+    "cerebro",
+    "memoria",
+    "cansancio",
+    "enfermedad"
+   ]
+  },
+  {
+   "id": "es-b1-042",
+   "level": "B1",
+   "category": "Health & Medicine",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "blog post",
+   "topic": "Panic in the lift",
+   "keywords": [
+    "miedo",
+    "respirar",
+    "psicólogo",
+    "ayuda",
+    "tranquilizarse"
+   ]
+  },
+  {
+   "id": "es-b1-043",
+   "level": "B1",
+   "category": "Health & Medicine",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "leaflet",
+   "topic": "Before you travel: vaccines and insurance",
+   "keywords": [
+    "vacuna",
+    "seguro de viaje",
+    "mosquito",
+    "agua",
+    "médico"
+   ]
+  },
+  {
+   "id": "es-b1-044",
+   "level": "B1",
+   "category": "Health & Medicine",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "Clowns in a children's hospital",
+   "keywords": [
+    "payaso",
+    "risa",
+    "paciente",
+    "voluntario",
+    "alegría"
+   ]
+  },
+  {
+   "id": "es-b1-045",
+   "level": "B1",
+   "category": "Health & Medicine",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Grandmother's remedies",
+   "keywords": [
+    "planta medicinal",
+    "infusión",
+    "tos",
+    "miel",
+    "funcionar"
+   ]
+  },
+  {
+   "id": "es-b1-046",
+   "level": "B1",
+   "category": "Fashion",
+   "lens": "environmental",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "The life of a cotton shirt",
+   "keywords": [
+    "algodón",
+    "fábrica",
+    "agua",
+    "barato",
+    "tirar"
+   ]
+  },
+  {
+   "id": "es-b1-047",
+   "level": "B1",
+   "category": "Fashion",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "Second-hand and proud of it",
+   "keywords": [
+    "de segunda mano",
+    "tienda",
+    "marca",
+    "ahorro",
+    "original"
+   ]
+  },
+  {
+   "id": "es-b1-048",
+   "level": "B1",
+   "category": "Fashion",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "A hat that takes six months to make",
+   "keywords": [
+    "sombrero",
+    "artesano",
+    "paja",
+    "fino",
+    "tradición"
+   ]
+  },
+  {
+   "id": "es-b1-049",
+   "level": "B1",
+   "category": "Business & Commerce",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "The last neighbourhood shop",
+   "keywords": [
+    "barrio",
+    "comercio",
+    "supermercado",
+    "cliente",
+    "cerrar"
+   ]
+  },
+  {
+   "id": "es-b1-050",
+   "level": "B1",
+   "category": "Business & Commerce",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Five tricks shops use on you",
+   "keywords": [
+    "escaparate",
+    "música",
+    "comprar",
+    "oferta",
+    "engañar"
+   ]
+  },
+  {
+   "id": "es-b1-051",
+   "level": "B1",
+   "category": "Business & Commerce",
+   "lens": "economic",
+   "domain": "personal",
+   "text_type": "article",
+   "topic": "Living on a budget",
+   "keywords": [
+    "ahorro",
+    "gasto",
+    "sueldo",
+    "alquiler",
+    "apuntar"
+   ]
+  },
+  {
+   "id": "es-b1-052",
+   "level": "B1",
+   "category": "Business & Commerce",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Buying nothing for a year",
+   "keywords": [
+    "consumo",
+    "necesidad",
+    "prestar",
+    "reparar",
+    "experimento"
+   ]
+  },
+  {
+   "id": "es-b1-053",
+   "level": "B1",
+   "category": "Environment",
+   "lens": "environmental",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "The beach that is disappearing",
+   "keywords": [
+    "arena",
+    "mar",
+    "costa",
+    "construcción",
+    "tormenta"
+   ]
+  },
+  {
+   "id": "es-b1-054",
+   "level": "B1",
+   "category": "Environment",
+   "lens": "scientific",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Bears cross the motorway",
+   "keywords": [
+    "oso",
+    "túnel",
+    "carretera",
+    "proteger",
+    "montaña"
+   ]
+  },
+  {
+   "id": "es-b1-055",
+   "level": "B1",
+   "category": "Environment",
+   "lens": "environmental",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "A forest planted by one man",
+   "keywords": [
+    "plantar",
+    "árbol",
+    "bosque",
+    "sequía",
+    "paciencia"
+   ]
+  },
+  {
+   "id": "es-b1-056",
+   "level": "B1",
+   "category": "Environment",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "Water only on Tuesdays",
+   "keywords": [
+    "agua",
+    "sequía",
+    "cubo",
+    "vecino",
+    "ayuntamiento"
+   ]
+  },
+  {
+   "id": "es-b1-057",
+   "level": "B1",
+   "category": "Environment",
+   "lens": "scientific",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Living next to a volcano",
+   "keywords": [
+    "volcán",
+    "erupción",
+    "científico",
+    "ceniza",
+    "avisar"
+   ]
+  },
+  {
+   "id": "es-b1-058",
+   "level": "B1",
+   "category": "Science & Technology",
+   "lens": "scientific",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "The best sky in the world",
+   "keywords": [
+    "desierto",
+    "estrella",
+    "astrónomo",
+    "luz",
+    "oscuridad"
+   ]
+  },
+  {
+   "id": "es-b1-059",
+   "level": "B1",
+   "category": "Science & Technology",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "article",
+   "topic": "A robot that keeps you company",
+   "keywords": [
+    "robot",
+    "soledad",
+    "anciano",
+    "hablar",
+    "compañía"
+   ]
+  },
+  {
+   "id": "es-b1-060",
+   "level": "B1",
+   "category": "Science & Technology",
+   "lens": "practical",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "How to spot a scam message",
+   "keywords": [
+    "mensaje",
+    "contraseña",
+    "banco",
+    "engaño",
+    "enlace"
+   ]
+  },
+  {
+   "id": "es-b1-061",
+   "level": "B1",
+   "category": "Science & Technology",
+   "lens": "historical",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Inventions we forget were Spanish",
+   "keywords": [
+    "invento",
+    "inventor",
+    "submarino",
+    "fregona",
+    "patente"
+   ]
+  },
+  {
+   "id": "es-b1-062",
+   "level": "B1",
+   "category": "Music & Performance",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Where does flamenco come from?",
+   "keywords": [
+    "flamenco",
+    "origen",
+    "guitarra",
+    "gitano",
+    "sentimiento"
+   ]
+  },
+  {
+   "id": "es-b1-063",
+   "level": "B1",
+   "category": "Music & Performance",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "An orchestra made of rubbish",
+   "keywords": [
+    "instrumento",
+    "basura",
+    "barrio",
+    "orquesta",
+    "orgullo"
+   ]
+  },
+  {
+   "id": "es-b1-064",
+   "level": "B1",
+   "category": "Music & Performance",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "interview",
+   "topic": "The voice behind the actor",
+   "keywords": [
+    "actor",
+    "voz",
+    "estudio",
+    "película",
+    "doblado"
+   ]
+  },
+  {
+   "id": "es-b1-065",
+   "level": "B1",
+   "category": "Music & Performance",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Songs everyone knows, authors nobody knows",
+   "keywords": [
+    "canción",
+    "autor",
+    "letra",
+    "fiesta",
+    "memoria"
+   ]
+  },
+  {
+   "id": "es-b1-066",
+   "level": "B1",
+   "category": "Art & Design",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Walls that tell stories",
+   "keywords": [
+    "muro",
+    "pintura",
+    "barrio",
+    "historia",
+    "revolución"
+   ]
+  },
+  {
+   "id": "es-b1-067",
+   "level": "B1",
+   "category": "Art & Design",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "The restoration that went wrong",
+   "keywords": [
+    "pintura",
+    "iglesia",
+    "error",
+    "turista",
+    "famoso"
+   ]
+  },
+  {
+   "id": "es-b1-068",
+   "level": "B1",
+   "category": "Art & Design",
+   "lens": "cultural",
+   "domain": "educational",
+   "text_type": "article",
+   "topic": "A cathedral that is never finished",
+   "keywords": [
+    "catedral",
+    "arquitecto",
+    "construcción",
+    "torre",
+    "siglo"
+   ]
+  },
+  {
+   "id": "es-b1-069",
+   "level": "B1",
+   "category": "History",
+   "lens": "historical",
+   "domain": "educational",
+   "text_type": "article",
+   "topic": "Tomatoes, chocolate and horses: what crossed the ocean",
+   "keywords": [
+    "océano",
+    "conquista",
+    "caballo",
+    "chocolate",
+    "planta"
+   ]
+  },
+  {
+   "id": "es-b1-070",
+   "level": "B1",
+   "category": "History",
+   "lens": "historical",
+   "domain": "educational",
+   "text_type": "article",
+   "topic": "The women who wore a white scarf",
+   "keywords": [
+    "pañuelo",
+    "dictadura",
+    "hijo",
+    "desaparecer",
+    "plaza"
+   ]
+  },
+  {
+   "id": "es-b1-071",
+   "level": "B1",
+   "category": "History",
+   "lens": "cultural",
+   "domain": "educational",
+   "text_type": "article",
+   "topic": "Three cultures in one city",
+   "keywords": [
+    "judío",
+    "musulmán",
+    "cristiano",
+    "convivencia",
+    "barrio"
+   ]
+  },
+  {
+   "id": "es-b1-072",
+   "level": "B1",
+   "category": "History",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "story",
+   "topic": "My grandfather's suitcase",
+   "keywords": [
+    "maleta",
+    "emigrar",
+    "barco",
+    "foto",
+    "nostalgia"
+   ]
+  },
+  {
+   "id": "es-b1-073",
+   "level": "B1",
+   "category": "Agriculture",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "Leaving the city to keep goats",
+   "keywords": [
+    "cabra",
+    "queso",
+    "campo",
+    "rural",
+    "conexión"
+   ]
+  },
+  {
+   "id": "es-b1-074",
+   "level": "B1",
+   "category": "Agriculture",
+   "lens": "environmental",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "No bees, no food",
+   "keywords": [
+    "abeja",
+    "flor",
+    "cosecha",
+    "insecto",
+    "desaparecer"
+   ]
+  },
+  {
+   "id": "es-b1-075",
+   "level": "B1",
+   "category": "Agriculture",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Olive oil: from tree to bottle",
+   "keywords": [
+    "olivo",
+    "aceituna",
+    "cosecha",
+    "calidad",
+    "botella"
+   ]
+  },
+  {
+   "id": "es-b2-001",
+   "level": "B2",
+   "category": "Work & Careers",
+   "lens": "economic",
+   "domain": "professional",
+   "text_type": "opinion article",
+   "topic": "Four days' work, five days' pay",
+   "keywords": [
+    "productividad",
+    "jornada",
+    "salario",
+    "experimento",
+    "bienestar"
+   ]
+  },
+  {
+   "id": "es-b2-002",
+   "level": "B2",
+   "category": "Work & Careers",
+   "lens": "social",
+   "domain": "professional",
+   "text_type": "report",
+   "topic": "Interns who never get a contract",
+   "keywords": [
+    "becario",
+    "explotación",
+    "remuneración",
+    "cualificación",
+    "precariedad"
+   ]
+  },
+  {
+   "id": "es-b2-003",
+   "level": "B2",
+   "category": "Work & Careers",
+   "lens": "social",
+   "domain": "professional",
+   "text_type": "opinion article",
+   "topic": "The right to switch off",
+   "keywords": [
+    "desconectar",
+    "límite",
+    "derecho",
+    "agotamiento",
+    "convenio"
+   ]
+  },
+  {
+   "id": "es-b2-004",
+   "level": "B2",
+   "category": "Work & Careers",
+   "lens": "economic",
+   "domain": "professional",
+   "text_type": "analysis",
+   "topic": "The rider who delivers your dinner",
+   "keywords": [
+    "repartidor",
+    "autónomo",
+    "algoritmo",
+    "plataforma",
+    "regulación"
+   ]
+  },
+  {
+   "id": "es-b2-005",
+   "level": "B2",
+   "category": "Work & Careers",
+   "lens": "social",
+   "domain": "professional",
+   "text_type": "report",
+   "topic": "Doctors who train here and work abroad",
+   "keywords": [
+    "emigración",
+    "sanitario",
+    "oportunidad",
+    "regreso",
+    "fuga de cerebros"
+   ]
+  },
+  {
+   "id": "es-b2-006",
+   "level": "B2",
+   "category": "Work & Careers",
+   "lens": "social",
+   "domain": "professional",
+   "text_type": "opinion article",
+   "topic": "A CV without a name or a photo",
+   "keywords": [
+    "discriminación",
+    "selección",
+    "prejuicio",
+    "candidato",
+    "transparencia"
+   ]
+  },
+  {
+   "id": "es-b2-007",
+   "level": "B2",
+   "category": "Work & Careers",
+   "lens": "comparative",
+   "domain": "professional",
+   "text_type": "analysis",
+   "topic": "When should we stop working?",
+   "keywords": [
+    "pensión",
+    "envejecimiento",
+    "reforma",
+    "generación",
+    "cotizar"
+   ]
+  },
+  {
+   "id": "es-b2-008",
+   "level": "B2",
+   "category": "Education",
+   "lens": "social",
+   "domain": "educational",
+   "text_type": "opinion article",
+   "topic": "Should schools ban mobile phones?",
+   "keywords": [
+    "prohibición",
+    "distracción",
+    "docente",
+    "responsabilidad",
+    "herramienta"
+   ]
+  },
+  {
+   "id": "es-b2-009",
+   "level": "B2",
+   "category": "Education",
+   "lens": "social",
+   "domain": "educational",
+   "text_type": "report",
+   "topic": "Essays written by a machine",
+   "keywords": [
+    "inteligencia artificial",
+    "plagio",
+    "evaluación",
+    "aprendizaje",
+    "creatividad"
+   ]
+  },
+  {
+   "id": "es-b2-010",
+   "level": "B2",
+   "category": "Education",
+   "lens": "social",
+   "domain": "educational",
+   "text_type": "analysis",
+   "topic": "Why teenagers leave school early",
+   "keywords": [
+    "abandono",
+    "desigualdad",
+    "orientación",
+    "apoyo",
+    "entorno"
+   ]
+  },
+  {
+   "id": "es-b2-011",
+   "level": "B2",
+   "category": "Education",
+   "lens": "comparative",
+   "domain": "educational",
+   "text_type": "opinion article",
+   "topic": "Vocational training: not second best",
+   "keywords": [
+    "formación",
+    "prejuicio",
+    "oficio",
+    "empresa",
+    "salida"
+   ]
+  },
+  {
+   "id": "es-b2-012",
+   "level": "B2",
+   "category": "Education",
+   "lens": "social",
+   "domain": "educational",
+   "text_type": "report",
+   "topic": "Teaching in a language the grandparents were punished for",
+   "keywords": [
+    "indígena",
+    "bilingüe",
+    "identidad",
+    "castigo",
+    "recuperar"
+   ]
+  },
+  {
+   "id": "es-b2-013",
+   "level": "B2",
+   "category": "Education",
+   "lens": "cultural",
+   "domain": "educational",
+   "text_type": "opinion article",
+   "topic": "Who still reads Don Quixote?",
+   "keywords": [
+    "clásico",
+    "lectura",
+    "ironía",
+    "programa",
+    "esfuerzo"
+   ]
+  },
+  {
+   "id": "es-b2-014",
+   "level": "B2",
+   "category": "Family",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "analysis",
+   "topic": "A country with empty cradles",
+   "keywords": [
+    "natalidad",
+    "precariedad",
+    "conciliación",
+    "política",
+    "envejecimiento"
+   ]
+  },
+  {
+   "id": "es-b2-015",
+   "level": "B2",
+   "category": "Family",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "report",
+   "topic": "The women who care for other people's parents",
+   "keywords": [
+    "cuidado",
+    "inmigrante",
+    "contrato",
+    "nostalgia",
+    "dignidad"
+   ]
+  },
+  {
+   "id": "es-b2-016",
+   "level": "B2",
+   "category": "Family",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "opinion article",
+   "topic": "Sixteen weeks for fathers",
+   "keywords": [
+    "permiso",
+    "igualdad",
+    "mentalidad",
+    "crianza",
+    "carrera"
+   ]
+  },
+  {
+   "id": "es-b2-017",
+   "level": "B2",
+   "category": "Family",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "analysis",
+   "topic": "Living alone, by choice or not",
+   "keywords": [
+    "soledad",
+    "elección",
+    "vivienda",
+    "independencia",
+    "envejecer"
+   ]
+  },
+  {
+   "id": "es-b2-018",
+   "level": "B2",
+   "category": "Family",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "opinion article",
+   "topic": "Children in photos they never agreed to",
+   "keywords": [
+    "privacidad",
+    "menor",
+    "compartir",
+    "consentimiento",
+    "huella"
+   ]
+  },
+  {
+   "id": "es-b2-019",
+   "level": "B2",
+   "category": "Cuisine & Food",
+   "lens": "environmental",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "Meat grown in a laboratory",
+   "keywords": [
+    "laboratorio",
+    "ganadería",
+    "ética",
+    "consumidor",
+    "alternativa"
+   ]
+  },
+  {
+   "id": "es-b2-020",
+   "level": "B2",
+   "category": "Cuisine & Food",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "Avocados and thirsty land",
+   "keywords": [
+    "aguacate",
+    "sequía",
+    "exportación",
+    "riego",
+    "demanda"
+   ]
+  },
+  {
+   "id": "es-b2-021",
+   "level": "B2",
+   "category": "Cuisine & Food",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "From street stall to starred restaurant",
+   "keywords": [
+    "cocinero",
+    "prestigio",
+    "tradición",
+    "creatividad",
+    "precio"
+   ]
+  },
+  {
+   "id": "es-b2-022",
+   "level": "B2",
+   "category": "Cuisine & Food",
+   "lens": "scientific",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "What the label does not say",
+   "keywords": [
+    "etiqueta",
+    "aditivo",
+    "fraude",
+    "consumidor",
+    "transparencia"
+   ]
+  },
+  {
+   "id": "es-b2-023",
+   "level": "B2",
+   "category": "Architecture",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "Tourists upstairs, no neighbours downstairs",
+   "keywords": [
+    "alquiler",
+    "turismo",
+    "residente",
+    "vecinal",
+    "regular"
+   ]
+  },
+  {
+   "id": "es-b2-024",
+   "level": "B2",
+   "category": "Architecture",
+   "lens": "environmental",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "Knock it down or do it up?",
+   "keywords": [
+    "derribar",
+    "rehabilitar",
+    "patrimonio",
+    "coste",
+    "sostenible"
+   ]
+  },
+  {
+   "id": "es-b2-025",
+   "level": "B2",
+   "category": "Architecture",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "Benches that are meant to be uncomfortable",
+   "keywords": [
+    "banco",
+    "espacio",
+    "excluir",
+    "diseño",
+    "convivencia"
+   ]
+  },
+  {
+   "id": "es-b2-026",
+   "level": "B2",
+   "category": "Architecture",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "Ghost airports, ghost towns",
+   "keywords": [
+    "inversión",
+    "corrupción",
+    "infraestructura",
+    "deuda",
+    "abandono"
+   ]
+  },
+  {
+   "id": "es-b2-027",
+   "level": "B2",
+   "category": "Architecture",
+   "lens": "historical",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "Building again after an earthquake",
+   "keywords": [
+    "reconstrucción",
+    "terremoto",
+    "memoria",
+    "burocracia",
+    "comunidad"
+   ]
+  },
+  {
+   "id": "es-b2-028",
+   "level": "B2",
+   "category": "Architecture",
+   "lens": "scientific",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Old houses that stay cool",
+   "keywords": [
+    "aislamiento",
+    "muro",
+    "sombra",
+    "calor",
+    "energía"
+   ]
+  },
+  {
+   "id": "es-b2-029",
+   "level": "B2",
+   "category": "Transportation",
+   "lens": "environmental",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "Should short flights be banned?",
+   "keywords": [
+    "vuelo",
+    "emisión",
+    "alternativa",
+    "prohibición",
+    "velocidad"
+   ]
+  },
+  {
+   "id": "es-b2-030",
+   "level": "B2",
+   "category": "Transportation",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "A canal running out of water",
+   "keywords": [
+    "canal",
+    "sequía",
+    "comercio",
+    "barco",
+    "pérdida"
+   ]
+  },
+  {
+   "id": "es-b2-031",
+   "level": "B2",
+   "category": "Transportation",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "The scooter war",
+   "keywords": [
+    "patinete",
+    "acera",
+    "peatón",
+    "norma",
+    "multa"
+   ]
+  },
+  {
+   "id": "es-b2-032",
+   "level": "B2",
+   "category": "Transportation",
+   "lens": "environmental",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "Low-emission zones: who pays?",
+   "keywords": [
+    "emisión",
+    "multa",
+    "barrio",
+    "vehículo",
+    "contaminante"
+   ]
+  },
+  {
+   "id": "es-b2-033",
+   "level": "B2",
+   "category": "Transportation",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "Free public transport",
+   "keywords": [
+    "gratuito",
+    "financiación",
+    "usuario",
+    "impuesto",
+    "calidad"
+   ]
+  },
+  {
+   "id": "es-b2-034",
+   "level": "B2",
+   "category": "Health & Medicine",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "Six months to see a psychologist",
+   "keywords": [
+    "salud mental",
+    "espera",
+    "sanidad",
+    "terapia",
+    "recurso"
+   ]
+  },
+  {
+   "id": "es-b2-035",
+   "level": "B2",
+   "category": "Health & Medicine",
+   "lens": "scientific",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "Antibiotics that no longer work",
+   "keywords": [
+    "antibiótico",
+    "bacteria",
+    "resistencia",
+    "dosis",
+    "ganadería"
+   ]
+  },
+  {
+   "id": "es-b2-036",
+   "level": "B2",
+   "category": "Health & Medicine",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "Deciding how to die",
+   "keywords": [
+    "dignidad",
+    "legislación",
+    "sufrimiento",
+    "consentimiento",
+    "creencia"
+   ]
+  },
+  {
+   "id": "es-b2-037",
+   "level": "B2",
+   "category": "Health & Medicine",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "Who can afford the new drug?",
+   "keywords": [
+    "patente",
+    "medicamento",
+    "laboratorio",
+    "coste",
+    "acceso"
+   ]
+  },
+  {
+   "id": "es-b2-038",
+   "level": "B2",
+   "category": "Health & Medicine",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "article",
+   "topic": "The cult of being busy",
+   "keywords": [
+    "estrés",
+    "productividad",
+    "descanso",
+    "culpa",
+    "equilibrio"
+   ]
+  },
+  {
+   "id": "es-b2-039",
+   "level": "B2",
+   "category": "Health & Medicine",
+   "lens": "scientific",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "A country that gives its organs",
+   "keywords": [
+    "donante",
+    "trasplante",
+    "coordinación",
+    "confianza",
+    "solidaridad"
+   ]
+  },
+  {
+   "id": "es-b2-040",
+   "level": "B2",
+   "category": "Science & Technology",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "Would you let an algorithm choose your job?",
+   "keywords": [
+    "algoritmo",
+    "sesgo",
+    "decisión",
+    "dato",
+    "transparencia"
+   ]
+  },
+  {
+   "id": "es-b2-041",
+   "level": "B2",
+   "category": "Science & Technology",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "A lie travels faster",
+   "keywords": [
+    "bulo",
+    "difundir",
+    "verificar",
+    "credibilidad",
+    "red social"
+   ]
+  },
+  {
+   "id": "es-b2-042",
+   "level": "B2",
+   "category": "Science & Technology",
+   "lens": "scientific",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Digging for dinosaurs in Patagonia",
+   "keywords": [
+    "fósil",
+    "excavación",
+    "hallazgo",
+    "científico",
+    "millón"
+   ]
+  },
+  {
+   "id": "es-b2-043",
+   "level": "B2",
+   "category": "Science & Technology",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "White gold: lithium in the salt flats",
+   "keywords": [
+    "mineral",
+    "batería",
+    "extracción",
+    "comunidad",
+    "agua"
+   ]
+  },
+  {
+   "id": "es-b2-044",
+   "level": "B2",
+   "category": "Science & Technology",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "Face recognition at the stadium",
+   "keywords": [
+    "reconocimiento",
+    "vigilancia",
+    "privacidad",
+    "seguridad",
+    "consentimiento"
+   ]
+  },
+  {
+   "id": "es-b2-045",
+   "level": "B2",
+   "category": "Science & Technology",
+   "lens": "social",
+   "domain": "personal",
+   "text_type": "article",
+   "topic": "What happens to your accounts when you die?",
+   "keywords": [
+    "perfil",
+    "heredero",
+    "contraseña",
+    "memoria",
+    "gestionar"
+   ]
+  },
+  {
+   "id": "es-b2-046",
+   "level": "B2",
+   "category": "Environment",
+   "lens": "environmental",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "The lagoon that became a person",
+   "keywords": [
+    "laguna",
+    "derecho",
+    "contaminación",
+    "proteger",
+    "legislación"
+   ]
+  },
+  {
+   "id": "es-b2-047",
+   "level": "B2",
+   "category": "Environment",
+   "lens": "environmental",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "Fire season never ends",
+   "keywords": [
+    "incendio forestal",
+    "abandono",
+    "prevención",
+    "clima",
+    "bosque"
+   ]
+  },
+  {
+   "id": "es-b2-048",
+   "level": "B2",
+   "category": "Environment",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "Is it fair to ban plastic straws?",
+   "keywords": [
+    "prohibición",
+    "plástico",
+    "residuo",
+    "símbolo",
+    "eficacia"
+   ]
+  },
+  {
+   "id": "es-b2-049",
+   "level": "B2",
+   "category": "Environment",
+   "lens": "scientific",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "The return of the lynx",
+   "keywords": [
+    "lince",
+    "especie",
+    "repoblar",
+    "extinción",
+    "éxito"
+   ]
+  },
+  {
+   "id": "es-b2-050",
+   "level": "B2",
+   "category": "Environment",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "Wind turbines nobody wants next door",
+   "keywords": [
+    "eólico",
+    "paisaje",
+    "rentabilidad",
+    "vecinal",
+    "renovable"
+   ]
+  },
+  {
+   "id": "es-b2-051",
+   "level": "B2",
+   "category": "Environment",
+   "lens": "environmental",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "The price of cheap strawberries",
+   "keywords": [
+    "invernadero",
+    "pozo",
+    "riego",
+    "parque nacional",
+    "ilegal"
+   ]
+  },
+  {
+   "id": "es-b2-052",
+   "level": "B2",
+   "category": "Business & Commerce",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "Buy now, pay later",
+   "keywords": [
+    "deuda",
+    "plazo",
+    "consumismo",
+    "interés",
+    "impulso"
+   ]
+  },
+  {
+   "id": "es-b2-053",
+   "level": "B2",
+   "category": "Business & Commerce",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "Who really writes the reviews?",
+   "keywords": [
+    "reseña",
+    "falso",
+    "confianza",
+    "competencia",
+    "plataforma"
+   ]
+  },
+  {
+   "id": "es-b2-054",
+   "level": "B2",
+   "category": "Business & Commerce",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "The day inflation reached the corner shop",
+   "keywords": [
+    "inflación",
+    "precio",
+    "poder",
+    "salario",
+    "ahorrar"
+   ]
+  },
+  {
+   "id": "es-b2-055",
+   "level": "B2",
+   "category": "Business & Commerce",
+   "lens": "social",
+   "domain": "professional",
+   "text_type": "report",
+   "topic": "A company owned by its workers",
+   "keywords": [
+    "cooperativa",
+    "socio",
+    "beneficio",
+    "decisión",
+    "crisis"
+   ]
+  },
+  {
+   "id": "es-b2-056",
+   "level": "B2",
+   "category": "Business & Commerce",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "Money sent home",
+   "keywords": [
+    "transferencia",
+    "emigrante",
+    "familia",
+    "comisión",
+    "dependencia"
+   ]
+  },
+  {
+   "id": "es-b2-057",
+   "level": "B2",
+   "category": "Business & Commerce",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "The market that refuses to modernise",
+   "keywords": [
+    "mercado",
+    "clientela",
+    "tradición",
+    "competir",
+    "identidad"
+   ]
+  },
+  {
+   "id": "es-b2-058",
+   "level": "B2",
+   "category": "Fashion",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "Who sews your clothes?",
+   "keywords": [
+    "costura",
+    "explotación",
+    "multinacional",
+    "proveedor",
+    "derecho"
+   ]
+  },
+  {
+   "id": "es-b2-059",
+   "level": "B2",
+   "category": "Fashion",
+   "lens": "environmental",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "A desert full of discarded clothes",
+   "keywords": [
+    "desierto",
+    "residuo",
+    "importación",
+    "textil",
+    "quemar"
+   ]
+  },
+  {
+   "id": "es-b2-060",
+   "level": "B2",
+   "category": "Fashion",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "When a brand copies a village",
+   "keywords": [
+    "diseño",
+    "indígena",
+    "copiar",
+    "derechos de autor",
+    "homenaje"
+   ]
+  },
+  {
+   "id": "es-b2-061",
+   "level": "B2",
+   "category": "History",
+   "lens": "historical",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "What should we do with their statues?",
+   "keywords": [
+    "estatua",
+    "colonial",
+    "homenaje",
+    "memoria",
+    "polémica"
+   ]
+  },
+  {
+   "id": "es-b2-062",
+   "level": "B2",
+   "category": "History",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "Looking for a grandfather in a common grave",
+   "keywords": [
+    "guerra civil",
+    "resto",
+    "identificar",
+    "dignidad",
+    "silencio"
+   ]
+  },
+  {
+   "id": "es-b2-063",
+   "level": "B2",
+   "category": "History",
+   "lens": "historical",
+   "domain": "educational",
+   "text_type": "article",
+   "topic": "The ship that carried the vaccine",
+   "keywords": [
+    "expedición",
+    "epidemia",
+    "vacuna",
+    "huérfano",
+    "travesía"
+   ]
+  },
+  {
+   "id": "es-b2-064",
+   "level": "B2",
+   "category": "History",
+   "lens": "historical",
+   "domain": "educational",
+   "text_type": "article",
+   "topic": "The poet and the plebiscite",
+   "keywords": [
+    "dictadura",
+    "votación",
+    "campaña",
+    "esperanza",
+    "transición"
+   ]
+  },
+  {
+   "id": "es-b2-065",
+   "level": "B2",
+   "category": "History",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "Whose gold is it?",
+   "keywords": [
+    "tesoro",
+    "naufragio",
+    "patrimonio",
+    "reclamar",
+    "museo"
+   ]
+  },
+  {
+   "id": "es-b2-066",
+   "level": "B2",
+   "category": "Art & Design",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "Paying to be alone with a painting",
+   "keywords": [
+    "museo",
+    "masificación",
+    "privilegio",
+    "financiación",
+    "cuadro"
+   ]
+  },
+  {
+   "id": "es-b2-067",
+   "level": "B2",
+   "category": "Art & Design",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "Art or vandalism?",
+   "keywords": [
+    "grafiti",
+    "propiedad",
+    "artista",
+    "sanción",
+    "urbano"
+   ]
+  },
+  {
+   "id": "es-b2-068",
+   "level": "B2",
+   "category": "Art & Design",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "The market in forgeries",
+   "keywords": [
+    "falsificación",
+    "subasta",
+    "experto",
+    "estafa",
+    "autenticidad"
+   ]
+  },
+  {
+   "id": "es-b2-069",
+   "level": "B2",
+   "category": "Art & Design",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "The women missing from the catalogue",
+   "keywords": [
+    "pintora",
+    "reconocimiento",
+    "catálogo",
+    "prejuicio",
+    "exposición"
+   ]
+  },
+  {
+   "id": "es-b2-070",
+   "level": "B2",
+   "category": "Music & Performance",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "Should lyrics be censored?",
+   "keywords": [
+    "censura",
+    "letra",
+    "machista",
+    "expresión",
+    "juventud"
+   ]
+  },
+  {
+   "id": "es-b2-071",
+   "level": "B2",
+   "category": "Music & Performance",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "Can a musician live on streaming?",
+   "keywords": [
+    "ingreso",
+    "plataforma",
+    "derechos de autor",
+    "gira",
+    "difusión"
+   ]
+  },
+  {
+   "id": "es-b2-072",
+   "level": "B2",
+   "category": "Music & Performance",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Theatre in the prison yard",
+   "keywords": [
+    "preso",
+    "ensayo",
+    "confianza",
+    "rehabilitación",
+    "público"
+   ]
+  },
+  {
+   "id": "es-b2-073",
+   "level": "B2",
+   "category": "Music & Performance",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "Dub it or subtitle it?",
+   "keywords": [
+    "doblaje",
+    "subtítulo",
+    "original",
+    "costumbre",
+    "matiz"
+   ]
+  },
+  {
+   "id": "es-b2-074",
+   "level": "B2",
+   "category": "Sports & Recreation",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "Bullfighting: culture or cruelty?",
+   "keywords": [
+    "tradición",
+    "crueldad",
+    "subvención",
+    "polémica",
+    "prohibir"
+   ]
+  },
+  {
+   "id": "es-b2-075",
+   "level": "B2",
+   "category": "Sports & Recreation",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "What a World Cup leaves behind",
+   "keywords": [
+    "estadio",
+    "inversión",
+    "deuda",
+    "orgullo",
+    "beneficio"
+   ]
+  },
+  {
+   "id": "es-b2-076",
+   "level": "B2",
+   "category": "Sports & Recreation",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "Champions with a second job",
+   "keywords": [
+    "deportista",
+    "salario",
+    "desigualdad",
+    "patrocinador",
+    "audiencia"
+   ]
+  },
+  {
+   "id": "es-b2-077",
+   "level": "B2",
+   "category": "Sports & Recreation",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "Betting shops on every corner",
+   "keywords": [
+    "apuesta",
+    "adicción",
+    "publicidad",
+    "menor",
+    "regulación"
+   ]
+  },
+  {
+   "id": "es-b2-078",
+   "level": "B2",
+   "category": "Sports & Recreation",
+   "lens": "environmental",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "Too many people on the summit",
+   "keywords": [
+    "alpinista",
+    "basura",
+    "riesgo",
+    "permiso",
+    "masificación"
+   ]
+  },
+  {
+   "id": "es-b2-079",
+   "level": "B2",
+   "category": "Agriculture",
+   "lens": "economic",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "Tractors in the capital",
+   "keywords": [
+    "agricultor",
+    "protesta",
+    "precio",
+    "intermediario",
+    "subvención"
+   ]
+  },
+  {
+   "id": "es-b2-080",
+   "level": "B2",
+   "category": "Agriculture",
+   "lens": "scientific",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "Seeds with an owner",
+   "keywords": [
+    "semilla",
+    "patente",
+    "transgénico",
+    "dependencia",
+    "biodiversidad"
+   ]
+  },
+  {
+   "id": "es-b2-081",
+   "level": "B2",
+   "category": "Agriculture",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "report",
+   "topic": "The seasonal workers nobody sees",
+   "keywords": [
+    "temporero",
+    "cosecha",
+    "vivienda",
+    "contrato",
+    "invisible"
+   ]
+  },
+  {
+   "id": "es-b2-082",
+   "level": "B2",
+   "category": "Agriculture",
+   "lens": "environmental",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "Farming without water",
+   "keywords": [
+    "riego",
+    "desierto",
+    "técnica",
+    "escasez",
+    "cultivo"
+   ]
+  },
+  {
+   "id": "es-b2-083",
+   "level": "B2",
+   "category": "Language & Literature",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "opinion article",
+   "topic": "Todos, todas, todes",
+   "keywords": [
+    "género",
+    "inclusivo",
+    "academia",
+    "polémica",
+    "evolución"
+   ]
+  },
+  {
+   "id": "es-b2-084",
+   "level": "B2",
+   "category": "Language & Literature",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "A language with three hundred speakers left",
+   "keywords": [
+    "hablante",
+    "desaparición",
+    "grabar",
+    "cultura",
+    "generación"
+   ]
+  },
+  {
+   "id": "es-b2-085",
+   "level": "B2",
+   "category": "Language & Literature",
+   "lens": "cultural",
+   "domain": "public",
+   "text_type": "article",
+   "topic": "Magic realism, or simply home?",
+   "keywords": [
+    "realismo",
+    "novela",
+    "traducción",
+    "éxito",
+    "tópico"
+   ]
+  },
+  {
+   "id": "es-b2-086",
+   "level": "B2",
+   "category": "Language & Literature",
+   "lens": "social",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "Spanglish is nobody's mistake",
+   "keywords": [
+    "mezcla",
+    "identidad",
+    "frontera",
+    "prejuicio",
+    "creatividad"
+   ]
+  },
+  {
+   "id": "es-b2-087",
+   "level": "B2",
+   "category": "Language & Literature",
+   "lens": "cultural",
+   "domain": "educational",
+   "text_type": "interview",
+   "topic": "Translating a joke",
+   "keywords": [
+    "traductor",
+    "ironía",
+    "matiz",
+    "humor",
+    "equivalente"
+   ]
+  },
+  {
+   "id": "es-b2-088",
+   "level": "B2",
+   "category": "Work & Careers",
+   "lens": "social",
+   "domain": "professional",
+   "text_type": "opinion article",
+   "topic": "Quotas for women on boards",
+   "keywords": [
+    "cuota",
+    "igualdad",
+    "mérito",
+    "directivo",
+    "techo de cristal"
+   ]
+  },
+  {
+   "id": "es-b2-089",
+   "level": "B2",
+   "category": "Education",
+   "lens": "economic",
+   "domain": "educational",
+   "text_type": "analysis",
+   "topic": "Is a degree still worth it?",
+   "keywords": [
+    "título",
+    "inversión",
+    "empleo",
+    "deuda",
+    "expectativa"
+   ]
+  },
+  {
+   "id": "es-b2-090",
+   "level": "B2",
+   "category": "Environment",
+   "lens": "comparative",
+   "domain": "public",
+   "text_type": "analysis",
+   "topic": "Paying farmers to let the river flood",
+   "keywords": [
+    "inundación",
+    "agricultor",
+    "río",
+    "compensación",
+    "prevención"
+   ]
+  }
+ ]
+}

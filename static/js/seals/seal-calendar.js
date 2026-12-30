@@ -86,7 +86,10 @@ export function monthBefore(ym) {
 }
 
 async function fetchMonth(languageId, month) {
-  const q = '/api/study-session/seals?language_id=' + encodeURIComponent(languageId) + (month ? '&month=' + month : '');
+  const q =
+    '/api/study-session/seals?language_id=' +
+    encodeURIComponent(languageId) +
+    (month ? '&month=' + month : '');
   const res = await window.authFetch(q);
   if (!res || !res.ok) throw new Error('seals ' + (res && res.status));
   return res.json();
@@ -102,24 +105,35 @@ function weekdayLetters(locale) {
 
 function longDate(iso, locale) {
   const [y, m, d] = iso.split('-').map(Number);
-  return new Intl.DateTimeFormat(locale || undefined, { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(
-    new Date(Date.UTC(y, m - 1, d))
-  );
+  return new Intl.DateTimeFormat(locale || undefined, {
+    day: 'numeric',
+    month: 'long',
+    timeZone: 'UTC',
+  }).format(new Date(Date.UTC(y, m - 1, d)));
 }
 
 function monthTitle(ym, locale) {
   const [y, m] = ym.split('-').map(Number);
-  return new Intl.DateTimeFormat(locale || undefined, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(
-    new Date(Date.UTC(y, m - 1, 1))
-  );
+  return new Intl.DateTimeFormat(locale || undefined, {
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(Date.UTC(y, m - 1, 1)));
 }
 
 function uiLocale() {
-  return (window.LinguaI18n && window.LinguaI18n.currentLanguage) || document.documentElement.lang || undefined;
+  return (
+    (window.LinguaI18n && window.LinguaI18n.currentLanguage) ||
+    document.documentElement.lang ||
+    undefined
+  );
 }
 
 function esc(s) {
-  return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  return String(s).replace(
+    /[&<>"]/g,
+    (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]
+  );
 }
 
 /** The month grid's HTML: weekday letters, blanks before the 1st, one cell per day. */
@@ -133,7 +147,8 @@ export function gridHTML(data, { style, lang, past = false } = {}) {
   h += weekdayLetters(locale)
     .map((w) => `<span class="seal-grid__h" aria-hidden="true">${esc(w)}</span>`)
     .join('');
-  for (let i = 0; i < (data.first_weekday || 0); i++) h += '<span class="seal-grid__d is-empty"></span>';
+  for (let i = 0; i < (data.first_weekday || 0); i++)
+    h += '<span class="seal-grid__d is-empty"></span>';
   for (let day = 1; day <= data.days_in_month; day++) {
     const iso = `${data.month}-${String(day).padStart(2, '0')}`;
     const s = byDate[iso];
@@ -143,7 +158,9 @@ export function gridHTML(data, { style, lang, past = false } = {}) {
       const g = s.glyph || fallbackGlyph(lang);
       const label = t(
         s.kind === 'full' ? 'seals.day_full' : 'seals.day_part',
-        s.kind === 'full' ? '{date}: whole session, {glyph}' : '{date}: at least one activity, {glyph}',
+        s.kind === 'full'
+          ? '{date}: whole session, {glyph}'
+          : '{date}: at least one activity, {glyph}',
         { date: longDate(iso, locale), glyph: g }
       );
       h +=
@@ -172,7 +189,10 @@ function legendHTML(style) {
 function detailText(s, lang) {
   const locale = uiLocale();
   const g = s.glyph || fallbackGlyph(lang);
-  const what = s.kind === 'full' ? t('seals.whole', 'Whole session') : t('seals.activity', 'At least one activity');
+  const what =
+    s.kind === 'full'
+      ? t('seals.whole', 'Whole session')
+      : t('seals.activity', 'At least one activity');
   let word = '';
   if (s.word) {
     word =
@@ -283,7 +303,11 @@ export function flySeal(fromEl, toEl) {
   const anim = ghost.animate(
     [
       { transform: 'translate(0, 0) scale(1) rotate(0deg)', opacity: 1 },
-      { transform: `translate(${dx * 0.5}px, ${dy * 0.5 - 40}px) scale(${(1 + k) / 2}) rotate(-8deg)`, opacity: 1, offset: 0.6 },
+      {
+        transform: `translate(${dx * 0.5}px, ${dy * 0.5 - 40}px) scale(${(1 + k) / 2}) rotate(-8deg)`,
+        opacity: 1,
+        offset: 0.6,
+      },
       { transform: `translate(${dx}px, ${dy}px) scale(${k}) rotate(0deg)`, opacity: 0.2 },
     ],
     { duration: 650, easing: 'cubic-bezier(.2,.8,.2,1)' }
@@ -393,7 +417,10 @@ function openScroll(data, ctx) {
   const title = monthTitle(data.month, uiLocale());
   modalEl.querySelector('[data-seal-scroll-title]').textContent = title;
   modalEl.querySelector('[data-seal-scroll-summary]').textContent = scrollSummary(data);
-  modalEl.querySelector('[data-seal-scroll-grid]').innerHTML = gridHTML(data, { ...ctx, past: true });
+  modalEl.querySelector('[data-seal-scroll-grid]').innerHTML = gridHTML(data, {
+    ...ctx,
+    past: true,
+  });
   const save = modalEl.querySelector('[data-seal-scroll-save]');
   save.onclick = () => {
     save.disabled = true;
@@ -472,7 +499,11 @@ export async function sealSessionDone(languageId) {
   if (!seal) return false;
   ensureDefs();
   const style = sealStyle(code);
-  slot.querySelector('[data-seal-art]').innerHTML = sealSvg(style, seal.kind, seal.glyph || fallbackGlyph(lang));
+  slot.querySelector('[data-seal-art]').innerHTML = sealSvg(
+    style,
+    seal.kind,
+    seal.glyph || fallbackGlyph(lang)
+  );
   slot.querySelector('[data-seal-caption]').textContent = detailText(seal, lang);
   slot.classList.remove('d-none');
   const art = slot.querySelector('[data-seal-art]');

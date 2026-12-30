@@ -35,7 +35,8 @@ export async function openMic() {
     });
   } catch (err) {
     const name = (err && err.name) || '';
-    if (name === 'NotAllowedError' || name === 'SecurityError') return { ok: false, reason: 'denied' };
+    if (name === 'NotAllowedError' || name === 'SecurityError')
+      return { ok: false, reason: 'denied' };
     if (name === 'NotFoundError' || name === 'OverconstrainedError')
       return { ok: false, reason: 'no-device' };
     return { ok: false, reason: 'error' };

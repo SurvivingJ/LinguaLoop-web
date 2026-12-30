@@ -4,7 +4,7 @@ feature: security-hardening
 prose_page: ../features/security-hardening.md
 tech_page: ../features/security-hardening.tech.md
 total_tasks: 10
-done: 8
+done: 9
 ---
 
 # Security Hardening — Task Breakdown
@@ -171,7 +171,7 @@ which takes no caller-supplied user id).
 
 ## TASK-878: Rule out tampering before debugging the study-plan minutes
 
-**Status:** [ ] Not Started
+**Status:** [x] Done (2026-12-27)
 **Feature:** security-hardening
 **Type:** bug (investigation)
 **Complexity:** S (1-3h)
@@ -184,15 +184,17 @@ client-claimed with no upper bound. Before treating the discrepancy as a logic b
 with, then hand off to the minutes fix.
 
 **Acceptance Criteria:**
-- [ ] Report the number of `test_attempts` this week with implausible duration (for example over a stated cap or `finished_at < started_at`) and `weekly_plan_states` rows whose minutes are not reconcilable with attempts.
-- [ ] State a clear conclusion: tampering, client-claimed durations, or a genuine logic bug.
-- [ ] If the cause is logic, open a separate task for the minutes bug. This plan does not fix it.
+- [x] Report the number of `test_attempts` this week with implausible duration (for example over a stated cap or `finished_at < started_at`) and `weekly_plan_states` rows whose minutes are not reconcilable with attempts.
+- [x] State a clear conclusion: tampering, client-claimed durations, or a genuine logic bug.
+- [x] If the cause is logic, open a separate task for the minutes bug. This plan does not fix it.
 
 **Technical Notes:** Compare `weekly_plan_states` minutes with `SUM` of attempt durations per user and week, using `plan_local_date` boundaries. Check that timezone week boundaries match between `plan_local_date` and the page. Do not select user rows beyond aggregates and counts. Anything that needs user rows goes to the user.
 
 **Files to Create / Modify:** none. The result is reported to the user.
 
 **Verification:** The written conclusion, backed by the aggregate queries.
+
+**Result (2026-12-27):** No tampering. Of the timed test attempts since 2026-09-01 none is over 20 minutes or disagrees with the server clock by more than a minute. Across 29 weekly plan rows since 2026-09-07 the plan minutes never exceed the recorded exercise times by more than 2 seconds; 3 rows are lower (time before the plan row existed, or practice outside the plan). The wrong minutes were a logic bug: missing credit, fixed by the study-time ledger (ADR-035, TASK-885 to 896), live since 2026-10-16. Test durations are still sent by the browser, capped at 20 minutes.
 
 ---
 

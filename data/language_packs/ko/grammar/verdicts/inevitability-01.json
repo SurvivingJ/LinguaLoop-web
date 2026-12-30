@@ -1,0 +1,58 @@
+{
+ "flagged": 3,
+ "fixed": 11,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "inevitability-01-001": {
+   "v": "fix",
+   "note": "타는 수밖에 없다 is accepted Korean"
+  },
+  "inevitability-01-004": {
+   "v": "fix",
+   "note": "음식값 is one word; 재료비 is the usual word; 오르는 수밖에 is a doubtful distractor"
+  },
+  "inevitability-01-010": {
+   "v": "fix",
+   "note": "수가를 is not a word group"
+  },
+  "inevitability-01-014": {
+   "v": "fix",
+   "note": "why too absolute"
+  },
+  "inevitability-01-015": {
+   "v": "fix",
+   "note": "absurd distractor"
+  },
+  "inevitability-01-024": {
+   "v": "fix",
+   "note": "있는 수밖에 없다 is accepted Korean"
+  },
+  "inevitability-01-028": {
+   "v": "fix",
+   "note": "second natural order"
+  },
+  "inevitability-01-029": {
+   "v": "fix",
+   "note": "second natural order"
+  },
+  "inevitability-01-030": {
+   "v": "fix",
+   "note": "second natural order"
+  },
+  "inevitability-01-031": {
+   "v": "fix",
+   "note": "길이 막히다 is heavy traffic"
+  },
+  "inevitability-01-034": {
+   "v": "fix",
+   "note": "돌아오는 수밖에 없다 is accepted Korean, so the sentence was not wrong"
+  }
+ },
+ "guide_notes": [
+  "typical errors: 갈 수밖에 있다, 가는 수밖에. -> typical errors: 갈 수밖에 있다, 가기 수밖에.",
+  "돈이 없어서 집에 있는 수밖에 없었다. -> 돈이 없어서 집에 있기 수밖에 없었다.",
+  "수밖에 follows -(으)ㄹ. -> 수밖에 follows -(으)ㄹ, never -기.",
+  "Stem + (으)ㄹ 뻔했다, always in the past. -> Stem + (으)ㄹ 뻔했다, normally in the past."
+ ]
+}

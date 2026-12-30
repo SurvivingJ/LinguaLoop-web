@@ -1,0 +1,403 @@
+{
+ "topic": "articles-nominative",
+ "summary": "In the nominative, German says der Mann, die Frau, das Kind and die Kinder for 'the', and ein Mann, eine Frau, ein Kind for 'a', with no plural of ein. The article copies the noun's gender, which you learn with the noun and can often guess from its ending. Just as important is where German uses no article at all: sie ist Ärztin, ich spreche Deutsch, zu Hause.",
+ "subs": [
+  {
+   "key": "definite-articles",
+   "label": "der, die, das: the definite article as subject",
+   "focus": "der for masculine singular, die for feminine singular, das for neuter singular, as subject and after sein, bleiben and werden: der Zug ist pünktlich, die Tür ist offen, das Buch ist neu. The noun's gender decides, not the person or thing: die Person, das Mädchen. Typical errors: one article for everything, copying English 'the', and den or dem in subject position. Every noun is capitalised, whatever article it takes."
+  },
+  {
+   "key": "indefinite-articles",
+   "label": "ein, eine, ein: 'a' in the nominative",
+   "focus": "ein for masculine and neuter, eine for feminine, in the nominative: das ist ein Apfel, eine Tasche, ein Fahrrad. Masculine and neuter share ein here, so the trap is eine spread to every noun, or einen and einem, the accusative and dative forms, used for a subject or after sein. There is no plural: 'some books' is just Bücher. Kein, keine, kein follows the same pattern but belongs to negation."
+  },
+  {
+   "key": "plural-and-pointing",
+   "label": "plural die, and das ist / das sind",
+   "focus": "Every plural takes die in the nominative, whatever the singular gender: der Hund, die Hunde; das Kind, die Kinder; die Frau, die Frauen. Pointing something out uses das ist for one thing and das sind for several, even when the noun is masculine or feminine: das ist mein Bruder, das sind meine Eltern. Typical errors: der or das kept from the singular, and das ist with a plural noun."
+  },
+  {
+   "key": "dieser-diese",
+   "label": "dieser, diese, dieses: 'this' and 'these'",
+   "focus": "dieser (masculine), diese (feminine and plural), dieses (neuter) in the nominative: dieser Bus, diese Jacke, dieses Hotel, diese Schuhe. It follows the der, die, das pattern with an added ending, so diese does double duty for feminine singular and all plurals. Typical errors: dieser for every noun, and diesen, an accusative or dative form, in subject position."
+  },
+  {
+   "key": "gender-cues-exceptions",
+   "label": "gender cues from endings, and the exceptions",
+   "focus": "Endings that reliably signal gender: feminine -ung, -heit, -keit, -schaft, -ei, -tät, -ion and most nouns in -e; masculine -er for people who do something, -ling, and days, months and seasons; neuter -chen and -lein, -um, and nouns made from verbs, das Essen. Exceptions to learn as words: das Mädchen and das Auge, der Name and der Käse, das Thema. Capitalisation separates noun from verb: das Essen against essen."
+  },
+  {
+   "key": "no-article",
+   "label": "no article: professions, languages, mass nouns, places",
+   "focus": "German drops the article for professions and nationalities after sein and als (sie ist Ärztin, er arbeitet als Lehrer), for languages (ich spreche Deutsch), for mass nouns and indefinite plurals (ich trinke Wasser, sie liest Bücher), for most countries and cities (in Berlin, aus Deutschland) and in set phrases (zu Hause, nach Hause). The reverse trap: die Schweiz, die Türkei and die USA keep die, and an adjective brings the article back: er ist ein guter Lehrer."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "definite-articles",
+   "rule": "The definite article in the nominative is der for a masculine noun, die for a feminine noun and das for a neuter noun. It is the form used for the subject of the sentence and after sein, bleiben and werden.",
+   "pattern": "der Mann | die Frau | das Kind",
+   "examples": [
+    {
+     "tl": "Der Zug ist heute pünktlich.",
+     "en": "The train is on time today."
+    },
+    {
+     "tl": "Die Tür ist noch offen.",
+     "en": "The door is still open."
+    },
+    {
+     "tl": "Das Buch ist neu und interessant.",
+     "en": "The book is new and interesting."
+    },
+    {
+     "tl": "Sie bleibt die Chefin.",
+     "en": "She remains the boss."
+    }
+   ],
+   "note": "Den and dem are accusative and dative forms. A subject never takes them: der Mann kommt, not den Mann kommt."
+  },
+  {
+   "sub": "definite-articles",
+   "rule": "Gender belongs to the noun, not to the real person or thing. Die Person can be a man, das Mädchen is a girl, and der Tisch has no sex at all. Learn each noun together with its article.",
+   "pattern": "die Person | das Mädchen | der Tisch",
+   "examples": [
+    {
+     "tl": "Die Person ist mein Bruder.",
+     "en": "The person is my brother."
+    },
+    {
+     "tl": "Das Mädchen spielt im Garten.",
+     "en": "The girl is playing in the garden."
+    },
+    {
+     "tl": "Der Tisch ist aus Holz.",
+     "en": "The table is made of wood."
+    }
+   ]
+  },
+  {
+   "sub": "indefinite-articles",
+   "rule": "The indefinite article in the nominative is ein for masculine and neuter nouns and eine for feminine nouns. Masculine and neuter look the same here; only the feminine adds -e.",
+   "pattern": "ein Apfel | eine Tasche | ein Fahrrad",
+   "examples": [
+    {
+     "tl": "Das ist ein Apfel.",
+     "en": "That is an apple."
+    },
+    {
+     "tl": "Das ist eine neue Tasche.",
+     "en": "That is a new bag."
+    },
+    {
+     "tl": "Das ist ein Fahrrad.",
+     "en": "That is a bicycle."
+    },
+    {
+     "tl": "Ein Computer steht im Büro.",
+     "en": "A computer is in the office."
+    }
+   ],
+   "note": "Einen and einem belong to other cases. After sein the nominative stands: das ist ein Schlüssel. Kein, keine, kein copies this pattern for 'no, not a' and is covered with negation."
+  },
+  {
+   "sub": "plural-and-pointing",
+   "rule": "In the plural the definite article is always die, for masculine, feminine and neuter nouns alike. The singular gender disappears in the plural.",
+   "pattern": "der Hund, die Hunde | die Frau, die Frauen | das Kind, die Kinder",
+   "examples": [
+    {
+     "tl": "Die Kinder spielen im Garten.",
+     "en": "The children are playing in the garden."
+    },
+    {
+     "tl": "Die Bücher sind neu.",
+     "en": "The books are new."
+    },
+    {
+     "tl": "Die Freunde kommen morgen.",
+     "en": "The friends are coming tomorrow."
+    }
+   ],
+   "note": "Ein has no plural. 'Some children' is simply Kinder, with no article at all."
+  },
+  {
+   "sub": "plural-and-pointing",
+   "rule": "To point something out, use das ist for one person or thing and das sind for several. Das stays das whatever follows; only the verb changes.",
+   "pattern": "das ist mein Bruder | das sind meine Eltern",
+   "examples": [
+    {
+     "tl": "Das ist mein Bruder.",
+     "en": "That is my brother."
+    },
+    {
+     "tl": "Das sind meine Eltern.",
+     "en": "Those are my parents."
+    },
+    {
+     "tl": "Das ist eine gute Frage.",
+     "en": "That is a good question."
+    },
+    {
+     "tl": "Das sind alte Bahnhöfe.",
+     "en": "Those are old stations."
+    }
+   ]
+  },
+  {
+   "sub": "dieser-diese",
+   "rule": "'This' in the nominative is dieser for masculine, diese for feminine, dieses for neuter, and diese for every plural. It is the der, die, das pattern with the ending written out.",
+   "pattern": "dieser Bus | diese Jacke | dieses Hotel | diese Schuhe",
+   "examples": [
+    {
+     "tl": "Dieser Bus fährt zum Bahnhof.",
+     "en": "This bus goes to the station."
+    },
+    {
+     "tl": "Diese Jacke ist warm.",
+     "en": "This jacket is warm."
+    },
+    {
+     "tl": "Dieses Hotel ist ruhig.",
+     "en": "This hotel is quiet."
+    },
+    {
+     "tl": "Diese Schuhe sind bequem.",
+     "en": "These shoes are comfortable."
+    }
+   ],
+   "note": "Diesen is not a nominative form. As a subject it is dieser, diese or dieses."
+  },
+  {
+   "sub": "gender-cues-exceptions",
+   "rule": "Many endings give the gender away. Feminine: -ung, -heit, -keit, -schaft, -ei, -tät, -ion, and most nouns ending in -e. If you see die Zeitung or die Universität, the ending told you.",
+   "pattern": "die Zeitung, die Übung | die Gesundheit, die Möglichkeit | die Freundschaft | die Universität",
+   "examples": [
+    {
+     "tl": "Die Übung ist schwierig.",
+     "en": "The exercise is difficult."
+    },
+    {
+     "tl": "Die Freundschaft ist wichtig.",
+     "en": "Friendship is important."
+    },
+    {
+     "tl": "Die Universität ist groß.",
+     "en": "The university is big."
+    },
+    {
+     "tl": "Die Gesundheit ist wichtig.",
+     "en": "Health is important."
+    }
+   ]
+  },
+  {
+   "sub": "gender-cues-exceptions",
+   "rule": "Masculine endings include -er for a person who does something, -ling, and the names of days, months and seasons. Neuter endings include the diminutives -chen and -lein, -um, and nouns made from a verb.",
+   "pattern": "der Lehrer, der Frühling, der Winter | das Mädchen, das Häuschen, das Museum, das Essen",
+   "examples": [
+    {
+     "tl": "Der Lehrer ist freundlich.",
+     "en": "The teacher is friendly."
+    },
+    {
+     "tl": "Der Frühling beginnt bald.",
+     "en": "Spring begins soon."
+    },
+    {
+     "tl": "Das Museum ist alt.",
+     "en": "The museum is old."
+    },
+    {
+     "tl": "Das Essen ist gut.",
+     "en": "The food is good."
+    }
+   ],
+   "note": "Not every -er is masculine: die Mutter, die Schwester and das Fenster. The cue is for people named by what they do: der Lehrer, der Fahrer."
+  },
+  {
+   "sub": "gender-cues-exceptions",
+   "rule": "A few common nouns break the pattern and are learned as whole words: das Mädchen (the -chen wins over the girl), das Auge and das Thema, but der Name and der Käse although they end in -e. Every noun is capitalised: das Essen, the food, against essen, to eat.",
+   "pattern": "das Mädchen, das Auge, das Thema | der Name, der Käse",
+   "examples": [
+    {
+     "tl": "Das Mädchen liest ein Buch.",
+     "en": "The girl is reading a book."
+    },
+    {
+     "tl": "Der Name steht auf dem Brief.",
+     "en": "The name is on the letter."
+    },
+    {
+     "tl": "Der Käse ist frisch.",
+     "en": "The cheese is fresh."
+    },
+    {
+     "tl": "Wir essen das Essen zusammen.",
+     "en": "We eat the food together."
+    }
+   ]
+  },
+  {
+   "sub": "no-article",
+   "rule": "After sein, werden and als, a profession or nationality takes no article: sie ist Ärztin, er wird Lehrer, sie arbeitet als Lehrerin. English 'a' disappears. Add an adjective and the article returns: er ist ein guter Lehrer.",
+   "pattern": "sie ist Ärztin | er wird Lehrer | als Lehrerin | but ein guter Lehrer",
+   "examples": [
+    {
+     "tl": "Meine Schwester ist Ärztin.",
+     "en": "My sister is a doctor."
+    },
+    {
+     "tl": "Er wird Lehrer.",
+     "en": "He is becoming a teacher."
+    },
+    {
+     "tl": "Sie arbeitet als Lehrerin.",
+     "en": "She works as a teacher."
+    },
+    {
+     "tl": "Er ist ein guter Lehrer.",
+     "en": "He is a good teacher."
+    }
+   ]
+  },
+  {
+   "sub": "no-article",
+   "rule": "No article for a language you speak, for a mass noun in general, and for an indefinite plural: ich spreche Deutsch, ich trinke Wasser, sie liest Bücher. German uses the bare noun where English often keeps 'the' or 'some'.",
+   "pattern": "Deutsch sprechen | Wasser trinken | Bücher lesen",
+   "examples": [
+    {
+     "tl": "Ich spreche Deutsch und Englisch.",
+     "en": "I speak German and English."
+    },
+    {
+     "tl": "Zum Frühstück trinke ich Wasser.",
+     "en": "I drink water with breakfast."
+    },
+    {
+     "tl": "Sie liest gern Bücher.",
+     "en": "She likes reading books."
+    },
+    {
+     "tl": "Musik macht mir Spaß.",
+     "en": "Music is fun for me."
+    }
+   ],
+   "note": "A specific one takes the article again: das Wasser hier ist kalt, die Bücher auf dem Tisch."
+  },
+  {
+   "sub": "no-article",
+   "rule": "Most country and city names take no article: in Berlin, aus Deutschland, nach München. A small group keeps die: die Schweiz, die Türkei and the plural die USA. Set phrases also drop it: zu Hause, nach Hause, but bei der Arbeit keeps der.",
+   "pattern": "in Berlin, aus Deutschland | die Schweiz, die Türkei, die USA | zu Hause, nach Hause",
+   "examples": [
+    {
+     "tl": "Meine Freundin kommt aus Berlin.",
+     "en": "My friend comes from Berlin."
+    },
+    {
+     "tl": "Die Schweiz ist ein kleines Land.",
+     "en": "Switzerland is a small country."
+    },
+    {
+     "tl": "Die USA sind groß.",
+     "en": "The USA is big."
+    },
+    {
+     "tl": "Nach der Arbeit gehe ich nach Hause.",
+     "en": "After work I go home."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Die Mann ist müde.",
+   "right": {
+    "tl": "Der Mann ist müde.",
+    "en": "The man is tired."
+   },
+   "why": "Mann is masculine, so the subject article is der. Die belongs to feminine singular and to every plural."
+  },
+  {
+   "wrong": "Das ist eine Buch.",
+   "right": {
+    "tl": "Das ist ein Buch.",
+    "en": "That is a book."
+   },
+   "why": "Buch is neuter, and neuter 'a' is ein, like the masculine. Eine is only for feminine nouns."
+  },
+  {
+   "wrong": "Das Kinder spielen im Garten.",
+   "right": {
+    "tl": "Die Kinder spielen im Garten.",
+    "en": "The children are playing in the garden."
+   },
+   "why": "Kinder is plural, and every plural takes die, even though the singular is das Kind."
+  },
+  {
+   "wrong": "Das ist meine Eltern.",
+   "right": {
+    "tl": "Das sind meine Eltern.",
+    "en": "Those are my parents."
+   },
+   "why": "Pointing out several people takes das sind. Das itself never changes; the verb does."
+  },
+  {
+   "wrong": "Dieser Jacke ist neu.",
+   "right": {
+    "tl": "Diese Jacke ist neu.",
+    "en": "This jacket is new."
+   },
+   "why": "Jacke is feminine, so 'this' is diese. Dieser is the masculine form."
+  },
+  {
+   "wrong": "Die Mädchen liest ein Buch.",
+   "right": {
+    "tl": "Das Mädchen liest ein Buch.",
+    "en": "The girl is reading a book."
+   },
+   "why": "Mädchen ends in -chen, and diminutives are neuter. The grammar follows the ending, not the girl."
+  },
+  {
+   "wrong": "Die Name steht auf dem Brief.",
+   "right": {
+    "tl": "Der Name steht auf dem Brief.",
+    "en": "The name is on the letter."
+   },
+   "why": "Most nouns in -e are feminine, but der Name is one of the masculine exceptions, like der Käse."
+  },
+  {
+   "wrong": "Sie arbeitet als eine Ärztin.",
+   "right": {
+    "tl": "Sie arbeitet als Ärztin.",
+    "en": "She works as a doctor."
+   },
+   "why": "A profession after als takes no article in German, where English says 'as a doctor'."
+  },
+  {
+   "wrong": "Ich spreche das Deutsch sehr gut.",
+   "right": {
+    "tl": "Ich spreche Deutsch sehr gut.",
+    "en": "I speak German very well."
+   },
+   "why": "A language you speak stands bare: Deutsch sprechen, Englisch lernen, with no article."
+  },
+  {
+   "wrong": "Schweiz ist ein kleines Land.",
+   "right": {
+    "tl": "Die Schweiz ist ein kleines Land.",
+    "en": "Switzerland is a small country."
+   },
+   "why": "Most countries take no article, but die Schweiz, die Türkei and die USA are the standing exceptions."
+  }
+ ],
+ "cheat": [
+  "der Mann, die Frau, das Kind, die Kinder: the article copies the noun's gender, and every plural is die.",
+  "ein Mann, eine Frau, ein Kind: only the feminine adds -e, and ein has no plural.",
+  "das ist for one, das sind for several: das ist mein Bruder, das sind meine Eltern.",
+  "dieser Bus, diese Jacke, dieses Hotel, diese Schuhe.",
+  "Feminine endings: -ung, -heit, -keit, -schaft, -tät. Neuter: -chen, -lein, -um. Masculine: -ling, days and seasons.",
+  "Learn the exceptions whole: das Mädchen, das Auge, das Thema, der Name, der Käse. Every noun is capitalised.",
+  "No article: sie ist Ärztin, ich spreche Deutsch, ich trinke Wasser, zu Hause. But die Schweiz and ein guter Lehrer."
+ ]
+}

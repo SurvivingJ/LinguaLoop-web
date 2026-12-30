@@ -512,3 +512,10 @@ class TestGenerationUsesRowIds:
     def test_a_sense_without_rows_is_still_queued(self, client, auth_headers, monkeypatch):
         data, queued = self._post(client, auth_headers, monkeypatch, FakeDB(_tables()), [11, 13])
         assert queued == [13] and data['generation_queued'] == 1
+
+
+def test_sentence_items_keep_their_written_explanations():
+    row = {'id': 'e1', 'word_sense_id': 1, 'exercise_type': 'spot_incorrect_sentence',
+           'ladder_level': 3,
+           'content': {'sentences': [], 'option_explanations': [{'explanation': 'why'}]}}
+    assert prestudy.trim_exercise(row)['c']['option_explanations'] == [{'explanation': 'why'}]

@@ -1,0 +1,12 @@
+{
+ "doc": "zeit.noun.json",
+ "fatal": 2,
+ "minor": 1,
+ "notes": [
+  "Fatal: A preposition_selection distractor 'In' also fit ('In Zeiten meiner Großmutter schrieben die Leute Briefe' is good German for in my grandmother's day); replaced with 'Gegen', which cannot set the scene in a past period.",
+  "Fatal: B preposition_selection distractor 'Zu' also fit ('Zu jenen Zeiten gab es keine Telefone zu Hause' also means in those days); the distractor set was replaced with 'Für', 'Gegen' and 'Durch', which govern the accusative and cannot stand before dative plural jenen or locate the period.",
+  "Minor: core sentence 9 'Er verbringt viel Zeit damit, Bücher auf Deutsch zu lesen' was correct but showed no Zeit collocation; replaced with sich Zeit nehmen ('Er nimmt sich viel Zeit zum Lesen von Büchern auf Deutsch').",
+  "All other items solved clean: core definition and 10 sentences natural in the duration/period sense, with die Zeit, plural Zeiten, verb-second main clauses and verb-final subordinate and infinitive clauses; level_1 distractors are real one-sound neighbours of /tsaɪt/ (seit, Leid, weit; Neid, seid, zeigt); level_3 cloze distractors cannot fit either anchor; level_4 plural/singular forms and labels correct with truly wrong distractors; level_6 wrong sentences (clock time with Uhr, Zeit for das Mal, Zeit for das Wetter, jede Zeit for frequency) are clearly wrong and not correct in another sense, with the right word named; level_7 single Zeit errors (seit lange for seit langer, kein for keine) with natural corrections; Zeitraum/Dauer are genuine synonyms with no distractor relation; A/B shared distractors 1 of 19."
+ ],
+ "verdict": "fixed"
+}

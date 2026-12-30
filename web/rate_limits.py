@@ -84,6 +84,11 @@ ENDPOINT_LIMITS = {
     # Welcome steps: one save per new learner; retries allowed.
     'welcome_api.save_welcome': (('10 per minute; 60 per hour', user_or_ip),),
     'calibration.placement_answer': (('120 per minute', user_or_ip),),
+    # Level test (ADR-095): one next and one answer per question; the counts scan a whole list.
+    'calibration.level_next': (('120 per minute', user_or_ip),),
+    'calibration.level_answer': (('120 per minute', user_or_ip),),
+    'calibration.level_overview': (('30 per minute; 600 per hour', user_or_ip),),
+    'calibration.level_missed': (('30 per minute; 600 per hour', user_or_ip),),
     # Grammar-drill tracking (ADR-066): one small write per finished round.
     'grammar_drill.record_round': (('30 per minute; 600 per hour', user_or_ip),),
     'grammar_drill.get_progress': (('30 per minute', user_or_ip),),

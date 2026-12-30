@@ -99,7 +99,7 @@ def test_the_drill_admits_no_quarantined_sense(monkeypatch):
     monkeypatch.setattr('services.prestudy.rated_known', lambda *a: set())
     svc = nwa.NewWordAdmissionMixin.__new__(nwa.NewWordAdmissionMixin)
     svc.db = None
-    evidence = [{1, 2, 3}, {}, {}, [], ({'written': {}}, {})]
+    evidence = [{1, 2, 3}, {}, {}, [], ({'written': {}}, {}), {}]
     svc._evidence_candidates = lambda *a, **k: [{'sense_id': s} for s in (1, 2, 3)]
     assert svc._nominate_new_words('u', ZH, 2, set(), evidence) == [2, 3]
     # The calibration queue is filtered too.
@@ -111,10 +111,10 @@ def test_the_drill_admits_no_quarantined_sense(monkeypatch):
 
 def test_word_check_shows_the_usual_spelling_except_when_it_asks_the_reading():
     from services import calibration_placement as cp
-    assert cp._in_usual_spelling({'kind': 'meaning', 'lemma': '迚も'}, JA)['lemma'] == 'とても'
-    assert cp._in_usual_spelling({'kind': 'reading', 'lemma': '迚も'}, JA)['lemma'] == '迚も'
-    assert cp._in_usual_spelling({'lemma': '迚も', 'reading': 'とても'}, JA)['lemma'] == 'とても'
-    assert cp._in_usual_spelling(None, JA) is None
+    assert cp.in_usual_spelling({'kind': 'meaning', 'lemma': '迚も'}, JA)['lemma'] == 'とても'
+    assert cp.in_usual_spelling({'kind': 'reading', 'lemma': '迚も'}, JA)['lemma'] == '迚も'
+    assert cp.in_usual_spelling({'lemma': '迚も', 'reading': 'とても'}, JA)['lemma'] == 'とても'
+    assert cp.in_usual_spelling(None, JA) is None
     assert cp.reading_exempt(JA, '迚も') and not cp.reading_exempt(JA, '学校')
 
 

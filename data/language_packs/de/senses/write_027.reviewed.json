@@ -1,0 +1,503 @@
+[
+ {
+  "lemma": "früh",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/fʁyː/",
+  "tl_simple": "So ist eine Zeit am Anfang des Tages oder vor dem erwarteten Zeitpunkt.",
+  "tl_standard": "Am Anfang des Tages oder vor dem üblichen beziehungsweise erwarteten Zeitpunkt liegend.",
+  "example": "Am frühen Morgen ist es noch still.",
+  "glosses": {
+   "en": {
+    "simple": "early",
+    "standard": "early — near the start of the day or before the expected time"
+   }
+  },
+  "lexical": {
+   "comparative": "früher",
+   "superlative": "am frühesten"
+  }
+ },
+ {
+  "lemma": "Gebäude",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ɡə.ˈbɔʏ.də/",
+  "tl_simple": "Das ist ein Bau mit Wänden und einem Dach.",
+  "tl_standard": "Bauwerk mit Wänden und einem Dach.",
+  "example": "Dieses Gebäude ist sehr alt.",
+  "glosses": {
+   "en": {
+    "simple": "building",
+    "standard": "building — a structure with walls and a roof"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Gebäude"
+  }
+ },
+ {
+  "lemma": "Gesetz",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ɡə.ˈzɛts/",
+  "tl_simple": "Das ist eine Regel, die für viele Menschen gilt und die man befolgen muss.",
+  "tl_standard": "Von einem Parlament beschlossene, für alle verbindliche Regel des Rechts.",
+  "example": "Dieses Gesetz gilt für alle.",
+  "glosses": {
+   "en": {
+    "simple": "law; statute",
+    "standard": "law; statute — a binding rule made by a parliament"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Gesetze"
+  }
+ },
+ {
+  "lemma": "Hotel",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ho.ˈtɛl/",
+  "tl_simple": "Dort kann man in einem Zimmer schlafen und bezahlt dafür Geld.",
+  "tl_standard": "Betrieb, der gegen Bezahlung Zimmer zum Übernachten anbietet.",
+  "example": "Wir schlafen in einem kleinen Hotel.",
+  "glosses": {
+   "en": {
+    "simple": "hotel",
+    "standard": "hotel — a place where people pay to stay overnight"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Hotels"
+  }
+ },
+ {
+  "lemma": "jedenfalls",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈjeː.dən.fals/",
+  "tl_simple": "Was auch immer geschieht, diese eine Sache ist sicher.",
+  "tl_standard": "Unabhängig von allem anderen und in jedem denkbaren Fall.",
+  "example": "Ich komme jedenfalls zur Feier.",
+  "glosses": {
+   "en": {
+    "simple": "in any case; anyway",
+    "standard": "in any case; anyway — whatever else may happen"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "nahe",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈnaː.ə/",
+  "tl_simple": "So ist etwas, das nicht weit von einem Ort oder einer Person weg ist.",
+  "tl_standard": "In geringer Entfernung von einem Ort oder einer Person gelegen.",
+  "example": "Die Schule ist nahe bei unserem Haus.",
+  "glosses": {
+   "en": {
+    "simple": "near; close",
+    "standard": "near; close — only a short distance away"
+   }
+  },
+  "lexical": {
+   "comparative": "näher",
+   "superlative": "am nächsten"
+  }
+ },
+ {
+  "lemma": "nennen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈnɛ.nən/",
+  "tl_simple": "Man gibt einer Person oder Sache einen Namen oder sagt, wie sie heißt.",
+  "tl_standard": "Jemandem oder etwas einen Namen geben oder mit einem bestimmten Namen bezeichnen.",
+  "example": "Sie nennen ihren Sohn Leo.",
+  "glosses": {
+   "en": {
+    "simple": "name; call",
+    "standard": "name; call — give or use a name for someone"
+   }
+  },
+  "lexical": {
+   "class": "mixed",
+   "praeteritum": "nannte",
+   "partizip2": "genannt",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Zug",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/tsuːk/",
+  "tl_simple": "Das fährt auf Schienen und bringt Menschen oder Sachen von einem Ort zu einem anderen.",
+  "tl_standard": "Schienenfahrzeug, das Personen oder Güter befördert.",
+  "example": "Der Zug kommt um acht Uhr an.",
+  "glosses": {
+   "en": {
+    "simple": "train",
+    "standard": "train — a vehicle that travels on rails"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Züge"
+  }
+ },
+ {
+  "lemma": "aktuell",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ak.ˈtu.ɛl/",
+  "tl_simple": "So ist etwas, das gerade jetzt gilt oder zur jetzigen Zeit gehört.",
+  "tl_standard": "Gegenwärtig gültig oder die laufende Zeit betreffend.",
+  "example": "Das ist ein aktuelles Thema in den Nachrichten.",
+  "glosses": {
+   "en": {
+    "simple": "current; topical",
+    "standard": "current; topical — belonging to or valid at the present time"
+   }
+  },
+  "lexical": {
+   "comparative": "aktueller",
+   "superlative": "am aktuellsten"
+  }
+ },
+ {
+  "lemma": "Bewegung",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/bə.ˈveː.ɡʊŋ/",
+  "tl_simple": "Etwas verändert seinen Platz, zum Beispiel ein Arm, der sich hebt.",
+  "tl_standard": "Veränderung der Lage oder Stellung eines Körpers oder einer Sache.",
+  "example": "Jede Bewegung des Arms tut weh.",
+  "glosses": {
+   "en": {
+    "simple": "movement",
+    "standard": "movement — a change in the position of a body or thing"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Bewegungen"
+  }
+ },
+ {
+  "lemma": "Ehe",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈeː.ə/",
+  "tl_simple": "Zwei Menschen sind miteinander verheiratet.",
+  "tl_standard": "Rechtlich anerkannte Verbindung zweier Menschen.",
+  "example": "Ihre Ehe dauert schon viele Jahre.",
+  "glosses": {
+   "en": {
+    "simple": "marriage",
+    "standard": "marriage — the legally recognised union of two people"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Ehen"
+  }
+ },
+ {
+  "lemma": "ehrlich",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈeːɐ.lɪç/",
+  "tl_simple": "So ist jemand, der die Wahrheit sagt und niemanden betrügt.",
+  "tl_standard": "Die Wahrheit sagend und andere nicht täuschend oder betrügend.",
+  "example": "Sie ist immer ehrlich zu mir.",
+  "glosses": {
+   "en": {
+    "simple": "honest",
+    "standard": "honest — truthful and not deceiving others"
+   }
+  },
+  "lexical": {
+   "comparative": "ehrlicher",
+   "superlative": "am ehrlichsten"
+  }
+ },
+ {
+  "lemma": "Erde",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈeːɐ.də/",
+  "tl_simple": "Das ist die Welt, auf der wir alle leben, mit Ländern, Meeren und Bergen.",
+  "tl_standard": "Planet, auf dem die Menschen leben, mit seinen Ländern und Meeren.",
+  "example": "Die Erde dreht sich um die Sonne.",
+  "glosses": {
+   "en": {
+    "simple": "earth",
+    "standard": "earth — the planet on which people live"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die"
+  }
+ },
+ {
+  "lemma": "erfahren",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ɛɐ.ˈfaː.ʁən/",
+  "tl_simple": "Man hört oder sieht etwas Neues und weiß es danach.",
+  "tl_standard": "Von einer Nachricht oder Tatsache Kenntnis erhalten.",
+  "example": "Ich habe gestern von dem Plan erfahren.",
+  "glosses": {
+   "en": {
+    "simple": "find out; learn",
+    "standard": "find out; learn — come to know something new"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "erfuhr",
+   "partizip2": "erfahren",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false,
+   "present_er": "erfährt"
+  }
+ },
+ {
+  "lemma": "Gewalt",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ɡə.ˈvalt/",
+  "tl_simple": "Jemand benutzt Kraft gegen andere oder Sachen, um ihnen zu schaden oder sie zu zwingen.",
+  "tl_standard": "Anwendung von Kraft gegen Menschen oder Sachen, um zu schaden oder zu zwingen.",
+  "example": "Gewalt löst keine Probleme.",
+  "glosses": {
+   "en": {
+    "simple": "violence",
+    "standard": "violence — force used to harm or compel"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die"
+  }
+ },
+ {
+  "lemma": "Gold",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ɡɔlt/",
+  "tl_simple": "Das ist ein edles gelbes Metall.",
+  "tl_standard": "Edles, gelb glänzendes Metall.",
+  "example": "Der Ring ist aus Gold.",
+  "glosses": {
+   "en": {
+    "simple": "gold",
+    "standard": "gold — a precious yellow metal"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das"
+  }
+ },
+ {
+  "lemma": "gründen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈɡʁʏn.dən/",
+  "tl_simple": "Man beginnt etwas Neues, zum Beispiel eine Firma oder einen Verein.",
+  "tl_standard": "Etwas Neues wie eine Firma, einen Verein oder eine Stadt ins Leben rufen.",
+  "example": "Sie gründeten eine neue Firma.",
+  "glosses": {
+   "en": {
+    "simple": "found; establish",
+    "standard": "found; establish — bring a new organisation or place into being"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "gründete",
+   "partizip2": "gegründet",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Nummer",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈnʊ.mɐ/",
+  "tl_simple": "Das sind Zahlen, an denen man zum Beispiel ein Haus oder ein Telefon erkennt.",
+  "tl_standard": "Zahl oder Zahlenfolge, die zur Kennzeichnung von Häusern, Telefonanschlüssen oder Ähnlichem dient.",
+  "example": "Wie lautet deine Nummer?",
+  "glosses": {
+   "en": {
+    "simple": "number",
+    "standard": "number — figures identifying a house, phone or the like"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Nummern"
+  }
+ },
+ {
+  "lemma": "Reise",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈʁaɪ.zə/",
+  "tl_simple": "Man geht, fährt oder fliegt an einen anderen Ort, oft weit weg.",
+  "tl_standard": "Fahrt oder Weg an einen anderen, oft fernen Ort.",
+  "example": "Unsere Reise nach Italien war schön.",
+  "glosses": {
+   "en": {
+    "simple": "journey; trip",
+    "standard": "journey; trip — travelling to another place"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Reisen"
+  }
+ },
+ {
+  "lemma": "Sieg",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ziːk/",
+  "tl_simple": "Man gewinnt gegen andere oder überwindet etwas Schweres.",
+  "tl_standard": "Erfolg, bei dem man einen Gegner oder eine Schwierigkeit überwindet.",
+  "example": "Der Sieg der Mannschaft war knapp.",
+  "glosses": {
+   "en": {
+    "simple": "victory; win",
+    "standard": "victory; win — success over an opponent or difficulty"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Siege"
+  }
+ },
+ {
+  "lemma": "sitzen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈzɪ.tsən/",
+  "tl_simple": "Der Körper ruht auf dem Po und nicht auf den Füßen.",
+  "tl_standard": "Sich in einer Stellung befinden, in der das Gesäß auf einer Unterlage ruht.",
+  "example": "Die Kinder sitzen am Tisch.",
+  "glosses": {
+   "en": {
+    "simple": "sit; be sitting",
+    "standard": "sit; be sitting — rest with the body supported on a seat"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "saß",
+   "partizip2": "gesessen",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Start",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ʃtaʁt/",
+  "tl_simple": "Das ist der Anfang von etwas, wenn es losgeht.",
+  "tl_standard": "Beginn eines Ablaufs oder Vorgangs.",
+  "example": "Der Start des Rennens war um zehn Uhr.",
+  "glosses": {
+   "en": {
+    "simple": "start",
+    "standard": "start — the beginning of something"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Starts"
+  }
+ },
+ {
+  "lemma": "Tür",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/tyːɐ/",
+  "tl_simple": "Die öffnet und schließt einen Eingang oder eine Öffnung.",
+  "tl_standard": "Beweglicher Teil eines Eingangs, der geöffnet und geschlossen werden kann.",
+  "example": "Bitte mach die Tür zu.",
+  "glosses": {
+   "en": {
+    "simple": "door",
+    "standard": "door — the movable barrier that opens and closes an entrance"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Türen"
+  }
+ },
+ {
+  "lemma": "Universität",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/u.ni.vɛʁ.zi.ˈtɛːt/",
+  "tl_simple": "Dort studieren Menschen nach der Schule ein Fach und lernen viel darüber.",
+  "tl_standard": "Hochschule, an der man ein Fach studieren und forschen kann.",
+  "example": "Sie studiert an der Universität in München.",
+  "glosses": {
+   "en": {
+    "simple": "university",
+    "standard": "university — an institution where students study a subject"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Universitäten"
+  }
+ },
+ {
+  "lemma": "Verhalten",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/fɛɐ.ˈhal.tən/",
+  "tl_simple": "So handelt ein Mensch, und andere sehen, wie er sich benimmt.",
+  "tl_standard": "Art und Weise, wie sich ein Lebewesen in einer Situation benimmt und handelt.",
+  "example": "Sein Verhalten war sehr freundlich.",
+  "glosses": {
+   "en": {
+    "simple": "behaviour",
+    "standard": "behaviour — the way a living being acts in a situation"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das"
+  }
+ }
+]

@@ -1,0 +1,107 @@
+{
+ "ok": 16,
+ "fixed": 9,
+ "skipped": 0,
+ "items": {
+  "Konto": {
+   "v": "ok",
+   "note": ""
+  },
+  "Kunde": {
+   "v": "fix",
+   "note": "added weak n-declension"
+  },
+  "lauter": {
+   "v": "fix",
+   "note": "breadth: 'only these' is the core; dropped required large number and plural-only restriction (lauter Unsinn)"
+  },
+  "Motto": {
+   "v": "ok",
+   "note": ""
+  },
+  "Nachfrage": {
+   "v": "fix",
+   "note": "demand need not come from many people; removed plural Nachfragen, which belongs to the enquiry sense"
+  },
+  "Prinz": {
+   "v": "fix",
+   "note": "breadth: a prince need not be a king's son; added weak n-declension"
+  },
+  "Schrift": {
+   "v": "ok",
+   "note": ""
+  },
+  "still": {
+   "v": "ok",
+   "note": ""
+  },
+  "Strand": {
+   "v": "ok",
+   "note": ""
+  },
+  "Strategie": {
+   "v": "ok",
+   "note": ""
+  },
+  "Struktur": {
+   "v": "ok",
+   "note": ""
+  },
+  "Stufe": {
+   "v": "ok",
+   "note": ""
+  },
+  "Stärke": {
+   "v": "ok",
+   "note": ""
+  },
+  "untersuchen": {
+   "v": "ok",
+   "note": ""
+  },
+  "verfügen": {
+   "v": "fix",
+   "note": "standard definition was circular (zur Verfügung haben)"
+  },
+  "vergleichen": {
+   "v": "ok",
+   "note": ""
+  },
+  "Vermögen": {
+   "v": "ok",
+   "note": ""
+  },
+  "verursachen": {
+   "v": "fix",
+   "note": "standard had wrong pronoun reference (ihn for Ereignis/Zustand)"
+  },
+  "Voraussetzung": {
+   "v": "fix",
+   "note": "stress and vowel length: primary stress on Vor-, long o with vocalised r"
+  },
+  "vorgehen": {
+   "v": "ok",
+   "note": ""
+  },
+  "vorn": {
+   "v": "ok",
+   "note": ""
+  },
+  "vorsichtig": {
+   "v": "ok",
+   "note": ""
+  },
+  "wodurch": {
+   "v": "fix",
+   "note": "breadth: also relative 'whereby', not only a question word"
+  },
+  "zuständig": {
+   "v": "fix",
+   "note": "removed 'mostly predicative': attributive use (der zuständige Beamte) is fully standard"
+  },
+  "Überraschung": {
+   "v": "ok",
+   "note": ""
+  }
+ }
+}

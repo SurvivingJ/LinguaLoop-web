@@ -1,0 +1,497 @@
+[
+ {
+  "lemma": "Entstehung",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ɛnt.ˈʃteː.ʊŋ/",
+  "tl_simple": "Anfang von etwas, wenn es neu wird oder zu bestehen beginnt.",
+  "tl_standard": "Vorgang, bei dem etwas entsteht oder sich herausbildet.",
+  "example": "Die Entstehung der Stadt begann vor langer Zeit.",
+  "glosses": {
+   "en": {
+    "simple": "origin; emergence; formation",
+    "standard": "origin; emergence; formation — process by which something comes into being"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die"
+  }
+ },
+ {
+  "lemma": "erlangen",
+  "pos": "verb",
+  "confidence": 0.93,
+  "pronunciation": "/ɛɐ.ˈlaŋ.ən/",
+  "tl_simple": "Man bekommt etwas Wichtiges nach Mühe oder langer Zeit.",
+  "tl_standard": "Etwas Angestrebtes durch Anstrengung erreichen oder erhalten.",
+  "example": "Nach Jahren erlangte er große Erfahrung.",
+  "glosses": {
+   "en": {
+    "simple": "obtain; attain",
+    "standard": "obtain; attain — achieve or gain something desired"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "erlangte",
+   "partizip2": "erlangt",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "evangelisch",
+  "pos": "adjective",
+  "confidence": 0.93,
+  "pronunciation": "/e.vaŋ.ˈɡeː.lɪʃ/",
+  "tl_simple": "Christlich, aber nicht katholisch; diese Kirche geht auf Martin Luther zurück.",
+  "tl_standard": "Zur protestantischen Kirche gehörend, die aus der Reformation hervorging.",
+  "example": "Sie geht in eine evangelische Kirche.",
+  "glosses": {
+   "en": {
+    "simple": "Protestant",
+    "standard": "Protestant — of the main Protestant church tradition"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "gebieten",
+  "pos": "verb",
+  "confidence": 0.92,
+  "pronunciation": "/gə.ˈbiː.tən/",
+  "tl_simple": "Jemand sagt mit Macht, was andere tun müssen.",
+  "tl_standard": "Kraft einer Autorität etwas befehlen oder anordnen.",
+  "example": "Der König gebot den Soldaten zu schweigen.",
+  "glosses": {
+   "en": {
+    "simple": "command; order",
+    "standard": "command; order — tell others with authority what to do"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "gebot",
+   "partizip2": "geboten",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false,
+   "government": "dative (person)"
+  }
+ },
+ {
+  "lemma": "fangen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈfaŋ.ən/",
+  "tl_simple": "Man greift nach etwas Beweglichem und hält es fest.",
+  "tl_standard": "Ein Tier, einen Menschen oder einen beweglichen Gegenstand greifen und festhalten.",
+  "example": "Die Katze fängt eine Maus im Garten.",
+  "glosses": {
+   "en": {
+    "simple": "catch",
+    "standard": "catch — seize and hold something moving"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "fing",
+   "partizip2": "gefangen",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false,
+   "present_er": "fängt"
+  }
+ },
+ {
+  "lemma": "gesellschaftlich",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/gə.ˈzɛl.ʃaft.lɪç/",
+  "tl_simple": "Es hat mit allen Menschen in einem Land und ihrem Zusammenleben zu tun.",
+  "tl_standard": "Die Gesellschaft und das Zusammenleben der Menschen betreffend.",
+  "example": "Bildung ist eine wichtige gesellschaftliche Aufgabe.",
+  "glosses": {
+   "en": {
+    "simple": "social; societal",
+    "standard": "social; societal — relating to society as a whole"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Halbfinale",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈhalp.fi.ˌnaː.lə/",
+  "tl_simple": "Spiel kurz vor dem letzten Spiel, bei dem man ins letzte Spiel kommen kann.",
+  "tl_standard": "Vorletzte Runde eines Wettbewerbs, deren Sieger das Endspiel erreichen.",
+  "example": "Unsere Mannschaft steht im Halbfinale.",
+  "glosses": {
+   "en": {
+    "simple": "semi-final",
+    "standard": "semi-final — match before the final"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Halbfinale"
+  }
+ },
+ {
+  "lemma": "Jagd",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/jaːkt/",
+  "tl_simple": "Menschen suchen wilde Tiere, um sie zu fangen oder zu töten.",
+  "tl_standard": "Suchen, Verfolgen und Erlegen wilder Tiere.",
+  "example": "Die Jagd beginnt früh am Morgen.",
+  "glosses": {
+   "en": {
+    "simple": "hunt; hunting",
+    "standard": "hunt; hunting — chasing wild animals to catch or kill them"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Jagden"
+  }
+ },
+ {
+  "lemma": "Kenntnis",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ˈkɛnt.nɪs/",
+  "tl_simple": "Das, was man über eine Sache weiß und kann.",
+  "tl_standard": "Wissen und Fähigkeiten auf einem Gebiet.",
+  "example": "Seine Kenntnisse in Geschichte sind groß.",
+  "glosses": {
+   "en": {
+    "simple": "knowledge; skills",
+    "standard": "knowledge; skills — what someone knows and can do"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Kenntnisse"
+  }
+ },
+ {
+  "lemma": "Klage",
+  "pos": "noun",
+  "confidence": 0.85,
+  "pronunciation": "/ˈklaː.ɡə/",
+  "tl_simple": "Man geht vor Gericht, weil man sein Recht bekommen will.",
+  "tl_standard": "Gerichtliches Verfahren, mit dem jemand einen Anspruch geltend macht.",
+  "example": "Die Firma reichte eine Klage gegen den Kunden ein.",
+  "glosses": {
+   "en": {
+    "simple": "lawsuit; legal action",
+    "standard": "lawsuit; legal action — case brought before a court"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Klagen"
+  }
+ },
+ {
+  "lemma": "Kloster",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈkloː.stɐ/",
+  "tl_simple": "Haus oder Ort, an dem Mönche oder Nonnen zusammen leben und beten.",
+  "tl_standard": "Gemeinschaft und Gebäude, in dem Mönche oder Nonnen nach religiösen Regeln leben.",
+  "example": "Das alte Kloster steht auf einem Hügel.",
+  "glosses": {
+   "en": {
+    "simple": "monastery; convent",
+    "standard": "monastery; convent — home of monks or nuns"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Klöster"
+  }
+ },
+ {
+  "lemma": "klären",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈklɛː.ʁən/",
+  "tl_simple": "Man sorgt dafür, dass alle eine Sache verstehen und keine Fragen offen bleiben.",
+  "tl_standard": "Eine unklare Angelegenheit verständlich machen oder endgültig regeln.",
+  "example": "Wir müssen diese Frage noch klären.",
+  "glosses": {
+   "en": {
+    "simple": "clarify; sort out",
+    "standard": "clarify; sort out — make something clear or settle it"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "klärte",
+   "partizip2": "geklärt",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Kollege",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/kɔ.ˈleː.ɡə/",
+  "tl_simple": "Ein Mann, mit dem man zusammen arbeitet.",
+  "tl_standard": "Männliche Person, mit der man am selben Arbeitsplatz oder im selben Beruf arbeitet.",
+  "example": "Mein Kollege hilft mir bei der Arbeit.",
+  "glosses": {
+   "en": {
+    "simple": "colleague",
+    "standard": "colleague — man one works with"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Kollegen",
+   "feminine": "Kollegin"
+  }
+ },
+ {
+  "lemma": "Konferenz",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/kɔn.fe.ˈʁɛnts/",
+  "tl_simple": "Treffen, bei dem Menschen ein Thema besprechen und oft Entscheidungen treffen.",
+  "tl_standard": "Organisierte Zusammenkunft zur Beratung über ein Thema.",
+  "example": "Die Konferenz beginnt am Montag in Berlin.",
+  "glosses": {
+   "en": {
+    "simple": "conference",
+    "standard": "conference — organised meeting for discussion"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Konferenzen"
+  }
+ },
+ {
+  "lemma": "konzentrieren",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/kɔn.tsɛn.ˈtʁiː.ʁən/",
+  "tl_simple": "Man denkt nur an eine Sache und lässt sich nicht ablenken.",
+  "tl_standard": "Die Aufmerksamkeit ganz auf eine Sache richten.",
+  "example": "Ich muss mich auf meine Arbeit konzentrieren.",
+  "glosses": {
+   "en": {
+    "simple": "concentrate; focus",
+    "standard": "concentrate; focus — give full attention to one thing"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "konzentrierte",
+   "partizip2": "konzentriert",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": true,
+   "government": "auf + accusative"
+  }
+ },
+ {
+  "lemma": "kürzlich",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈkʏʁts.lɪç/",
+  "tl_simple": "Vor kurzer Zeit, nicht lange her.",
+  "tl_standard": "Vor kurzer Zeit geschehen oder erfolgt.",
+  "example": "Kürzlich habe ich einen alten Freund getroffen.",
+  "glosses": {
+   "en": {
+    "simple": "recently",
+    "standard": "recently — a short time ago"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Mal",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/maːl/",
+  "tl_simple": "Man sagt es, wenn man zählt, wie oft etwas geschieht.",
+  "tl_standard": "Einzelnes Vorkommen eines Geschehens in einer Reihe.",
+  "example": "Dieses Mal bleibe ich zu Hause.",
+  "glosses": {
+   "en": {
+    "simple": "time; occasion",
+    "standard": "time; occasion — one occurrence of something"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Male"
+  }
+ },
+ {
+  "lemma": "massiv",
+  "pos": "adjective",
+  "confidence": 0.9,
+  "pronunciation": "/ma.ˈsiːf/",
+  "tl_simple": "Sehr fest, schwer und stark gebaut.",
+  "tl_standard": "Aus festem, schwerem Material bestehend und stabil gebaut.",
+  "example": "Die massive Tür ist aus Holz.",
+  "glosses": {
+   "en": {
+    "simple": "massive; solid",
+    "standard": "massive; solid — heavy and strongly built"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Mädel",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ˈmɛː.dəl/",
+  "tl_simple": "Junge Frau oder junges weibliches Kind.",
+  "tl_standard": "Umgangssprachliche oder regionale Bezeichnung für ein Mädchen oder eine junge Frau.",
+  "example": "Das Mädel spielt mit ihren Freunden.",
+  "glosses": {
+   "en": {
+    "simple": "girl; lass",
+    "standard": "girl; lass — young girl or woman (colloquial)"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Mädels",
+   "register": "colloquial"
+  }
+ },
+ {
+  "lemma": "Objekt",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ɔp.ˈjɛkt/",
+  "tl_simple": "Eine Sache, die man sehen oder anfassen kann.",
+  "tl_standard": "Gegenstand, der gesehen oder angefasst werden kann.",
+  "example": "Dieses Objekt ist aus Glas.",
+  "glosses": {
+   "en": {
+    "simple": "object; thing",
+    "standard": "object; thing — physical item that can be seen or touched"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Objekte"
+  }
+ },
+ {
+  "lemma": "Polizist",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/po.li.ˈtsɪst/",
+  "tl_simple": "Ein Mann, der für Sicherheit sorgt und darauf achtet, dass Menschen die Gesetze einhalten.",
+  "tl_standard": "Männlicher Angehöriger der Polizei.",
+  "example": "Der Polizist regelt den Verkehr an der Kreuzung.",
+  "glosses": {
+   "en": {
+    "simple": "police officer; policeman",
+    "standard": "police officer; policeman — male member of the police"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Polizisten",
+   "feminine": "Polizistin"
+  }
+ },
+ {
+  "lemma": "rasch",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ʁaʃ/",
+  "tl_simple": "Schnell und ohne lange zu warten.",
+  "tl_standard": "In kurzer Zeit oder mit hoher Geschwindigkeit geschehend.",
+  "example": "Sie traf eine rasche Entscheidung.",
+  "glosses": {
+   "en": {
+    "simple": "quick; swift",
+    "standard": "quick; swift — happening fast or without delay"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "seitens",
+  "pos": "preposition",
+  "confidence": 0.93,
+  "pronunciation": "/ˈzaɪ.təns/",
+  "tl_simple": "Von dieser Person oder Gruppe kommt etwas.",
+  "tl_standard": "Von Seiten einer Person oder Institution ausgehend oder durch sie veranlasst.",
+  "example": "Seitens der Firma gab es keine Antwort.",
+  "glosses": {
+   "en": {
+    "simple": "on the part of",
+    "standard": "on the part of — coming from a person or organisation"
+   }
+  },
+  "lexical": {
+   "case": "genitive"
+  }
+ },
+ {
+  "lemma": "spontan",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ʃpɔn.ˈtaːn/",
+  "tl_simple": "Man tut etwas sofort aus einem Gefühl heraus, ohne lange zu planen.",
+  "tl_standard": "Ohne lange Planung oder Überlegung, aus einem plötzlichen Impuls heraus.",
+  "example": "Wir machten spontan einen Ausflug ans Meer.",
+  "glosses": {
+   "en": {
+    "simple": "spontaneous",
+    "standard": "spontaneous — done suddenly without planning"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Terrorist",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/tɛ.ʁo.ˈʁɪst/",
+  "tl_simple": "Ein Mann, der mit Gewalt und Angst politische Ziele erreichen will.",
+  "tl_standard": "Mann, der Gewalt gegen Menschen oder Sachen einsetzt, um politische Ziele zu erzwingen.",
+  "example": "Der Terrorist wurde von der Polizei gefasst.",
+  "glosses": {
+   "en": {
+    "simple": "terrorist",
+    "standard": "terrorist — man who uses violence for political aims"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Terroristen",
+   "feminine": "Terroristin"
+  }
+ }
+]

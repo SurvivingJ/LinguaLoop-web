@@ -1,0 +1,135 @@
+{
+ "topic": "nominalisers",
+ "summary": "To use a verb as a thing, add -는 것: 듣는 것, listening. In speech 것이 shortens to 게, 것을 to 걸, 것은 to 건. Some words take -기: 시작하다, 쉽다, 어렵다, 전에, 때문에. -(으)ㅁ is for notes and signs: 출입을 금함.",
+ "subs": [
+  {
+   "key": "thing",
+   "label": "-는 것",
+   "focus": "as subject or object; typical errors: 보는을, 듣기는 것."
+  },
+  {
+   "key": "short",
+   "label": "게, 걸, 건",
+   "focus": "spoken short forms; typical errors: 게를, 걸이."
+  },
+  {
+   "key": "gi",
+   "label": "-기 with 시작하다, 쉽다, 어렵다, 좋다, 싫다",
+   "focus": "typical errors: 배우는 시작했어요, 먹은 쉬워요."
+  },
+  {
+   "key": "timed",
+   "label": "-(으)ㄴ 것, -(으)ㄹ 것",
+   "focus": "what was done, what is to do; typical errors: 어제 먹는 것."
+  },
+  {
+   "key": "eum",
+   "label": "-(으)ㅁ in notes and signs",
+   "focus": "typical errors: 있는 for 있음, 만들음 for 만듦."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "thing",
+   "rule": "Verb + 는 것 works like a noun.",
+   "examples": [
+    {
+     "tl": "저는 영화 보는 것을 좋아해요.",
+     "en": "I like watching films."
+    },
+    {
+     "tl": "혼자 사는 것이 편해요.",
+     "en": "Living alone is comfortable."
+    }
+   ]
+  },
+  {
+   "sub": "short",
+   "rule": "In speech 것이 is 게, 것을 is 걸 or 거, 것은 is 건.",
+   "examples": [
+    {
+     "tl": "혼자 먹는 게 싫어요.",
+     "en": "I hate eating alone."
+    },
+    {
+     "tl": "사진 찍는 걸 좋아해요.",
+     "en": "I like taking photos."
+    }
+   ]
+  },
+  {
+   "sub": "gi",
+   "rule": "These words take the stem + 기.",
+   "examples": [
+    {
+     "tl": "비가 오기 시작했어요.",
+     "en": "It started raining."
+    },
+    {
+     "tl": "이 책은 읽기 쉬워요.",
+     "en": "This book is easy to read."
+    }
+   ]
+  },
+  {
+   "sub": "timed",
+   "rule": "The form before 것 shows the time.",
+   "examples": [
+    {
+     "tl": "어제 산 것을 보여 주세요.",
+     "en": "Show me what you bought yesterday."
+    },
+    {
+     "tl": "먹을 것 좀 있어요?",
+     "en": "Is there anything to eat?"
+    }
+   ]
+  },
+  {
+   "sub": "eum",
+   "rule": "Notes and signs end in ㅁ after a vowel and 음 after a consonant; ㄹ keeps its ㄹ.",
+   "examples": [
+    {
+     "tl": "오늘 회의 없음.",
+     "en": "No meeting today."
+    },
+    {
+     "tl": "출입을 금함.",
+     "en": "No entry."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "저는 음악 듣는을 좋아해요.",
+   "right": {
+    "tl": "저는 음악 듣는 것을 좋아해요.",
+    "en": "I like listening to music."
+   },
+   "why": "-는 needs 것 after it."
+  },
+  {
+   "wrong": "작년부터 한국어를 배우는 것 시작했어요.",
+   "right": {
+    "tl": "작년부터 한국어를 배우기 시작했어요.",
+    "en": "I started learning Korean last year."
+   },
+   "why": "시작하다 takes -기."
+  },
+  {
+   "wrong": "이 길은 찾는 것 쉬워요.",
+   "right": {
+    "tl": "이 길은 찾기 쉬워요.",
+    "en": "This road is easy to find."
+   },
+   "why": "Easy to do is the stem + 기 쉽다: 찾기 쉬워요."
+  }
+ ],
+ "cheat": [
+  "Doing something: -는 것, spoken 게, 걸, 건.",
+  "시작하다, 쉽다, 어렵다: -기.",
+  "Something to eat: 먹을 것.",
+  "Note or sign: -(으)ㅁ."
+ ]
+}

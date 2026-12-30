@@ -1,0 +1,59 @@
+{
+ "flagged": 2,
+ "fixed": 12,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "time-expressions-01-010": {
+   "v": "fix",
+   "note": "오늘은에 and 오늘부터에 are not word groups"
+  },
+  "time-expressions-01-012": {
+   "v": "fix",
+   "note": "부터서 is not a particle"
+  },
+  "time-expressions-01-013": {
+   "v": "fix",
+   "note": "까지에 and 전에서 are not word groups"
+  },
+  "time-expressions-01-014": {
+   "v": "fix",
+   "note": "부터는에 is not a particle"
+  },
+  "time-expressions-01-015": {
+   "v": "fix",
+   "note": "부터서 is not a particle"
+  },
+  "time-expressions-01-016": {
+   "v": "fix",
+   "note": "까지에 and 부터서 are not particles"
+  },
+  "time-expressions-01-017": {
+   "v": "fix",
+   "note": "식사 전 without 에 is normal on signs"
+  },
+  "time-expressions-01-021": {
+   "v": "fix",
+   "note": "수업 뒤 without 에 can be accepted; 전에서 and 부터에 are not word groups"
+  },
+  "time-expressions-01-027": {
+   "v": "fix",
+   "note": "why was too absolute for its own alts"
+  },
+  "time-expressions-01-029": {
+   "v": "fix",
+   "note": "missing order"
+  },
+  "time-expressions-01-030": {
+   "v": "fix",
+   "note": "missing order"
+  },
+  "time-expressions-01-032": {
+   "v": "fix",
+   "note": "missing order"
+  }
+ },
+ "guide_notes": [
+  "두 시간부터 for for two hours. -> 두 시간부터 to say for two hours."
+ ]
+}

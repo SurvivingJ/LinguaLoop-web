@@ -1,0 +1,154 @@
+{
+ "topic": "negation",
+ "summary": "안 says that something is not so or that you choose not to; 못 says that you cannot. The long forms -지 않다 and -지 못하다 mean the same and sound more careful. A few verbs have their own negative: 없다, 모르다. To tell someone not to do something, use -지 마세요.",
+ "subs": [
+  {
+   "key": "an",
+   "label": "안 before the verb",
+   "focus": "not, or choosing not to; typical errors: 가요 안, 안 맛있다 for 맛없다."
+  },
+  {
+   "key": "mot",
+   "label": "못 before the verb",
+   "focus": "cannot; typical errors: 못 with a describing verb, 안 for cannot."
+  },
+  {
+   "key": "hada",
+   "label": "공부 안 해요",
+   "focus": "안 and 못 go between the noun and 하다; typical errors: 안 공부해요."
+  },
+  {
+   "key": "long",
+   "label": "-지 않다, -지 못하다",
+   "focus": "typical errors: 먹지 안아요, 가지 않요."
+  },
+  {
+   "key": "own",
+   "label": "없다, 모르다, 맛없다",
+   "focus": "verbs with their own negative; typical errors: 안 있다, 안 알다."
+  },
+  {
+   "key": "stop",
+   "label": "-지 마세요",
+   "focus": "telling someone not to; typical errors: 안 가세요 for don't go."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "an",
+   "rule": "Put 안 right before the verb, with a space.",
+   "examples": [
+    {
+     "tl": "저는 술을 안 마셔요.",
+     "en": "I don't drink."
+    },
+    {
+     "tl": "오늘은 안 추워요.",
+     "en": "It isn't cold today."
+    }
+   ]
+  },
+  {
+   "sub": "mot",
+   "rule": "Put 못 before an action verb for what you cannot do.",
+   "examples": [
+    {
+     "tl": "저는 매운 음식을 못 먹어요.",
+     "en": "I can't eat spicy food."
+    },
+    {
+     "tl": "어제 못 잤어요.",
+     "en": "I couldn't sleep last night."
+    }
+   ]
+  },
+  {
+   "sub": "hada",
+   "rule": "With an action noun + 하다, 안 and 못 stand right before 하다. Describing words and 좋아하다 keep 안 in front: 안 피곤해요, 안 좋아해요.",
+   "examples": [
+    {
+     "tl": "오늘은 일 안 해요.",
+     "en": "I'm not working today."
+    },
+    {
+     "tl": "숙제를 못 했어요.",
+     "en": "I couldn't do my homework."
+    }
+   ]
+  },
+  {
+   "sub": "long",
+   "rule": "Add 지 않다 or 지 못하다 to the stem; the tense goes on the end.",
+   "examples": [
+    {
+     "tl": "저는 고기를 먹지 않아요.",
+     "en": "I don't eat meat."
+    },
+    {
+     "tl": "표를 사지 못했어요.",
+     "en": "I couldn't buy a ticket."
+    }
+   ]
+  },
+  {
+   "sub": "own",
+   "rule": "있다, 알다 and 맛있다 have their own opposites.",
+   "examples": [
+    {
+     "tl": "저는 그 사람을 몰라요.",
+     "en": "I don't know that person."
+    },
+    {
+     "tl": "우산이 없어요.",
+     "en": "I don't have an umbrella."
+    }
+   ]
+  },
+  {
+   "sub": "stop",
+   "rule": "Tell someone not to with the stem + 지 마세요.",
+   "examples": [
+    {
+     "tl": "여기에 앉지 마세요.",
+     "en": "Please don't sit here."
+    },
+    {
+     "tl": "걱정하지 마세요.",
+     "en": "Don't worry."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "저는 오늘 안 공부해요.",
+   "right": {
+    "tl": "저는 오늘 공부 안 해요.",
+    "en": "I'm not studying today."
+   },
+   "why": "안 goes right before 하다."
+  },
+  {
+   "wrong": "저는 그 노래를 안 알아요.",
+   "right": {
+    "tl": "저는 그 노래를 몰라요.",
+    "en": "I don't know that song."
+   },
+   "why": "The opposite of 알다 is 모르다."
+  },
+  {
+   "wrong": "사진을 안 찍으세요.",
+   "right": {
+    "tl": "사진을 찍지 마세요.",
+    "en": "Please don't take photos."
+   },
+   "why": "A negative instruction takes -지 마세요."
+  }
+ ],
+ "cheat": [
+  "Not, or won't: 안. Can't: 못.",
+  "공부 안 해요, 운동 못 해요.",
+  "있다 / 없다, 알다 / 모르다.",
+  "Don't! -지 마세요."
+ ]
+}

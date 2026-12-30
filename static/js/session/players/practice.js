@@ -14,6 +14,7 @@ import { extraRequestUrl } from '../tail.js';
 import { ensureClassicAsset } from '../classic_assets.js';
 import { runIntroDrill, INTRO_STYLES } from './intro_drill.js';
 import { T, escapeHtml, nowMs, toastSaveFailed } from '../dom.js';
+import { formatPinyin } from '../pinyin-format.js';
 import { pendingProgress, wordsLeftText } from '../progress.js';
 import {
   exerciseScreenHtml,
@@ -383,7 +384,7 @@ export function mount(container, ctx) {
     if (ex.lemma) {
       ribbon = `<div class="word-ribbon"><strong class="ex-tl">${escHtml(ex.lemma)}</strong>`;
       if (ex.pronunciation)
-        ribbon += `<span class="sep" aria-hidden="true">|</span> <span class="word-ribbon__read">${escHtml(ex.pronunciation)}</span>`;
+        ribbon += `<span class="sep" aria-hidden="true">|</span> <span class="word-ribbon__read">${escHtml(formatPinyin(ex.pronunciation))}</span>`;
       if (ex.definition)
         ribbon += `<span class="sep" aria-hidden="true">|</span> <span class="word-ribbon__gloss">${escHtml(ex.definition)}</span>`;
       ribbon += ladderBadge + '</div>';

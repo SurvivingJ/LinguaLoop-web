@@ -6,9 +6,9 @@
  "variety": "Contemporary standard German of Germany as written in national newspapers and taught for the Goethe-Zertifikat: spelling rules in force since 2006 (dass, ß after long vowels), Sie for formal address, Perfekt as the spoken past. Austrian and Swiss words appear only where marked.",
  "learner": "An adult English speaker at CEFR A1 to B2 preparing the Goethe-Zertifikat; explanations and glosses are in English. C1 is used only as a label.",
  "text": {
-  "allowed_regex": "^[A-Za-zÄÖÜäöüßéèàêô' ,.;:?!()\"„“‚‘–-]+$",
+  "allowed_regex": "^[A-Za-zÄÖÜäöüßéèàêô' ,.;:?!()\"„“‚‘»«–-]+$",
   "forbidden_regex": "[0-9]",
-  "punctuation": " ,.;:?!()\"„“‚‘–",
+  "punctuation": " ,.;:?!()\"„“‚‘»«–",
   "token_joiner": " ",
   "casefold_tokens": true,
   "exact_options": true,
@@ -19,7 +19,7 @@
  },
  "pronunciation": {
   "format": "IPA",
-  "rule": "Broad IPA between slashes with the primary stress mark before the stressed syllable: /ˈʃtuːl/, /bəˈkɔmən/, /ˈanˌʁuːfn̩/. Separable prefixes carry the stress, be-, ge-, er-, ver-, zer-, ent-, emp- and miss- before a verb do not."
+  "rule": "Broad IPA between slashes with the primary stress mark ˈ before the stressed syllable and a dot between syllables, the dot also before the stress mark when the stressed syllable is not first: /ˈva.sɐ/, /bə.ˈkɔ.mən/, /ˈleː.ʁɐ/. Final devoicing (Tag /taːk/, Hund /hʊnt/, Weg /veːk/); ich-Laut /ç/ after front vowels and consonants (ich /ɪç/, Kirche /ˈkɪʁ.çə/) against ach-Laut /x/ after a/o/u/au (Buch /buːx/, auch /aʊx/); vowel length is phonemic, long tense /aː eː iː oː uː øː yː/ (Staat /ʃtaːt/, schön /ʃøːn/, Tür /tyːɐ/) against short lax /a ɛ ɪ ɔ ʊ œ ʏ/ (Stadt /ʃtat/); schwa /ə/ in unstressed -e/-en. r is written /ʁ/ in onset position (rot /ʁoːt/, Kirche /ˈkɪʁ.çə/) and vocalised to /ɐ/ in -er and after a long vowel in the same syllable (after a short vowel it stays /ʁ/: Wort /vɔʁt/) (Lehrer /ˈleː.ʁɐ/, Wasser /ˈva.sɐ/, Tür /tyːɐ/); no trilled /r/. Diphthongs /aɪ aʊ ɔʏ/ (Zeit /tsaɪt/, Haus /haʊs/, neu /nɔʏ/). Also: sch /ʃ/, word-initial sp/st /ʃp ʃt/, z/tz /ts/, qu /kv/, w /v/, native v /f/, ng /ŋ/, h silent after a vowel as a length mark. The glottal stop before vowel-initial syllables is not marked. stress_position is generated from the stress mark, so an entry without it cannot be used."
  },
  "levels": {
   "scheme": "CEFR (as used by the Goethe-Zertifikat, telc and ÖSD)",
@@ -62,6 +62,20 @@
     "tts"
    ],
    "note": "Distractors are real words that differ from the headword in what English ears miss: ü / u (für / fuhr), ö / o (schön / schon), ich-Laut / ach-Laut / sch (Kirche / Kirsche), long / short vowel (Staat / Stadt, Miete / Mitte), z / s (zehn / sehn), final -er / -e (Lehrer / Lehre). Pairs that sound the same (Rad / Rat, das / dass) cannot be options, because final b, d, g are spoken p, t, k."
+  },
+  {
+   "type_code": "stress_position",
+   "ladder_level": 1,
+   "generator": "deterministic",
+   "status": "new",
+   "pos_classes": [
+    "all"
+   ],
+   "requires": [
+    "pronunciation",
+    "tts"
+   ],
+   "note": "Stress is mostly initial but contrastive in separable against inseparable prefixes (ˈübersetzen ferry across against überˈsetzen translate) and in compounds; options are the same word with stress on different syllables, read by TTS, generated from the IPA stress mark."
   },
   {
    "type_code": "definition_match",
@@ -383,6 +397,22 @@
     "noun_gender_dict"
    ],
    "note": "Choose der, die or das for the noun, later the article in a named case (mit ___ Auto). Rows with two genders (der / die See) are left out."
+  },
+  {
+   "type_code": "case_selection",
+   "ladder_level": 4,
+   "generator": "llm",
+   "status": "new",
+   "pos_classes": [
+    "concrete",
+    "abstract",
+    "action",
+    "property"
+   ],
+   "requires": [
+    "p1_sentences"
+   ],
+   "note": "Sentence with one article/pronoun/adjective ending blanked; options differ only in case (der/den/dem, ein/einen/einem, mir/mich), exactly one acceptable for the verb or preposition governing it."
   },
   {
    "type_code": "plural_match",
@@ -838,10 +868,11 @@
   }
  ],
  "targets": {
-  "lexicon": 6500,
-  "senses": 6500,
+  "lexicon": 7000,
+  "senses": 7000,
   "grammar_items": 9000,
-  "grammar_topics": 57,
-  "dictionary_rows": 5350
+  "grammar_topics": 59,
+  "dictionary_rows": 5350,
+  "fat_seed_documents": 5000
  }
 }

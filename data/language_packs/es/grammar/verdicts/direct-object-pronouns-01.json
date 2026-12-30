@@ -1,0 +1,57 @@
+{
+ "flagged": 2,
+ "fixed": 11,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "direct-object-pronouns-01-012": {
+   "v": "fix",
+   "note": "vosotros clashed with tus primos"
+  },
+  "direct-object-pronouns-01-015": {
+   "v": "fix",
+   "note": "padded option repeated lavar"
+  },
+  "direct-object-pronouns-01-016": {
+   "v": "fix",
+   "note": "unreal option sé a lo"
+  },
+  "direct-object-pronouns-01-018": {
+   "v": "fix",
+   "note": "No sé without lo is also correct"
+  },
+  "direct-object-pronouns-01-019": {
+   "v": "fix",
+   "note": "¿Eso lo sabías? is also correct"
+  },
+  "direct-object-pronouns-01-023": {
+   "v": "fix",
+   "note": "option les vi doubled the verb"
+  },
+  "direct-object-pronouns-01-027": {
+   "v": "fix",
+   "note": "alt doubled a noun after the verb, against the guide"
+  },
+  "direct-object-pronouns-01-028": {
+   "v": "fix",
+   "note": "no referent, so la was equally right | second round: tiles also gave the more natural No encuentro el móvil en ningún sitio, with lo left over; new sentence needs the pronoun"
+  },
+  "direct-object-pronouns-01-031": {
+   "v": "fix",
+   "note": "alt doubled a noun after the verb; natural orders were missing; mi is my"
+  },
+  "direct-object-pronouns-01-034": {
+   "v": "fix",
+   "note": "split tarta / de chocolate allowed other orders | second round: subject before the verb is also grammatical and starts with La tarta"
+  },
+  "direct-object-pronouns-01-039": {
+   "v": "fix",
+   "note": "why too absolute"
+  }
+ },
+ "guide_notes": [
+  "typical errors: no sé it left out where needed, no la sé. -> no sé alone is also correct; typical errors: no la sé, no le sé.",
+  "typical errors: la libro for lo, los llaves. -> typical errors: la for libro, los for llaves.",
+  "If the object comes before the verb, repeat it with a pronoun; if it comes after, do not. -> If a definite object is moved before the verb, repeat it with a pronoun; if the noun comes after the verb, normally do not."
+ ]
+}

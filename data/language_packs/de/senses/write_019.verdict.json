@@ -1,0 +1,107 @@
+{
+ "ok": 11,
+ "fixed": 14,
+ "skipped": 0,
+ "items": {
+  "Wohnung": {
+   "v": "fix",
+   "note": "breadth: a flat can have one room and is in a building, not necessarily a house"
+  },
+  "Zahl": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "zehn": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "kennen": {
+   "v": "fix",
+   "note": "breadth: knowing need not come from having seen/recognising (kennen vs wissen kept)"
+  },
+  "Kunst": {
+   "v": "fix",
+   "note": "breadth: art need not be beautiful"
+  },
+  "Mitarbeiter": {
+   "v": "fix",
+   "note": "breadth: also project/voluntary staff, not only company employees"
+  },
+  "sorgen": {
+   "v": "fix",
+   "note": "breadth: sorgen für also ensures things (Ordnung, Essen), not only a person's wellbeing"
+  },
+  "Sprache": {
+   "v": "fix",
+   "note": "breadth: a language need not be spoken/written words (sign language, unwritten languages)"
+  },
+  "Weise": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "zumindest": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "übrigens": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Bad": {
+   "v": "fix",
+   "note": "breadth: bathroom need not serve both washing and bathing"
+  },
+  "Band": {
+   "v": "fix",
+   "note": "breadth: a band need not perform publicly"
+  },
+  "Chance": {
+   "v": "fix",
+   "note": "breadth: an opportunity need not depend on trying"
+  },
+  "Fehler": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "hallo": {
+   "v": "fix",
+   "note": "breadth: also on the phone, not only when you see someone"
+  },
+  "hinaus": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "langsam": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Menge": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Meter": {
+   "v": "fix",
+   "note": "removed merely-typical/inaccurate 'big step' requirement"
+  },
+  "mindestens": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "selber": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Sicherheit": {
+   "v": "fix",
+   "note": "plural Sicherheiten belongs to securities/guarantees sense, not safety"
+  },
+  "Spieler": {
+   "v": "fix",
+   "note": "gloss clarifier narrowed to games; definitions include sport"
+  },
+  "drauf": {
+   "v": "fix",
+   "note": "breadth: covers movement onto (example), not only location"
+  }
+ }
+}

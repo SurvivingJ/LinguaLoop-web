@@ -1,0 +1,143 @@
+{
+ "topic": "reflexive-verbs",
+ "summary": "In me levanto the pronoun and the verb point at the same person: I get myself up. The pronoun changes with the person, me, te, se, nos, os, se, and stands before the verb or on the end of an infinitive. Many daily actions work this way, and with clothes and the body Spanish says the, not my.",
+ "subs": [
+  {
+   "key": "match",
+   "label": "me, te, se, nos, os, se",
+   "focus": "the pronoun fits the ending; typical errors: yo se levanto, nosotros se vamos."
+  },
+  {
+   "key": "place",
+   "label": "before the verb or on the infinitive",
+   "focus": "me voy a duchar, voy a ducharme; typical errors: voy a me duchar, quiero ducharse for yo."
+  },
+  {
+   "key": "body-clothes",
+   "label": "the article, not mi",
+   "focus": "me lavo las manos; typical errors: lavo mis manos."
+  },
+  {
+   "key": "meaning",
+   "label": "with and without se",
+   "focus": "ir and irse, llamar and llamarse, dormir and dormirse, quedar and quedarse; typical errors: llamo Ana, me llamo a mi madre."
+  },
+  {
+   "key": "each-other",
+   "label": "nos vemos, se quieren",
+   "focus": "each other; typical errors: vemos nosotros."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "match",
+   "rule": "The pronoun agrees with the subject: me levanto, te levantas, se levanta, nos levantamos, os levantáis, se levantan.",
+   "examples": [
+    {
+     "tl": "Me acuesto a las once.",
+     "en": "I go to bed at eleven."
+    },
+    {
+     "tl": "Nos levantamos tarde.",
+     "en": "We get up late."
+    }
+   ]
+  },
+  {
+   "sub": "place",
+   "rule": "The pronoun goes before the conjugated verb, or on the end of an infinitive.",
+   "examples": [
+    {
+     "tl": "No me quiero levantar.",
+     "en": "I don't want to get up."
+    },
+    {
+     "tl": "No quiero levantarme.",
+     "en": "I don't want to get up."
+    }
+   ]
+  },
+  {
+   "sub": "body-clothes",
+   "rule": "With parts of the body and clothes use the article, because the pronoun already says whose.",
+   "examples": [
+    {
+     "tl": "Me lavo el pelo.",
+     "en": "I wash my hair."
+    },
+    {
+     "tl": "Se pone el abrigo.",
+     "en": "She puts on her coat."
+    }
+   ]
+  },
+  {
+   "sub": "meaning",
+   "rule": "Some verbs change with the pronoun: llamar, to call; llamarse, to be called; ir, to go; irse, to leave.",
+   "examples": [
+    {
+     "tl": "Me llamo Pablo.",
+     "en": "My name is Pablo."
+    },
+    {
+     "tl": "Llamo a Pablo.",
+     "en": "I call Pablo."
+    }
+   ]
+  },
+  {
+   "sub": "each-other",
+   "rule": "With a plural subject the pronoun can mean each other.",
+   "examples": [
+    {
+     "tl": "Nos escribimos mucho.",
+     "en": "We write to each other a lot."
+    },
+    {
+     "tl": "Ana y Leo se quieren.",
+     "en": "Ana and Leo love each other."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Me lavo mis manos.",
+   "right": {
+    "tl": "Me lavo las manos.",
+    "en": "I wash my hands."
+   },
+   "why": "The pronoun already says whose hands they are."
+  },
+  {
+   "wrong": "Nosotros se acostamos tarde.",
+   "right": {
+    "tl": "Nosotros nos acostamos tarde.",
+    "en": "We go to bed late."
+   },
+   "why": "The pronoun for nosotros is nos."
+  },
+  {
+   "wrong": "Voy a me duchar.",
+   "right": {
+    "tl": "Voy a ducharme.",
+    "en": "I'm going to have a shower."
+   },
+   "why": "The pronoun goes before voy or on the end of the infinitive."
+  },
+  {
+   "wrong": "Llamo Marta y soy de Cuba.",
+   "right": {
+    "tl": "Me llamo Marta y soy de Cuba.",
+    "en": "My name is Marta and I'm from Cuba."
+   },
+   "why": "To be called is llamarse."
+  }
+ ],
+ "cheat": [
+  "me -o, te -s, se -a or -e, nos -mos, os -is, se -n.",
+  "Pronoun before the verb, or stuck to the infinitive.",
+  "Body and clothes: el, la, los, las.",
+  "irse is to leave, dormirse to fall asleep, quedarse to stay."
+ ]
+}

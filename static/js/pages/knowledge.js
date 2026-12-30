@@ -4,8 +4,8 @@
  * steps, this week, missed words, tests to read next, skills and the last 13 weeks.
  *
  * GET /api/knowledge/summary renders the page. /prestudy-suggestion, /activity, /read-next,
- * /missed and /lists/<code>/words fill their own blocks when they arrive; a failed one leaves its
- * block hidden. "Add to practice" posts headwords to /api/word-list/submit.
+ * /missed, /lists/<code>/words and /api/calibration/level/overview (the level test's own range, on
+ * the path card) fill their own blocks when they arrive; a failed one leaves its block hidden. "Add to practice" posts headwords to /api/word-list/submit.
  *
  * Copy rules (§2.14): every number carries a prefix or a line that says where it comes from; a
  * range uses an en dash and names the pool; the point estimate is drawn only as a tick, never
@@ -17,6 +17,7 @@
   'use strict';
 
   const LANG_CODES = window.LinguaLanguages.idToCode();
+  const LANG_IDS = window.LinguaLanguages.codeToId();
   const GLYPHS = { 1: '词', 2: 'Aa', 3: '語' };
   const GOAL_KEY = 'kn.goal.';
   const DEFAULT_GOAL = { 1: '4', 3: 'N3' }; // HSK 4, JLPT N3: for a learner who has not said their level
@@ -49,6 +50,7 @@
     activity: null,
     missed: null,
     tests: null,
+    levelTest: null, // /api/calibration/level/overview: what the level tests say, per level
     goal: null, // level code the learner chose
     exam: null, // 'YYYY-MM-DD'
     open: undefined, // open level: undefined = the focus level, null = none
@@ -371,6 +373,23 @@
     if (state.summary && !locked(state.summary)) {
       fill(getJson('/api/knowledge/missed' + q), 'missed', renderMissed);
     }
+    if (primaryList(state.summary)) {
+      fill(getJson(levelTestUrl()), 'levelTest', renderPath);
+    }
+  }
+
+  // The same question as /level-test asks, so both pages show the same range.
+  function levelTestUrl() {
+    const ui =
+      window.LinguaI18n && window.LinguaI18n.currentLanguage
+        ? window.LinguaI18n.currentLanguage()
+        : 'en';
+    return (
+      '/api/calibration/level/overview?word_language_id=' +
+      state.languageId +
+      '&definition_language_id=' +
+      (LANG_IDS[ui] || 2)
+    );
   }
 
   function handleSummary(res) {
@@ -588,9 +607,7 @@
         add(
           node('div', 'kn-actions'),
           // One placement is enough: after it only the check adds to this estimate.
-          s.placement_done
-            ? null
-            : linkButton('/placement', tr('knowledge.state.empty_placement')),
+          s.placement_done ? null : linkButton('/placement', tr('knowledge.state.empty_placement')),
           linkButton('/calibration', tr('knowledge.state.empty_check'), !s.placement_done)
         )
       );
@@ -712,6 +729,32 @@
     return node('p', 'kn-countdown', text);
   }
 
+  // One line per level with enough level-test answers: how many of the meanings it can ask are
+  // known (services/calibration_level.measure). A range until every one has been asked.
+  function levelTestLines(list) {
+    const rows = ((state.levelTest && state.levelTest.levels) || []).filter(function (l) {
+      return l.meaning && l.meaning.known != null;
+    });
+    if (!rows.length) return null;
+    const box = node('div', 'kn-stack kn-leveltest');
+    rows.forEach(function (l) {
+      const m = l.meaning;
+      const params = { level: levelName(list, l.code), can: fmt(m.can) };
+      let line;
+      if (m.margin) {
+        params.lo = fmt(Math.max(0, m.known - m.margin));
+        params.hi = fmt(Math.min(m.can, m.known + m.margin));
+        line = prefixed('estimated', tr('knowledge.path.level_test_range', params));
+      } else {
+        params.known = fmt(m.known);
+        line = prefixed('answers', tr('knowledge.path.level_test_exact', params));
+      }
+      line.dataset.level = l.code;
+      box.appendChild(line);
+    });
+    return box;
+  }
+
   function renderPath(s) {
     const body = el.pathBody;
     clear(body);
@@ -761,7 +804,8 @@
     add(
       body,
       countdown(goalName),
-      add(node('div', 'kn-ringwrap'), ring(sum.rated_known, sum.seen_not_rated, total), text)
+      add(node('div', 'kn-ringwrap'), ring(sum.rated_known, sum.seen_not_rated, total), text),
+      levelTestLines(list)
     );
 
     const focus = focusIndex(list);
@@ -925,6 +969,10 @@
 
   function levelDetail(s, list, l) {
     const box = node('div', 'kn-exp');
+    // Direct counts for the whole level (/level-test), free for everyone.
+    const test = node('a', 'ld-link kn-level-test', tr('knowledge.level.test_all'));
+    test.href = '/level-test?level=' + encodeURIComponent(l.level);
+    box.appendChild(test);
     if (locked(s)) {
       const counts = node('div', 'kn-kv');
       [

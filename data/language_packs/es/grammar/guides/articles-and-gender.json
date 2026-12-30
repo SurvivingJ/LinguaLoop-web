@@ -1,0 +1,166 @@
+{
+ "topic": "articles-and-gender",
+ "summary": "Every noun is masculine or feminine, and the article shows it: el libro, la casa, los libros, las casas. Learn a noun with its article, because endings can mislead: el problema, la mano. Spanish also uses the article where English has none, as in me gusta el café, and drops it after ser with a job.",
+ "subs": [
+  {
+   "key": "basic",
+   "label": "el, la, los, las by gender and number",
+   "focus": "nouns in -o and -a, -ción, -dad, and in -e or a consonant; typical errors: la libro, el noche."
+  },
+  {
+   "key": "hidden",
+   "label": "nouns that mislead",
+   "focus": "el problema, el día, el mapa, la mano, la foto, la moto; typical errors: la problema, el mano."
+  },
+  {
+   "key": "plurals",
+   "label": "-s, -es, -ces",
+   "focus": "libros, ciudades, luces, canciones; typical errors: ciudads, luzes."
+  },
+  {
+   "key": "agua",
+   "label": "el agua, el hambre",
+   "focus": "el before a stressed a-, but a feminine word: el agua fría; typical errors: la agua, el agua frío."
+  },
+  {
+   "key": "fused",
+   "label": "al and del",
+   "focus": "a + el and de + el; typical errors: a el cine, de el jefe."
+  },
+  {
+   "key": "use",
+   "label": "when the article appears",
+   "focus": "likes, general statements, days, titles; no un or una after ser with a job or before otro; typical errors: me gusta café, soy una profesora, un otro café."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "basic",
+   "rule": "Most nouns in -o are masculine; most in -a, -ción and -dad are feminine; learn the rest with their article.",
+   "examples": [
+    {
+     "tl": "El libro es nuevo.",
+     "en": "The book is new."
+    },
+    {
+     "tl": "La ciudad es grande.",
+     "en": "The city is big."
+    }
+   ]
+  },
+  {
+   "sub": "hidden",
+   "rule": "Many nouns in -ma are masculine, and so are día and mapa; mano, foto and moto are feminine.",
+   "examples": [
+    {
+     "tl": "El problema es serio.",
+     "en": "The problem is serious."
+    },
+    {
+     "tl": "Tengo la mano fría.",
+     "en": "My hand is cold."
+    }
+   ]
+  },
+  {
+   "sub": "plurals",
+   "rule": "Normally add -s after a vowel and -es after a consonant; a final z becomes c. Days in -es stay the same: los lunes.",
+   "examples": [
+    {
+     "tl": "Las ciudades son grandes.",
+     "en": "The cities are big."
+    },
+    {
+     "tl": "Las luces son blancas.",
+     "en": "The lights are white."
+    }
+   ]
+  },
+  {
+   "sub": "agua",
+   "rule": "A feminine noun that begins with a stressed a takes el and un right before it in the singular, but its adjective stays feminine.",
+   "examples": [
+    {
+     "tl": "El agua está fría.",
+     "en": "The water is cold."
+    },
+    {
+     "tl": "Las aguas del río están frías.",
+     "en": "The waters of the river are cold."
+    }
+   ]
+  },
+  {
+   "sub": "fused",
+   "rule": "A plus el gives al, and de plus el gives del; nothing else joins.",
+   "examples": [
+    {
+     "tl": "Vamos al cine.",
+     "en": "We're going to the cinema."
+    },
+    {
+     "tl": "Es la mesa del profesor.",
+     "en": "It's the teacher's table."
+    }
+   ]
+  },
+  {
+   "sub": "use",
+   "rule": "Use the article for things in general, for what you like and for days; leave out un and una after ser with a job on its own and before otro.",
+   "examples": [
+    {
+     "tl": "Me gusta el café.",
+     "en": "I like coffee."
+    },
+    {
+     "tl": "Mi madre es médica.",
+     "en": "My mother is a doctor."
+    },
+    {
+     "tl": "Quiero otro café.",
+     "en": "I want another coffee."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "La problema es el dinero.",
+   "right": {
+    "tl": "El problema es el dinero.",
+    "en": "The problem is money."
+   },
+   "why": "Problema ends in -a but is masculine."
+  },
+  {
+   "wrong": "Me gusta música.",
+   "right": {
+    "tl": "Me gusta la música.",
+    "en": "I like music."
+   },
+   "why": "Things you like in general need the article."
+  },
+  {
+   "wrong": "Vamos a el parque.",
+   "right": {
+    "tl": "Vamos al parque.",
+    "en": "We're going to the park."
+   },
+   "why": "A plus el always becomes al."
+  },
+  {
+   "wrong": "Soy una estudiante.",
+   "right": {
+    "tl": "Soy estudiante.",
+    "en": "I'm a student."
+   },
+   "why": "No article after ser with a job or role."
+  }
+ ],
+ "cheat": [
+  "-ción, -dad: la. Most words in -ma: el.",
+  "a + el = al; de + el = del.",
+  "Liking things: me gusta el, la, los, las.",
+  "Job after ser: no article. Otro: never un before it."
+ ]
+}

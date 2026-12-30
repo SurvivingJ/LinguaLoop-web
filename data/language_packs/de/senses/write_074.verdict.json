@@ -1,0 +1,107 @@
+{
+ "ok": 13,
+ "fixed": 12,
+ "skipped": 0,
+ "items": {
+  "erledigen": {
+   "v": "ok",
+   "note": ""
+  },
+  "ermitteln": {
+   "v": "fix",
+   "note": "example 'die Polizei ermittelt den Täter' is unnatural; Ermittlung takes a fact/amount or a case"
+  },
+  "fassen": {
+   "v": "ok",
+   "note": ""
+  },
+  "gegenseitig": {
+   "v": "ok",
+   "note": ""
+  },
+  "geraten": {
+   "v": "ok",
+   "note": ""
+  },
+  "heilig": {
+   "v": "ok",
+   "note": ""
+  },
+  "Identität": {
+   "v": "fix",
+   "note": "identity is what makes the person who they are, not merely something that shows it"
+  },
+  "jederzeit": {
+   "v": "ok",
+   "note": ""
+  },
+  "katholisch": {
+   "v": "ok",
+   "note": ""
+  },
+  "Kerl": {
+   "v": "ok",
+   "note": ""
+  },
+  "langweilig": {
+   "v": "ok",
+   "note": ""
+  },
+  "Liter": {
+   "v": "fix",
+   "note": "gloss narrowed to liquids; standard definition rightly includes other volumes"
+  },
+  "Magazin": {
+   "v": "fix",
+   "note": "breadth: a magazine need not appear less often than a newspaper or carry many pictures"
+  },
+  "Messe": {
+   "v": "fix",
+   "note": "breadth: exhibits need not be new products; services count too"
+  },
+  "Netzwerk": {
+   "v": "ok",
+   "note": ""
+  },
+  "organisieren": {
+   "v": "fix",
+   "note": "breadth: organising files/a room, not only planning an event"
+  },
+  "Rad": {
+   "v": "ok",
+   "note": ""
+  },
+  "Schlüssel": {
+   "v": "fix",
+   "note": "breadth: keys are not only for doors and not only metal (electronic keys)"
+  },
+  "Schuss": {
+   "v": "ok",
+   "note": ""
+  },
+  "Schönheit": {
+   "v": "fix",
+   "note": "breadth: beauty of music or an idea, not only looks"
+  },
+  "sexy": {
+   "v": "fix",
+   "note": "breadth: a voice, dress or idea can be sexy, not only a person's looks"
+  },
+  "spenden": {
+   "v": "ok",
+   "note": ""
+  },
+  "staatlich": {
+   "v": "fix",
+   "note": "'Land' wrongly suggested a federal state/country rather than the state itself"
+  },
+  "Unterhaltung": {
+   "v": "fix",
+   "note": "removed plural Unterhaltungen, which belongs to the conversation sense"
+  },
+  "verbringen": {
+   "v": "fix",
+   "note": "class is mixed (verbrachte/verbracht), not strong"
+  }
+ }
+}

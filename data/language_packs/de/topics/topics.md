@@ -284,7 +284,7 @@
 | 076 | A novel written in a second language | Language & Literature | public | review | Roman, Zweitsprache, Heimat, Erzähler, Perspektive |
 | 077 | Saving a language with ten thousand speakers | Language & Literature | public | article | Minderheit, Schule, aussterben, Sprecher, Förderung |
 | 078 | Files that people can finally read | History | public | analysis | Akte, Überwachung, Diktatur, Einsicht, Vertrauen |
-| 079 | Small brass stones in the pavement | History | public | article | gedenken, Opfer, Nationalsozialismus, Name, Erinnerung |
+| 079 | Small brass stones in the pavement | History | public | article | trauern, Opfer, Nationalsozialismus, Name, Erinnerung |
 | 080 | East and West, a generation later | History | public | analysis | Wiedervereinigung, Einkommen, Unterschied, Vorurteil, Lebensverhältnisse |
 | 081 | Should streets be renamed? | History | public | opinion article | Straße, Kolonie, Debatte, Anwohner, Verantwortung |
 | 082 | The farm nobody wants to inherit | Agriculture | occupational | analysis | Nachfolger, Betrieb, Schulden, Landwirtschaft, Erbe |

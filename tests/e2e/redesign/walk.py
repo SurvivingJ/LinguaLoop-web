@@ -1,7 +1,7 @@
 """Walk the whole app at 393x659 through preview.cjs (needs serve.py running).
 
   python tests/e2e/redesign/serve.py --port 5200 &
-  PORT=5200 python3 tests/e2e/redesign/walk.py [pages|session|all]   # QUICK=1: zh light + ja dark only
+  PORT=5200 python3 tests/e2e/redesign/walk.py [pages|session|all]   # QUICK=1: zh light + ja dark only; FONTS=1: let the web fonts load
 
 Every page, and every session player mounted inside /session, in zh and ja, light and dark.
 Prints one line per screen (shell, tab/task bar, docks in view, document scroll, small targets,
@@ -52,6 +52,7 @@ def pagefx(name,lang):
     d['GET /api/study-session']=load(FX+'/session-daily.json')['GET /api/study-session*']
     return d
 PAGES={ # name: (path, lang filter, extra args)
+ 'components':('/__preview/components',None,[]),
  'login':('/login',None,[]),'welcome':('/welcome',None,[]),'langsel':('/language-selection',None,[]),
  'today':('/session',None,['--wait','#sessionStartBtn']),'practice':('/session?mode=practice',None,[]),
  'tests':('/tests',None,[]),'preview':('/test/zh-weekend-hike/preview',None,[]),
@@ -69,6 +70,7 @@ def run(case):
     shot=f'{W}/shots/{name}-{lang}-{mode}-{ui}.png'
     cmd=['node',REPO+'/tests/e2e/redesign/preview.cjs','--port',str(PORT),'--path',path,'--lang',lang,'--mode',mode,'--ui',ui,'--fixtures',fxp,'--json','--shot',shot]+extra
     if name=='login': cmd=[c for c in cmd]+['--fixtures',FX+'/logged-out.json']
+    if os.environ.get('FONTS'): cmd+=['--fonts','--wait-ms','2500']
     r=subprocess.run(cmd,capture_output=True,text=True,timeout=120)
     try: rep=json.loads(r.stdout)[0]
     except Exception: return name,lang,mode,ui,{'fail':r.stdout[-500:]+r.stderr[-500:]}

@@ -194,6 +194,7 @@
 {"lemma": "Wand", "gender": "f", "article": "die", "plural": "Wände", "plural_type": "umlaut_e", "en": "wall", "level": "A1"}
 {"lemma": "Bahnhof", "gender": "m", "article": "der", "plural": "Bahnhöfe", "plural_type": "umlaut_e", "en": "railway station", "level": "A1"}
 {"lemma": "Küche", "gender": "f", "article": "die", "plural": "Küchen", "plural_type": "n", "en": "kitchen", "level": "A1"}
+{"lemma": "Mail", "gender": "f", "article": "die", "plural": "Mails", "plural_type": "s", "en": "email", "level": "A1"}
 {"lemma": "Schiff", "gender": "n", "article": "das", "plural": "Schiffe", "plural_type": "e", "en": "ship", "level": "A1"}
 {"lemma": "Beruf", "gender": "m", "article": "der", "plural": "Berufe", "plural_type": "e", "en": "occupation, job", "level": "A1"}
 {"lemma": "Computer", "gender": "m", "article": "der", "plural": "Computer", "plural_type": "same", "en": "computer", "level": "A1"}
@@ -288,6 +289,7 @@
 {"lemma": "Kleid", "gender": "n", "article": "das", "plural": "Kleider", "plural_type": "er", "en": "dress", "level": "A1"}
 {"lemma": "Pizza", "gender": "f", "article": "die", "plural": "Pizzas", "plural_type": "s", "en": "pizza", "level": "A1"}
 {"lemma": "Mittag", "gender": "m", "article": "der", "plural": "Mittage", "plural_type": "e", "en": "midday", "level": "A1"}
+{"lemma": "Entschuldigung", "gender": "f", "article": "die", "plural": "Entschuldigungen", "plural_type": "n", "en": "apology", "level": "A1"}
 {"lemma": "Kasse", "gender": "f", "article": "die", "plural": "Kassen", "plural_type": "n", "en": "till, checkout", "level": "A1"}
 {"lemma": "Onkel", "gender": "m", "article": "der", "plural": "Onkel", "plural_type": "same", "en": "uncle", "level": "A1"}
 {"lemma": "Stuhl", "gender": "m", "article": "der", "plural": "Stühle", "plural_type": "umlaut_e", "en": "chair", "level": "A1"}
@@ -443,6 +445,7 @@
 {"lemma": "Recht", "gender": "n", "article": "das", "plural": "Rechte", "plural_type": "e", "en": "right, law", "level": "A2"}
 {"lemma": "Teil", "gender": "m", "article": "der", "plural": "Teile", "plural_type": "e", "en": "part", "level": "A2"}
 {"lemma": "Paar", "gender": "n", "article": "das", "plural": "Paare", "plural_type": "e", "en": "couple, pair", "level": "A2"}
+{"lemma": "Fall", "gender": "m", "article": "der", "plural": "Fälle", "plural_type": "umlaut_e", "en": "case, instance", "level": "A2"}
 {"lemma": "Art", "gender": "f", "article": "die", "plural": "Arten", "plural_type": "n", "en": "kind, way", "level": "A2"}
 {"lemma": "Liebe", "gender": "f", "article": "die", "plural_type": "none", "en": "love", "level": "A2"}
 {"lemma": "Geschichte", "gender": "f", "article": "die", "plural": "Geschichten", "plural_type": "n", "en": "story, history", "level": "A2"}
@@ -494,6 +497,7 @@
 {"lemma": "Typ", "gender": "m", "article": "der", "plural": "Typen", "plural_type": "n", "en": "type, guy", "level": "A2"}
 {"lemma": "Verein", "gender": "m", "article": "der", "plural": "Vereine", "plural_type": "e", "en": "club", "level": "A2"}
 {"lemma": "Ausbildung", "gender": "f", "article": "die", "plural": "Ausbildungen", "plural_type": "n", "en": "training, apprenticeship", "level": "A2"}
+{"lemma": "Beginn", "gender": "m", "article": "der", "plural": "Beginne", "plural_type": "e", "en": "beginning, start", "level": "A2"}
 {"lemma": "Ergebnis", "gender": "n", "article": "das", "plural": "Ergebnisse", "plural_type": "e", "en": "result", "level": "A2"}
 {"lemma": "Licht", "gender": "n", "article": "das", "plural": "Lichter", "plural_type": "er", "en": "light", "level": "A2"}
 {"lemma": "Politiker", "gender": "m", "article": "der", "plural": "Politiker", "plural_type": "same", "en": "politician", "level": "A2"}
@@ -504,6 +508,7 @@
 {"lemma": "Hälfte", "gender": "f", "article": "die", "plural": "Hälften", "plural_type": "n", "en": "half", "level": "A2"}
 {"lemma": "Programm", "gender": "n", "article": "das", "plural": "Programme", "plural_type": "e", "en": "programme, channel, software", "level": "A2"}
 {"lemma": "Verbindung", "gender": "f", "article": "die", "plural": "Verbindungen", "plural_type": "n", "en": "connection", "level": "A2"}
+{"lemma": "Ahnung", "gender": "f", "article": "die", "plural": "Ahnungen", "plural_type": "n", "en": "idea, notion", "level": "A2"}
 {"lemma": "Erfahrung", "gender": "f", "article": "die", "plural": "Erfahrungen", "plural_type": "n", "en": "experience", "level": "A2"}
 {"lemma": "Projekt", "gender": "n", "article": "das", "plural": "Projekte", "plural_type": "e", "en": "project", "level": "A2"}
 {"lemma": "Präsident", "gender": "m", "article": "der", "plural": "Präsidenten", "plural_type": "n", "weak": true, "en": "president", "level": "A2"}
@@ -522,12 +527,14 @@
 {"lemma": "Gold", "gender": "n", "article": "das", "plural_type": "none", "en": "gold", "level": "A2"}
 {"lemma": "Sieg", "gender": "m", "article": "der", "plural": "Siege", "plural_type": "e", "en": "victory", "level": "A2"}
 {"lemma": "Start", "gender": "m", "article": "der", "plural": "Starts", "plural_type": "s", "en": "start, take-off", "level": "A2"}
+{"lemma": "Besuch", "gender": "m", "article": "der", "plural": "Besuche", "plural_type": "e", "en": "visit", "level": "A2"}
 {"lemma": "Rest", "gender": "m", "article": "der", "plural": "Reste", "plural_type": "e", "en": "rest", "level": "A2"}
 {"lemma": "Ruhe", "gender": "f", "article": "die", "plural_type": "none", "en": "quiet, rest", "level": "A2"}
 {"lemma": "Zeichen", "gender": "n", "article": "das", "plural": "Zeichen", "plural_type": "same", "en": "sign", "level": "A2"}
 {"lemma": "Freude", "gender": "f", "article": "die", "plural": "Freuden", "plural_type": "n", "en": "joy", "level": "A2"}
 {"lemma": "Vertrag", "gender": "m", "article": "der", "plural": "Verträge", "plural_type": "umlaut_e", "en": "contract", "level": "A2"}
 {"lemma": "Lust", "gender": "f", "article": "die", "plural_type": "none", "en": "desire, inclination", "level": "A2"}
+{"lemma": "Website", "gender": "f", "article": "die", "plural": "Websites", "plural_type": "s", "en": "website", "level": "A2"}
 {"lemma": "Grenze", "gender": "f", "article": "die", "plural": "Grenzen", "plural_type": "n", "en": "border, limit", "level": "A2"}
 {"lemma": "Kontakt", "gender": "m", "article": "der", "plural": "Kontakte", "plural_type": "e", "en": "contact", "level": "A2"}
 {"lemma": "Laden", "gender": "m", "article": "der", "plural": "Läden", "plural_type": "umlaut", "en": "shop", "level": "A2"}
@@ -540,6 +547,7 @@
 {"lemma": "Werbung", "gender": "f", "article": "die", "plural": "Werbungen", "plural_type": "n", "en": "advertising", "level": "A2"}
 {"lemma": "Amt", "gender": "n", "article": "das", "plural": "Ämter", "plural_type": "umlaut_er", "en": "office, authority", "level": "A2"}
 {"lemma": "Betrieb", "gender": "m", "article": "der", "plural": "Betriebe", "plural_type": "e", "en": "business, company", "level": "A2"}
+{"lemma": "Club", "gender": "m", "article": "der", "plural": "Clubs", "plural_type": "s", "en": "club", "level": "A2"}
 {"lemma": "Gebiet", "gender": "n", "article": "das", "plural": "Gebiete", "plural_type": "e", "en": "area", "level": "A2"}
 {"lemma": "Gericht", "gender": "n", "article": "das", "plural": "Gerichte", "plural_type": "e", "en": "dish, court", "level": "A2"}
 {"lemma": "Jugend", "gender": "f", "article": "die", "plural_type": "none", "en": "youth", "level": "A2"}
@@ -589,12 +597,4 @@
 {"lemma": "Fahrer", "gender": "m", "article": "der", "plural": "Fahrer", "plural_type": "same", "en": "driver", "level": "A2"}
 {"lemma": "Hof", "gender": "m", "article": "der", "plural": "Höfe", "plural_type": "umlaut_e", "en": "yard, farm", "level": "A2"}
 {"lemma": "Sendung", "gender": "f", "article": "die", "plural": "Sendungen", "plural_type": "n", "en": "programme, broadcast", "level": "A2"}
-{"lemma": "Ecke", "gender": "f", "article": "die", "plural": "Ecken", "plural_type": "n", "en": "corner", "level": "A2"}
-{"lemma": "Spanien", "gender": "n", "article": "das", "plural_type": "none", "en": "Spain", "level": "A2"}
-{"lemma": "Finger", "gender": "m", "article": "der", "plural": "Finger", "plural_type": "same", "en": "finger", "level": "A2"}
-{"lemma": "Roman", "gender": "m", "article": "der", "plural": "Romane", "plural_type": "e", "en": "novel", "level": "A2"}
-{"lemma": "Schweden", "gender": "n", "article": "das", "plural_type": "none", "en": "Sweden", "level": "A2"}
-{"lemma": "Stein", "gender": "m", "article": "der", "plural": "Steine", "plural_type": "e", "en": "stone", "level": "A2"}
-{"lemma": "Alkohol", "gender": "m", "article": "der", "plural_type": "none", "en": "alcohol", "level": "A2"}
-{"lemma": "Lager", "gender": "n", "article": "das", "plural": "Lager", "plural_type": "same", "en": "warehouse, camp", "level": "A2"}
-{"lemma": "Norden", "gender": "m", "article": "der", "plural_type": "none", "en": "north", "level": "A2"}
+{"lemma": "Song", "gender": "m", "article": "der", "plural": "Songs", "plural_type": "s", "en": "song", "level": "A2"}

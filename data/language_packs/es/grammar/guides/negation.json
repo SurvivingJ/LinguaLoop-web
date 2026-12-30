@@ -1,0 +1,143 @@
+{
+ "topic": "negation",
+ "summary": "Put no right before the verb and anything attached to it: no lo sé, no me gusta. Words like nada, nadie and nunca usually follow the verb, and then Spanish keeps no as well: no veo nada. If the negative word comes first, no disappears: nadie viene.",
+ "subs": [
+  {
+   "key": "no",
+   "label": "no before the verb",
+   "focus": "no before pronouns too; typical errors: hablo no, me no gusta."
+  },
+  {
+   "key": "double",
+   "label": "no ... nada, nadie, nunca, ningún",
+   "focus": "two negatives, one meaning; typical errors: veo nada, no veo algo."
+  },
+  {
+   "key": "first",
+   "label": "nadie, nunca, tampoco at the start",
+   "focus": "then without no; typical errors: nadie no viene, nunca no como."
+  },
+  {
+   "key": "ningun",
+   "label": "ningún, ninguna, ni",
+   "focus": "ningún before a masculine noun; ni ... ni; typical errors: ninguno problema."
+  },
+  {
+   "key": "time",
+   "label": "ya no, todavía no",
+   "focus": "no longer and not yet; typical errors: no ya vivo, no más vivo aquí."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "no",
+   "rule": "No goes before the verb, and pronouns stay between no and the verb.",
+   "examples": [
+    {
+     "tl": "No trabajo hoy.",
+     "en": "I'm not working today."
+    },
+    {
+     "tl": "No te oigo.",
+     "en": "I can't hear you."
+    }
+   ]
+  },
+  {
+   "sub": "double",
+   "rule": "When nada, nadie, nunca or ningún follows the verb, no stays in front of the verb.",
+   "examples": [
+    {
+     "tl": "No hay nada en la caja.",
+     "en": "There's nothing in the box."
+    },
+    {
+     "tl": "No conozco a nadie aquí.",
+     "en": "I don't know anybody here."
+    }
+   ]
+  },
+  {
+   "sub": "first",
+   "rule": "When the negative word comes before the verb, leave out no.",
+   "examples": [
+    {
+     "tl": "Nunca desayuno.",
+     "en": "I never have breakfast."
+    },
+    {
+     "tl": "Nadie sabe la respuesta.",
+     "en": "Nobody knows the answer."
+    }
+   ]
+  },
+  {
+   "sub": "ningun",
+   "rule": "Ninguno becomes ningún before a masculine noun and is normally used in the singular; ni ... ni joins two things.",
+   "examples": [
+    {
+     "tl": "No tengo ningún problema.",
+     "en": "I have no problem."
+    },
+    {
+     "tl": "No como ni carne ni pescado.",
+     "en": "I eat neither meat nor fish."
+    }
+   ]
+  },
+  {
+   "sub": "time",
+   "rule": "Ya no means no longer and todavía no means not yet; both normally go before the verb, though todavía can also come later.",
+   "examples": [
+    {
+     "tl": "Ya no fumo.",
+     "en": "I don't smoke any more."
+    },
+    {
+     "tl": "Todavía no hablo bien.",
+     "en": "I don't speak well yet."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Veo nada desde aquí.",
+   "right": {
+    "tl": "No veo nada desde aquí.",
+    "en": "I can't see anything from here."
+   },
+   "why": "Nada after the verb needs no before it."
+  },
+  {
+   "wrong": "Nadie no trabaja los domingos.",
+   "right": {
+    "tl": "Nadie trabaja los domingos.",
+    "en": "Nobody works on Sundays."
+   },
+   "why": "Nadie before the verb already makes it negative."
+  },
+  {
+   "wrong": "No tengo alguna pregunta.",
+   "right": {
+    "tl": "No tengo ninguna pregunta.",
+    "en": "I don't have any questions."
+   },
+   "why": "Not any is ninguno, not alguno."
+  },
+  {
+   "wrong": "Me no gusta el frío.",
+   "right": {
+    "tl": "No me gusta el frío.",
+    "en": "I don't like the cold."
+   },
+   "why": "No goes before the pronoun."
+  }
+ ],
+ "cheat": [
+  "No plus pronoun plus verb.",
+  "Negative word after the verb: keep no. Before the verb: drop it.",
+  "Any after no: nada, nadie, ningún.",
+  "Not any more: ya no. Not yet: todavía no."
+ ]
+}

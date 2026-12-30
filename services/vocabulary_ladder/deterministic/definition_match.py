@@ -12,22 +12,31 @@ So distractors come from senses whose word frequency is close to the target's
 and whose definition is about as long as the key, loosening stage by stage only
 when the tight pool cannot fill four options (``Lexicon.definitions_near``).
 
-nl handling: a learner studying Chinese from English sees English definitions —
-native-language text — so the options and the key live under ``content.nl.<code>``
-per the schema-v2 envelope (TASK-519). The word itself is TL and stays flat.
+nl handling: a learner studying Chinese from English sees English definitions.
+When the word's meaning has a gloss in that language, the item is built from
+glosses and declares ``definition_language_id`` (flat content, the shape
+``definition_serving`` rebuilds to), so serving leaves it alone (TASK-1243).
+Otherwise the options are the word's own-language definitions under
+``content.nl.<code>`` (TASK-519) and serving localises or drops them.
 """
 
 from __future__ import annotations
 
+import logging
 import random
 
+from services import language_registry
 from services.exercise_generation.schemas.envelope import wrap_nl
 from services.vocabulary_ladder.config import get_sentence_target
 from services.vocabulary_ladder.deterministic import SenseContext, Skip, register
 from services.vocabulary_ladder.deterministic.lexicon import get_lexicon
 
+logger = logging.getLogger(__name__)
+
 _TYPE = 'definition_match'
 _OVERSAMPLE = 12
+#: A generation run can wait for the gloss pool; a learner's request cannot.
+_POOL_TIMEOUT_S = 60.0
 
 
 # Dictionary headwords that are rare or archaic kanji spellings of words that
@@ -68,9 +77,69 @@ def script_family(text: str) -> str:
     return 'cjk' if cjk > latin else 'latin'
 
 
+def _base(ctx: SenseContext) -> dict:
+    """The study-language side of the item."""
+    # The word shown beside four definitions is the headword the definition
+    # describes. A sentence's target is the inflected surface form for ja/en
+    # verbs (描い, aggregated), which is not a word anyone would look up, so
+    # prefer the dictionary form and only fall back to the sentence target.
+    sentences = ctx.sentences
+    word = get_sentence_target(sentences[0]) if sentences else ''
+    return {
+        'word': display_word(ctx.headword or word or ctx.lemma, ctx.language_id),
+        'pronunciation': ctx.pronunciation
+        or (ctx.core or {}).get('pronunciation', ''),
+        'tier': ctx.tier,
+    }
+
+
+def _from_glosses(ctx: SenseContext) -> dict | None:
+    """The item with all four options in the learner's language, or None when
+    that language is the word's own, or has no gloss or too few distractors."""
+    # Imported here: definition_serving imports script_family from this module.
+    from services.vocabulary_ladder import definition_serving as serving
+
+    ids = {code: lang_id for lang_id, code in language_registry.id_to_code().items()}
+    nl_id = ids.get(ctx.nl_language_code)
+    if ctx.db is None or not nl_id or nl_id == ctx.language_id:
+        return None
+    try:
+        meaning = serving._load_meanings(ctx.db, [ctx.sense_id]).get(ctx.sense_id)
+        if meaning is None:
+            return None
+        pool = serving.get_pool(ctx.db, ctx.language_id, nl_id, timeout=_POOL_TIMEOUT_S)
+        if pool is None or not pool.ok:
+            return None
+        vocab_id, rank, level = meaning
+        key, key_level = pool.key_gloss(vocab_id, rank, level)
+        if not key:
+            return None
+        rng = random.Random(f'{_TYPE}:{ctx.sense_id}:{ctx.variant}')
+        distractors = serving.pick_distractors(pool, vocab_id, key, key_level, rng)
+    except Exception as exc:
+        logger.warning('gloss definition_match failed for sense %s: %s', ctx.sense_id, exc)
+        return None
+    if len(distractors) < serving.DISTRACTORS:
+        return None
+    options = [key] + distractors
+    rng.shuffle(options)
+    return {
+        **_base(ctx),
+        'options': options,
+        'correct_answer': key,
+        'correct_definition': key,
+        'definition_language_id': nl_id,
+        'nl_language': ctx.nl_language_code,
+    }
+
+
 @register(_TYPE)
 def build(ctx: SenseContext, skips: list[Skip]) -> list[dict]:
     """One MCQ per sense, or none with a recorded reason."""
+    glossed = _from_glosses(ctx)
+    if glossed is not None:
+        return [glossed]
+
     definition = (ctx.definition or (ctx.core or {}).get('definition') or '').strip()
     if not definition:
         skips.append(Skip(_TYPE, 'no definition on the P1 asset'))
@@ -114,20 +183,8 @@ def build(ctx: SenseContext, skips: list[Skip]) -> list[dict]:
     options = [definition] + distractors
     rng.shuffle(options)
 
-    # The word shown beside four definitions is the headword the definition
-    # describes. A sentence's target is the inflected surface form for ja/en
-    # verbs (描い, aggregated), which is not a word anyone would look up, so
-    # prefer the dictionary form and only fall back to the sentence target.
-    sentences = ctx.sentences
-    word = get_sentence_target(sentences[0]) if sentences else ''
-
     return [wrap_nl(
-        base={
-            'word': display_word(ctx.headword or word or ctx.lemma, ctx.language_id),
-            'pronunciation': ctx.pronunciation
-            or (ctx.core or {}).get('pronunciation', ''),
-            'tier': ctx.tier,
-        },
+        base=_base(ctx),
         exercise_type=_TYPE,
         nl_code=ctx.nl_language_code,
         nl_values={'options': options, 'correct_answer': definition},

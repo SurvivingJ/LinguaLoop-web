@@ -1,0 +1,107 @@
+{
+ "ok": 10,
+ "fixed": 15,
+ "skipped": 0,
+ "items": {
+  "aktiv": {
+   "v": "fix",
+   "note": "breadth: movement/energy not required"
+  },
+  "Besuch": {
+   "v": "fix",
+   "note": "breadth: visit not only as guest at someone's home"
+  },
+  "Bildung": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "darunter": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "eh": {
+   "v": "fix",
+   "note": "gloss wording"
+  },
+  "englisch": {
+   "v": "fix",
+   "note": "language sense; things from USA are not thereby English"
+  },
+  "glücklich": {
+   "v": "fix",
+   "note": "breadth: everything being good not required"
+  },
+  "hart": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "irgendwann": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "offenbar": {
+   "v": "fix",
+   "note": "breadth: inference, not only visible signs"
+  },
+  "Post": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "Rest": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "Ruhe": {
+   "v": "fix",
+   "note": "quiet sense only; removed rest/relaxation joining"
+  },
+  "Werk": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "Begriff": {
+   "v": "fix",
+   "note": "term sense only; removed concept from gloss"
+  },
+  "Bericht": {
+   "v": "fix",
+   "note": "breadth: report need not be exact/detailed or only about events"
+  },
+  "drin": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "erwarten": {
+   "v": "fix",
+   "note": "breadth: not necessarily soon or prepared for"
+  },
+  "Fenster": {
+   "v": "fix",
+   "note": "breadth: glass/room wall not required"
+  },
+  "Freiheit": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "stolz": {
+   "v": "fix",
+   "note": "breadth: proud of person/heritage, not only achievement"
+  },
+  "Verfahren": {
+   "v": "fix",
+   "note": "breadth: fixed rules not required"
+  },
+  "vorstellen": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "Zeichen": {
+   "v": "fix",
+   "note": "breadth: sign need not be visible picture/mark"
+  },
+  "zuletzt": {
+   "v": "fix",
+   "note": "most-recently sense only; removed last-in-series"
+  }
+ }
+}

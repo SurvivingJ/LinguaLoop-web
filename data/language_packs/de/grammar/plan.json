@@ -69,6 +69,20 @@
    "scope": "The three genders with the definite and indefinite article and kein in the nominative, endings that show the gender (-ung, -heit, -chen, -er, -e, -in), people and things, er / sie / es for things. Plurals are in plural-forms, the accusative in accusative."
   },
   {
+   "slug": "articles-nominative",
+   "title": "das ist, dieser, and when there is no article",
+   "cat": "nouns",
+   "level": "A1",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "The articles as subject and after sein, das ist and das sind, dieser and diese, and where German uses no article: sie ist Ärztin, ich spreche Deutsch, zu Hause. Finding the gender of a noun is in articles-and-gender."
+  },
+  {
    "slug": "plural-forms",
    "title": "Noun plurals",
    "cat": "nouns",
@@ -94,7 +108,21 @@
     "rewrite": 5,
     "judge": 20
    },
-   "scope": "Present endings, stems in -t / -d and -s / -ß, vowel change with du and er (fährt, liest, isst, nimmt), sein, haben, werden, wissen. Modal verbs are in modal-verbs, separable verbs in separable-verbs."
+   "scope": "Present endings, stems in -t / -d and -s / -ß, vowel change with du and er (fährt, liest, isst, nimmt), sein, haben, werden, wissen, -eln and -ern verbs, and which person the subject is. Modal verbs are in modal-verbs, separable verbs in separable-verbs."
+  },
+  {
+   "slug": "sein-haben-werden",
+   "title": "sein, haben, werden and what each is for",
+   "cat": "verbs",
+   "level": "A1",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "Sein for who, where and how old, haben for owning and for Hunger, Angst and Zeit, werden for become, bekommen for receive. The bare forms are first met in present-tense-forms; werden for the future and the passive is in werden and passive."
   },
   {
    "slug": "verb-second",

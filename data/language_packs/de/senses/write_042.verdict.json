@@ -1,0 +1,107 @@
+{
+ "ok": 8,
+ "fixed": 17,
+ "skipped": 0,
+ "items": {
+  "geil": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Gelegenheit": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Geschäft": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "hauptsächlich": {
+   "v": "fix",
+   "note": "breadth: not only origin/cause"
+  },
+  "hinzu": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "krank": {
+   "v": "fix",
+   "note": "breadth: not only body; removed merely-typical pain/fever"
+  },
+  "Lauf": {
+   "v": "fix",
+   "note": "breadth: race need not be run together with one winner first"
+  },
+  "Mittwoch": {
+   "v": "fix",
+   "note": "simple definition by neighbours, not inaccurate middle of week; added weekday plural"
+  },
+  "möglicherweise": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "schwierig": {
+   "v": "fix",
+   "note": "breadth: difficult need not require effort (person/situation)"
+  },
+  "Strecke": {
+   "v": "fix",
+   "note": "one sense only: distance, not route joined with distance"
+  },
+  "verdienen": {
+   "v": "fix",
+   "note": "IPA ver-"
+  },
+  "Wind": {
+   "v": "fix",
+   "note": "breadth: wind need not blow in your face or be heard"
+  },
+  "Zentrum": {
+   "v": "fix",
+   "note": "breadth: removed merely-typical crowds/institutions"
+  },
+  "Öffentlichkeit": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Alternative": {
+   "v": "fix",
+   "note": "breadth: alternative need not be unwanted first choice; IPA r after short vowel"
+  },
+  "ansehen": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Aussage": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "davor": {
+   "v": "fix",
+   "note": "IPA vocalised r without nonsyllabic mark"
+  },
+  "extra": {
+   "v": "fix",
+   "note": "one sense only: extra, removed separate"
+  },
+  "Fahrer": {
+   "v": "fix",
+   "note": "breadth: driver not only car/bus"
+  },
+  "Gesundheit": {
+   "v": "fix",
+   "note": "breadth: health is a state, not feeling good / absence of any illness"
+  },
+  "Hof": {
+   "v": "fix",
+   "note": "breadth: courtyard need not be walled"
+  },
+  "international": {
+   "v": "fix",
+   "note": "breadth: need not involve coming together"
+  },
+  "leiden": {
+   "v": "fix",
+   "note": "breadth: suffering not only pain/hard life"
+  }
+ }
+}

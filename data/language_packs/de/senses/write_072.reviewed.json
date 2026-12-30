@@ -1,0 +1,512 @@
+[
+ {
+  "lemma": "Anbieter",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈan.ˌbiː.tɐ/",
+  "tl_simple": "Eine Firma oder ein Mensch bietet etwas an, das andere nutzen oder kaufen können.",
+  "tl_standard": "Person oder Unternehmen, die Waren oder Dienstleistungen zur Nutzung oder zum Kauf bereitstellt.",
+  "example": "Der Anbieter senkt die Preise für Strom.",
+  "glosses": {
+   "en": {
+    "simple": "provider; supplier",
+    "standard": "provider; supplier — a person or firm offering goods or services"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Anbieter",
+   "feminine": "Anbieterin"
+  }
+ },
+ {
+  "lemma": "Anforderung",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈan.ˌfɔʁ.də.ʁʊŋ/",
+  "tl_simple": "Etwas muss so sein oder jemand muss etwas können. Sonst geht es nicht oder es ist nicht gut genug.",
+  "tl_standard": "Bedingung oder Leistung, die erfüllt werden muss.",
+  "example": "Die Arbeit stellt hohe Anforderungen an uns.",
+  "glosses": {
+   "en": {
+    "simple": "requirement",
+    "standard": "requirement — something that must be met or done"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Anforderungen"
+  }
+ },
+ {
+  "lemma": "Anfrage",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈan.ˌfʁaː.ɡə/",
+  "tl_simple": "Du bittest jemanden um eine Information oder um ein Angebot.",
+  "tl_standard": "Bitte um Auskunft oder um ein Angebot, meist schriftlich.",
+  "example": "Wir haben eine Anfrage an die Firma geschickt.",
+  "glosses": {
+   "en": {
+    "simple": "enquiry; request",
+    "standard": "enquiry; request — asking for information or an offer"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Anfragen"
+  }
+ },
+ {
+  "lemma": "angeben",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈan.ˌɡeː.bən/",
+  "tl_simple": "Du sagst oder schreibst eine Information, zum Beispiel deinen Namen oder eine Zahl.",
+  "tl_standard": "Eine Information nennen oder schriftlich eintragen.",
+  "example": "Bitte geben Sie Ihre Adresse an.",
+  "glosses": {
+   "en": {
+    "simple": "to state; to specify",
+    "standard": "to state; to specify; to indicate — to give information"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "gab an",
+   "partizip2": "angegeben",
+   "auxiliary": "haben",
+   "separable": true,
+   "reflexive": false,
+   "prefix": "an",
+   "present_er": "gibt an",
+   "imperative_du": "gib an"
+  }
+ },
+ {
+  "lemma": "ausdrücklich",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈaʊs.ˌdʁʏk.lɪç/",
+  "tl_simple": "Etwas ist so klar gesagt oder geschrieben, dass es alle sicher verstehen und kein Zweifel bleibt.",
+  "tl_standard": "So klar ausgedrückt, dass kein Zweifel an der Absicht bleibt.",
+  "example": "Er hat es ausdrücklich verboten.",
+  "glosses": {
+   "en": {
+    "simple": "explicit; express",
+    "standard": "explicit; express — stated clearly and firmly"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Autobahn",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈaʊ.to.ˌbaːn/",
+  "tl_simple": "Auf dieser großen Straße können Autos schnell und weit fahren. Es gibt keine Ampeln dort.",
+  "tl_standard": "Schnellstraße mit getrennten Fahrbahnen für den Fernverkehr ohne Kreuzungen.",
+  "example": "Wir fahren auf der Autobahn nach München.",
+  "glosses": {
+   "en": {
+    "simple": "motorway; highway",
+    "standard": "motorway; highway — a fast road for long-distance traffic"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Autobahnen"
+  }
+ },
+ {
+  "lemma": "Bauer",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈbaʊ.ɐ/",
+  "tl_simple": "Dieser Mensch arbeitet auf dem Land. Er hält Tiere oder lässt Pflanzen für unser Essen wachsen.",
+  "tl_standard": "Person, die in der Landwirtschaft arbeitet und Tiere hält oder Pflanzen anbaut.",
+  "example": "Der Bauer fährt mit dem Traktor aufs Feld.",
+  "glosses": {
+   "en": {
+    "simple": "farmer",
+    "standard": "farmer — a person who works in agriculture"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Bauern",
+   "feminine": "Bäuerin",
+   "declension": "weak: des Bauern, dem Bauern, den Bauern"
+  }
+ },
+ {
+  "lemma": "behandeln",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/bə.ˈhan.dəln/",
+  "tl_simple": "Man kümmert sich medizinisch um einen kranken Menschen oder ein Tier, damit es ihm besser geht.",
+  "tl_standard": "Einen Kranken, ein Tier oder eine Verletzung medizinisch versorgen.",
+  "example": "Der Arzt behandelt das Kind im Krankenhaus.",
+  "glosses": {
+   "en": {
+    "simple": "to treat",
+    "standard": "to treat — to give medical care to a patient"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "behandelte",
+   "partizip2": "behandelt",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "bemerken",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/bə.ˈmɛʁ.kən/",
+  "tl_simple": "Du nimmst etwas mit deinen Augen, Ohren oder einem anderen Sinn wahr und wirst dir dessen bewusst.",
+  "tl_standard": "Etwas wahrnehmen und sich dessen bewusst werden.",
+  "example": "Sie bemerkte den Fehler sofort.",
+  "glosses": {
+   "en": {
+    "simple": "to notice",
+    "standard": "to notice — to become aware of something"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "bemerkte",
+   "partizip2": "bemerkt",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Dicke",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈdɪ.kə/",
+  "tl_simple": "So breit ist etwas von einer Seite zur anderen, zum Beispiel ein Buch oder eine Wand.",
+  "tl_standard": "Maß dafür, wie stark ein Körper oder eine Schicht von einer Seite zur anderen ist.",
+  "example": "Die Dicke der Wand beträgt einen halben Meter.",
+  "glosses": {
+   "en": {
+    "simple": "thickness",
+    "standard": "thickness — how thick something is"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Dicken"
+  }
+ },
+ {
+  "lemma": "dunkel",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈdʊŋ.kəl/",
+  "tl_simple": "Es gibt wenig oder gar kein Licht, und man kann nur schlecht sehen. Eine Farbe kann auch so sein, wenn sie tief und nicht hell ist.",
+  "tl_standard": "Mit wenig oder ohne Licht, oder von tiefer, nicht heller Farbe.",
+  "example": "Im Keller ist es sehr dunkel.",
+  "glosses": {
+   "en": {
+    "simple": "dark",
+    "standard": "dark — with little light, or deep in colour"
+   }
+  },
+  "lexical": {
+   "comparative": "dunkler",
+   "superlative": "am dunkelsten"
+  }
+ },
+ {
+  "lemma": "einrichten",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈaɪn.ˌʁɪç.tən/",
+  "tl_simple": "Du stellst Möbel und andere Sachen in ein Zimmer, damit man dort gut wohnen oder arbeiten kann.",
+  "tl_standard": "Einen Raum mit Möbeln und Geräten ausstatten.",
+  "example": "Wir richten die neue Wohnung ein.",
+  "glosses": {
+   "en": {
+    "simple": "to furnish",
+    "standard": "to furnish — to put furniture in a room or home"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "richtete ein",
+   "partizip2": "eingerichtet",
+   "auxiliary": "haben",
+   "separable": true,
+   "reflexive": false,
+   "prefix": "ein"
+  }
+ },
+ {
+  "lemma": "fett",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/fɛt/",
+  "tl_simple": "In diesem Essen ist viel Öl oder Butter, oder etwas fühlt sich ölig an.",
+  "tl_standard": "Viel Fett enthaltend oder mit Fett bedeckt.",
+  "example": "Die Wurst ist mir zu fett.",
+  "glosses": {
+   "en": {
+    "simple": "fatty; greasy",
+    "standard": "fatty; greasy — containing or covered with fat"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Forderung",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈfɔʁ.də.ʁʊŋ/",
+  "tl_simple": "Jemand sagt klar: Das will ich haben, oder das musst du tun.",
+  "tl_standard": "Verlangen, dass jemand etwas gibt, tut oder anerkennt.",
+  "example": "Die Arbeiter stellen eine klare Forderung.",
+  "glosses": {
+   "en": {
+    "simple": "demand; claim",
+    "standard": "demand; claim — something firmly asked for"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Forderungen"
+  }
+ },
+ {
+  "lemma": "Gegenwart",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈɡeː.ɡən.ˌvaʁt/",
+  "tl_simple": "Das ist die Zeit jetzt, nicht früher und nicht später.",
+  "tl_standard": "Die Zeit, in der man gerade lebt; das Jetzt.",
+  "example": "In der Gegenwart ist vieles einfacher.",
+  "glosses": {
+   "en": {
+    "simple": "present",
+    "standard": "present — the time now, not past or future"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die"
+  }
+ },
+ {
+  "lemma": "Gehirn",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ɡə.ˈhɪʁn/",
+  "tl_simple": "Es ist in deinem Kopf. Damit denkst du, erinnerst dich und steuerst deinen Körper.",
+  "tl_standard": "Organ im Kopf, das Denken, Gedächtnis und Körperfunktionen steuert.",
+  "example": "Das Gehirn braucht viel Energie.",
+  "glosses": {
+   "en": {
+    "simple": "brain",
+    "standard": "brain — the organ in the head used for thinking"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Gehirne"
+  }
+ },
+ {
+  "lemma": "löschen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈlœ.ʃən/",
+  "tl_simple": "Du nimmst Wörter, Bilder oder Dateien weg, sodass sie nicht mehr da sind.",
+  "tl_standard": "Geschriebenes oder gespeicherte Daten entfernen.",
+  "example": "Ich lösche die alte Datei vom Computer.",
+  "glosses": {
+   "en": {
+    "simple": "to delete; to erase",
+    "standard": "to delete; to erase — to remove text or data"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "löschte",
+   "partizip2": "gelöscht",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "sperren",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈʃpɛ.ʁən/",
+  "tl_simple": "Du machst einen Weg oder eine Sache zu, sodass niemand sie benutzen oder dorthin gehen kann.",
+  "tl_standard": "Einen Zugang oder eine Nutzung unmöglich machen.",
+  "example": "Die Polizei sperrt die Straße nach dem Unfall.",
+  "glosses": {
+   "en": {
+    "simple": "to block; to close off",
+    "standard": "to block; to close off; to lock — to stop access or use"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "sperrte",
+   "partizip2": "gesperrt",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Großteil",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈɡʁoːs.ˌtaɪl/",
+  "tl_simple": "Das ist ein sehr großer Teil von etwas, fast alles davon.",
+  "tl_standard": "Der größte oder überwiegende Teil einer Menge.",
+  "example": "Der Großteil der Schüler kommt mit dem Bus.",
+  "glosses": {
+   "en": {
+    "simple": "majority; large part",
+    "standard": "majority; large part — most of something"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Großteile"
+  }
+ },
+ {
+  "lemma": "Gründung",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈɡʁʏn.dʊŋ/",
+  "tl_simple": "Eine Firma, ein Verein oder eine Stadt wird neu gemacht und fängt an.",
+  "tl_standard": "Das Entstehen oder bewusste Schaffen einer Firma, Organisation oder Siedlung.",
+  "example": "Die Gründung der Firma war vor zehn Jahren.",
+  "glosses": {
+   "en": {
+    "simple": "founding",
+    "standard": "founding — the act of starting an organisation"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Gründungen"
+  }
+ },
+ {
+  "lemma": "Gymnasium",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ɡʏm.ˈnaː.zi.ʊm/",
+  "tl_simple": "Kinder und Jugendliche lernen dort viele Jahre. Am Ende können sie an einer Universität studieren.",
+  "tl_standard": "Weiterführende Schule, die zum Abitur und damit zum Studium führt.",
+  "example": "Meine Tochter geht aufs Gymnasium.",
+  "glosses": {
+   "en": {
+    "simple": "academic secondary school",
+    "standard": "academic secondary school — school leading to university entrance"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Gymnasien"
+  }
+ },
+ {
+  "lemma": "Handlung",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈhan.dlʊŋ/",
+  "tl_simple": "Jemand tut etwas, zum Beispiel hilft er einem anderen Menschen.",
+  "tl_standard": "Das, was jemand bewusst tut.",
+  "example": "Das war eine mutige Handlung.",
+  "glosses": {
+   "en": {
+    "simple": "action; act",
+    "standard": "action; act — something a person does"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Handlungen"
+  }
+ },
+ {
+  "lemma": "herzlich",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈhɛʁts.lɪç/",
+  "tl_simple": "Etwas kommt von Herzen und ist sehr freundlich, zum Beispiel ein Gruß oder ein Dank.",
+  "tl_standard": "Warm, freundlich und von Herzen kommend.",
+  "example": "Sie begrüßte uns sehr herzlich.",
+  "glosses": {
+   "en": {
+    "simple": "warm; cordial",
+    "standard": "warm; cordial; heartfelt — friendly and sincere"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Konkurrenz",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/kɔn.kʊ.ˈʁɛnts/",
+  "tl_simple": "Mehrere Firmen oder Menschen wollen dieselben Kunden oder denselben Erfolg. Jeder versucht, besser zu sein als die anderen.",
+  "tl_standard": "Wettbewerb zwischen Personen oder Unternehmen um Kunden, Erfolg oder einen Sieg.",
+  "example": "Die Konkurrenz auf dem Markt ist groß.",
+  "glosses": {
+   "en": {
+    "simple": "competition",
+    "standard": "competition — rivalry for customers or success"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die"
+  }
+ },
+ {
+  "lemma": "Loch",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/lɔx/",
+  "tl_simple": "Dort ist eine offene Stelle in etwas, und man kann oft hindurchsehen oder etwas hindurchstecken.",
+  "tl_standard": "Öffnung oder Vertiefung in einer Fläche oder einem Körper.",
+  "example": "Im Zaun ist ein großes Loch.",
+  "glosses": {
+   "en": {
+    "simple": "hole",
+    "standard": "hole — an opening in something"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Löcher"
+  }
+ }
+]

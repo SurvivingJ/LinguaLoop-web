@@ -1,0 +1,143 @@
+{
+ "topic": "comparison",
+ "summary": "More than is más ... que, less than is menos ... que. As ... as is tan ... como with an adjective or adverb and tanto ... como with a noun, and tanto agrees. Better, worse, older and younger have their own words. Before a number, than is de (but no tengo más que diez means I only have ten).",
+ "subs": [
+  {
+   "key": "more-less",
+   "label": "más ... que, menos ... que",
+   "focus": "typical errors: más alto de mi, más mejor, más ... como."
+  },
+  {
+   "key": "equal",
+   "label": "tan ... como, tanto ... como, igual que",
+   "focus": "tan before adjectives, tanto with nouns and verbs; typical errors: tanto alto como, tan dinero como."
+  },
+  {
+   "key": "irregular",
+   "label": "mejor, peor, mayor, menor",
+   "focus": "typical errors: más bueno, más mejor."
+  },
+  {
+   "key": "number",
+   "label": "más de diez",
+   "focus": "de before a number; typical errors: más que diez personas."
+  },
+  {
+   "key": "superlative",
+   "label": "el más ... de, -ísimo, cada vez más",
+   "focus": "de for the group; typical errors: el más alto en la clase, muy buenísimo."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "more-less",
+   "rule": "Put más or menos before the word and que before the second thing.",
+   "examples": [
+    {
+     "tl": "Lima es más grande que Quito.",
+     "en": "Lima is bigger than Quito."
+    },
+    {
+     "tl": "Corro menos que tú.",
+     "en": "I run less than you."
+    }
+   ]
+  },
+  {
+   "sub": "equal",
+   "rule": "Tan goes before adjectives and adverbs; tanto, tanta, tantos, tantas goes with nouns; both are followed by como.",
+   "examples": [
+    {
+     "tl": "Soy tan alta como mi madre.",
+     "en": "I'm as tall as my mother."
+    },
+    {
+     "tl": "Tengo tantos libros como tú.",
+     "en": "I have as many books as you."
+    }
+   ]
+  },
+  {
+   "sub": "irregular",
+   "rule": "Bueno gives mejor, malo gives peor; for age use mayor and menor.",
+   "examples": [
+    {
+     "tl": "Este vino es mejor que el otro.",
+     "en": "This wine is better than the other one."
+    },
+    {
+     "tl": "Mi hermana mayor vive en Perú.",
+     "en": "My older sister lives in Peru."
+    }
+   ]
+  },
+  {
+   "sub": "number",
+   "rule": "Before a number, than is de.",
+   "examples": [
+    {
+     "tl": "Hay más de mil personas.",
+     "en": "There are more than a thousand people."
+    },
+    {
+     "tl": "Cuesta menos de veinte euros.",
+     "en": "It costs less than twenty euros."
+    }
+   ]
+  },
+  {
+   "sub": "superlative",
+   "rule": "The most is el, la, los or las plus más, with de for the group; -ísimo means extremely.",
+   "examples": [
+    {
+     "tl": "Es el río más largo de España.",
+     "en": "It's the longest river in Spain."
+    },
+    {
+     "tl": "Estoy cansadísima.",
+     "en": "I'm extremely tired."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Mi coche es más viejo de el tuyo.",
+   "right": {
+    "tl": "Mi coche es más viejo que el tuyo.",
+    "en": "My car is older than yours."
+   },
+   "why": "Than is que; it is de before a number and before lo que."
+  },
+  {
+   "wrong": "Tu casa es tan grande que la mía.",
+   "right": {
+    "tl": "Tu casa es tan grande como la mía.",
+    "en": "Your house is as big as mine."
+   },
+   "why": "Tan goes with como in a comparison."
+  },
+  {
+   "wrong": "Esta sopa es más buena que la otra.",
+   "right": {
+    "tl": "Esta sopa es mejor que la otra.",
+    "en": "This soup is better than the other one."
+   },
+   "why": "Better is mejor."
+  },
+  {
+   "wrong": "Es el edificio más alto en la ciudad.",
+   "right": {
+    "tl": "Es el edificio más alto de la ciudad.",
+    "en": "It's the tallest building in the city."
+   },
+   "why": "The group after a superlative takes de."
+  }
+ ],
+ "cheat": [
+  "más, menos ... que; before a number, de.",
+  "tan plus adjective, tanto plus noun, both with como.",
+  "mejor, peor, mayor, menor: never with más.",
+  "The tallest in the class: el más alto de la clase."
+ ]
+}

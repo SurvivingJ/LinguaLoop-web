@@ -1,0 +1,107 @@
+{
+ "ok": 17,
+ "fixed": 8,
+ "skipped": 0,
+ "items": {
+  "schlau": {
+   "v": "fix",
+   "note": "removed self-interest narrowing; schlau is simply clever/cunning"
+  },
+  "Schock": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "schwanger": {
+   "v": "fix",
+   "note": "tl_simple was woman-only"
+  },
+  "schwul": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Sofa": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Soldat": {
+   "v": "fix",
+   "note": "removed purpose requirement (protecting a country)"
+  },
+  "Spektrum": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Taxi": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "trainieren": {
+   "v": "fix",
+   "note": "broadened from intransitive practise to also training others"
+  },
+  "treu": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Tropfen": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Vereinbarung": {
+   "v": "fix",
+   "note": "tl_simple defined the act, not the agreement (noun)"
+  },
+  "Verletzte": {
+   "v": "fix",
+   "note": "gloss clarifier narrowed to accident/attack"
+  },
+  "vermuten": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Zoo": {
+   "v": "fix",
+   "note": "removed wilde narrowing"
+  },
+  "Abendessen": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "abwarten": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Akku": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Arbeitsplatz": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Begleitung": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "bevorzugt": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Coach": {
+   "v": "fix",
+   "note": "German IPA /koːtʃ/, not English diphthong"
+  },
+  "Dutzend": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Einblick": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Einzelfall": {
+   "v": "ok",
+   "note": "ok"
+  }
+ }
+}

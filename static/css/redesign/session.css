@@ -1574,6 +1574,7 @@ body.study-session-page.ld-task .session-stage > .ld-screen {
 
 .want-more.d-none,
 /* Today's own leftovers come first: the tail prompt sits just above. */
+/* stylelint-disable-next-line selector-id-pattern -- id is set by the session scripts */
 #sessionTailPrompt:not(.d-none) ~ .want-more {
   display: none;
 }
@@ -1593,8 +1594,7 @@ body.study-session-page.ld-task .session-stage > .ld-screen {
   .study-session-page .session-summary:has(> .seal-slot > .seal-cal:not([hidden])) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
-    column-gap: 24px;
-    row-gap: 14px;
+    gap: 14px 24px;
     align-items: start;
     max-width: calc(var(--ld-task-max-w) + 384px);
   }

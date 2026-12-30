@@ -1,0 +1,479 @@
+[
+ {
+  "lemma": "beide",
+  "pos": "determiner",
+  "confidence": 0.95,
+  "pronunciation": "/ˈbaɪ.də/",
+  "tl_simple": "Alle zwei zusammen, nicht nur einer von ihnen.",
+  "tl_standard": "Die zwei genannten Personen oder Sachen zusammen.",
+  "example": "Beide Kinder spielen im Garten.",
+  "glosses": {
+   "en": {
+    "simple": "both",
+    "standard": "both — the two of them together"
+   }
+  },
+  "lexical": {
+   "forms": {
+    "nominative_accusative": "beide",
+    "dative": "beiden",
+    "genitive": "beider"
+   }
+  }
+ },
+ {
+  "lemma": "davon",
+  "pos": "adverb",
+  "confidence": 0.88,
+  "pronunciation": "/da.ˈfɔn/",
+  "tl_simple": "Ein Teil oder etwas kommt von einer Sache, die man schon genannt hat.",
+  "tl_standard": "Pronominaladverb, das einen Teil oder eine Herkunft von einer vorher genannten Sache ausdrückt.",
+  "example": "Ein Stück davon fehlt.",
+  "glosses": {
+   "en": {
+    "simple": "of it; from it",
+    "standard": "of it; from it — part or origin of a thing mentioned"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "eigentlich",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈaɪ.ɡənt.lɪç/",
+  "tl_simple": "In Wahrheit ist es so, auch wenn es zuerst anders aussieht.",
+  "tl_standard": "In Wirklichkeit, entgegen dem ersten Eindruck oder der ursprünglichen Absicht.",
+  "example": "Eigentlich wollte ich heute arbeiten.",
+  "glosses": {
+   "en": {
+    "simple": "actually; really",
+    "standard": "actually; really — in truth, despite appearances"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "fast",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/fast/",
+  "tl_simple": "Beinahe ganz, aber noch nicht ganz.",
+  "tl_standard": "Beinahe, aber noch nicht vollständig oder noch nicht ganz erreicht.",
+  "example": "Wir sind fast da.",
+  "glosses": {
+   "en": {
+    "simple": "almost; nearly",
+    "standard": "almost; nearly — not quite completely"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "richtig",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈʁɪç.tɪç/",
+  "tl_simple": "Ohne Fehler und so, wie es sein soll.",
+  "tl_standard": "Ohne Fehler, den Tatsachen oder Regeln entsprechend.",
+  "example": "Deine Antwort ist richtig.",
+  "glosses": {
+   "en": {
+    "simple": "right; correct",
+    "standard": "right; correct; proper — without error, as it should be"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "tun",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/tuːn/",
+  "tl_simple": "Etwas machen oder handeln.",
+  "tl_standard": "Eine Handlung ausführen oder etwas bewirken.",
+  "example": "Was tust du heute?",
+  "glosses": {
+   "en": {
+    "simple": "do",
+    "standard": "do — carry out an action or activity"
+   }
+  },
+  "lexical": {
+   "class": "irregular",
+   "praeteritum": "tat",
+   "partizip2": "getan",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false,
+   "present_er": "tut",
+   "imperative_du": "tu"
+  }
+ },
+ {
+  "lemma": "Arbeit",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈaʁ.baɪt/",
+  "tl_simple": "Das, was man mit Kraft und Zeit macht, oft um Geld zu verdienen, aber nicht immer.",
+  "tl_standard": "Tätigkeit, bei der man Kraft und Zeit einsetzt, oft gegen Bezahlung.",
+  "example": "Die Arbeit ist heute schwer.",
+  "glosses": {
+   "en": {
+    "simple": "work",
+    "standard": "work — activity done with effort, often for pay"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Arbeiten"
+  }
+ },
+ {
+  "lemma": "Frage",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈfʁaː.ɡə/",
+  "tl_simple": "Man sagt das, wenn man etwas wissen will und eine Antwort braucht.",
+  "tl_standard": "Äußerung, mit der man eine Auskunft oder Antwort erhalten will.",
+  "example": "Ich habe eine Frage an dich.",
+  "glosses": {
+   "en": {
+    "simple": "question",
+    "standard": "question — something asked to get an answer"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Fragen"
+  }
+ },
+ {
+  "lemma": "zurück",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/tsu.ˈʁʏk/",
+  "tl_simple": "Wieder an den Ort oder zu dem Zustand von vorher.",
+  "tl_standard": "Wieder an den Ausgangsort oder in den früheren Zustand.",
+  "example": "Sie kommt morgen zurück.",
+  "glosses": {
+   "en": {
+    "simple": "back",
+    "standard": "back — to the place or state before"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "dein",
+  "pos": "determiner",
+  "confidence": 0.95,
+  "pronunciation": "/daɪn/",
+  "tl_simple": "Das zeigt, dass etwas dir gehört, wenn man dich mit du anspricht.",
+  "tl_standard": "Possessivartikel der zweiten Person Singular für eine vertraute Person.",
+  "example": "Ist das dein Buch?",
+  "glosses": {
+   "en": {
+    "simple": "your",
+    "standard": "your — belonging to you, one familiar person"
+   }
+  },
+  "lexical": {
+   "forms": {
+    "masculine": "dein",
+    "feminine": "deine",
+    "neuter": "dein",
+    "plural": "deine"
+   },
+   "note": "ein-word endings"
+  }
+ },
+ {
+  "lemma": "jedoch",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/je.ˈdɔx/",
+  "tl_simple": "Es zeigt einen Gegensatz zu dem, was man gerade gesagt hat.",
+  "tl_standard": "Konjunktionelles Adverb, das einen Gegensatz zum vorher Gesagten ausdrückt.",
+  "example": "Er ist müde, jedoch arbeitet er weiter.",
+  "glosses": {
+   "en": {
+    "simple": "however; though",
+    "standard": "however; though — marking a contrast with what precedes"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "klar",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/klaːɐ/",
+  "tl_simple": "Leicht zu verstehen, ohne Zweifel.",
+  "tl_standard": "Leicht verständlich und ohne Zweifel oder Unklarheit.",
+  "example": "Die Regel ist klar.",
+  "glosses": {
+   "en": {
+    "simple": "clear",
+    "standard": "clear — easy to understand, without doubt"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Paar",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/paːɐ/",
+  "tl_simple": "Zwei Dinge oder Menschen, die zusammengehören.",
+  "tl_standard": "Zwei zusammengehörige Personen oder Dinge als Einheit.",
+  "example": "Sie kauft ein Paar Schuhe.",
+  "glosses": {
+   "en": {
+    "simple": "pair; couple",
+    "standard": "pair; couple — two that belong together"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Paare"
+  }
+ },
+ {
+  "lemma": "groß",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ɡʁoːs/",
+  "tl_simple": "Viel Platz oder Höhe habend, mehr als normal.",
+  "tl_standard": "Von erheblicher Größe, Höhe oder Ausdehnung.",
+  "example": "Das Haus ist groß.",
+  "glosses": {
+   "en": {
+    "simple": "big; large; tall",
+    "standard": "big; large; tall — of great size or height"
+   }
+  },
+  "lexical": {
+   "comparative": "größer",
+   "superlative": "am größten"
+  }
+ },
+ {
+  "lemma": "liegen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈliː.ɡən/",
+  "tl_simple": "Flach auf einer Fläche sein, zum Beispiel im Bett, oder an einem Ort sein.",
+  "tl_standard": "Sich in waagerechter Lage auf einer Fläche oder an einem Ort befinden.",
+  "example": "Das Buch liegt auf dem Tisch.",
+  "glosses": {
+   "en": {
+    "simple": "lie; be located",
+    "standard": "lie; be located — rest flat or be situated somewhere"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "lag",
+   "partizip2": "gelegen",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "welcher",
+  "pos": "determiner",
+  "confidence": 0.95,
+  "pronunciation": "/ˈvɛl.çɐ/",
+  "tl_simple": "Man fragt damit nach einer bestimmten Sache aus einer Gruppe.",
+  "tl_standard": "Frageartikel, mit dem man nach einer bestimmten Person oder Sache aus einer Auswahl fragt.",
+  "example": "Welcher Tag ist heute?",
+  "glosses": {
+   "en": {
+    "simple": "which; what",
+    "standard": "which; what — asking to identify one from a group"
+   }
+  },
+  "lexical": {
+   "forms": {
+    "masculine": "welcher",
+    "feminine": "welche",
+    "neuter": "welches",
+    "plural": "welche"
+   },
+   "note": "der-word endings"
+  }
+ },
+ {
+  "lemma": "zusammen",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/tsu.ˈza.mən/",
+  "tl_simple": "Mit anderen Menschen oder Dingen an einem Ort oder bei einer Sache.",
+  "tl_standard": "Gemeinsam mit anderen an einem Ort oder bei einer Tätigkeit.",
+  "example": "Wir essen zusammen.",
+  "glosses": {
+   "en": {
+    "simple": "together",
+    "standard": "together — with others, in company"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "einige",
+  "pos": "determiner",
+  "confidence": 0.95,
+  "pronunciation": "/ˈaɪ.nɪ.ɡə/",
+  "tl_simple": "Ein paar, aber nicht viele und nicht alle.",
+  "tl_standard": "Eine unbestimmte, nicht große Anzahl von Personen oder Sachen.",
+  "example": "Einige Kinder spielen draußen.",
+  "glosses": {
+   "en": {
+    "simple": "some; several",
+    "standard": "some; several; a few — a small unspecified number"
+   }
+  },
+  "lexical": {
+   "forms": {
+    "nominative_accusative": "einige",
+    "dative": "einigen",
+    "genitive": "einiger"
+   }
+  }
+ },
+ {
+  "lemma": "Fall",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/fal/",
+  "tl_simple": "Eine bestimmte Lage oder ein Beispiel, über das man spricht.",
+  "tl_standard": "Bestimmte Situation oder einzelnes Beispiel einer allgemeinen Regel.",
+  "example": "In diesem Fall bleibe ich hier.",
+  "glosses": {
+   "en": {
+    "simple": "case; instance",
+    "standard": "case; instance — a particular situation or example"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Fälle"
+  }
+ },
+ {
+  "lemma": "sicher",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈzɪ.çɐ/",
+  "tl_simple": "Ohne Zweifel, man weiß es ganz genau.",
+  "tl_standard": "Ohne Zweifel von etwas überzeugt oder als gewiss geltend.",
+  "example": "Ich bin sicher, dass er kommt.",
+  "glosses": {
+   "en": {
+    "simple": "sure; certain",
+    "standard": "sure; certain — convinced, without doubt"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "darauf",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/da.ˈʁaʊf/",
+  "tl_simple": "Auf einer Sache, die man schon genannt hat.",
+  "tl_standard": "Pronominaladverb, das eine Lage auf einer vorher genannten Sache ausdrückt.",
+  "example": "Der Stift liegt darauf.",
+  "glosses": {
+   "en": {
+    "simple": "on it; on that",
+    "standard": "on it; on that — on a thing already mentioned"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "letzte",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈlɛts.tə/",
+  "tl_simple": "Am Ende einer Reihe, nach allen anderen.",
+  "tl_standard": "Am Ende einer Reihenfolge stehend, nach allen anderen kommend.",
+  "example": "Das ist der letzte Zug heute.",
+  "glosses": {
+   "en": {
+    "simple": "last; final",
+    "standard": "last; final — coming after all the others"
+   }
+  },
+  "lexical": {
+   "forms": {
+    "masculine": "letzter",
+    "feminine": "letzte",
+    "neuter": "letztes"
+   },
+   "note": "attributive, der-word endings; no comparative"
+  }
+ },
+ {
+  "lemma": "meinen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈmaɪ.nən/",
+  "tl_simple": "Eine eigene Ansicht zu etwas haben.",
+  "tl_standard": "Eine Ansicht oder Meinung zu etwas haben und äußern.",
+  "example": "Ich meine, wir sollten gehen.",
+  "glosses": {
+   "en": {
+    "simple": "think; be of the opinion",
+    "standard": "think; be of the opinion — hold a view about something"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "meinte",
+   "partizip2": "gemeint",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "nein",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/naɪn/",
+  "tl_simple": "Man sagt das, wenn man etwas ablehnt oder eine Frage verneint.",
+  "tl_standard": "Verneinung einer Frage oder Ablehnung eines Angebots.",
+  "example": "Nein, ich komme nicht mit.",
+  "glosses": {
+   "en": {
+    "simple": "no",
+    "standard": "no — word used to refuse or deny"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "schön",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ʃøːn/",
+  "tl_simple": "Es sieht gut aus und macht Freude, wenn man es sieht oder hört.",
+  "tl_standard": "Angenehm für Auge oder Ohr und als ansprechend empfunden.",
+  "example": "Der Garten ist schön.",
+  "glosses": {
+   "en": {
+    "simple": "beautiful; nice",
+    "standard": "beautiful; lovely; nice — pleasing to see or hear"
+   }
+  },
+  "lexical": {}
+ }
+]

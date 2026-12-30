@@ -1,0 +1,143 @@
+{
+ "topic": "preterite-forms",
+ "summary": "The preterite tells what happened and was over: hablé, comí, viví. Regular verbs carry an accent in the yo and él forms, and that accent changes the meaning: hablo is I speak, habló is he spoke. A group of very common verbs has a new stem and no accent at all: tuve, hice, fui.",
+ "subs": [
+  {
+   "key": "regular",
+   "label": "-é, -aste, -ó; -í, -iste, -ió",
+   "focus": "compré, comió, salimos; typical errors: compre, comió for yo."
+  },
+  {
+   "key": "spelling",
+   "label": "busqué, llegué, empecé, leyó",
+   "focus": "the sound stays, the spelling changes; typical errors: buscé, llegé, leió."
+  },
+  {
+   "key": "stem-ir",
+   "label": "pidió, durmió",
+   "focus": "-ir verbs change in él and ellos; typical errors: pedió, dormió, pidí."
+  },
+  {
+   "key": "strong",
+   "label": "tuve, hice, dije, pude",
+   "focus": "new stem, endings -e, -iste, -o, -imos, -isteis, -ieron; typical errors: tení, hició, dijieron, puso with an accent."
+  },
+  {
+   "key": "ser-ir-dar",
+   "label": "fui, di, vi",
+   "focus": "ser and ir share their forms; dar and ver have no accents; typical errors: fue for yo, dió."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "regular",
+   "rule": "Verbs in -ar take -é, -aste, -ó, -amos, -asteis, -aron; verbs in -er and -ir take -í, -iste, -ió, -imos, -isteis, -ieron.",
+   "examples": [
+    {
+     "tl": "Ayer compré pan.",
+     "en": "Yesterday I bought bread."
+    },
+    {
+     "tl": "Comimos muy bien.",
+     "en": "We ate very well."
+    }
+   ]
+  },
+  {
+   "sub": "spelling",
+   "rule": "Before -é write qu for c, gu for g and c for z; between two vowels the i of -ió and -ieron becomes y.",
+   "examples": [
+    {
+     "tl": "Busqué mis llaves.",
+     "en": "I looked for my keys."
+    },
+    {
+     "tl": "Mi hija leyó el cuento.",
+     "en": "My daughter read the story."
+    }
+   ]
+  },
+  {
+   "sub": "stem-ir",
+   "rule": "Verbs in -ir with a vowel change use i or u in the él and ellos forms only.",
+   "examples": [
+    {
+     "tl": "Pidió un té.",
+     "en": "She asked for a tea."
+    },
+    {
+     "tl": "Durmieron poco.",
+     "en": "They slept little."
+    }
+   ]
+  },
+  {
+   "sub": "strong",
+   "rule": "Tener, estar, poder, poner, saber, venir, querer, hacer, decir and traer have a new stem and no accent.",
+   "examples": [
+    {
+     "tl": "Tuve un sueño raro.",
+     "en": "I had a strange dream."
+    },
+    {
+     "tl": "No pudieron venir.",
+     "en": "They couldn't come."
+    }
+   ]
+  },
+  {
+   "sub": "ser-ir-dar",
+   "rule": "Ser and ir have the same forms: fui, fuiste, fue, fuimos, fuisteis, fueron; dar and ver are di, dio and vi, vio.",
+   "examples": [
+    {
+     "tl": "Fui a Cuba en mayo.",
+     "en": "I went to Cuba in May."
+    },
+    {
+     "tl": "La fiesta fue muy divertida.",
+     "en": "The party was great fun."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Ayer mi hermana compro un coche.",
+   "right": {
+    "tl": "Ayer mi hermana compró un coche.",
+    "en": "Yesterday my sister bought a car."
+   },
+   "why": "Without the accent, compro means I buy."
+  },
+  {
+   "wrong": "Los niños dijieron la verdad.",
+   "right": {
+    "tl": "Los niños dijeron la verdad.",
+    "en": "The children told the truth."
+   },
+   "why": "After j the ending is -eron."
+  },
+  {
+   "wrong": "Anoche yo tuvo fiebre.",
+   "right": {
+    "tl": "Anoche yo tuve fiebre.",
+    "en": "Last night I had a temperature."
+   },
+   "why": "Strong verbs end in -e with yo and -o with él."
+  },
+  {
+   "wrong": "Buscé el restaurante una hora.",
+   "right": {
+    "tl": "Busqué el restaurante una hora.",
+    "en": "I looked for the restaurant for an hour."
+   },
+   "why": "C becomes qu before e to keep its sound."
+  }
+ ],
+ "cheat": [
+  "Regular yo and él: accent. Strong verbs: no accent.",
+  "-car, -gar, -zar with yo: -qué, -gué, -cé.",
+  "dije, traje, conduje: ellos in -eron.",
+  "fui, fue: both ser and ir."
+ ]
+}

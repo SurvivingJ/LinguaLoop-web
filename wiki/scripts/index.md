@@ -87,6 +87,7 @@ To get one back: `git show 05d74231:scripts/<name>.py`.
 | Script | Page |
 |---|---|
 | `_common.py` | [[scripts/operations]] |
+| `apply_es_pack.py` | [[scripts/vocabulary-and-senses]] |
 | `apply_ja_jlpt_pack.py` | [[scripts/vocabulary-and-senses]] |
 | `apply_zh_hsk_exercises.py` | [[scripts/vocabulary-and-senses]] |
 | `archive_llm_calls.py` | [[scripts/operations]] |
@@ -138,6 +139,7 @@ To get one back: `git show 05d74231:scripts/<name>.py`.
 | `calibrate_tier_jev.py` | [[scripts/evaluation]] |
 | `calibration_also_correct_report.py` | [[scripts/calibration-and-placement]] |
 | `calibration_estimator_bias.py` | [[scripts/calibration-and-placement]] |
+| `check_contrast.py` | [[scripts/operations]] |
 | `check_language.py` | [[scripts/drills-and-languages]] |
 | `check_translation_questions.py` | [[scripts/exercises]] |
 | `cleanup_classifier_data.py` | [[scripts/exercises]] |
@@ -172,6 +174,7 @@ To get one back: `git show 05d74231:scripts/<name>.py`.
 | `import_cedict_classifiers.py` | [[scripts/exercises]] |
 | `import_character_components.py` | [[scripts/exercises]] |
 | `italian_conjugator.py` | [[scripts/drills-and-languages]] |
+| `korean_conjugator.py` | [[scripts/drills-and-languages]] |
 | `language_pack.py` | [[scripts/drills-and-languages]] |
 | `load_vocab_list.py` | [[scripts/vocabulary-and-senses]] |
 | `measure_entailment_ab.py` | [[scripts/evaluation]] |
@@ -223,6 +226,7 @@ To get one back: `git show 05d74231:scripts/<name>.py`.
 | `smoke_entailment_production_path.py` | [[scripts/evaluation]] |
 | `smoke_llm_calls_logging.py` | [[scripts/evaluation]] |
 | `smoke_test_generation_routing.py` | [[scripts/evaluation]] |
+| `spanish_conjugator.py` | [[scripts/drills-and-languages]] |
 | `split_unlinked_zh_tokens.py` | [[scripts/reading-aids-and-zh-text]] |
 | `sweep_exercise_content.py` | [[scripts/exercises]] |
 | `upload_exercises.py` | [[scripts/exercises]] |

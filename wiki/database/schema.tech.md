@@ -3,7 +3,7 @@ title: Database Schema — Technical Specification
 type: schema-tech
 status: complete
 prose_page: ../database/schema.md
-last_updated: 2026-12-26
+last_updated: 2026-12-27
 dependencies:
   - "Supabase PostgreSQL"
   - "pgvector extension"
@@ -30,6 +30,8 @@ The schema lives in Supabase PostgreSQL with Row-Level Security (RLS) policies o
 **RLS coverage:** all 105 tables have RLS enabled; 43 carry at least one policy, the rest are RLS-on with no policy (service role only). No table grants INSERT, UPDATE or DELETE to `anon` or `authenticated`.
 **Application functions:** 232 (229 names; 90 SECURITY DEFINER), plus extension functions; see [[database/rpcs.tech]]. Extensions installed: `plpgsql`, `pg_stat_statements`, `uuid-ossp`, `pgcrypto`, `intarray`, `supabase_vault`, `vector` 0.8.0, `pg_trgm`, `fuzzystrmatch`.
 **Storage buckets (private):** `exercise-content`, `word-asset-content`, `reference-data`, `llm-logs-archive`.
+
+**`reference-data`** holds the exam word lists as versioned JSON files, `word-lists/<list_code>/v<N>.json` (ADR-054; file format in [[features/knowledge-report.tech]] §5.2). Only the service role reads or writes it. 2 `storage.objects` rows on 2026-12-27.
 **Size (2026-12-22):** 326 MB of the plan's 500 MB. Sequence `exercise_content_version_seq`.
 
 ### Security posture (hardening applied live; verified 2026-11-23)
@@ -1772,6 +1774,7 @@ Introduced by `migrations/calibration_sessions_and_ability.sql` and successors (
 #### `calibration_sessions`
 
 - **Live 2026-12-22:** `start_band smallint NULL CHECK (start_band BETWEEN 1 AND 7)`, the opening band from the stated level (`welcome_flow.sql`, ADR-087).
+- `mode` also allows `level` (one never-ended row per user and language pair; `migrations/calibration_level_test.sql`, [[features/level-test.tech]]).
 One row per placement run. Written by `calibration_build_items`, `calibration_record_answer`, `calibration_placement_*` RPCs (see [[database/rpcs.tech]]); read by `services/calibration_service.py` and `knowledge_*` functions.
 
 | Column | Type | Null | Default |
@@ -2030,10 +2033,10 @@ Columns: `id` bigint NN identity (ALWAYS), `user_id` uuid NN, `sense_id` integer
 One row holding the watermark of the nightly watchlist sweep. Columns: `id` smallint NN (PK), `last_swept_created_at` timestamptz NN, `updated_at` timestamptz NN. Read and written by `services/word_list_import/sweep_cron.py`. Service role only.
 
 #### `knowledge_frame_bands_cache`
-One-row cache of the word-frequency band sizes used by the Knowledge Report and the vocabulary placement. Columns: `id` boolean NN (PK, always true), `value` jsonb NN, `built_at` timestamptz NN. Emptied by the trigger function `knowledge_frame_bands_cache_clear()` when the source data changes (`migrations/db_review_frame_bands_cache.sql`). Service role only.
+One-row cache of the word-frequency band sizes used by the Knowledge Report and the vocabulary placement. Columns: `id` boolean NN (PK, always true), `value` jsonb NN, `built_at` timestamptz NN. Emptied by the trigger function `knowledge_frame_bands_cache_clear()` when the source data changes (`migrations/db_review_frame_bands_cache.sql`). The nightly snapshot job also sets `built_at` to 1970 so its call recounts (TASK-1398). Service role only.
 
 #### `user_knowledge_snapshots`
-Nightly per-learner, per-language snapshot of the inputs of the Knowledge Report estimate (calibration bands, tracked-word counts), kept 120 days. Written by `services/knowledge_snapshots.py` and read back by the same job; pruned by `knowledge_snapshots_prune`. Defined in `migrations/knowledge_report_foundation.sql`. Service-role only.
+Nightly per-learner, per-language snapshot of the inputs of the Knowledge Report estimate (calibration bands, tracked-word counts), kept 120 days. Written by `services/knowledge_snapshots.py` and read back by the same job; pruned by `knowledge_snapshots_prune`. Defined in `migrations/knowledge_report_foundation.sql`. Service-role only. Size on 2026-12-27: 80 kB, 137 rows.
 
 Columns: `user_id` uuid NN, `language_id` smallint NN, `snapshot_date` date NN, `method_version` smallint NN default `1`, `tracked_words`, `tracked_meanings`, `rated_known_words`, `checked_meanings`, `missed_recent_meanings`, `idle60_meanings`, `practised_30_meanings`, `direct_checks_30` integer NN, `cal_definition_language_id` smallint, `cal_bands` smallint[] (CHECK null or length 21), `frame_bands` integer[] (CHECK null or length 7), `cal_answers` integer NN default `0`, `cal_first_answer_at`, `cal_last_answer_at` timestamptz, `est_kind` smallint NN default `0` (CHECK 0..2), `est_lo`, `est_hi` integer, `est_label` smallint (CHECK 1..3), `source` text NN default `'nightly'` (CHECK `nightly`,`manual`), `computed_at` timestamptz NN default `now()`. PK `(user_id, language_id, snapshot_date)`. FKs: `cal_definition_language_id` and `language_id` -> `dim_languages(id)`, `user_id` -> `users(id)` ON DELETE CASCADE.
 

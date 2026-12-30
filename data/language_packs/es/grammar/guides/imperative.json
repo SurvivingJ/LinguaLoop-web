@@ -1,0 +1,143 @@
+{
+ "topic": "imperative",
+ "summary": "To tell a friend to do something, use the él form of the present: habla, come, abre. Eight verbs have a short form of their own: di, haz, pon, sal, sé, ten, ve, ven. For usted and ustedes change the vowel: hable, coma, abran. In Spain a group of friends gets -ad, -ed, -id. A pronoun joins the end: dime, siéntate.",
+ "subs": [
+  {
+   "key": "tu",
+   "label": "habla, come, abre",
+   "focus": "same as the él form; typical errors: hablas, comes, abra for tú."
+  },
+  {
+   "key": "short",
+   "label": "di, haz, pon, sal, sé, ten, ve, ven",
+   "focus": "typical errors: dice, hace, pone, tiene, viene."
+  },
+  {
+   "key": "usted",
+   "label": "hable, coma, abra; hablen, coman",
+   "focus": "opposite vowel, from the yo form: tenga, diga, haga; typical errors: habla for usted, tene."
+  },
+  {
+   "key": "vosotros",
+   "label": "hablad, comed, abrid",
+   "focus": "r becomes d; typical errors: habláis, comer."
+  },
+  {
+   "key": "pronoun",
+   "label": "dime, siéntate, dígame",
+   "focus": "one pronoun joined, with an accent when needed; typical errors: me di, te sienta, sientate."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "tu",
+   "rule": "Use the él form of the present.",
+   "examples": [
+    {
+     "tl": "Lee este libro.",
+     "en": "Read this book."
+    },
+    {
+     "tl": "Cierra la puerta.",
+     "en": "Close the door."
+    }
+   ]
+  },
+  {
+   "sub": "short",
+   "rule": "Decir, hacer, poner, salir, ser, tener, ir and venir have short forms.",
+   "examples": [
+    {
+     "tl": "Pon la mesa.",
+     "en": "Lay the table."
+    },
+    {
+     "tl": "Ven a mi casa.",
+     "en": "Come to my house."
+    }
+   ]
+  },
+  {
+   "sub": "usted",
+   "rule": "Take the yo form, drop -o, and add -e for -ar verbs or -a for -er and -ir verbs, with -n for ustedes; ir, ser, dar, estar and saber are irregular: vaya, sea, dé, esté, sepa.",
+   "examples": [
+    {
+     "tl": "Pase, por favor.",
+     "en": "Come in, please."
+    },
+    {
+     "tl": "Tengan cuidado.",
+     "en": "Be careful."
+    }
+   ]
+  },
+  {
+   "sub": "vosotros",
+   "rule": "Change the final r of the infinitive to d; with os the d falls.",
+   "examples": [
+    {
+     "tl": "Abrid los libros.",
+     "en": "Open your books."
+    },
+    {
+     "tl": "Sentaos aquí.",
+     "en": "Sit down here."
+    }
+   ]
+  },
+  {
+   "sub": "pronoun",
+   "rule": "In an order to do something, join the pronoun to the end; write an accent if the spelling rules need one to keep the stress.",
+   "examples": [
+    {
+     "tl": "Dime la verdad.",
+     "en": "Tell me the truth."
+    },
+    {
+     "tl": "Siéntese, señora.",
+     "en": "Sit down, madam."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Marta, abre usted la ventana.",
+   "right": {
+    "tl": "Marta, abre la ventana.",
+    "en": "Marta, open the window."
+   },
+   "why": "Abre is the tú form; with usted it is abra."
+  },
+  {
+   "wrong": "Hijo, pone los zapatos aquí.",
+   "right": {
+    "tl": "Hijo, pon los zapatos aquí.",
+    "en": "Son, put your shoes here."
+   },
+   "why": "Poner has the short form pon."
+  },
+  {
+   "wrong": "Lucas, me dice la verdad.",
+   "right": {
+    "tl": "Lucas, dime la verdad.",
+    "en": "Lucas, tell me the truth."
+   },
+   "why": "The pronoun joins the end of the order, and decir has the short form di."
+  },
+  {
+   "wrong": "Señor, espera un momento.",
+   "right": {
+    "tl": "Señor, espere un momento.",
+    "en": "Sir, wait a moment."
+   },
+   "why": "With usted an -ar verb ends in -e."
+  }
+ ],
+ "cheat": [
+  "tú: the él form. Eight short ones: di, haz, pon, sal, sé, ten, ve, ven.",
+  "usted: opposite vowel, from the yo form.",
+  "vosotros: r becomes d.",
+  "Pronoun on the end: dime, siéntate, dígame."
+ ]
+}

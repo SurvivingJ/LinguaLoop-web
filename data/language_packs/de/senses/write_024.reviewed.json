@@ -1,0 +1,484 @@
+[
+ {
+  "confidence": 0.98,
+  "example": "Er liest jeden Morgen die Zeitung.",
+  "glosses": {
+   "en": {
+    "simple": "newspaper",
+    "standard": "newspaper — a regular publication with current news"
+   }
+  },
+  "lemma": "Zeitung",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Zeitungen"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈtsaɪ.tʊŋ/",
+  "tl_simple": "Man liest dort Neuigkeiten und Berichte, auf Papier oder im Netz.",
+  "tl_standard": "Regelmäßig erscheinende Publikation mit aktuellen Nachrichten und Berichten."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Zuvor hatte sie noch nie in Berlin gewohnt.",
+  "glosses": {
+   "en": {
+    "simple": "before; previously",
+    "standard": "before; previously — at an earlier time"
+   }
+  },
+  "lemma": "zuvor",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/tsu.ˈfoːɐ/",
+  "tl_simple": "Früher, vor einer anderen Sache.",
+  "tl_standard": "Vor einem genannten oder gedachten Zeitpunkt; früher."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Hast du eine Ahnung, wie spät es ist?",
+  "glosses": {
+   "en": {
+    "simple": "idea; notion",
+    "standard": "idea; notion — a vague sense or rough knowledge of something"
+   }
+  },
+  "lemma": "Ahnung",
+  "lexical": {
+   "article": "die",
+   "gender": "f"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈaː.nʊŋ/",
+  "tl_simple": "Man weiß ein bisschen über etwas, aber nicht genau.",
+  "tl_standard": "Ungefähre Vorstellung oder vages Wissen von einer Sache."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Ein Bürger dieser Stadt kennt seine Rechte.",
+  "glosses": {
+   "en": {
+    "simple": "citizen",
+    "standard": "citizen — a member of a state with rights and duties"
+   }
+  },
+  "lemma": "Bürger",
+  "lexical": {
+   "article": "der",
+   "feminine": "Bürgerin",
+   "gender": "m",
+   "plural": "Bürger"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈbʏʁ.ɡɐ/",
+  "tl_simple": "Ein Mensch, der zu einem Land oder einer Stadt gehört und dort Rechte hat.",
+  "tl_standard": "Angehöriger eines Staates oder einer Gemeinde mit bestimmten Rechten und Pflichten."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Eins, zwei, drei, wir fangen jetzt an.",
+  "glosses": {
+   "en": {
+    "simple": "one",
+    "standard": "one — the counting form of the number"
+   }
+  },
+  "lemma": "eins",
+  "lexical": {
+   "forms": "eins (counting); ein/eine/eines before or instead of a noun",
+   "ordinal": "erste"
+  },
+  "pos": "numeral",
+  "pronunciation": "/aɪns/",
+  "tl_simple": "Die erste Zahl beim Zählen.",
+  "tl_standard": "Zählform für die erste Zahl."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Sie hat viel Erfahrung in diesem Beruf.",
+  "glosses": {
+   "en": {
+    "simple": "experience",
+    "standard": "experience — knowledge gained by doing or living through things"
+   }
+  },
+  "lemma": "Erfahrung",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Erfahrungen"
+  },
+  "pos": "noun",
+  "pronunciation": "/ɛɐ.ˈfaː.ʁʊŋ/",
+  "tl_simple": "Was man gelernt hat, weil man etwas gemacht oder erlebt hat.",
+  "tl_standard": "Durch eigenes Erleben gewonnenes Wissen und Können."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Kannst du mir diese Regel bitte erklären?",
+  "glosses": {
+   "en": {
+    "simple": "to explain",
+    "standard": "to explain — to make something clear to others"
+   }
+  },
+  "lemma": "erklären",
+  "lexical": {
+   "auxiliary": "haben",
+   "class": "weak",
+   "partizip2": "erklärt",
+   "praeteritum": "erklärte",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "verb",
+  "pronunciation": "/ɛɐ.ˈklɛː.ʁən/",
+  "tl_simple": "Man sagt etwas so, dass andere es gut verstehen.",
+  "tl_standard": "Einen Sachverhalt so darstellen, dass er für andere verständlich wird."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Heute sind es zwanzig Grad draußen.",
+  "glosses": {
+   "en": {
+    "simple": "degree",
+    "standard": "degree — a unit for measuring temperature"
+   }
+  },
+  "lemma": "Grad",
+  "lexical": {
+   "article": "der",
+   "gender": "m",
+   "note": "after a number unchanged: zwanzig Grad"
+  },
+  "pos": "noun",
+  "pronunciation": "/ɡʁaːt/",
+  "tl_simple": "Damit sagt man, wie warm oder kalt es ist.",
+  "tl_standard": "Maßeinheit der Temperatur auf einer festgelegten Skala."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Er lernt viel, indem er jeden Tag liest.",
+  "glosses": {
+   "en": {
+    "simple": "by doing something",
+    "standard": "by doing something — introduces the means or manner of an action"
+   }
+  },
+  "lemma": "indem",
+  "lexical": {
+   "construction": "subordinate clause, finite verb final"
+  },
+  "pos": "conjunction",
+  "pronunciation": "/ɪn.ˈdeːm/",
+  "tl_simple": "Man erreicht etwas auf diese Art, durch eine bestimmte Handlung.",
+  "tl_standard": "Verbindet eine Handlung mit der Art und Weise oder dem Mittel, durch das sie geschieht."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Der Kampf um den ersten Platz war hart.",
+  "glosses": {
+   "en": {
+    "simple": "fight; struggle; battle",
+    "standard": "fight; struggle; battle — a hard contest against opponents or difficulties"
+   }
+  },
+  "lemma": "Kampf",
+  "lexical": {
+   "article": "der",
+   "gender": "m",
+   "plural": "Kämpfe"
+  },
+  "pos": "noun",
+  "pronunciation": "/kampf/",
+  "tl_simple": "Man strengt sich hart gegen Gegner oder ein Problem an.",
+  "tl_standard": "Heftige Auseinandersetzung mit Gegnern oder einem schwierigen Ziel."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Er hat viel Kraft in den Armen.",
+  "glosses": {
+   "en": {
+    "simple": "strength; force; power",
+    "standard": "strength; force; power — ability to move or affect things"
+   }
+  },
+  "lemma": "Kraft",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Kräfte"
+  },
+  "pos": "noun",
+  "pronunciation": "/kʁaft/",
+  "tl_simple": "Damit kann man etwas bewegen, halten oder verändern.",
+  "tl_standard": "Fähigkeit oder Wirkung, durch die etwas bewegt, verändert oder gehalten wird."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Unser Projekt an der Schule ist fast fertig.",
+  "glosses": {
+   "en": {
+    "simple": "project",
+    "standard": "project — a planned piece of work with a set goal"
+   }
+  },
+  "lemma": "Projekt",
+  "lexical": {
+   "article": "das",
+   "gender": "n",
+   "plural": "Projekte"
+  },
+  "pos": "noun",
+  "pronunciation": "/pʁo.ˈjɛkt/",
+  "tl_simple": "Ein Plan für eine Aufgabe mit einem Ziel.",
+  "tl_standard": "Geplantes Vorhaben mit einem festen Ziel."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Der Präsident hält heute eine Rede.",
+  "glosses": {
+   "en": {
+    "simple": "president",
+    "standard": "president — head of state or chair of an organisation"
+   }
+  },
+  "lemma": "Präsident",
+  "lexical": {
+   "article": "der",
+   "feminine": "Präsidentin",
+   "gender": "m",
+   "genitive_sg": "Präsidenten",
+   "note": "weak noun: den/dem/des Präsidenten",
+   "plural": "Präsidenten"
+  },
+  "pos": "noun",
+  "pronunciation": "/pʁɛ.zi.ˈdɛnt/",
+  "tl_simple": "Die Person an der Spitze eines Landes oder einer Gruppe.",
+  "tl_standard": "Staatsoberhaupt eines Landes oder Vorsitzender einer Organisation."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Sport macht mir großen Spaß.",
+  "glosses": {
+   "en": {
+    "simple": "sport; sports",
+    "standard": "sport; sports — physical activity for fun or competition"
+   }
+  },
+  "lemma": "Sport",
+  "lexical": {
+   "article": "der",
+   "gender": "m"
+  },
+  "pos": "noun",
+  "pronunciation": "/ʃpɔʁt/",
+  "tl_simple": "Spiele und Bewegung wie Laufen, Schwimmen oder Fußball, oft im Wettkampf.",
+  "tl_standard": "Körperliche Betätigung zum Vergnügen, zur Gesundheit oder im Wettbewerb."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Das war eine gute Tat von dir.",
+  "glosses": {
+   "en": {
+    "simple": "deed; act",
+    "standard": "deed; act — something a person has done"
+   }
+  },
+  "lemma": "Tat",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Taten"
+  },
+  "pos": "noun",
+  "pronunciation": "/taːt/",
+  "tl_simple": "Etwas, das ein Mensch getan hat.",
+  "tl_standard": "Handlung, die jemand ausgeführt hat."
+ },
+ {
+  "confidence": 0.98,
+  "example": "Mein Zimmer ist klein, aber sehr hell.",
+  "glosses": {
+   "en": {
+    "simple": "room",
+    "standard": "room — a separate space inside a building"
+   }
+  },
+  "lemma": "Zimmer",
+  "lexical": {
+   "article": "das",
+   "gender": "n",
+   "plural": "Zimmer"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈtsɪ.mɐ/",
+  "tl_simple": "Ein Raum in einem Haus oder einer Wohnung.",
+  "tl_standard": "Abgeschlossener Raum innerhalb eines Gebäudes."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Zuerst essen wir, dann gehen wir spazieren.",
+  "glosses": {
+   "en": {
+    "simple": "first",
+    "standard": "first — before anyone or anything else"
+   }
+  },
+  "lemma": "zuerst",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/tsu.ˈeːɐst/",
+  "tl_simple": "Vor allen anderen oder vor allem anderen.",
+  "tl_standard": "Als Erstes, vor anderen Personen oder Handlungen."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Sie wohnt alleine in einer kleinen Wohnung.",
+  "glosses": {
+   "en": {
+    "simple": "alone; by oneself",
+    "standard": "alone; by oneself — without other people"
+   }
+  },
+  "lemma": "alleine",
+  "lexical": {
+   "variant": "allein"
+  },
+  "pos": "adverb",
+  "pronunciation": "/a.ˈlaɪ.nə/",
+  "tl_simple": "Ohne andere Menschen, nur man selbst.",
+  "tl_standard": "Ohne andere Personen bei sich."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Der Druck im Reifen ist zu niedrig.",
+  "glosses": {
+   "en": {
+    "simple": "pressure",
+    "standard": "pressure — force pressing on something"
+   }
+  },
+  "lemma": "Druck",
+  "lexical": {
+   "article": "der",
+   "gender": "m"
+  },
+  "pos": "noun",
+  "pronunciation": "/dʁʊk/",
+  "tl_simple": "Etwas presst stark auf eine Sache.",
+  "tl_standard": "Kraft, die auf eine Fläche wirkt."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Das Dorf ist weit von der Stadt entfernt.",
+  "glosses": {
+   "en": {
+    "simple": "distant; remote; away",
+    "standard": "distant; remote; away — far from a place"
+   }
+  },
+  "lemma": "entfernt",
+  "lexical": {},
+  "pos": "adjective",
+  "pronunciation": "/ɛnt.ˈfɛʁnt/",
+  "tl_simple": "Weit weg von hier oder von einem anderen Ort.",
+  "tl_standard": "In großer räumlicher Distanz zu einem Bezugspunkt gelegen."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Er ist genauso groß wie sein Bruder.",
+  "glosses": {
+   "en": {
+    "simple": "just as; exactly the same",
+    "standard": "just as; exactly the same — in the same way or degree"
+   }
+  },
+  "lemma": "genauso",
+  "lexical": {
+   "construction": "genauso ... wie"
+  },
+  "pos": "adverb",
+  "pronunciation": "/ɡə.ˈnaʊ.zoː/",
+  "tl_simple": "Gleich wie eine andere Sache, ohne Unterschied.",
+  "tl_standard": "In gleicher Weise oder im gleichen Maß wie etwas anderes."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Er hat lediglich fünf Euro dabei.",
+  "glosses": {
+   "en": {
+    "simple": "only; merely; solely",
+    "standard": "only; merely; solely — nothing more than what is named"
+   }
+  },
+  "lemma": "lediglich",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/ˈleː.dɪk.lɪç/",
+  "tl_simple": "Nur das und nichts mehr.",
+  "tl_standard": "Ausschließlich und nicht mehr als das Genannte."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Dein Name steht ganz oben auf der Liste.",
+  "glosses": {
+   "en": {
+    "simple": "list",
+    "standard": "list — names or items set out one below another"
+   }
+  },
+  "lemma": "Liste",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Listen"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈlɪs.tə/",
+  "tl_simple": "Namen oder Sachen stehen in einer Reihe untereinander.",
+  "tl_standard": "Aufstellung mehrerer Namen, Dinge oder Punkte untereinander."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Wir schauen heute Abend einen Film.",
+  "glosses": {
+   "en": {
+    "simple": "to look; to watch",
+    "standard": "to look; to watch — to direct one's eyes at something"
+   }
+  },
+  "lemma": "schauen",
+  "lexical": {
+   "auxiliary": "haben",
+   "class": "weak",
+   "partizip2": "geschaut",
+   "praeteritum": "schaute",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "verb",
+  "pronunciation": "/ˈʃaʊ.ən/",
+  "tl_simple": "Man sieht sich etwas an oder blickt irgendwohin.",
+  "tl_standard": "Die Augen auf etwas oder in eine Richtung richten."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Soweit ich weiß, kommt er heute Abend.",
+  "glosses": {
+   "en": {
+    "simple": "as far as",
+    "standard": "as far as — to the extent that one knows or it holds"
+   }
+  },
+  "lemma": "soweit",
+  "lexical": {
+   "construction": "soweit ich weiß; subordinate clause, verb final"
+  },
+  "pos": "adverb",
+  "pronunciation": "/zo.ˈvaɪt/",
+  "tl_simple": "Nach dem, was man weiß oder sagen kann.",
+  "tl_standard": "Nach dem eigenen Wissen oder in dem Maß, wie eine Aussage zutrifft."
+ }
+]

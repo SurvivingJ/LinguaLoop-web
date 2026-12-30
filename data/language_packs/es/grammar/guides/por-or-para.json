@@ -1,0 +1,162 @@
+{
+ "topic": "por-or-para",
+ "summary": "Para looks forward: to a purpose, a person who receives, a place you head for, a deadline. Por looks back or through: to a cause, a price, a route, a period. Ask in order to, for whom, by when, and it is para; ask because of, in exchange for, through, per, and it is por.",
+ "subs": [
+  {
+   "key": "para-goal",
+   "label": "purpose and receiver",
+   "focus": "estudio para aprender, un regalo para ti; typical errors: por comprar, por ti for a gift."
+  },
+  {
+   "key": "para-limit",
+   "label": "destination, deadline, opinion",
+   "focus": "salgo para Lima, para el lunes, para mí; typical errors: por el lunes."
+  },
+  {
+   "key": "por-cause",
+   "label": "cause and thanks",
+   "focus": "por la lluvia, gracias por; typical errors: gracias para, para la lluvia."
+  },
+  {
+   "key": "por-exchange",
+   "label": "price, exchange, rate, on behalf of",
+   "focus": "por diez euros, cien por hora; typical errors: pagué para, cien para hora."
+  },
+  {
+   "key": "por-through",
+   "label": "route, area, part of the day, means",
+   "focus": "por el parque, por la tarde, por teléfono; typical errors: para la tarde, para teléfono."
+  },
+  {
+   "key": "fixed",
+   "label": "por favor, por ejemplo, por fin, por eso, para siempre",
+   "focus": "learned whole; typical errors: para ejemplo."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "para-goal",
+   "rule": "Para plus infinitive is in order to; para plus a person is who it is meant for.",
+   "examples": [
+    {
+     "tl": "Ahorro para viajar.",
+     "en": "I'm saving in order to travel."
+    },
+    {
+     "tl": "Es para mi hija.",
+     "en": "It's for my daughter."
+    }
+   ]
+  },
+  {
+   "sub": "para-limit",
+   "rule": "Para marks the place you set off for, the latest date and whose opinion it is.",
+   "examples": [
+    {
+     "tl": "Mañana salgo para Quito.",
+     "en": "Tomorrow I leave for Quito."
+    },
+    {
+     "tl": "Es para el viernes.",
+     "en": "It's for Friday."
+    }
+   ]
+  },
+  {
+   "sub": "por-cause",
+   "rule": "Por gives the cause and goes with gracias.",
+   "examples": [
+    {
+     "tl": "No salimos por el frío.",
+     "en": "We're not going out because of the cold."
+    },
+    {
+     "tl": "Gracias por tu ayuda.",
+     "en": "Thank you for your help."
+    }
+   ]
+  },
+  {
+   "sub": "por-exchange",
+   "rule": "Por is what you give in exchange, how much per unit, and in somebody's place.",
+   "examples": [
+    {
+     "tl": "Lo compré por diez euros.",
+     "en": "I bought it for ten euros."
+    },
+    {
+     "tl": "Trabajo tres días por semana.",
+     "en": "I work three days a week."
+    }
+   ]
+  },
+  {
+   "sub": "por-through",
+   "rule": "Por is through, along and around a place, a part of the day, and by phone, post or internet.",
+   "examples": [
+    {
+     "tl": "Paseamos por la playa.",
+     "en": "We walk along the beach."
+    },
+    {
+     "tl": "Te llamo por la noche.",
+     "en": "I'll call you in the evening."
+    }
+   ]
+  },
+  {
+   "sub": "fixed",
+   "rule": "Some phrases always have por, but for ever is normally para siempre (por siempre is literary).",
+   "examples": [
+    {
+     "tl": "Por fin es viernes.",
+     "en": "At last it's Friday."
+    },
+    {
+     "tl": "Me quedo para siempre.",
+     "en": "I'm staying for ever."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Gracias para la cena.",
+   "right": {
+    "tl": "Gracias por la cena.",
+    "en": "Thank you for dinner."
+   },
+   "why": "The reason for thanking is por."
+  },
+  {
+   "wrong": "Estudio por ser médico.",
+   "right": {
+    "tl": "Estudio para ser médico.",
+    "en": "I'm studying to be a doctor."
+   },
+   "why": "A purpose is para plus infinitive."
+  },
+  {
+   "wrong": "Pagué veinte euros para la camisa.",
+   "right": {
+    "tl": "Pagué veinte euros por la camisa.",
+    "en": "I paid twenty euros for the shirt."
+   },
+   "why": "Money in exchange for something is por."
+  },
+  {
+   "wrong": "Este regalo es por ti.",
+   "right": {
+    "tl": "Este regalo es para ti.",
+    "en": "This present is for you."
+   },
+   "why": "The person who receives is para."
+  }
+ ],
+ "cheat": [
+  "In order to, for whom, by when, towards: para.",
+  "Because of, in exchange for, through, per: por.",
+  "Gracias por. Pagar por.",
+  "Morning, afternoon, night: por."
+ ]
+}

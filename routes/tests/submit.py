@@ -271,10 +271,33 @@ def submit_test_attempt(slug, db, current_user_id, data):
         _attach_explanations(result, question_rows)
         if prestudied:
             result['prestudied'] = True
+            result['produce_available'] = _produce_available(db, current_user_id, test_id)
     finally:
         attempts.join(pending)
     result['daily_slot_completed'] = attempts.daily_slot_completed(pending)
     return api_success(data={'result': result})
+
+
+def _produce_available(db, user_id, test_id) -> bool:
+    """Whether the results screen may offer "Translate a passage" (TASK-992).
+
+    The same rule as the Produce route, so the page needs neither a second
+    request nor a flag it stored earlier. Any failure answers False: it must
+    never fail a submission that is already recorded.
+    """
+    from services import prestudy
+    from services.vocabulary.gloss_lookup import get_user_definition_language_id
+    try:
+        rows = db.table('tests').select('id, language_id, vocab_token_map, transcript_hash') \
+            .eq('id', test_id).limit(1).execute().data
+        if not rows:
+            return False
+        l1 = prestudy.resolve_produce_l1(
+            int(rows[0]['language_id']), get_user_definition_language_id(db, user_id))
+        return prestudy.produce_available(db, rows[0], l1)
+    except Exception as e:
+        logger.warning("produce availability skipped for %s: %s", test_id, e)
+        return False
 
 
 def _submit_counted(slug, db, user_id, data, *, correct_key, total_key, mode,

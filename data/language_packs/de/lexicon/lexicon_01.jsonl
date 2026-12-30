@@ -44,8 +44,8 @@
 {"lemma": "da", "pos": "adverb", "level": "A1", "zipf": 6.37, "hint": "there", "theme": "grammar-words", "level_evidence": "both ratings"}
 {"lemma": "dann", "pos": "adverb", "level": "A1", "zipf": 6.35, "hint": "then", "theme": "time", "level_evidence": "both ratings"}
 {"lemma": "schon", "pos": "adverb", "level": "A1", "zipf": 6.34, "hint": "already", "theme": "time", "level_evidence": "both ratings"}
-{"lemma": "ja", "pos": "particle", "level": "A1", "zipf": 6.33, "hint": "yes", "theme": "greetings", "level_evidence": "both ratings"}
-{"lemma": "mehr", "pos": "determiner", "level": "A1", "zipf": 6.33, "hint": "more", "theme": "grammar-words", "level_evidence": "both ratings"}
+{"lemma": "ja", "pos": "adverb", "level": "A1", "zipf": 6.33, "hint": "yes", "theme": "greetings", "level_evidence": "both ratings"}
+{"lemma": "mehr", "pos": "adverb", "level": "A1", "zipf": 6.33, "hint": "more", "theme": "grammar-words", "level_evidence": "both ratings"}
 {"lemma": "mir", "pos": "pronoun", "level": "A1", "zipf": 6.32, "hint": "(to) me", "theme": "grammar-words", "level_evidence": "ratings A2 and A1: frequency decided"}
 {"lemma": "sein", "pos": "verb", "level": "A1", "zipf": 6.32, "hint": "to be", "theme": "verbs", "level_evidence": "both ratings"}
 {"lemma": "sein", "pos": "determiner", "level": "A1", "zipf": 6.32, "hint": "his, its", "theme": "grammar-words", "level_evidence": "both ratings"}
@@ -74,6 +74,7 @@
 {"lemma": "Zeit", "pos": "noun", "level": "A1", "zipf": 5.99, "hint": "time", "gender": "f", "plural": "Zeiten", "theme": "time", "level_evidence": "both ratings"}
 {"lemma": "ab", "pos": "preposition", "level": "A1", "zipf": 5.98, "hint": "from (a time) on", "theme": "grammar-words", "level_evidence": "both ratings"}
 {"lemma": "ganz", "pos": "adverb", "level": "A1", "zipf": 5.98, "hint": "quite, completely", "theme": "grammar-words", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "ganz", "pos": "adjective", "level": "A1", "zipf": 5.98, "hint": "whole, entire", "theme": "second-pack", "level_evidence": "second German pack A1, second rating the same"}
 {"lemma": "machen", "pos": "verb", "level": "A1", "zipf": 5.98, "hint": "to do, to make", "theme": "verbs", "level_evidence": "both ratings"}
 {"lemma": "denn", "pos": "conjunction", "level": "A1", "zipf": 5.97, "hint": "because, for", "theme": "grammar-words", "level_evidence": "both ratings"}
 {"lemma": "dir", "pos": "pronoun", "level": "A1", "zipf": 5.96, "hint": "(to) you", "theme": "grammar-words", "level_evidence": "ratings A2 and A1: frequency decided"}
@@ -101,7 +102,7 @@
 {"lemma": "dort", "pos": "adverb", "level": "A1", "zipf": 5.78, "hint": "there", "theme": "grammar-words", "level_evidence": "both ratings"}
 {"lemma": "müssen", "pos": "verb", "level": "A1", "zipf": 5.78, "hint": "must, to have to", "theme": "verbs", "level_evidence": "both ratings"}
 {"lemma": "sondern", "pos": "conjunction", "level": "A1", "zipf": 5.77, "hint": "but (rather)", "theme": "grammar-words", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
-{"lemma": "andere", "pos": "determiner", "level": "A1", "zipf": 5.75, "hint": "other", "theme": "grammar-words", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "andere", "pos": "adjective", "level": "A1", "zipf": 5.75, "hint": "other", "theme": "grammar-words", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
 {"lemma": "warum", "pos": "adverb", "level": "A1", "zipf": 5.75, "hint": "why", "theme": "grammar-words", "level_evidence": "both ratings"}
 {"lemma": "weiß", "pos": "adjective", "level": "A1", "zipf": 5.75, "hint": "white", "theme": "clothes-accessories", "level_evidence": "both ratings"}
 {"lemma": "ihnen", "pos": "pronoun", "level": "A1", "zipf": 5.74, "hint": "(to) them", "theme": "grammar-words", "level_evidence": "ratings A2 and A1: frequency decided"}
@@ -140,13 +141,13 @@
 {"lemma": "Arbeit", "pos": "noun", "level": "A1", "zipf": 5.57, "hint": "work, job", "gender": "f", "plural": "Arbeiten", "theme": "work", "level_evidence": "both ratings"}
 {"lemma": "Deutsche", "pos": "noun", "level": "A1", "zipf": 5.57, "hint": "German (person)", "gender": "m/f", "plural": "Deutschen", "theme": "identity", "level_evidence": "ratings A2 and A1: frequency decided"}
 {"lemma": "Frage", "pos": "noun", "level": "A1", "zipf": 5.57, "hint": "question", "gender": "f", "plural": "Fragen", "theme": "school-study", "level_evidence": "both ratings"}
-{"lemma": "erste", "pos": "numeral", "level": "A1", "zipf": 5.57, "hint": "first", "theme": "numbers", "level_evidence": "both ratings"}
+{"lemma": "erste", "pos": "adjective", "level": "A1", "zipf": 5.57, "hint": "first", "theme": "numbers", "level_evidence": "both ratings"}
 {"lemma": "zurück", "pos": "adverb", "level": "A1", "zipf": 5.57, "hint": "back", "theme": "grammar-words", "level_evidence": "both ratings"}
 {"lemma": "wie lange", "pos": "adverb", "level": "A1", "zipf": 5.55, "hint": "how long", "theme": "grammar-words", "level_evidence": "both ratings"}
 {"lemma": "wissen", "pos": "verb", "level": "A1", "zipf": 5.55, "hint": "to know (a fact)", "theme": "verbs", "level_evidence": "both ratings"}
 {"lemma": "zusammen", "pos": "adverb", "level": "A1", "zipf": 5.55, "hint": "together", "theme": "describing", "level_evidence": "both ratings"}
 {"lemma": "einige", "pos": "determiner", "level": "A1", "zipf": 5.54, "hint": "some, several", "theme": "grammar-words", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
-{"lemma": "nein", "pos": "particle", "level": "A1", "zipf": 5.52, "hint": "no", "theme": "greetings", "level_evidence": "both ratings"}
+{"lemma": "nein", "pos": "adverb", "level": "A1", "zipf": 5.52, "hint": "no", "theme": "greetings", "level_evidence": "both ratings"}
 {"lemma": "schön", "pos": "adjective", "level": "A1", "zipf": 5.52, "hint": "beautiful, nice", "theme": "describing", "level_evidence": "both ratings"}
 {"lemma": "schnell", "pos": "adjective", "level": "A1", "zipf": 5.51, "hint": "fast, quick", "theme": "daily-routine", "level_evidence": "both ratings"}
 {"lemma": "sollen", "pos": "verb", "level": "A1", "zipf": 5.51, "hint": "should, to be supposed to", "theme": "verbs", "level_evidence": "both ratings"}
@@ -155,7 +156,7 @@
 {"lemma": "stehen", "pos": "verb", "level": "A1", "zipf": 5.5, "hint": "to stand", "theme": "verbs", "level_evidence": "both ratings"}
 {"lemma": "Seite", "pos": "noun", "level": "A1", "zipf": 5.49, "hint": "page, side", "gender": "f", "plural": "Seiten", "theme": "identity", "level_evidence": "both ratings"}
 {"lemma": "Spiel", "pos": "noun", "level": "A1", "zipf": 5.49, "hint": "game, match", "gender": "n", "plural": "Spiele", "theme": "free-time", "level_evidence": "both ratings"}
-{"lemma": "möchte", "pos": "verb", "level": "A1", "zipf": 5.49, "hint": "would like", "theme": "food-cooking", "level_evidence": "both ratings"}
+{"lemma": "möchten", "pos": "verb", "level": "A1", "zipf": 5.49, "hint": "would like", "theme": "food-cooking", "level_evidence": "both ratings"}
 {"lemma": "wenig", "pos": "determiner", "level": "A1", "zipf": 5.49, "hint": "little, few", "theme": "describing", "level_evidence": "both ratings"}
 {"lemma": "oft", "pos": "adverb", "level": "A1", "zipf": 5.48, "hint": "often", "theme": "time", "level_evidence": "both ratings"}
 {"lemma": "Land", "pos": "noun", "level": "A1", "zipf": 5.47, "hint": "country", "gender": "n", "plural": "Länder", "theme": "identity", "level_evidence": "both ratings"}
@@ -192,7 +193,7 @@
 {"lemma": "neu", "pos": "adjective", "level": "A1", "zipf": 5.36, "hint": "new", "theme": "describing", "level_evidence": "both ratings"}
 {"lemma": "Beispiel", "pos": "noun", "level": "A1", "zipf": 5.35, "hint": "example", "gender": "n", "plural": "Beispiele", "theme": "school-study", "level_evidence": "both ratings"}
 {"lemma": "Schule", "pos": "noun", "level": "A1", "zipf": 5.34, "hint": "school", "gender": "f", "plural": "Schulen", "theme": "school-study", "level_evidence": "both ratings"}
-{"lemma": "allein", "pos": "adjective", "level": "A1", "zipf": 5.34, "hint": "alone", "theme": "describing", "level_evidence": "both ratings"}
+{"lemma": "allein", "pos": "adverb", "level": "A1", "zipf": 5.34, "hint": "alone", "theme": "describing", "level_evidence": "both ratings"}
 {"lemma": "Essen", "pos": "noun", "level": "A1", "zipf": 5.33, "hint": "food, meal", "gender": "n", "plural": "Essen", "theme": "food-cooking", "level_evidence": "both ratings"}
 {"lemma": "essen", "pos": "verb", "level": "A1", "zipf": 5.33, "hint": "to eat", "theme": "food-cooking", "level_evidence": "both ratings"}
 {"lemma": "lang", "pos": "adjective", "level": "A1", "zipf": 5.33, "hint": "long", "theme": "describing", "level_evidence": "both ratings"}
@@ -245,6 +246,7 @@
 {"lemma": "niemand", "pos": "pronoun", "level": "A1", "zipf": 5.24, "hint": "nobody", "theme": "grammar-words", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
 {"lemma": "Film", "pos": "noun", "level": "A1", "zipf": 5.23, "hint": "film", "gender": "m", "plural": "Filme", "theme": "free-time", "level_evidence": "both ratings"}
 {"lemma": "Internet", "pos": "noun", "level": "A1", "zipf": 5.23, "hint": "internet", "gender": "n", "theme": "media-tech", "level_evidence": "both ratings"}
+{"lemma": "bisschen", "pos": "determiner", "level": "A1", "zipf": 5.23, "hint": "a little, a bit", "theme": "second-pack", "level_evidence": "second German pack A1, second rating the same"}
 {"lemma": "denken", "pos": "verb", "level": "A1", "zipf": 5.23, "hint": "to think", "theme": "verbs", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
 {"lemma": "laut", "pos": "adjective", "level": "A1", "zipf": 5.23, "hint": "loud, noisy", "theme": "describing", "level_evidence": "both ratings"}
 {"lemma": "lesen", "pos": "verb", "level": "A1", "zipf": 5.23, "hint": "to read", "theme": "school-study", "level_evidence": "both ratings"}
@@ -281,12 +283,14 @@
 {"lemma": "Preis", "pos": "noun", "level": "A1", "zipf": 5.16, "hint": "price, prize", "gender": "m", "plural": "Preise", "theme": "shopping-money", "level_evidence": "both ratings"}
 {"lemma": "alt", "pos": "adjective", "level": "A1", "zipf": 5.16, "hint": "old", "theme": "describing", "level_evidence": "both ratings"}
 {"lemma": "brauchen", "pos": "verb", "level": "A1", "zipf": 5.16, "hint": "to need", "theme": "verbs", "level_evidence": "both ratings"}
+{"lemma": "ok", "pos": "interjection", "level": "A1", "zipf": 5.16, "hint": "okay", "theme": "second-pack", "level_evidence": "second German pack A1, second rating the same"}
 {"lemma": "zu Hause", "pos": "adverb", "level": "A1", "zipf": 5.16, "hint": "at home", "theme": "grammar-words", "level_evidence": "both ratings"}
 {"lemma": "Kirche", "pos": "noun", "level": "A1", "zipf": 5.15, "hint": "church", "gender": "f", "plural": "Kirchen", "theme": "city-transport", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
 {"lemma": "März", "pos": "noun", "level": "A1", "zipf": 5.15, "hint": "March", "gender": "m", "plural": "Märze", "theme": "time", "level_evidence": "both ratings"}
 {"lemma": "ach", "pos": "interjection", "level": "A1", "zipf": 5.15, "hint": "oh", "theme": "greetings", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
 {"lemma": "gern", "pos": "adverb", "level": "A1", "zipf": 5.15, "hint": "gladly, with pleasure", "theme": "greetings", "level_evidence": "both ratings"}
 {"lemma": "gestern", "pos": "adverb", "level": "A1", "zipf": 5.15, "hint": "yesterday", "theme": "time", "level_evidence": "both ratings"}
+{"lemma": "na", "pos": "interjection", "level": "A1", "zipf": 5.15, "hint": "well", "theme": "second-pack", "level_evidence": "second German pack A2, second rating A1: frequency decided"}
 {"lemma": "nach Hause", "pos": "adverb", "level": "A1", "zipf": 5.15, "hint": "(to) home", "theme": "grammar-words", "level_evidence": "both ratings"}
 {"lemma": "vergessen", "pos": "verb", "level": "A1", "zipf": 5.15, "hint": "to forget", "theme": "verbs", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
 {"lemma": "viel Spaß", "pos": "interjection", "level": "A1", "zipf": 5.15, "hint": "have fun", "theme": "greetings", "level_evidence": "both ratings"}
@@ -295,7 +299,7 @@
 {"lemma": "kaufen", "pos": "verb", "level": "A1", "zipf": 5.14, "hint": "to buy", "theme": "shopping-money", "level_evidence": "both ratings"}
 {"lemma": "lernen", "pos": "verb", "level": "A1", "zipf": 5.14, "hint": "to learn", "theme": "school-study", "level_evidence": "both ratings"}
 {"lemma": "reden", "pos": "verb", "level": "A1", "zipf": 5.14, "hint": "to talk", "theme": "verbs", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
-{"lemma": "zweite", "pos": "numeral", "level": "A1", "zipf": 5.14, "hint": "second", "theme": "numbers", "level_evidence": "both ratings"}
+{"lemma": "zweite", "pos": "adjective", "level": "A1", "zipf": 5.14, "hint": "second", "theme": "numbers", "level_evidence": "both ratings"}
 {"lemma": "Moment", "pos": "noun", "level": "A1", "zipf": 5.13, "hint": "moment", "gender": "m", "plural": "Momente", "theme": "time", "level_evidence": "both ratings"}
 {"lemma": "Video", "pos": "noun", "level": "A1", "zipf": 5.13, "hint": "video", "gender": "n", "plural": "Videos", "theme": "media-tech", "level_evidence": "ratings A2 and A1: frequency decided"}
 {"lemma": "guten Morgen", "pos": "interjection", "level": "A1", "zipf": 5.13, "hint": "good morning", "theme": "greetings", "level_evidence": "both ratings"}
@@ -374,6 +378,7 @@
 {"lemma": "zuerst", "pos": "adverb", "level": "A1", "zipf": 4.97, "hint": "first", "theme": "time", "level_evidence": "both ratings"}
 {"lemma": "S-Bahn", "pos": "noun", "level": "A1", "zipf": 4.96, "hint": "suburban train", "gender": "f", "plural": "S-Bahnen", "theme": "city-transport", "level_evidence": "both ratings"}
 {"lemma": "Wochenende", "pos": "noun", "level": "A1", "zipf": 4.96, "hint": "weekend", "gender": "n", "plural": "Wochenenden", "theme": "time", "level_evidence": "both ratings"}
+{"lemma": "alleine", "pos": "adverb", "level": "A1", "zipf": 4.96, "hint": "alone, by oneself", "theme": "second-pack", "level_evidence": "second German pack A2, second rating A1: frequency decided"}
 {"lemma": "stimmen", "pos": "verb", "level": "A1", "zipf": 4.96, "hint": "to be right, to be true", "theme": "describing", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
 {"lemma": "Angebot", "pos": "noun", "level": "A1", "zipf": 4.94, "hint": "offer", "gender": "n", "plural": "Angebote", "theme": "shopping-money", "level_evidence": "both ratings"}
 {"lemma": "Bett", "pos": "noun", "level": "A1", "zipf": 4.94, "hint": "bed", "gender": "n", "plural": "Betten", "theme": "house-furniture", "level_evidence": "both ratings"}
@@ -454,6 +459,7 @@
 {"lemma": "Geburtstag", "pos": "noun", "level": "A1", "zipf": 4.77, "hint": "birthday", "gender": "m", "plural": "Geburtstage", "theme": "identity", "level_evidence": "both ratings"}
 {"lemma": "Schwester", "pos": "noun", "level": "A1", "zipf": 4.77, "hint": "sister", "gender": "f", "plural": "Schwestern", "theme": "family", "level_evidence": "both ratings"}
 {"lemma": "normal", "pos": "adjective", "level": "A1", "zipf": 4.77, "hint": "normal", "theme": "describing", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "zuhause", "pos": "adverb", "level": "A1", "zipf": 4.77, "hint": "at home", "theme": "second-pack", "level_evidence": "second German pack A2, second rating A1: frequency decided"}
 {"lemma": "Praxis", "pos": "noun", "level": "A1", "zipf": 4.76, "hint": "doctor's surgery", "gender": "f", "plural": "Praxen", "theme": "body-health", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
 {"lemma": "Telefon", "pos": "noun", "level": "A1", "zipf": 4.76, "hint": "telephone", "gender": "n", "plural": "Telefone", "theme": "media-tech", "level_evidence": "both ratings"}
 {"lemma": "Wetter", "pos": "noun", "level": "A1", "zipf": 4.76, "hint": "weather", "gender": "n", "theme": "weather", "level_evidence": "both ratings"}
@@ -473,6 +479,7 @@
 {"lemma": "Herbst", "pos": "noun", "level": "A1", "zipf": 4.74, "hint": "autumn", "gender": "m", "plural": "Herbste", "theme": "time", "level_evidence": "both ratings"}
 {"lemma": "Test", "pos": "noun", "level": "A1", "zipf": 4.74, "hint": "test", "gender": "m", "plural": "Tests", "theme": "school-study", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
 {"lemma": "arm", "pos": "adjective", "level": "A1", "zipf": 4.74, "hint": "poor", "theme": "describing", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "plus", "pos": "preposition", "level": "A1", "zipf": 4.74, "hint": "plus", "theme": "second-pack", "level_evidence": "second German pack A2, second rating A1: frequency decided"}
 {"lemma": "Büro", "pos": "noun", "level": "A1", "zipf": 4.73, "hint": "office", "gender": "n", "plural": "Büros", "theme": "work", "level_evidence": "both ratings"}
 {"lemma": "Farbe", "pos": "noun", "level": "A1", "zipf": 4.73, "hint": "colour", "gender": "f", "plural": "Farben", "theme": "clothes-accessories", "level_evidence": "both ratings"}
 {"lemma": "Garten", "pos": "noun", "level": "A1", "zipf": 4.73, "hint": "garden", "gender": "m", "plural": "Gärten", "theme": "house-furniture", "level_evidence": "both ratings"}
@@ -513,6 +520,7 @@
 {"lemma": "reisen", "pos": "verb", "level": "A1", "zipf": 4.68, "hint": "to travel", "theme": "city-transport", "level_evidence": "both ratings"}
 {"lemma": "Bahnhof", "pos": "noun", "level": "A1", "zipf": 4.67, "hint": "railway station", "gender": "m", "plural": "Bahnhöfe", "theme": "city-transport", "level_evidence": "both ratings"}
 {"lemma": "Küche", "pos": "noun", "level": "A1", "zipf": 4.67, "hint": "kitchen", "gender": "f", "plural": "Küchen", "theme": "house-furniture", "level_evidence": "both ratings"}
+{"lemma": "Mail", "pos": "noun", "level": "A1", "zipf": 4.67, "hint": "email", "gender": "f", "plural": "Mails", "theme": "second-pack", "level_evidence": "second German pack A2, second rating A1: frequency decided"}
 {"lemma": "Schiff", "pos": "noun", "level": "A1", "zipf": 4.67, "hint": "ship", "gender": "n", "plural": "Schiffe", "theme": "city-transport", "level_evidence": "both ratings"}
 {"lemma": "benutzen", "pos": "verb", "level": "A1", "zipf": 4.67, "hint": "to use", "theme": "verbs", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
 {"lemma": "besuchen", "pos": "verb", "level": "A1", "zipf": 4.67, "hint": "to visit", "theme": "free-time", "level_evidence": "both ratings"}
@@ -590,11 +598,3 @@
 {"lemma": "Brot", "pos": "noun", "level": "A1", "zipf": 4.5, "hint": "bread", "gender": "n", "plural": "Brote", "theme": "food-cooking", "level_evidence": "both ratings"}
 {"lemma": "Frühstück", "pos": "noun", "level": "A1", "zipf": 4.5, "hint": "breakfast", "gender": "n", "plural": "Frühstücke", "theme": "food-cooking", "level_evidence": "both ratings"}
 {"lemma": "elf", "pos": "numeral", "level": "A1", "zipf": 4.5, "hint": "eleven", "theme": "numbers", "level_evidence": "both ratings"}
-{"lemma": "müde", "pos": "adjective", "level": "A1", "zipf": 4.5, "hint": "tired", "theme": "daily-routine", "level_evidence": "both ratings"}
-{"lemma": "wohin", "pos": "adverb", "level": "A1", "zipf": 4.5, "hint": "where to", "theme": "grammar-words", "level_evidence": "both ratings"}
-{"lemma": "Katze", "pos": "noun", "level": "A1", "zipf": 4.49, "hint": "cat", "gender": "f", "plural": "Katzen", "theme": "family", "level_evidence": "both ratings"}
-{"lemma": "Messer", "pos": "noun", "level": "A1", "zipf": 4.49, "hint": "knife", "gender": "n", "plural": "Messer", "theme": "food-cooking", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
-{"lemma": "Oma", "pos": "noun", "level": "A1", "zipf": 4.49, "hint": "grandma", "gender": "f", "plural": "Omas", "theme": "family", "level_evidence": "both ratings"}
-{"lemma": "geöffnet", "pos": "adjective", "level": "A1", "zipf": 4.49, "hint": "open", "theme": "shopping-money", "level_evidence": "both ratings"}
-{"lemma": "tausend", "pos": "numeral", "level": "A1", "zipf": 4.49, "hint": "thousand", "theme": "numbers", "level_evidence": "both ratings"}
-{"lemma": "Fahrrad", "pos": "noun", "level": "A1", "zipf": 4.48, "hint": "bicycle", "gender": "n", "plural": "Fahrräder", "theme": "city-transport", "level_evidence": "both ratings"}

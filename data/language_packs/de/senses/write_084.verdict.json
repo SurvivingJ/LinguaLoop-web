@@ -1,0 +1,107 @@
+{
+ "ok": 9,
+ "fixed": 16,
+ "skipped": 0,
+ "items": {
+  "Miete": {
+   "v": "fix",
+   "note": "Rent need not be monthly or for a home; broadened"
+  },
+  "Militär": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Mond": {
+   "v": "fix",
+   "note": "Plural Monde belongs to moons in general, not Earth's moon; removed plural"
+  },
+  "nackt": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "nee": {
+   "v": "fix",
+   "note": "Removed merely-typical 'to friends' restriction"
+  },
+  "Ohr": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "peinlich": {
+   "v": "fix",
+   "note": "Embarrassment need not be seen by others; broadened"
+  },
+  "planen": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Rathaus": {
+   "v": "fix",
+   "note": "Town hall also serves a municipality/village, not only a city"
+  },
+  "Rose": {
+   "v": "fix",
+   "note": "Removed subjective 'beautiful' and size requirement"
+  },
+  "Schriftsteller": {
+   "v": "fix",
+   "note": "Writer covers literary texts beyond books/stories; broadened simple"
+  },
+  "Sprecher": {
+   "v": "fix",
+   "note": "Joined public speaker and spokesman; kept spokesman sense of example"
+  },
+  "Stahl": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "verteidigen": {
+   "v": "fix",
+   "note": "Removed added 'not give up'; included defending an opinion"
+  },
+  "vorkommen": {
+   "v": "fix",
+   "note": "Removed 'be found' sense; kept occur only"
+  },
+  "Zitat": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Zoll": {
+   "v": "fix",
+   "note": "Customs controls goods, not passports; standard defined institution only"
+  },
+  "überleben": {
+   "v": "fix",
+   "note": "Surviving is broader than danger/illness list; broadened"
+  },
+  "überprüfen": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "ausgestattet": {
+   "v": "fix",
+   "note": "Equipped need not have everything needed; removed figurative talents"
+  },
+  "Box": {
+   "v": "fix",
+   "note": "A box need not be firm; removed requirement"
+  },
+  "Branche": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "demnächst": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Event": {
+   "v": "fix",
+   "note": "An event need not be large or public; broadened"
+  },
+  "fein": {
+   "v": "fix",
+   "note": "Joined delicate and refined/quality senses; kept delicate/fine of example"
+  }
+ }
+}

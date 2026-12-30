@@ -1,0 +1,74 @@
+{
+ "flagged": 2,
+ "fixed": 15,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "timing-actions-01-004": {
+   "v": "fix",
+   "note": "invented option"
+  },
+  "timing-actions-01-006": {
+   "v": "fix",
+   "note": "안 계신 동안 is common natural Korean too, so two options were right"
+  },
+  "timing-actions-01-014": {
+   "v": "fix",
+   "note": "invented option; the real learner mistake instead"
+  },
+  "timing-actions-01-015": {
+   "v": "fix",
+   "note": "invented option"
+  },
+  "timing-actions-01-016": {
+   "v": "fix",
+   "note": "invented options and a loose ㄴ"
+  },
+  "timing-actions-01-017": {
+   "v": "fix",
+   "note": "invented option"
+  },
+  "timing-actions-01-020": {
+   "v": "fix",
+   "note": "invented option"
+  },
+  "timing-actions-01-022": {
+   "v": "fix",
+   "note": "결혼한 후 십 년이 넘었어요 is acceptable to many speakers"
+  },
+  "timing-actions-01-026": {
+   "v": "fix",
+   "note": "odd option"
+  },
+  "timing-actions-01-027": {
+   "v": "fix",
+   "note": "missing natural order"
+  },
+  "timing-actions-01-028": {
+   "v": "fix",
+   "note": "missing natural orders"
+  },
+  "timing-actions-01-029": {
+   "v": "fix",
+   "note": "missing natural order"
+  },
+  "timing-actions-01-031": {
+   "v": "fix",
+   "note": "저는 was missing from the source; missing order"
+  },
+  "timing-actions-01-032": {
+   "v": "fix",
+   "note": "밖으로 was missing from the source"
+  },
+  "timing-actions-01-038": {
+   "v": "fix",
+   "note": "the second sentence was clumsy and vanished from the correction; clearer case"
+  }
+ },
+ "guide_notes": [
+  "Verb + 는 동안, noun + 동안. -> Verb + 는 동안, noun + 동안. For a state left by a finished action -(으)ㄴ 동안 is also used: 나간 동안, 안 계신 동안."
+ ],
+ "second_check": {
+  "timing-actions-01-006": "안 계실 동안 is widely accepted too, so it cannot be a wrong option"
+ }
+}

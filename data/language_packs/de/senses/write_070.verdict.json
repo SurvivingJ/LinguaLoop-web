@@ -1,0 +1,107 @@
+{
+ "ok": 12,
+ "fixed": 13,
+ "skipped": 0,
+ "items": {
+  "beantworten": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Betrug": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "dankbar": {
+   "v": "fix",
+   "note": "dropped cheerful/friendly requirement"
+  },
+  "dicht": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "doppelt": {
+   "v": "fix",
+   "note": "removed adverbial twice from adjective gloss"
+  },
+  "Drittel": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "einzig": {
+   "v": "fix",
+   "note": "removed es gibt and lemma form from definitions"
+  },
+  "Fluss": {
+   "v": "fix",
+   "note": "river need not reach the sea"
+  },
+  "freundlich": {
+   "v": "fix",
+   "note": "dropped smile/words requirement"
+  },
+  "Freundschaft": {
+   "v": "fix",
+   "note": "dropped help/close requirements"
+  },
+  "Gestaltung": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "zwingen": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "günstig": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Heim": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Herstellung": {
+   "v": "fix",
+   "note": "dropped factory/workshop requirement"
+  },
+  "heutig": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Hose": {
+   "v": "fix",
+   "note": "trousers need not reach feet (shorts)"
+  },
+  "inklusive": {
+   "v": "fix",
+   "note": "removed grammar term and price-only narrowing"
+  },
+  "inner": {
+   "v": "fix",
+   "note": "removed inflected lemma forms from definitions"
+  },
+  "irgendwelch": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Jahrzehnt": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Kapitel": {
+   "v": "fix",
+   "note": "chapter need not have heading/number"
+  },
+  "klappen": {
+   "v": "fix",
+   "note": "dropped as-planned requirement"
+  },
+  "Klima": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Klinik": {
+   "v": "fix",
+   "note": "dropped house/stay narrowing"
+  }
+ }
+}

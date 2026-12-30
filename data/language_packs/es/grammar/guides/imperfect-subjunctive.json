@@ -1,0 +1,162 @@
+{
+ "topic": "imperfect-subjunctive",
+ "summary": "When the main verb is in the past or the conditional, the subjunctive moves back too: quiero que vengas, but quería que vinieras. Build it from the ellos form of the preterite: tuvieron gives tuviera, dijeron gives dijera. It is also the form after como si and after ojalá for something unlikely. The twin in -se, tuviese, means the same.",
+ "subs": [
+  {
+   "key": "form",
+   "label": "from the ellos preterite",
+   "focus": "hablara, comiera, tuviera, dijera, fuera; typical errors: tenera, deciera, dijiera, hablaramos."
+  },
+  {
+   "key": "past-main",
+   "label": "quería que, pidió que, era necesario que",
+   "focus": "typical errors: quería que vengas for a past wish, me pidió que iba."
+  },
+  {
+   "key": "cond-main",
+   "label": "me gustaría que, sería mejor que",
+   "focus": "typical errors: me gustaría que vienes, me gustaría que vendrías."
+  },
+  {
+   "key": "como-si",
+   "label": "como si plus -ra",
+   "focus": "always; typical errors: como si es, como si sea."
+  },
+  {
+   "key": "ojala",
+   "label": "ojalá plus -ra for the unlikely",
+   "focus": "ojalá pudiera; typical errors: ojalá podría."
+  },
+  {
+   "key": "sequence",
+   "label": "present main verb, present subjunctive",
+   "focus": "typical errors: quiero que vinieras for a plain wish now."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "form",
+   "rule": "Take the ellos form of the preterite, drop -ron and add -ra, -ras, -ra, -ramos, -rais, -ran, with an accent in nosotros.",
+   "examples": [
+    {
+     "tl": "No quería que lo supieras.",
+     "en": "I didn't want you to know."
+    },
+    {
+     "tl": "Era raro que durmiéramos tanto.",
+     "en": "It was odd that we slept so much."
+    }
+   ]
+  },
+  {
+   "sub": "past-main",
+   "rule": "A wish, order, feeling or doubt in the past takes the imperfect subjunctive; in parts of Latin America you will also hear the present here.",
+   "examples": [
+    {
+     "tl": "Me pidió que lo esperara.",
+     "en": "He asked me to wait for him."
+    },
+    {
+     "tl": "Dudaban que fuera verdad.",
+     "en": "They doubted it was true."
+    }
+   ]
+  },
+  {
+   "sub": "cond-main",
+   "rule": "After me gustaría que, preferiría que and sería mejor que use the same form.",
+   "examples": [
+    {
+     "tl": "Me gustaría que vinieras.",
+     "en": "I'd like you to come."
+    },
+    {
+     "tl": "Sería mejor que hablaras con ella.",
+     "en": "It would be better if you talked to her."
+    }
+   ]
+  },
+  {
+   "sub": "como-si",
+   "rule": "Como si, as if, takes this form whatever the tense of the main verb, or hubiera plus participle for something earlier.",
+   "examples": [
+    {
+     "tl": "Habla como si fuera el jefe.",
+     "en": "He talks as if he were the boss."
+    },
+    {
+     "tl": "Me miró como si no me conociera.",
+     "en": "She looked at me as if she didn't know me."
+    }
+   ]
+  },
+  {
+   "sub": "ojala",
+   "rule": "Ojalá plus -ra is a wish against the facts or unlikely to come true.",
+   "examples": [
+    {
+     "tl": "Ojalá tuviera más tiempo.",
+     "en": "I wish I had more time."
+    },
+    {
+     "tl": "Ojalá viviéramos más cerca.",
+     "en": "I wish we lived nearer."
+    }
+   ]
+  },
+  {
+   "sub": "sequence",
+   "rule": "With a main verb in the present, the future or an order, the present subjunctive stays for something now or later.",
+   "examples": [
+    {
+     "tl": "Quiero que vengas.",
+     "en": "I want you to come."
+    },
+    {
+     "tl": "Dile que venga.",
+     "en": "Tell him to come."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Mis padres querían que yo estudio Derecho.",
+   "right": {
+    "tl": "Mis padres querían que yo estudiara Derecho.",
+    "en": "My parents wanted me to study law."
+   },
+   "why": "A past wish takes the imperfect subjunctive."
+  },
+  {
+   "wrong": "Me gustaría que me llamas más a menudo.",
+   "right": {
+    "tl": "Me gustaría que me llamaras más a menudo.",
+    "en": "I'd like you to call me more often."
+   },
+   "why": "After a conditional main verb use -ra."
+  },
+  {
+   "wrong": "Gasta dinero como si es millonario.",
+   "right": {
+    "tl": "Gasta dinero como si fuera millonario.",
+    "en": "He spends money as if he were a millionaire."
+   },
+   "why": "Como si always takes this form."
+  },
+  {
+   "wrong": "Nos pidieron que traigéramos los pasaportes.",
+   "right": {
+    "tl": "Nos pidieron que trajéramos los pasaportes.",
+    "en": "They asked us to bring our passports."
+   },
+   "why": "From trajeron comes trajéramos."
+  }
+ ],
+ "cheat": [
+  "ellos preterite minus -ron plus -ra.",
+  "quería que, me gustaría que: -ra. quiero que: present.",
+  "como si: always -ra.",
+  "Accent only in nosotros: habláramos, tuviéramos."
+ ]
+}

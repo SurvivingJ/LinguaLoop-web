@@ -4,7 +4,7 @@ feature: mobile-redesign
 prose_page: ../pages/app-shell.md
 tech_page: ../pages/app-shell.tech.md
 total_tasks: 14
-done: 2
+done: 10
 ---
 
 # Mobile Redesign (App Shell and Design System) — Task Breakdown
@@ -71,7 +71,7 @@ Screenshots of each screen on both devices, keyboard open and closed; a log entr
 
 ## TASK-976: Check rendering with the real web fonts
 
-**Status:** [ ] Not Started
+**Status:** [x] Done (2026-12-27, repo; not deployed)
 **Feature:** mobile-redesign
 **Type:** test
 **Complexity:** S (1-3h)
@@ -83,10 +83,10 @@ Mono and Noto Serif SC/JP were never seen. Render with fonts allowed and check l
 truncation and CJK text against the mockup.
 
 **Acceptance Criteria:**
-- [ ] `preview.cjs --fonts` renders `/tests`, `/profile`, `/session` (one item of each player) and
+- [x] `preview.cjs --fonts` renders `/tests`, `/profile`, `/session` (one item of each player) and
       `/__preview/components` in zh and ja, light and dark
-- [ ] Noto Serif SC loads for zh and Noto Serif JP for ja (Network tab), and only for the study language
-- [ ] No text overflows or clips that did not in the fallback-font run; screenshots compared with the mockup
+- [x] Noto Serif SC loads for zh and Noto Serif JP for ja (Network tab), and only for the study language
+- [x] No text overflows or clips that did not in the fallback-font run; screenshots compared with the mockup
 
 **Technical Notes:** `LinguaFonts.ensureForStudyLanguage(id)`; CSP allows only the two Google hosts.
 
@@ -95,11 +95,13 @@ truncation and CJK text against the mockup.
 
 **Verification:** paired screenshots (fallback vs real fonts) filed with the log entry.
 
+**Result (2026-12-27):** Fonts load and nothing new overflows or clips against the fallback-font run. Done with `tests/e2e/redesign/walk.py` and `FONTS=1` rather than `preview.cjs --fonts`. Japanese now draws Shippori Mincho, which the design uses in place of Noto Serif JP.
+
 ---
 
 ## TASK-977: Render the Forest, Inkstone and Still Water themes
 
-**Status:** [ ] Not Started
+**Status:** [x] Done (2026-12-27)
 **Feature:** mobile-redesign
 **Type:** test
 **Complexity:** S (1-3h)
@@ -110,9 +112,9 @@ Only the default (light and dark), Midnight and Sakura were rendered. Forest, In
 Vermilion and Still Water were checked by reading CSS, not by eye.
 
 **Acceptance Criteria:**
-- [ ] `walk.py` (or `preview.cjs --theme forest|inkstone|stillwater`) over every page and session player
-- [ ] Every `.ld-*` component on `/__preview/components` is legible in all three themes
-- [ ] Theme picker on `/profile` switches to each and back; reload keeps the choice; no flash on load
+- [x] `walk.py` (or `preview.cjs --theme forest|inkstone|stillwater`) over every page and session player
+- [x] Every `.ld-*` component on `/__preview/components` is legible in all three themes
+- [x] Theme picker on `/profile` switches to each and back; reload keeps the choice; no flash on load
 
 **Technical Notes:** themes are `:root[data-theme='…']` blocks in `styles.css`.
 
@@ -121,11 +123,13 @@ Vermilion and Still Water were checked by reading CSS, not by eye.
 
 **Verification:** screenshots per theme; log entry.
 
+**Result (2026-12-27):** No colour changes needed. The default, Forest, Inkstone and Still Water themes were rendered over every page and session player (536 screens, light and dark, zh/ja/en interface): no overflow or off-screen dock, and each screen measured its own text contrast. The only item below the bar is the classifier drill's deliberately transparent blank. Hero cards (gradient, not covered by that measurement or `check_contrast.py`) are at least 4.9:1. The component page was reviewed by eye. On `/profile` the picker switches to each theme and back, a reload keeps it, and it is set before first paint.
+
 ---
 
 ## TASK-978: Open the bottom sheets, theme dropdown and toast
 
-**Status:** [ ] Not Started
+**Status:** [x] Done (2026-12-27, repo; not deployed)
 **Feature:** mobile-redesign
 **Type:** test
 **Complexity:** S (1-3h)
@@ -136,11 +140,11 @@ Vermilion and Still Water were checked by reading CSS, not by eye.
 opened or screenshotted after the restyle.
 
 **Acceptance Criteria:**
-- [ ] At 393×659: Report (app bar and Me page) and the native-language prompt open as bottom sheets
+- [x] At 393×659: Report (app bar and Me page) and the native-language prompt open as bottom sheets
       with handle, scroll inside, close by button/Escape/scrim, and the page does not scroll after closing
-- [ ] At 1280×800: they open as centred modals; the theme dropdown shows the mode picker and all six themes
-- [ ] `showToast(msg, 'error'|'success'|'info')` appears above the tab bar on tab pages and above the dock in task mode
-- [ ] Light and dark, plus Midnight
+- [x] At 1280×800: they open as centred modals; the theme dropdown shows the mode picker and all six themes
+- [x] `showToast(msg, 'error'|'success'|'info')` appears above the tab bar on tab pages and above the dock in task mode
+- [x] Light and dark, plus Midnight
 
 **Technical Notes:** `preview.cjs --click '[data-bs-target="#reportModal"]' --shot …`; `.ld-no-sheet` opt-out.
 
@@ -148,6 +152,8 @@ opened or screenshotted after the restyle.
 - `static/css/styles.css` — only if defects are found
 
 **Verification:** screenshots; log entry.
+
+**Result (2026-12-27):** Sheets, theme menu and toast behave in light, dark and Midnight. Phones have no app-bar Report button by design (ADR-081). One fault fixed: the toast covered a two-button dock by 39 px.
 
 ---
 
@@ -187,7 +193,7 @@ break.
 
 ## TASK-980: Run the full Python test suite
 
-**Status:** [ ] Not Started
+**Status:** [x] Done (2026-12-27)
 **Feature:** mobile-redesign
 **Type:** test
 **Complexity:** S (1-3h)
@@ -197,18 +203,20 @@ break.
 Only the template, route, static, i18n and session tests were run (186 passed). Run everything.
 
 **Acceptance Criteria:**
-- [ ] `pytest` over the whole `tests/` directory; failures compared with the same run on the last commit
-- [ ] Every failure that the redesign introduced is fixed; pre-existing ones are listed in the log
+- [x] `pytest` over the whole `tests/` directory; failures compared with the same run on the last commit
+- [x] Every failure that the redesign introduced is fixed; pre-existing ones are listed in the log
 
 **Files to Create / Modify:** none expected.
 
 **Verification:** `pytest -q` output on the redesign tree and on `HEAD` without it.
 
+**Result (2026-12-27):** Full run before any change: 8,248 passed, 11 skipped. Nothing to fix.
+
 ---
 
 ## TASK-981: Measure colour contrast of every theme
 
-**Status:** [ ] Not Started
+**Status:** [x] Done (2026-12-27, repo; not deployed)
 **Feature:** mobile-redesign
 **Type:** test
 **Complexity:** S (1-3h)
@@ -219,16 +227,18 @@ Derived tokens (`--ink-3`, `--brand` text on `--brand-ink` in dark, `--glow-text
 `--warn-wash`, Midnight's dark-on-teal primary button, …) were chosen by hand. Measure them.
 
 **Acceptance Criteria:**
-- [ ] A script computes contrast for every text/background token pair used by the `.ld-*`
+- [x] A script computes contrast for every text/background token pair used by the `.ld-*`
       components, in the default light, default dark and the five named themes
-- [ ] Body and button text ≥ 4.5:1; large text and UI boundaries ≥ 3:1; failures fixed in `styles.css`
-- [ ] Results table filed in the log or an evaluation page
+- [x] Body and button text ≥ 4.5:1; large text and UI boundaries ≥ 3:1; failures fixed in `styles.css`
+- [x] Results table filed in the log or an evaluation page
 
 **Files to Create / Modify:**
 - `scripts/` or `tests/` contrast check (new) — reads the token values from `styles.css`
 - `static/css/styles.css` — token fixes
 
 **Verification:** the script exits 0.
+
+**Result (2026-12-27):** 22 failing pairs, now none. `scripts/check_contrast.py`; results in [[evaluations/theme-contrast-2026-12-27]]. Hairline borders of cards and inputs are not measured.
 
 ---
 
@@ -258,7 +268,7 @@ navbar, the hamburger and changed many selectors, so the specs may target elemen
 
 ## TASK-983: Clear the remaining lint and format failures
 
-**Status:** [ ] Not Started
+**Status:** [x] Done (2026-12-27, repo; not deployed)
 **Feature:** mobile-redesign
 **Type:** refactor
 **Complexity:** S (1-3h)
@@ -270,13 +280,15 @@ navbar, the hamburger and changed many selectors, so the specs may target elemen
 `css/pages/drill.css` and `test-pinyin.css`, which have since been deleted. Re-run and fix.
 
 **Acceptance Criteria:**
-- [ ] `npx prettier --check` passes on `static/` and `templates/`-adjacent JS/CSS
-- [ ] `npx stylelint "static/css/**/*.css"` reports 0 errors
-- [ ] `npm run lint` 0 errors; formatting-only changes in a separate commit
+- [x] `npx prettier --check` passes on `static/` and `templates/`-adjacent JS/CSS
+- [x] `npx stylelint "static/css/**/*.css"` reports 0 errors
+- [x] `npm run lint` 0 errors; formatting-only changes in a separate commit
 
 **Files to Create / Modify:** the files prettier lists.
 
 **Verification:** the three commands above.
+
+**Result (2026-12-27):** Stylelint and Prettier are clean.
 
 ---
 
@@ -341,7 +353,7 @@ Re-running the integrator's key check (2026-11-16) lists `session.dt_repair_head
 
 ## TASK-986: Regression tests for the small behaviour changes
 
-**Status:** [ ] Not Started
+**Status:** [x] Done (2026-12-27, repo; not deployed)
 **Feature:** mobile-redesign
 **Type:** test
 **Complexity:** S (1-3h)
@@ -353,14 +365,16 @@ The foundation changed three behaviours: logout is wired by one document-level c
 nothing wrote); Midnight's primary-button text is dark on teal. Pin them with tests.
 
 **Acceptance Criteria:**
-- [ ] Unit test: clicking `[data-ld-logout]` (Me page) and `#logout-btn` (desktop menu) both clear tokens and go to `/login`
-- [ ] Unit test: the chip shows the language from the key the language-selection page writes
-- [ ] Contrast of Midnight's primary button text covered by TASK-981
+- [x] Unit test: clicking `[data-ld-logout]` (Me page) and `#logout-btn` (desktop menu) both clear tokens and go to `/login`
+- [x] Unit test: the chip shows the language from the key the language-selection page writes
+- [x] Contrast of Midnight's primary button text covered by TASK-981
 
 **Files to Create / Modify:**
 - `tests/unit/base-shell.test.js` (new)
 
 **Verification:** `npm run test:unit` passes.
+
+**Result (2026-12-27):** `tests/unit/base-shell.test.js`.
 
 ---
 

@@ -84,7 +84,7 @@ def _word(language_id: int, row: Mapping) -> dict:
             'reading': _reading(language_id, row.get('reading'), row.get('pronunciation'))}
 
 
-def _new_words(db, language_id: int, definition_language_id: int, vocab_ids: list[int]) -> list[dict]:
+def dictionary_words(db, language_id: int, definition_language_id: int, vocab_ids: list[int]) -> list[dict]:
     """Words the learner has no row for, read from the dictionary, in the given order."""
     if not vocab_ids:
         return []
@@ -137,7 +137,7 @@ def level_words(db, user_id: str, word_list: WordList, level_idx: int, bucket: O
     members = [v for v in unique if bucket in buckets_of(v)]
     page = members[offset:offset + limit]
     if bucket == 'unseen':
-        rows = _new_words(db, language_id, definition_language_id, page)
+        rows = dictionary_words(db, language_id, definition_language_id, page)
     else:
         rows = [_word(language_id, states[v]) for v in page]
     return {'bucket': bucket, 'counts': counts, 'total': len(members), 'offset': offset, 'rows': rows}

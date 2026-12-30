@@ -1,0 +1,143 @@
+{
+ "topic": "negative-commands",
+ "summary": "To tell somebody not to do something, Spanish uses the present subjunctive: habla but no hables, ven but no vengas, sentaos but no os sentéis. The vowel changes, and any pronoun moves back in front of the verb: dímelo, but no me lo digas.",
+ "subs": [
+  {
+   "key": "tu",
+   "label": "no hables, no comas, no abras",
+   "focus": "opposite vowel plus -s; typical errors: no habla, no come, no abre."
+  },
+  {
+   "key": "spelling",
+   "label": "no toques, no llegues, no cruces",
+   "focus": "c to qu, g to gu, z to c; typical errors: no toces, no lleges."
+  },
+  {
+   "key": "irregular",
+   "label": "no hagas, no digas, no vayas, no seas",
+   "focus": "from the yo form; typical errors: no haz, no di, no ve, no eres."
+  },
+  {
+   "key": "pronoun",
+   "label": "no te vayas, no me lo digas",
+   "focus": "before the verb; typical errors: no vayaste, no digas me."
+  },
+  {
+   "key": "plural",
+   "label": "no habléis, no hablen, no hable",
+   "focus": "vosotros, ustedes, usted; typical errors: no hablad."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "tu",
+   "rule": "For tú change a to e and e or i to a, and add -s.",
+   "examples": [
+    {
+     "tl": "No corras.",
+     "en": "Don't run."
+    },
+    {
+     "tl": "No escribas en la mesa.",
+     "en": "Don't write on the table."
+    }
+   ]
+  },
+  {
+   "sub": "spelling",
+   "rule": "Before e write qu for c, gu for g and c for z.",
+   "examples": [
+    {
+     "tl": "No toques eso.",
+     "en": "Don't touch that."
+    },
+    {
+     "tl": "No llegues tarde.",
+     "en": "Don't be late."
+    }
+   ]
+  },
+  {
+   "sub": "irregular",
+   "rule": "Start from the yo form: hago, no hagas; tengo, no tengas; but ir is no vayas, ser no seas and dar no des.",
+   "examples": [
+    {
+     "tl": "No digas nada.",
+     "en": "Don't say anything."
+    },
+    {
+     "tl": "No seas malo.",
+     "en": "Don't be nasty."
+    }
+   ]
+  },
+  {
+   "sub": "pronoun",
+   "rule": "Pronouns go between no and the verb.",
+   "examples": [
+    {
+     "tl": "No te preocupes.",
+     "en": "Don't worry."
+    },
+    {
+     "tl": "No se lo digas.",
+     "en": "Don't tell him."
+    }
+   ]
+  },
+  {
+   "sub": "plural",
+   "rule": "Vosotros takes -éis or -áis, usted and ustedes the same vowel without -s or with -n.",
+   "examples": [
+    {
+     "tl": "No gritéis, niños.",
+     "en": "Don't shout, children."
+    },
+    {
+     "tl": "No fume aquí, señor.",
+     "en": "Don't smoke here, sir."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Ana, no come tan rápido.",
+   "right": {
+    "tl": "Ana, no comas tan rápido.",
+    "en": "Ana, don't eat so fast."
+   },
+   "why": "A negative order takes the subjunctive."
+  },
+  {
+   "wrong": "No haz ruido, por favor.",
+   "right": {
+    "tl": "No hagas ruido, por favor.",
+    "en": "Don't make a noise, please."
+   },
+   "why": "Haz becomes no hagas."
+  },
+  {
+   "wrong": "No preocúpate por nada.",
+   "right": {
+    "tl": "No te preocupes por nada.",
+    "en": "Don't worry about anything."
+   },
+   "why": "In a negative order the pronoun goes before the verb."
+  },
+  {
+   "wrong": "Niños, no hablad en clase.",
+   "right": {
+    "tl": "Niños, no habléis en clase.",
+    "en": "Children, don't talk in class."
+   },
+   "why": "Vosotros takes -éis in a negative order."
+  }
+ ],
+ "cheat": [
+  "Do: habla, come. Don't: no hables, no comas.",
+  "haz, no hagas; di, no digas; ve, no vayas; sé, no seas.",
+  "dímelo, but no me lo digas.",
+  "Vosotros: hablad, but no habléis."
+ ]
+}

@@ -1,0 +1,490 @@
+[
+ {
+  "lemma": "Ausgang",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈaʊs.ɡaŋ/",
+  "tl_simple": "Eine Tür oder ein Weg, durch den man aus einem Raum, Gebäude oder Ort hinausgeht.",
+  "tl_standard": "Öffnung oder Weg, durch den man einen Raum, ein Gebäude oder einen Ort verlässt.",
+  "example": "Der Ausgang ist gleich neben der Treppe.",
+  "glosses": {
+   "en": {
+    "simple": "exit",
+    "standard": "exit — a door or way out"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Ausgänge"
+  }
+ },
+ {
+  "lemma": "beitragen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈbaɪ.tʁaː.ɡn̩/",
+  "tl_simple": "Man gibt einen Teil dazu, zum Beispiel Geld, Arbeit oder eine Idee.",
+  "tl_standard": "Einen Teil zu einer Sache oder einem Ergebnis leisten.",
+  "example": "Jeder kann etwas zum Erfolg beitragen.",
+  "glosses": {
+   "en": {
+    "simple": "to contribute",
+    "standard": "to contribute — to add a share to something or help bring it about"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "trug bei",
+   "partizip2": "beigetragen",
+   "auxiliary": "haben",
+   "separable": true,
+   "reflexive": false,
+   "prefix": "bei",
+   "present_er": "trägt bei",
+   "government": "zu + dative",
+   "imperative_du": "trag bei"
+  }
+ },
+ {
+  "lemma": "bemüht",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/bə.ˈmyːt/",
+  "tl_simple": "Jemand strengt sich an und versucht es wirklich gut zu machen.",
+  "tl_standard": "Sich ernsthaft anstrengend, etwas gut zu machen oder zu erreichen.",
+  "example": "Sie ist stets um eine freundliche Antwort bemüht.",
+  "glosses": {
+   "en": {
+    "simple": "eager; endeavouring",
+    "standard": "eager; endeavouring — making a serious effort"
+   }
+  },
+  "lexical": {
+   "note": "mostly predicative, with um + accusative"
+  }
+ },
+ {
+  "lemma": "Besetzung",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/bə.ˈzɛ.tsʊŋ/",
+  "tl_simple": "Alle Schauspieler zusammen, die in einem Film oder Theaterstück spielen.",
+  "tl_standard": "Gesamtheit der Schauspieler in einem Film oder Theaterstück.",
+  "example": "Die Besetzung des Films ist sehr bekannt.",
+  "glosses": {
+   "en": {
+    "simple": "cast",
+    "standard": "cast — all the actors in a film or play"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Besetzungen"
+  }
+ },
+ {
+  "lemma": "betreten",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/bə.ˈtʁeː.tn̩/",
+  "tl_simple": "Man geht in einen Raum hinein oder stellt den Fuß auf etwas.",
+  "tl_standard": "In einen Raum hineingehen oder den Fuß auf eine Fläche setzen.",
+  "example": "Bitte betreten Sie den Raum leise.",
+  "glosses": {
+   "en": {
+    "simple": "to enter; to step onto",
+    "standard": "to enter; to step onto — to go into a room or onto a surface"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "betrat",
+   "partizip2": "betreten",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false,
+   "present_er": "betritt",
+   "imperative_du": "betritt"
+  }
+ },
+ {
+  "lemma": "Burger",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈbœʁ.ɡɐ/",
+  "tl_simple": "Ein rundes Brötchen mit einer Scheibe darin, oft mit Salat und Käse.",
+  "tl_standard": "Scheibe, etwa aus Fleisch, in einem aufgeschnittenen runden Brötchen.",
+  "example": "Er isst einen Burger mit Käse.",
+  "glosses": {
+   "en": {
+    "simple": "burger",
+    "standard": "burger — a patty in a round bread roll"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Burger"
+  }
+ },
+ {
+  "lemma": "danken",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈdaŋ.kn̩/",
+  "tl_simple": "Man zeigt jemandem, dass man sich über etwas von ihm freut.",
+  "tl_standard": "Jemandem für etwas seine Dankbarkeit zeigen.",
+  "example": "Ich danke dir für deine Hilfe.",
+  "glosses": {
+   "en": {
+    "simple": "to thank",
+    "standard": "to thank — to express gratitude to someone"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "dankte",
+   "partizip2": "gedankt",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false,
+   "government": "dative"
+  }
+ },
+ {
+  "lemma": "dauernd",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈdaʊ.ɐnt/",
+  "tl_simple": "Etwas hört nicht auf oder kommt immer wieder.",
+  "tl_standard": "Ohne Unterbrechung anhaltend oder immer wiederkehrend.",
+  "example": "Der dauernde Lärm macht sie müde.",
+  "glosses": {
+   "en": {
+    "simple": "constant; continual",
+    "standard": "constant; continual — going on without a break"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Daumen",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈdaʊ.mən/",
+  "tl_simple": "Der kurze, dicke Finger an der Seite der Hand.",
+  "tl_standard": "Kurzer, kräftiger Finger an der Innenseite der Hand.",
+  "example": "Er hat sich den Daumen verletzt.",
+  "glosses": {
+   "en": {
+    "simple": "thumb",
+    "standard": "thumb — the short thick finger at the side of the hand"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Daumen"
+  }
+ },
+ {
+  "lemma": "dementsprechend",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈdeː.mən.ʃpʁɛ.çn̩t/",
+  "tl_simple": "So, wie es zu dem passt, was vorher gesagt wurde.",
+  "tl_standard": "In Übereinstimmung mit dem zuvor Gesagten oder Erwarteten.",
+  "example": "Es regnete stark, und dementsprechend blieben wir zu Hause.",
+  "glosses": {
+   "en": {
+    "simple": "accordingly; correspondingly",
+    "standard": "accordingly; correspondingly — in line with what was said"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Distanz",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/dɪs.ˈtants/",
+  "tl_simple": "Wie weit Orte voneinander weg sind oder wie wenig nah sich Menschen fühlen.",
+  "tl_standard": "Abstand zwischen Orten, Dingen oder Personen, auch innerlich.",
+  "example": "Die Distanz zwischen den Städten ist groß.",
+  "glosses": {
+   "en": {
+    "simple": "distance",
+    "standard": "distance — how far apart things are, or inner reserve"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Distanzen"
+  }
+ },
+ {
+  "lemma": "Entwickler",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ɛnt.ˈvɪ.klɐ/",
+  "tl_simple": "Ein Mensch, der neue Sachen plant und baut, zum Beispiel Programme für Computer.",
+  "tl_standard": "Person, die etwas Neues entwirft und herstellt, etwa Computerprogramme.",
+  "example": "Der Entwickler arbeitet an einer neuen App.",
+  "glosses": {
+   "en": {
+    "simple": "developer",
+    "standard": "developer — a person who designs and builds new things"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Entwickler",
+   "feminine": "Entwicklerin"
+  }
+ },
+ {
+  "lemma": "Erkrankung",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ɛɐ.ˈkʁaŋ.kʊŋ/",
+  "tl_simple": "Wenn ein Mensch krank wird oder eine Krankheit hat.",
+  "tl_standard": "Krankheit oder das Krankwerden eines Menschen.",
+  "example": "Eine schwere Erkrankung hielt ihn lange zu Hause.",
+  "glosses": {
+   "en": {
+    "simple": "illness; disease",
+    "standard": "illness; disease — a sickness or becoming sick"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Erkrankungen"
+  }
+ },
+ {
+  "lemma": "Erlebnis",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ɛɐ.ˈleːp.nɪs/",
+  "tl_simple": "Etwas, das man selbst erlebt und das einen Eindruck hinterlässt.",
+  "tl_standard": "Ereignis, das jemand selbst erlebt und das einen Eindruck hinterlässt.",
+  "example": "Die Reise war ein tolles Erlebnis.",
+  "glosses": {
+   "en": {
+    "simple": "experience; adventure",
+    "standard": "experience; adventure — something one lives through"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Erlebnisse"
+  }
+ },
+ {
+  "lemma": "erstens",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈeːɐs.təns/",
+  "tl_simple": "Man sagt das, wenn man den ersten Grund oder Punkt nennt.",
+  "tl_standard": "Als erster Punkt einer Aufzählung.",
+  "example": "Erstens ist es zu spät, zweitens regnet es.",
+  "glosses": {
+   "en": {
+    "simple": "firstly; first of all",
+    "standard": "firstly; first of all — as the first point in a list"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Gen",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ɡeːn/",
+  "tl_simple": "Ein winziger Teil im Körper, der zum Beispiel die Farbe der Augen bestimmt.",
+  "tl_standard": "Erbanlage in den Zellen, die Merkmale eines Lebewesens bestimmt.",
+  "example": "Dieses Gen bestimmt die Augenfarbe.",
+  "glosses": {
+   "en": {
+    "simple": "gene",
+    "standard": "gene — a unit in cells that determines inherited traits"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Gene"
+  }
+ },
+ {
+  "lemma": "größtenteils",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈɡʁøːs.tn̩.taɪls/",
+  "tl_simple": "Zum größten Teil; nur ein kleinerer Teil ist anders.",
+  "tl_standard": "Zum größten Teil, überwiegend.",
+  "example": "Die Arbeit ist größtenteils fertig.",
+  "glosses": {
+   "en": {
+    "simple": "for the most part; largely",
+    "standard": "for the most part; largely — for the greatest part"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Hauptbahnhof",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈhaʊpt.baːn.hoːf/",
+  "tl_simple": "Der wichtigste Bahnhof einer Stadt, wo viele Züge halten.",
+  "tl_standard": "Wichtigster Bahnhof einer Stadt.",
+  "example": "Unser Zug fährt vom Hauptbahnhof ab.",
+  "glosses": {
+   "en": {
+    "simple": "main railway station",
+    "standard": "main railway station — the principal station of a city"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Hauptbahnhöfe"
+  }
+ },
+ {
+  "lemma": "Interpretation",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ɪn.tɐ.pʁe.ta.ˈtsi̯oːn/",
+  "tl_simple": "Man erklärt, was etwas bedeuten soll, zum Beispiel ein Text oder ein Bild.",
+  "tl_standard": "Deutung oder Auslegung einer Sache, etwa eines Textes oder Bildes.",
+  "example": "Ihre Interpretation des Gedichts war sehr interessant.",
+  "glosses": {
+   "en": {
+    "simple": "interpretation",
+    "standard": "interpretation — an explanation of the meaning of a work"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Interpretationen"
+  }
+ },
+ {
+  "lemma": "keineswegs",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈkaɪ.nəs.veːks/",
+  "tl_simple": "Ganz und gar nicht, auf keinen Fall.",
+  "tl_standard": "Überhaupt nicht, in keiner Weise.",
+  "example": "Das ist keineswegs einfach.",
+  "glosses": {
+   "en": {
+    "simple": "by no means; not at all",
+    "standard": "by no means; not at all — in no way whatsoever"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Klavier",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/kla.ˈviːɐ/",
+  "tl_simple": "Ein Instrument mit schwarzen und weißen Tasten, auf dem man Musik macht.",
+  "tl_standard": "Tasteninstrument, bei dem Hämmerchen Saiten anschlagen.",
+  "example": "Sie spielt jeden Tag Klavier.",
+  "glosses": {
+   "en": {
+    "simple": "piano",
+    "standard": "piano — a keyboard instrument with strings struck by hammers"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Klaviere"
+  }
+ },
+ {
+  "lemma": "konsequent",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/kɔn.ze.ˈkvɛnt/",
+  "tl_simple": "Jemand bleibt bei seiner Entscheidung oder Linie und handelt immer so weiter.",
+  "tl_standard": "An einer Entscheidung, einem Plan oder einer Linie festhaltend und entsprechend handelnd.",
+  "example": "Sie trainiert konsequent jeden Morgen.",
+  "glosses": {
+   "en": {
+    "simple": "consistent",
+    "standard": "consistent — sticking firmly to a decision or plan"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "kräftig",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈkʁɛf.tɪç/",
+  "tl_simple": "Jemand oder etwas hat viel Kraft und ist stark.",
+  "tl_standard": "Viel Kraft besitzend oder mit großer Kraft wirkend.",
+  "example": "Er hat kräftige Arme.",
+  "glosses": {
+   "en": {
+    "simple": "strong; powerful",
+    "standard": "strong; powerful — having or using much strength"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Maler",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈmaː.lɐ/",
+  "tl_simple": "Ein Mensch, der Bilder mit Farben malt.",
+  "tl_standard": "Künstler, der Bilder mit Farben schafft.",
+  "example": "Der Maler zeigt seine neuen Bilder.",
+  "glosses": {
+   "en": {
+    "simple": "painter; artist",
+    "standard": "painter; artist — a person who creates pictures with paint"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Maler",
+   "feminine": "Malerin"
+  }
+ },
+ {
+  "lemma": "Motorrad",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈmoː.toːɐ.ʁaːt/",
+  "tl_simple": "Ein Fahrzeug mit zwei Rädern und einem Motor, auf dem man sitzt und fährt.",
+  "tl_standard": "Zweirädriges Fahrzeug mit Motor für eine oder zwei Personen.",
+  "example": "Er fährt mit dem Motorrad zur Arbeit.",
+  "glosses": {
+   "en": {
+    "simple": "motorbike; motorcycle",
+    "standard": "motorbike; motorcycle — a two-wheeled vehicle with an engine"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Motorräder"
+  }
+ }
+]

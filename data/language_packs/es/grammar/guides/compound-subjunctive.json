@@ -1,0 +1,143 @@
+{
+ "topic": "compound-subjunctive",
+ "summary": "The subjunctive has its own perfect forms. Haya plus participle looks back from now: me alegro de que hayas venido. Hubiera plus participle looks back from the past, or at what never happened: me extrañó que hubieran salido, ojalá hubiera estudiado. The conditional perfect, habría plus participle, says what would have been.",
+ "subs": [
+  {
+   "key": "haya",
+   "label": "haya, hayas, haya, hayamos, hayáis, hayan plus participle",
+   "focus": "typical errors: me alegro de que has venido, haiga."
+  },
+  {
+   "key": "hubiera",
+   "label": "hubiera, hubieras ... plus participle",
+   "focus": "typical errors: me extrañó que habían salido, hubiéramos salidos."
+  },
+  {
+   "key": "ojala",
+   "label": "ojalá haya, ojalá hubiera",
+   "focus": "possible against lost; typical errors: ojalá habría."
+  },
+  {
+   "key": "regret",
+   "label": "habría ido, tendría que haber llamado, debería haber",
+   "focus": "typical errors: debería de llamar ayer, tenía que llamado."
+  },
+  {
+   "key": "choice",
+   "label": "haya from now, hubiera from then",
+   "focus": "typical errors: me alegré de que haya, no creo que hubiera for a plain recent fact."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "haya",
+   "rule": "After a present main verb, use haya plus participle for what is already done.",
+   "examples": [
+    {
+     "tl": "Espero que hayas dormido bien.",
+     "en": "I hope you've slept well."
+    },
+    {
+     "tl": "No creo que hayan llegado.",
+     "en": "I don't think they've arrived."
+    }
+   ]
+  },
+  {
+   "sub": "hubiera",
+   "rule": "After a past main verb, use hubiera plus participle for what was done before.",
+   "examples": [
+    {
+     "tl": "Me extrañó que hubieran cerrado.",
+     "en": "I was surprised they had closed."
+    },
+    {
+     "tl": "Negó que lo hubiera visto.",
+     "en": "He denied he had seen it."
+    }
+   ]
+  },
+  {
+   "sub": "ojala",
+   "rule": "Ojalá haya is a hope about something you do not know yet, ojalá hubiera a regret about something lost.",
+   "examples": [
+    {
+     "tl": "Ojalá hayan ganado.",
+     "en": "I hope they've won."
+    },
+    {
+     "tl": "Ojalá hubiéramos ganado.",
+     "en": "If only we had won."
+    }
+   ]
+  },
+  {
+   "sub": "regret",
+   "rule": "Habría plus participle is would have, and hubiera is also correct there; tendría que haber and debería haber plus participle are should have.",
+   "examples": [
+    {
+     "tl": "Yo no lo habría hecho.",
+     "en": "I wouldn't have done it."
+    },
+    {
+     "tl": "Deberías haber llamado.",
+     "en": "You should have called."
+    }
+   ]
+  },
+  {
+   "sub": "choice",
+   "rule": "Look at the main verb: present or future, haya; past or conditional, hubiera.",
+   "examples": [
+    {
+     "tl": "Es una pena que hayas faltado.",
+     "en": "It's a pity you missed it."
+    },
+    {
+     "tl": "Fue una pena que hubieras faltado.",
+     "en": "It was a pity you had missed it."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Me alegro mucho de que has aprobado.",
+   "right": {
+    "tl": "Me alegro mucho de que hayas aprobado.",
+    "en": "I'm very glad you've passed."
+   },
+   "why": "A feeling about something done takes haya plus participle."
+  },
+  {
+   "wrong": "Nadie creía que ella había mentido nunca.",
+   "right": {
+    "tl": "Nadie creía que ella hubiera mentido nunca.",
+    "en": "Nobody believed she had ever lied."
+   },
+   "why": "A denied opinion in the past takes hubiera plus participle."
+  },
+  {
+   "wrong": "Ojalá habría escuchado a mi padre.",
+   "right": {
+    "tl": "Ojalá hubiera escuchado a mi padre.",
+    "en": "I wish I had listened to my father."
+   },
+   "why": "Ojalá takes hubiera, never habría."
+  },
+  {
+   "wrong": "Debería llamado antes.",
+   "right": {
+    "tl": "Debería haber llamado antes.",
+    "en": "I should have called sooner."
+   },
+   "why": "Should have is debería haber plus participle."
+  }
+ ],
+ "cheat": [
+  "Now looking back: haya hecho.",
+  "Then looking back, or never happened: hubiera hecho.",
+  "Would have: habría hecho. Should have: debería haber hecho.",
+  "Ojalá haya: I hope. Ojalá hubiera: if only."
+ ]
+}

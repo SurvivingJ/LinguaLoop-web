@@ -1,0 +1,505 @@
+[
+ {
+  "lemma": "Widerspruch",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈviː.dɐ.ʃpʁʊx/",
+  "tl_simple": "Wenn zwei Aussagen nicht beide wahr sein können, weil sie Gegenteiliges sagen.",
+  "tl_standard": "Gegensatz zwischen zwei Aussagen oder Tatsachen, die nicht zugleich gelten können.",
+  "example": "Es gibt einen Widerspruch in seiner Geschichte.",
+  "glosses": {
+   "en": {
+    "simple": "contradiction",
+    "standard": "contradiction — statements that cannot both be true"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Widersprüche"
+  }
+ },
+ {
+  "lemma": "zerstören",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/tsɛɐ.ˈʃtøː.ʁən/",
+  "tl_simple": "Man macht etwas so kaputt, dass es nicht mehr zu gebrauchen ist.",
+  "tl_standard": "Etwas gewaltsam so beschädigen, dass es aufhört zu bestehen oder unbrauchbar wird.",
+  "example": "Das Feuer zerstörte das ganze Haus.",
+  "glosses": {
+   "en": {
+    "simple": "destroy",
+    "standard": "destroy — damage something so badly it no longer exists"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "zerstörte",
+   "partizip2": "zerstört",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "zugänglich",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈtsuː.ɡɛŋ.lɪç/",
+  "tl_simple": "Man kann leicht hineinkommen oder es leicht erreichen und benutzen.",
+  "tl_standard": "Leicht zu erreichen, zu betreten oder zu benutzen.",
+  "example": "Der Garten ist für alle zugänglich.",
+  "glosses": {
+   "en": {
+    "simple": "accessible",
+    "standard": "accessible — easy to reach, enter or use"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Affäre",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/a.ˈfɛː.ʁə/",
+  "tl_simple": "Eine peinliche oder schlimme Sache, über die viele Menschen sprechen.",
+  "tl_standard": "Vorfall, der öffentliches Aufsehen und Empörung erregt.",
+  "example": "Die Affäre schadete dem Minister sehr.",
+  "glosses": {
+   "en": {
+    "simple": "scandal; affair",
+    "standard": "scandal; affair — an incident causing public outrage"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Affären"
+  }
+ },
+ {
+  "lemma": "anerkannt",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈan.ɛɐ.kant/",
+  "tl_simple": "Andere Menschen sehen es als gut, richtig oder gültig an.",
+  "tl_standard": "Von anderen als gültig, gut oder berechtigt angesehen.",
+  "example": "Sie ist eine anerkannte Ärztin.",
+  "glosses": {
+   "en": {
+    "simple": "recognised",
+    "standard": "recognised — accepted as valid or good by others"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Angehörige",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈan.ɡə.høː.ʁɪ.ɡə/",
+  "tl_simple": "Eine Person aus der eigenen Familie.",
+  "tl_standard": "Mitglied der Familie einer Person.",
+  "example": "Ihre Angehörigen besuchen sie im Krankenhaus.",
+  "glosses": {
+   "en": {
+    "simple": "relative",
+    "standard": "relative — a member of someone's family"
+   }
+  },
+  "lexical": {
+   "gender": "m/f",
+   "article": "der/die",
+   "plural": "Angehörige"
+  }
+ },
+ {
+  "lemma": "angenehm",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈan.ɡə.neːm/",
+  "tl_simple": "Gut und schön für die Sinne oder das Gefühl.",
+  "tl_standard": "Wohltuend oder erfreulich für Sinne und Gefühl.",
+  "example": "Das Wasser hat eine angenehme Wärme.",
+  "glosses": {
+   "en": {
+    "simple": "pleasant",
+    "standard": "pleasant — enjoyable for the senses or feelings"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "aufgeben",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈaʊf.ɡeː.bən/",
+  "tl_simple": "Man hört auf, etwas zu versuchen, weil es zu schwer ist oder nicht klappt.",
+  "tl_standard": "Einen Versuch oder ein Vorhaben nicht weiter verfolgen.",
+  "example": "Er gibt nach dem ersten Fehler nicht auf.",
+  "glosses": {
+   "en": {
+    "simple": "give up",
+    "standard": "give up — stop trying to do something"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "gab auf",
+   "partizip2": "aufgegeben",
+   "auxiliary": "haben",
+   "separable": true,
+   "reflexive": false,
+   "prefix": "auf",
+   "present_er": "gibt auf",
+   "imperative_du": "gib auf"
+  }
+ },
+ {
+  "lemma": "beachten",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/bə.ˈa.x.tən/",
+  "tl_simple": "Man sieht genau hin und denkt an eine Regel oder einen Hinweis.",
+  "tl_standard": "Auf etwas achten und es bei einer Entscheidung oder Handlung berücksichtigen.",
+  "example": "Bitte beachten Sie die Hinweise am Eingang.",
+  "glosses": {
+   "en": {
+    "simple": "observe; heed",
+    "standard": "observe; heed — pay attention to and take into account"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "beachtete",
+   "partizip2": "beachtet",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "befreien",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/bə.ˈfʁaɪ.ən/",
+  "tl_simple": "Man lässt eine Person oder ein Tier frei, die festgehalten wurden.",
+  "tl_standard": "Jemanden aus Gefangenschaft, Zwang oder einer belastenden Lage lösen.",
+  "example": "Die Soldaten befreiten die Gefangenen.",
+  "glosses": {
+   "en": {
+    "simple": "free; liberate",
+    "standard": "free; liberate — release someone from captivity or constraint"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "befreite",
+   "partizip2": "befreit",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "bestens",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈbɛs.təns/",
+  "tl_simple": "Sehr gut, besser geht es kaum.",
+  "tl_standard": "In höchstem Maße gut oder geeignet.",
+  "example": "Sie ist für die Aufgabe bestens geeignet.",
+  "glosses": {
+   "en": {
+    "simple": "very well; excellently",
+    "standard": "very well; excellently — in the best possible way"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "daheim",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/da.ˈhaɪm/",
+  "tl_simple": "In dem Haus oder Ort, wo man wohnt und sich zu Hause fühlt.",
+  "tl_standard": "In der eigenen Wohnung oder Heimat, besonders im südlichen Sprachgebrauch.",
+  "example": "Am Sonntag bleiben wir gern daheim.",
+  "glosses": {
+   "en": {
+    "simple": "at home",
+    "standard": "at home — in one's own house or home region"
+   }
+  },
+  "lexical": {
+   "register": "regional, southern"
+  }
+ },
+ {
+  "lemma": "Dreck",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/dʁɛk/",
+  "tl_simple": "Schmutz oder Abfall, der etwas unsauber macht.",
+  "tl_standard": "Umgangssprachliche Bezeichnung für Schmutz, Abfall oder Unrat.",
+  "example": "Auf der Straße liegt viel Dreck.",
+  "glosses": {
+   "en": {
+    "simple": "dirt; muck",
+    "standard": "dirt; muck — filth or rubbish, in informal speech"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der"
+  }
+ },
+ {
+  "lemma": "Durchführung",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈdʊʁç.fyː.ʁʊŋ/",
+  "tl_simple": "Das Machen einer geplanten Sache, Schritt für Schritt bis zum Ende.",
+  "tl_standard": "Ausführung eines Plans, Vorhabens oder Verfahrens in der Praxis.",
+  "example": "Die Durchführung des Plans beginnt morgen.",
+  "glosses": {
+   "en": {
+    "simple": "implementation",
+    "standard": "implementation — carrying out a plan in practice"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Durchführungen"
+  }
+ },
+ {
+  "lemma": "einig",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈaɪ.nɪç/",
+  "tl_simple": "Alle denken gleich über eine Sache und streiten nicht darüber.",
+  "tl_standard": "In einer Sache derselben Meinung und ohne Streit darüber.",
+  "example": "Wir sind uns in dieser Frage einig.",
+  "glosses": {
+   "en": {
+    "simple": "in agreement; united",
+    "standard": "in agreement; united — sharing the same opinion"
+   }
+  },
+  "lexical": {
+   "predicative_only": true,
+   "construction": "sich einig sein"
+  }
+ },
+ {
+  "lemma": "Entschuldigung",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ɛnt.ˈʃʊl.dɪ.ɡʊŋ/",
+  "tl_simple": "Worte, mit denen man sagt, dass einem ein Fehler leidtut.",
+  "tl_standard": "Äußerung, mit der man für einen Fehler um Verzeihung bittet.",
+  "example": "Seine Entschuldigung klang ehrlich.",
+  "glosses": {
+   "en": {
+    "simple": "apology",
+    "standard": "apology — words expressing regret for a mistake"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Entschuldigungen"
+  }
+ },
+ {
+  "lemma": "erzielen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ɛɐ.ˈtsiː.lən/",
+  "tl_simple": "Man erreicht ein Ergebnis, einen Preis oder einen Erfolg durch seine Arbeit.",
+  "tl_standard": "Ein Ergebnis, einen Erfolg oder einen bestimmten Preis erreichen.",
+  "example": "Die Mannschaft erzielte ein spätes Tor.",
+  "glosses": {
+   "en": {
+    "simple": "achieve; obtain",
+    "standard": "achieve; obtain — reach a result, success or price"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "erzielte",
+   "partizip2": "erzielt",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "festlegen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈfɛst.leː.ɡən/",
+  "tl_simple": "Man entscheidet genau, wie etwas sein soll, zum Beispiel einen Termin oder eine Regel.",
+  "tl_standard": "Etwas verbindlich bestimmen, etwa einen Termin, eine Regel oder eine Grenze.",
+  "example": "Wir legen den Termin auf Freitag fest.",
+  "glosses": {
+   "en": {
+    "simple": "set; fix",
+    "standard": "set; fix — determine something bindingly"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "legte fest",
+   "partizip2": "festgelegt",
+   "auxiliary": "haben",
+   "separable": true,
+   "reflexive": false,
+   "prefix": "fest"
+  }
+ },
+ {
+  "lemma": "golden",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈɡɔl.dən/",
+  "tl_simple": "Aus dem gelben, wertvollen Metall gemacht oder in seiner Farbe glänzend.",
+  "tl_standard": "Aus Gold bestehend oder goldfarben glänzend.",
+  "example": "Sie trägt eine goldene Kette.",
+  "glosses": {
+   "en": {
+    "simple": "golden; gold",
+    "standard": "golden; gold — made of gold or gold-coloured"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Grundstück",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈɡʁʊnt.ʃtʏk/",
+  "tl_simple": "Ein Stück Land, das einer Person gehört und auf dem oft ein Haus steht.",
+  "tl_standard": "Abgegrenztes Stück Land als Eigentum, oft mit einem Gebäude darauf.",
+  "example": "Auf dem Grundstück steht ein altes Haus.",
+  "glosses": {
+   "en": {
+    "simple": "plot of land; property",
+    "standard": "plot of land; property — a defined piece of land owned by someone"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Grundstücke"
+  }
+ },
+ {
+  "lemma": "hinterlassen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/hɪn.tɐ.ˈla.sən/",
+  "tl_simple": "Man geht weg und lässt Sachen oder Spuren an einem Ort zurück.",
+  "tl_standard": "Beim Weggehen etwas an einem Ort zurücklassen oder als Spur zurücklassen.",
+  "example": "Er hinterließ eine Nachricht auf dem Tisch.",
+  "glosses": {
+   "en": {
+    "simple": "leave behind",
+    "standard": "leave behind — leave something or a trace when going away"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "hinterließ",
+   "partizip2": "hinterlassen",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false,
+   "present_er": "hinterlässt",
+   "imperative_du": "hinterlass"
+  }
+ },
+ {
+  "lemma": "Index",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈɪn.dɛks/",
+  "tl_simple": "Eine Liste am Ende eines Buches, die zeigt, wo man Wörter und Themen findet.",
+  "tl_standard": "Alphabetisches Verzeichnis von Begriffen mit Seitenangaben, meist am Ende eines Buches.",
+  "example": "Der Index steht am Ende des Buches.",
+  "glosses": {
+   "en": {
+    "simple": "index",
+    "standard": "index — an alphabetical list of topics with page numbers"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Indizes"
+  }
+ },
+ {
+  "lemma": "Kasse",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈka.sə/",
+  "tl_simple": "Der Ort in einem Geschäft, wo man für seine Sachen bezahlt.",
+  "tl_standard": "Stelle in einem Geschäft, an der Kunden ihre Waren bezahlen.",
+  "example": "An der Kasse warteten viele Kunden.",
+  "glosses": {
+   "en": {
+    "simple": "till; checkout",
+    "standard": "till; checkout — place in a shop where customers pay"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Kassen"
+  }
+ },
+ {
+  "lemma": "Kindergarten",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈkɪn.dɐ.ɡaʁ.tən/",
+  "tl_simple": "Ein Ort, wo kleine Kinder spielen und lernen, bevor sie in die Schule kommen.",
+  "tl_standard": "Einrichtung zur Betreuung und Förderung von Kindern vor dem Schulalter.",
+  "example": "Ihr Sohn geht gern in den Kindergarten.",
+  "glosses": {
+   "en": {
+    "simple": "kindergarten; nursery school",
+    "standard": "kindergarten; nursery school — care and learning for young children"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Kindergärten"
+  }
+ },
+ {
+  "lemma": "Knochen",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈknɔ.xən/",
+  "tl_simple": "Die harten Teile im Körper, die ihm Form geben und ihn stützen.",
+  "tl_standard": "Hartes Bauteil des Skeletts, das den Körper stützt und schützt.",
+  "example": "Der Hund kaut an einem Knochen.",
+  "glosses": {
+   "en": {
+    "simple": "bone",
+    "standard": "bone — a hard part of the skeleton"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Knochen"
+  }
+ }
+]

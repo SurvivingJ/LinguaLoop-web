@@ -1,0 +1,107 @@
+{
+ "ok": 18,
+ "fixed": 7,
+ "skipped": 0,
+ "items": {
+  "beide": {
+   "v": "ok",
+   "note": "checked: sense, breadth, definitions, example, glosses, pronunciation, lexical"
+  },
+  "davon": {
+   "v": "ok",
+   "note": "checked: sense, breadth, definitions, example, glosses, pronunciation, lexical"
+  },
+  "eigentlich": {
+   "v": "fix",
+   "note": "removed original-intention nuance; example now matches 'actually' sense"
+  },
+  "fast": {
+   "v": "ok",
+   "note": "checked: sense, breadth, definitions, example, glosses, pronunciation, lexical"
+  },
+  "richtig": {
+   "v": "ok",
+   "note": "checked: sense, breadth, definitions, example, glosses, pronunciation, lexical"
+  },
+  "tun": {
+   "v": "ok",
+   "note": "checked: sense, breadth, definitions, example, glosses, pronunciation, lexical"
+  },
+  "Arbeit": {
+   "v": "ok",
+   "note": "checked: sense, breadth, definitions, example, glosses, pronunciation, lexical"
+  },
+  "Frage": {
+   "v": "fix",
+   "note": "a question need not need/want an answer (rhetorical, exam)"
+  },
+  "zurück": {
+   "v": "ok",
+   "note": "checked: sense, breadth, definitions, example, glosses, pronunciation, lexical"
+  },
+  "dein": {
+   "v": "ok",
+   "note": "checked: sense, breadth, definitions, example, glosses, pronunciation, lexical"
+  },
+  "jedoch": {
+   "v": "ok",
+   "note": "checked: sense, breadth, definitions, example, glosses, pronunciation, lexical"
+  },
+  "klar": {
+   "v": "ok",
+   "note": "checked: sense, breadth, definitions, example, glosses, pronunciation, lexical"
+  },
+  "Paar": {
+   "v": "ok",
+   "note": "checked: sense, breadth, definitions, example, glosses, pronunciation, lexical"
+  },
+  "groß": {
+   "v": "fix",
+   "note": "removed 'more than normal' absolute requirement"
+  },
+  "liegen": {
+   "v": "ok",
+   "note": "checked: sense, breadth, definitions, example, glosses, pronunciation, lexical"
+  },
+  "welcher": {
+   "v": "ok",
+   "note": "checked: sense, breadth, definitions, example, glosses, pronunciation, lexical"
+  },
+  "zusammen": {
+   "v": "ok",
+   "note": "checked: sense, breadth, definitions, example, glosses, pronunciation, lexical"
+  },
+  "einige": {
+   "v": "fix",
+   "note": "einige need not be few/small in number"
+  },
+  "Fall": {
+   "v": "ok",
+   "note": "checked: sense, breadth, definitions, example, glosses, pronunciation, lexical"
+  },
+  "sicher": {
+   "v": "ok",
+   "note": "checked: sense, breadth, definitions, example, glosses, pronunciation, lexical"
+  },
+  "darauf": {
+   "v": "fix",
+   "note": "example now gives antecedent for darauf"
+  },
+  "letzte": {
+   "v": "ok",
+   "note": "checked: sense, breadth, definitions, example, glosses, pronunciation, lexical"
+  },
+  "meinen": {
+   "v": "fix",
+   "note": "holding an opinion need not express it"
+  },
+  "nein": {
+   "v": "ok",
+   "note": "checked: sense, breadth, definitions, example, glosses, pronunciation, lexical"
+  },
+  "schön": {
+   "v": "fix",
+   "note": "beautiful/nice need not be seen or heard"
+  }
+ }
+}

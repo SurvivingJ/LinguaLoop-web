@@ -1,0 +1,135 @@
+{
+ "topic": "guessing-from-evidence",
+ "summary": "You see a sign and draw a conclusion: 불이 켜져 있어요. 집에 있나 봐요. Verbs take -나 보다, adjectives -(으)ㄴ가 보다, nouns 인가 보다. -는 모양이다 is a little more careful. -(으)ㄹ 텐데 adds what you expect, -(으)ㄹ지도 모르다 what might be. Don't use -나 보다 or -는 모양이다 for what you know you did yourself.",
+ "subs": [
+  {
+   "key": "na",
+   "label": "-나 보다",
+   "focus": "verbs, 있다, 없다, any past; typical errors: 가는 봐요, 바쁘나 봐요."
+  },
+  {
+   "key": "nga",
+   "label": "-(으)ㄴ가 보다, 인가 보다",
+   "focus": "adjectives and nouns; typical errors: 바쁘는가 봐요, 학생가 봐요."
+  },
+  {
+   "key": "moyang",
+   "label": "-는 / -(으)ㄴ 모양이다",
+   "focus": "typical errors: 오는 모양 봐요, 바쁘는 모양이다."
+  },
+  {
+   "key": "tende",
+   "label": "-(으)ㄹ 텐데, -(으)ㄹ 테니까",
+   "focus": "what I expect, and so; typical errors: 추운 텐데, 가는 테니까."
+  },
+  {
+   "key": "jido",
+   "label": "-(으)ㄹ지도 모르다",
+   "focus": "might; typical errors: 올지도 알다, 온지도 몰라요 for might come."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "na",
+   "rule": "Stem + 나 봐요; the past is 았나 봐요.",
+   "examples": [
+    {
+     "tl": "비가 오나 봐요.",
+     "en": "It must be raining."
+    },
+    {
+     "tl": "벌써 갔나 봐요.",
+     "en": "They must have gone already."
+    }
+   ]
+  },
+  {
+   "sub": "nga",
+   "rule": "Adjective + (으)ㄴ가 봐요, noun + 인가 봐요.",
+   "examples": [
+    {
+     "tl": "요즘 바쁜가 봐요.",
+     "en": "They must be busy these days."
+    },
+    {
+     "tl": "저 사람은 학생인가 봐요.",
+     "en": "That person must be a student."
+    }
+   ]
+  },
+  {
+   "sub": "moyang",
+   "rule": "Verb + 는 모양이다, adjective + (으)ㄴ 모양이다, past verb + (으)ㄴ 모양이다.",
+   "examples": [
+    {
+     "tl": "밖에 비가 오는 모양이에요.",
+     "en": "It seems to be raining outside."
+    },
+    {
+     "tl": "많이 피곤한 모양이에요.",
+     "en": "They seem to be very tired."
+    }
+   ]
+  },
+  {
+   "sub": "tende",
+   "rule": "-(으)ㄹ 텐데 gives an expectation and a worry or suggestion; -(으)ㄹ 테니까 gives it as the reason for advice or an offer.",
+   "examples": [
+    {
+     "tl": "길이 막힐 텐데 지하철을 타세요.",
+     "en": "The roads will be busy, so take the underground."
+    },
+    {
+     "tl": "제가 청소할 테니까 쉬세요.",
+     "en": "I'll clean, so have a rest."
+    }
+   ]
+  },
+  {
+   "sub": "jido",
+   "rule": "-(으)ㄹ지도 몰라요 means perhaps.",
+   "examples": [
+    {
+     "tl": "내일 비가 올지도 몰라요.",
+     "en": "It might rain tomorrow."
+    },
+    {
+     "tl": "벌써 도착했을지도 몰라요.",
+     "en": "They may have arrived already."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "유나 씨는 요즘 바쁘나 봐요.",
+   "right": {
+    "tl": "유나 씨는 요즘 바쁜가 봐요.",
+    "en": "Yuna must be busy these days."
+   },
+   "why": "In standard Korean an adjective takes -(으)ㄴ가 보다, though -나 보다 is heard in speech."
+  },
+  {
+   "wrong": "저는 어제 많이 잤나 봐요. (확실히 알아요)",
+   "right": {
+    "tl": "저는 어제 많이 잤어요.",
+    "en": "I slept a lot yesterday."
+   },
+   "why": "You don't guess about what you know you did."
+  },
+  {
+   "wrong": "내일 추운 텐데 옷을 많이 입으세요.",
+   "right": {
+    "tl": "내일 추울 텐데 옷을 많이 입으세요.",
+    "en": "It'll be cold tomorrow, so wrap up well."
+   },
+   "why": "텐데 follows -(으)ㄹ."
+  }
+ ],
+ "cheat": [
+  "Verb: -나 봐요. Adjective: -(으)ㄴ가 봐요. Noun: 인가 봐요.",
+  "Seems to: -는 모양이에요.",
+  "It'll surely be, so: -(으)ㄹ 텐데, -(으)ㄹ 테니까.",
+  "Might: -(으)ㄹ지도 몰라요."
+ ]
+}

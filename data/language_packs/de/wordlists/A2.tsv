@@ -248,7 +248,7 @@ echt	adjective				real, genuine	describing	5.34	both ratings
 anders	adverb				different(ly)	describing	5.33	both ratings
 deutlich	adjective				clear, distinct	describing	5.3	ratings A2 and B1: frequency decided
 fest	adjective				firm, fixed	describing	5.2	ratings A2 and B1: frequency decided
-völlig	adjective				complete, total	describing	5.16	ratings A2 and B1: frequency decided
+völlig	adverb				complete, total	describing	5.16	ratings A2 and B1: frequency decided
 gemeinsam	adjective				joint, together	describing	5.1	both ratings
 ähnlich	adjective				similar	describing	4.92	both ratings
 aktuell	adjective				current, up to date	describing	4.9	both ratings
@@ -609,7 +609,7 @@ weder	conjunction				neither (weder ... noch)	grammar-words	4.99	ratings A2 and 
 wenigstens	adverb				at least	grammar-words	4.98	ratings A2 and B1: frequency decided
 keine Ahnung	interjection				no idea	grammar-words	4.94	both ratings
 entweder	conjunction				either (entweder ... oder)	grammar-words	4.92	ratings A2 and B1: frequency decided
-total	adverb				totally	grammar-words	4.92	both ratings
+total	adjective				totally	grammar-words	4.92	both ratings
 Gott sei Dank	interjection				thank goodness	grammar-words	4.91	ratings B1 and A2: frequency decided
 irgendwann	adverb				some time	grammar-words	4.89	ratings A2 and B1: frequency decided
 schade	interjection				what a pity	grammar-words	4.78	both ratings
@@ -620,12 +620,12 @@ wem	pronoun				(to) whom	grammar-words	4.63	both ratings
 weshalb	adverb				why	grammar-words	4.61	ratings A2 and B1: frequency decided
 daneben	adverb				next to it	grammar-words	4.6	both ratings
 womit	adverb				with what	grammar-words	4.54	ratings A2 and B1: frequency decided
-Achtung	interjection				attention, careful	grammar-words	4.52	ratings B1 and A1: middle
+Achtung	noun	f			attention, careful	grammar-words	4.52	ratings B1 and A1: middle
 normalerweise	adverb				normally	grammar-words	4.51	ratings B1 and A2: frequency decided
 dahinter	adverb				behind it	grammar-words	4.45	ratings A2 and B1: frequency decided
 solch	determiner				such	grammar-words	4.44	ratings A2 and B1: frequency decided
 wofür	adverb				what for	grammar-words	4.42	ratings A2 and B1: frequency decided
-Vorsicht	interjection				careful, watch out	grammar-words	4.39	ratings B1 and A2: frequency decided
+Vorsicht	noun	f			careful, watch out	grammar-words	4.39	ratings B1 and A2: frequency decided
 höchstens	adverb				at most	grammar-words	4.37	ratings A2 and B1: frequency decided
 gute Besserung	interjection				get well soon	grammar-words	4.07	ratings A2 and A1: frequency decided
 manch	determiner				some, many a	grammar-words	3.93	ratings A2 and B1: frequency decided
@@ -723,7 +723,7 @@ Geburt	noun	f	Geburten		birth	identity-people	4.5	ratings B1 and A2: frequency d
 vorsichtig	adjective				careful	identity-people	4.44	ratings B1 and A2: frequency decided
 herzlich	adjective				warm, heartfelt	identity-people	4.43	ratings B1 and A2: frequency decided
 Familienstand	noun	m			marital status	identity-people	2.77	ratings B1 and A1: middle
-online	adverb				online	media-tech	5.38	both ratings
+online	adjective				online	media-tech	5.38	both ratings
 Artikel	noun	m	Artikel		article	media-tech	5.24	both ratings
 Medien	noun		plural only		media	media-tech	5.05	ratings A2 and B1: frequency decided
 erreichen	verb				to reach	media-tech	5.01	ratings A2 and B1: frequency decided
@@ -853,6 +853,46 @@ Volkshochschule	noun	f	Volkshochschulen		adult education centre	school-study	3.4
 aufschreiben	verb			auf|	to write down	school-study	3.38	both ratings
 Stundenplan	noun	m	Stundenpläne		timetable	school-study	3.19	both ratings
 Kursleiter	noun	m	Kursleiter		course teacher	school-study	2.53	both ratings
+doch	adverb				nevertheless, after all	second-pack	6.22	second German pack A2, second rating the same
+weiter	adverb				further, on, onward	second-pack	5.75	second German pack A2, second rating the same
+gar	adverb				at all	second-pack	5.64	second German pack B1, second rating A2: frequency decided
+gleich	adjective				same, equal	second-pack	5.59	second German pack A2, second rating the same
+Fall	noun	m	Fälle		case, instance	second-pack	5.54	second German pack A2, second rating B1: frequency decided
+los	adjective				happening, going on	second-pack	5.26	second German pack A2, second rating the same
+all	determiner				all	second-pack	5.2	second German pack B1, second rating A2: frequency decided
+per	preposition				by, via	second-pack	5.11	second German pack B1, second rating A2: frequency decided
+manche	determiner				some	second-pack	5.01	second German pack A2, second rating the same
+Beginn	noun	m	Beginne		beginning, start	second-pack	4.99	second German pack B1, second rating A2: frequency decided
+Ahnung	noun	f	Ahnungen		idea, notion	second-pack	4.97	second German pack B1, second rating A2: frequency decided
+wenige	determiner				few, not many	second-pack	4.95	second German pack A2, second rating the same
+Besuch	noun	m	Besuche		visit	second-pack	4.89	second German pack A2, second rating the same
+interessiert	adjective				interested	second-pack	4.87	second German pack B1, second rating A2: frequency decided
+Website	noun	f	Websites		website	second-pack	4.85	second German pack B1, second rating A2: frequency decided
+laden	verb				to load	second-pack	4.84	second German pack B1, second rating A2: frequency decided
+naja	interjection				well, hmm	second-pack	4.83	second German pack B1, second rating A2: frequency decided
+verletzt	adjective				injured, hurt	second-pack	4.83	second German pack B1, second rating A2: frequency decided
+Club	noun	m	Clubs		club	second-pack	4.82	second German pack B1, second rating A2: frequency decided
+vorne	adverb				at the front	second-pack	4.73	second German pack A2, second rating the same
+wow	interjection				wow	second-pack	4.71	second German pack A2, second rating A1: frequency decided
+Song	noun	m	Songs		song	second-pack	4.68	second German pack B1, second rating A2: frequency decided
+ah	interjection				ah	second-pack	4.66	second German pack A2, second rating A1: frequency decided
+kriegen	verb				to get, receive	second-pack	4.64	second German pack B1, second rating A2: frequency decided
+Bar	noun	f	Bars		bar	second-pack	4.55	second German pack B1, second rating A1: middle
+au	interjection				ow!	second-pack	4.53	second German pack B1, second rating A1: middle
+weh	adjective				sore, hurting	second-pack	4.53	second German pack B1, second rating A1: middle
+getrennt	adjective				separate, apart	second-pack	4.51	second German pack B1, second rating A2: frequency decided
+beides	pronoun				both	second-pack	4.49	second German pack B1, second rating A2: frequency decided
+Info	noun	f	Infos		info, information	second-pack	4.44	second German pack B1, second rating A2: frequency decided
+Chat	noun	m	Chats		chat	second-pack	4.41	second German pack B1, second rating A2: frequency decided
+Pop	noun	m			pop music	second-pack	4.41	second German pack B1, second rating A2: frequency decided
+bio	adjective				organic	second-pack	4.38	second German pack B1, second rating A2: frequency decided
+filmen	verb				to film	second-pack	4.37	second German pack B1, second rating A2: frequency decided
+Glückwunsch	noun	m	Glückwünsche		congratulations	second-pack	4.36	second German pack B1, second rating A1: middle
+Shirt	noun	n	Shirts		shirt, top	second-pack	4.33	second German pack B1, second rating A2: frequency decided
+Burger	noun	m	Burger		burger	second-pack	4.2	second German pack B1, second rating A1: middle
+aha	interjection				aha, I see	second-pack	4.2	second German pack B1, second rating A1: middle
+Mathe	noun	f			maths (school subject, colloquial short form)	second-pack	4.12	second German pack A2, second rating the same
+minus	preposition				minus, less	second-pack	4.08	second German pack B1, second rating A1: middle
 Kosten	noun		plural only		costs	shopping-money	5.18	both ratings
 insgesamt	adverb				altogether	shopping-money	5.16	ratings A2 and B1: frequency decided
 Menge	noun	f	Mengen		amount, crowd	shopping-money	5.06	ratings A2 and B1: frequency decided
@@ -860,7 +900,7 @@ Hälfte	noun	f	Hälften		half	shopping-money	4.98	both ratings
 Liste	noun	f	Listen		list	shopping-money	4.96	both ratings
 Dollar	noun	m	Dollar		dollar	shopping-money	4.92	both ratings
 Laden	noun	m	Läden		shop	shopping-money	4.84	both ratings
-extra	adverb				extra	shopping-money	4.68	ratings A2 and B1: frequency decided
+extra	adjective				extra	shopping-money	4.68	ratings A2 and B1: frequency decided
 sparen	verb				to save	shopping-money	4.65	both ratings
 Verkauf	noun	m	Verkäufe		sale	shopping-money	4.61	ratings A2 and B1: frequency decided
 gebraucht	adjective				used, second-hand	shopping-money	4.6	both ratings
@@ -1065,7 +1105,7 @@ Ausland	noun	n			abroad, foreign countries	travel	4.74	both ratings
 Führung	noun	f	Führungen		guided tour, leadership	travel	4.73	ratings A2 and B1: frequency decided
 international	adjective				international	travel	4.68	both ratings
 Eintritt	noun	m			admission	travel	4.46	both ratings
-inklusive	adverb				including	travel	4.44	both ratings
+inklusive	preposition				including	travel	4.44	both ratings
 Abenteuer	noun	n	Abenteuer		adventure	travel	4.42	ratings A2 and B1: frequency decided
 packen	verb				to pack	travel	4.23	both ratings
 buchen	verb				to book	travel	4.07	both ratings

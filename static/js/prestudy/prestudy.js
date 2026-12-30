@@ -1416,6 +1416,12 @@
       const sents = shuffle(c.sentences.filter(Boolean));
       const target = sents.find((x) => x.is_correct === wantCorrect);
       it.correctText = target.text;
+      // written explanations follow the stored order; put them in the shuffled one
+      const notes = c.option_explanations;
+      it.optionNotes =
+        Array.isArray(notes) && notes.length === c.sentences.length
+          ? sents.map((x) => optionNoteHtml(x, notes[c.sentences.indexOf(x)], wantCorrect))
+          : null;
       B.innerHTML = `${head}${sub}<div class="ld-opts ps-opts">${sents.map((x, i) => optButton(x.text, i, true)).join('')}</div><div id="psReveal" class="ps-revealwrap"></div>`;
       B.querySelectorAll('.ps-opt').forEach((b) => {
         b.onclick = () => {
@@ -1493,6 +1499,27 @@
   function optButton(text, i, tl, langCode) {
     const lang = tl ? LANGCODE[S.test.language_id] || '' : langCode || '';
     return `<button type="button" class="ld-opt ps-opt${tl ? ' ps-cjk' : ''}" data-i="${i}"><span class="ld-opt__key" aria-hidden="true">${'ABCDEFGH'[i] || i + 1}</span><span class="ps-opt-t${tl ? ' ld-tl' : ''}"${lang ? ` lang="${lang}"` : ''}>${esc(text)}</span></button>`;
+  }
+
+  // Under one answered sentence: verdict, meaning, why, and the correction
+  // (ADR-064; the same classes as ExRenderers.showOptionExplanations).
+  function optionNoteHtml(sentence, entry, pickCorrect) {
+    if (!entry) return '';
+    const wrong = sentence.is_correct === false;
+    const verdict = wrong
+      ? T(pickCorrect ? 'exercises.semantic.wrong_label' : 'exercises.spot.error_label')
+      : T('exercises.spot.correct_label');
+    let h = `<span class="ex-opt-expl__verdict">${esc(verdict)}</span>`;
+    if (entry.meaning)
+      h += ` <span class="ex-opt-expl__meaning">${
+        wrong ? `<span class="ex-opt-expl__lit">${esc(T('exercises.spot.literally'))}</span> ` : ''
+      }“${esc(entry.meaning)}”</span>`;
+    if (entry.explanation) h += `<span class="ex-opt-expl__why">${esc(entry.explanation)}</span>`;
+    if (wrong && entry.correction)
+      h += `<span class="ex-opt-expl__fix">${esc(
+        T('exercises.spot.correction', { text: entry.correction })
+      )}</span>`;
+    return `<span class="ex-opt-expl ex-opt-expl--${wrong ? 'bad' : 'ok'}">${h}</span>`;
   }
 
   // ---------- word prime ----------
@@ -2032,6 +2059,11 @@
       if (v === corr) b.classList.add('correct', 'is-correct');
       else if (v === given) b.classList.add('wrong', 'is-wrong');
       b.disabled = true;
+      const note = it.optionNotes && it.optionNotes[parseInt(b.dataset.i, 10)];
+      if (note) {
+        b.classList.add('has-expl');
+        b.insertAdjacentHTML('beforeend', note);
+      }
     });
     B.querySelectorAll('.ps-chunks .ps-chunk, #psUndo, .ps-tone').forEach((b) => {
       b.disabled = true;
@@ -2076,7 +2108,7 @@
       `<div class="ld-feedback ld-feedback--${kind} ps-reveal ${kind}" role="status"><b>${esc(T(ok ? 'prestudy.correct' : idk ? 'prestudy.idk_reveal' : 'prestudy.wrong'))}</b>
       <span><b class="ps-cjk ld-tl" lang="${lang}">${esc(s.lemma)}</b>${readingTxt}${isRead || !g.def ? '' : ' — ' + esc(g.def)}</span>
       ${lines.map((l) => `<span class="ps-note">${l}</span>`).join('')}${ctx}
-      ${extra.detail ? `<span class="ps-note">${esc(extra.detail)}</span>` : ''}
+      ${extra.detail && !it.optionNotes ? `<span class="ps-note">${esc(extra.detail)}</span>` : ''}
       ${follow || booster ? `<span class="ps-note">${esc(follow)}${booster ? ' ' + esc(T('prestudy.booster_added')) : ''}</span>` : ''}</div>`;
     // the dock's Next button moves on to the next item
     updateActionBar();
@@ -2407,9 +2439,6 @@
       } catch {
         /* storage blocked: the attempt counts at full weight */
       }
-      // the result screen offers Produce from this, without asking again
-      if (window.LinguaPrestudyLinks && window.LinguaPrestudyLinks.setProduceAvailable)
-        window.LinguaPrestudyLinks.setProduceAvailable(S.slug, S.canProduce);
     }
     await completeBlock();
     // from the daily session: go back and open this test there at once (the
@@ -2923,6 +2952,7 @@
     drillSenseIds,
     isDrilled,
     createExerciseLoader,
+    optionNoteHtml,
     DRILL_MAX_P,
     KNOWN_P,
     MAX_FETCH_SENSES,

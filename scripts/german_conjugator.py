@@ -91,7 +91,7 @@ SEIN = set('''sein werden bleiben gehen kommen fahren fliegen laufen reisen wand
  umziehen einziehen abreisen anreisen ausreisen einreisen erkranken verunglücken vergehen auftauchen eintreten austreten auftreten ausrutschen
  zurückkehren verhungern ertrinken erfrieren verblühen auswandern einwandern segeln ansteigen aussteigen einsteigen umsteigen absteigen aufsteigen
  aufwachsen eintreffen gelangen geraten durchfallen ausfallen auffallen einfallen hinfallen umfallen zurücktreten zusammenbrechen entgehen entkommen eilen
- abbiegen loswerden eindringen schrumpfen altern reifen zusammenstoßen bummeln pendeln'''.split())
+ abbiegen loswerden eindringen schrumpfen altern reifen zusammenstoßen bummeln pendeln weichen'''.split())
 SEIN_BASE = {'gehen', 'kommen', 'fahren', 'fliegen', 'laufen', 'reisen', 'steigen', 'fallen', 'springen', 'rennen', 'wachsen', 'kehren', 'fließen',
              'wandern', 'stürzen', 'folgen', 'weichen', 'sinken', 'bleiben', 'sterben', 'schmelzen'}
 HABEN = set('''gefallen befahren überfallen verfolgen befolgen überfahren umgehen begehen übergehen bekommen hintergehen erfahren vertreten betreten

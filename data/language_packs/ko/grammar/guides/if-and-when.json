@@ -1,0 +1,139 @@
+{
+ "topic": "if-and-when",
+ "summary": "-(으)면 is if, and also whenever. -(으)ㄹ 때 is when, for the time during which something happens; -았을 때 looks back at a moment already reached. A noun takes 때 directly: 방학 때. With -(으)면 좋겠다 you say what you wish.",
+ "subs": [
+  {
+   "key": "if",
+   "label": "-(으)면",
+   "focus": "if, whenever; typical errors: 먹면, 만들으면, 춥면 for 추우면."
+  },
+  {
+   "key": "noun",
+   "label": "(이)면, 때 after nouns",
+   "focus": "학생이면, 방학 때; typical errors: 방학에 때, 학생면."
+  },
+  {
+   "key": "when",
+   "label": "-(으)ㄹ 때",
+   "focus": "the time when; typical errors: 가는 때, 먹을 때에서."
+  },
+  {
+   "key": "whenpast",
+   "label": "-았/었을 때",
+   "focus": "a moment already reached; typical errors: 도착할 때 for when I had arrived, 어린 때."
+  },
+  {
+   "key": "wish",
+   "label": "-(으)면 좋겠다",
+   "focus": "a wish; typical errors: 좋겠다 without 면, 오면 좋아요 for a wish."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "if",
+   "rule": "Add 면 after a vowel or ㄹ and 으면 after a consonant.",
+   "examples": [
+    {
+     "tl": "시간이 있으면 같이 가요.",
+     "en": "If you have time, let's go together."
+    },
+    {
+     "tl": "비가 오면 집에 있을 거예요.",
+     "en": "If it rains I'll stay at home."
+    },
+    {
+     "tl": "문을 열면 바다가 보여요.",
+     "en": "When you open the door you see the sea."
+    }
+   ]
+  },
+  {
+   "sub": "noun",
+   "rule": "After a noun use 이면 or 면 for if, and 때 for when.",
+   "examples": [
+    {
+     "tl": "주말이면 사람이 많아요.",
+     "en": "At weekends there are lots of people."
+    },
+    {
+     "tl": "방학 때 여행을 갔어요.",
+     "en": "I went travelling in the holidays."
+    }
+   ]
+  },
+  {
+   "sub": "when",
+   "rule": "-(으)ㄹ 때 is the same for present, habit and future.",
+   "examples": [
+    {
+     "tl": "저는 공부할 때 음악을 들어요.",
+     "en": "I listen to music when I study."
+    },
+    {
+     "tl": "갈 때 조심하세요.",
+     "en": "Take care on your way."
+    }
+   ]
+  },
+  {
+   "sub": "whenpast",
+   "rule": "-았/었을 때 is for a completed step or a state in the past.",
+   "examples": [
+    {
+     "tl": "집에 도착했을 때 아무도 없었어요.",
+     "en": "When I got home nobody was there."
+    },
+    {
+     "tl": "어렸을 때 시골에 살았어요.",
+     "en": "I lived in the country when I was little."
+    }
+   ]
+  },
+  {
+   "sub": "wish",
+   "rule": "-(으)면 좋겠어요 means I hope or I wish; -았으면 좋겠어요 is stronger.",
+   "examples": [
+    {
+     "tl": "내일 눈이 오면 좋겠어요.",
+     "en": "I hope it snows tomorrow."
+    },
+    {
+     "tl": "방이 좀 더 컸으면 좋겠어요.",
+     "en": "I wish the room were a bit bigger."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "날씨가 춥면 감기에 걸려요.",
+   "right": {
+    "tl": "날씨가 추우면 감기에 걸려요.",
+    "en": "If it's cold you catch a cold."
+   },
+   "why": "춥다 changes ㅂ to 우 before 으면."
+  },
+  {
+   "wrong": "여름 방학에 때 아르바이트를 했어요.",
+   "right": {
+    "tl": "여름 방학 때 아르바이트를 했어요.",
+    "en": "I had a part-time job in the summer holidays."
+   },
+   "why": "때 follows the bare noun."
+  },
+  {
+   "wrong": "저는 어린 때 별명이 있었어요.",
+   "right": {
+    "tl": "저는 어렸을 때 별명이 있었어요.",
+    "en": "I had a nickname when I was little."
+   },
+   "why": "The form before 때 is -(으)ㄹ: 어렸을 때, or also 어릴 때."
+  }
+ ],
+ "cheat": [
+  "If, whenever: -(으)면.",
+  "When: -(으)ㄹ 때. When it had happened: -았을 때.",
+  "Noun: 방학 때, 학생이면.",
+  "I hope: -(으)면 좋겠어요."
+ ]
+}

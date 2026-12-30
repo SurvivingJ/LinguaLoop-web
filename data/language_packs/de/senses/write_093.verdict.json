@@ -1,0 +1,107 @@
+{
+ "ok": 15,
+ "fixed": 10,
+ "skipped": 0,
+ "items": {
+  "Hahn": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "hiermit": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "Idiot": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "konkret": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "kontrollieren": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "Kumpel": {
+   "v": "fix",
+   "note": "removed 'guter' requirement"
+  },
+  "lokal": {
+   "v": "fix",
+   "note": "local is not only validity"
+  },
+  "Mittag": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "Motiv": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "Muster": {
+   "v": "fix",
+   "note": "broadened pattern beyond surfaces"
+  },
+  "national": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "Parkplatz": {
+   "v": "fix",
+   "note": "vehicles, not only cars"
+  },
+  "Partie": {
+   "v": "fix",
+   "note": "Partie is a game, not a round"
+  },
+  "Porno": {
+   "v": "fix",
+   "note": "broadened beyond film/picture"
+  },
+  "Protest": {
+   "v": "fix",
+   "note": "protest need not be many people"
+  },
+  "raten": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "riesig": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "Schlacht": {
+   "v": "fix",
+   "note": "removed large/decisive requirement"
+  },
+  "Tourismus": {
+   "v": "fix",
+   "note": "removed industry sense; broadened travel purpose"
+  },
+  "Transport": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "unbekannt": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "vermitteln": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "versetzen": {
+   "v": "fix",
+   "note": "broadened transfer contexts in simple"
+  },
+  "Vielfalt": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "Virus": {
+   "v": "ok",
+   "note": "checked; no change"
+  }
+ }
+}

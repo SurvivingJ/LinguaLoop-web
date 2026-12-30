@@ -1,0 +1,500 @@
+[
+ {
+  "lemma": "Episode",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/e.pi.ˈzoː.də/",
+  "tl_simple": "Ein einzelner Teil einer Sendung, die aus vielen Teilen besteht.",
+  "tl_standard": "Einzelne Folge einer Fernseh- oder Hörserie.",
+  "example": "Die neue Episode läuft heute Abend.",
+  "glosses": {
+   "en": {
+    "simple": "episode",
+    "standard": "episode — one part of a series"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Episoden"
+  }
+ },
+ {
+  "lemma": "erfreut",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/ɛɐ.ˈfʁɔʏt/",
+  "tl_simple": "Man ist froh und zufrieden über etwas.",
+  "tl_standard": "Froh und zufrieden über etwas.",
+  "example": "Ich bin sehr erfreut über die Nachricht.",
+  "glosses": {
+   "en": {
+    "simple": "pleased; delighted",
+    "standard": "pleased; delighted — glad about something"
+   }
+  },
+  "lexical": {
+   "construction": "erfreut über + accusative"
+  }
+ },
+ {
+  "lemma": "festhalten",
+  "pos": "verb",
+  "confidence": 0.9,
+  "pronunciation": "/ˈfɛst.hal.tən/",
+  "tl_simple": "Man greift etwas oder jemanden und lässt nicht los.",
+  "tl_standard": "Etwas oder jemanden fest greifen und nicht loslassen.",
+  "example": "Sie hält das Kind an der Hand fest.",
+  "glosses": {
+   "en": {
+    "simple": "to hold on to",
+    "standard": "to hold on to — to grip firmly and not let go"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "hielt fest",
+   "partizip2": "festgehalten",
+   "auxiliary": "haben",
+   "separable": true,
+   "reflexive": false,
+   "prefix": "fest",
+   "present_er": "hält fest",
+   "imperative_du": "halt fest"
+  }
+ },
+ {
+  "lemma": "Fitness",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ˈfɪt.nɛs/",
+  "tl_simple": "Wie stark und leistungsfähig der Körper ist.",
+  "tl_standard": "Körperliche Leistungsfähigkeit.",
+  "example": "Sport ist gut für die Fitness.",
+  "glosses": {
+   "en": {
+    "simple": "fitness",
+    "standard": "fitness — physical capability"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die"
+  }
+ },
+ {
+  "lemma": "Genuss",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ɡə.ˈnʊs/",
+  "tl_simple": "Ein schönes Gefühl, wenn man etwas Gutes erlebt, isst oder hört.",
+  "tl_standard": "Freude und Wohlgefühl beim Erleben, Essen oder Trinken von etwas Gutem.",
+  "example": "Der Kuchen war ein wahrer Genuss.",
+  "glosses": {
+   "en": {
+    "simple": "pleasure; enjoyment",
+    "standard": "pleasure; enjoyment — delight in something good"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Genüsse"
+  }
+ },
+ {
+  "lemma": "Geruch",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ɡə.ˈʁʊx/",
+  "tl_simple": "Das, was die Nase von etwas wahrnimmt, gut oder schlecht.",
+  "tl_standard": "Das, was man mit der Nase wahrnimmt.",
+  "example": "Der Geruch von Brot ist herrlich.",
+  "glosses": {
+   "en": {
+    "simple": "smell; odour",
+    "standard": "smell; odour — what the nose perceives"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Gerüche"
+  }
+ },
+ {
+  "lemma": "heimlich",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈhaɪm.lɪç/",
+  "tl_simple": "So, dass andere es nicht sehen oder nicht merken sollen.",
+  "tl_standard": "Vor anderen verborgen oder ohne deren Wissen geschehend.",
+  "example": "Sie trafen sich heimlich im Park.",
+  "glosses": {
+   "en": {
+    "simple": "secret; secretly",
+    "standard": "secret; secretly — hidden from others"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "identifizieren",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/i.dɛn.ti.fi.ˈtsiː.ʁən/",
+  "tl_simple": "Man findet heraus, wer eine Person ist oder was eine Sache genau ist.",
+  "tl_standard": "Die Identität einer Person oder Sache feststellen.",
+  "example": "Die Polizei konnte den Mann identifizieren.",
+  "glosses": {
+   "en": {
+    "simple": "to identify",
+    "standard": "to identify — to establish who or what something is"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "identifizierte",
+   "partizip2": "identifiziert",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Kanzlerin",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈkan.tslə.ʁɪn/",
+  "tl_simple": "Eine Frau, die die Regierung in Deutschland oder Österreich leitet.",
+  "tl_standard": "Weibliche Regierungschefin in Deutschland oder Österreich.",
+  "example": "Die Kanzlerin spricht heute im Parlament.",
+  "glosses": {
+   "en": {
+    "simple": "chancellor",
+    "standard": "chancellor — female head of government in Germany or Austria"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Kanzlerinnen"
+  }
+ },
+ {
+  "lemma": "Kennzeichen",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ˈkɛn.tsaɪ.çən/",
+  "tl_simple": "Das Schild an einem Fahrzeug mit Buchstaben und Zahlen darauf.",
+  "tl_standard": "Amtliches Schild an einem Fahrzeug mit Buchstaben und Zahlen zur Erkennung.",
+  "example": "Das Kennzeichen des Autos ist neu.",
+  "glosses": {
+   "en": {
+    "simple": "number plate",
+    "standard": "number plate — the official plate on a vehicle"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Kennzeichen"
+  }
+ },
+ {
+  "lemma": "Marine",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ma.ˈʁiː.nə/",
+  "tl_simple": "Die Soldaten und Schiffe eines Landes auf dem Meer.",
+  "tl_standard": "Streitkräfte eines Landes zur See.",
+  "example": "Er arbeitet bei der Marine.",
+  "glosses": {
+   "en": {
+    "simple": "navy",
+    "standard": "navy — a country's armed forces at sea"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Marinen"
+  }
+ },
+ {
+  "lemma": "Missbrauch",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ˈmɪs.bʁaʊx/",
+  "tl_simple": "Man benutzt etwas auf falsche Weise oder behandelt jemanden schlimm und falsch.",
+  "tl_standard": "Falsche, schädliche Verwendung von etwas oder schlechte Behandlung einer Person.",
+  "example": "Der Missbrauch von Macht ist verboten.",
+  "glosses": {
+   "en": {
+    "simple": "abuse; misuse",
+    "standard": "abuse; misuse — harmful wrong use or treatment"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Missbräuche"
+  }
+ },
+ {
+  "lemma": "Mittagessen",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈmɪ.taːk.ɛ.sən/",
+  "tl_simple": "Die Mahlzeit, die man in der Mitte des Tages isst.",
+  "tl_standard": "Mahlzeit am Mittag.",
+  "example": "Zum Mittagessen gibt es Reis mit Gemüse.",
+  "glosses": {
+   "en": {
+    "simple": "lunch; midday meal",
+    "standard": "lunch; midday meal — the meal eaten at midday"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Mittagessen"
+  }
+ },
+ {
+  "lemma": "Panzer",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ˈpan.tsɐ/",
+  "tl_simple": "Ein großes, schweres Fahrzeug der Armee mit starker Hülle und einer Waffe.",
+  "tl_standard": "Gepanzertes Kampffahrzeug der Armee.",
+  "example": "Der Panzer fährt über die Straße.",
+  "glosses": {
+   "en": {
+    "simple": "tank",
+    "standard": "tank — an armoured military vehicle"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Panzer"
+  }
+ },
+ {
+  "lemma": "Penis",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈpeː.nɪs/",
+  "tl_simple": "Das männliche Geschlechtsteil außen am Körper.",
+  "tl_standard": "Äußeres männliches Geschlechtsorgan.",
+  "example": "Der Arzt untersucht den Penis des Patienten.",
+  "glosses": {
+   "en": {
+    "simple": "penis",
+    "standard": "penis — the external male sex organ"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Penisse"
+  }
+ },
+ {
+  "lemma": "Pool",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/poːl/",
+  "tl_simple": "Ein Becken mit Wasser, in dem Menschen schwimmen können.",
+  "tl_standard": "Künstliches Becken zum Schwimmen.",
+  "example": "Im Garten steht ein kleiner Pool.",
+  "glosses": {
+   "en": {
+    "simple": "pool",
+    "standard": "pool — an artificial basin for swimming"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Pools"
+  }
+ },
+ {
+  "lemma": "premium",
+  "pos": "adjective",
+  "confidence": 0.85,
+  "pronunciation": "/ˈpʁiː.mi.əm/",
+  "tl_simple": "Von besonders guter Art, besser als das Normale.",
+  "tl_standard": "Von besonders hoher Qualität, über dem üblichen Angebot stehend.",
+  "example": "Das ist ein premium Produkt.",
+  "glosses": {
+   "en": {
+    "simple": "premium",
+    "standard": "premium — of top quality, above the standard"
+   }
+  },
+  "lexical": {
+   "note": "indeclinable, mostly before a noun"
+  }
+ },
+ {
+  "lemma": "Präsentation",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/pʁɛ.zɛn.ta.ˈtsjoːn/",
+  "tl_simple": "Man zeigt anderen etwas und erklärt es ihnen, oft mit Bildern.",
+  "tl_standard": "Vorstellung eines Themas oder Produkts vor anderen, oft mit Bildern.",
+  "example": "Ihre Präsentation war klar und kurz.",
+  "glosses": {
+   "en": {
+    "simple": "presentation",
+    "standard": "presentation — showing and explaining something to others"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Präsentationen"
+  }
+ },
+ {
+  "lemma": "Rate",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ˈʁaː.tə/",
+  "tl_simple": "Ein Teilbetrag, den man regelmäßig zahlt, bis alles bezahlt ist.",
+  "tl_standard": "Regelmäßig zu zahlender Teilbetrag einer größeren Summe.",
+  "example": "Er zahlt das Auto in Raten.",
+  "glosses": {
+   "en": {
+    "simple": "instalment",
+    "standard": "instalment — one regular part-payment of a sum"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Raten"
+  }
+ },
+ {
+  "lemma": "Rechner",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/ˈʁɛç.nɐ/",
+  "tl_simple": "Eine Maschine, mit der man arbeitet, schreibt, spielt und ins Netz geht.",
+  "tl_standard": "Elektronisches Gerät zur Verarbeitung von Daten.",
+  "example": "Mein Rechner ist schon ziemlich alt.",
+  "glosses": {
+   "en": {
+    "simple": "computer",
+    "standard": "computer — an electronic machine for processing data"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Rechner"
+  }
+ },
+ {
+  "lemma": "Reife",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ˈʁaɪ.fə/",
+  "tl_simple": "Etwas ist fertig gewachsen, oder ein Mensch ist erwachsen geworden.",
+  "tl_standard": "Zustand des Reifseins bei Früchten oder der geistigen und körperlichen Entwicklung.",
+  "example": "Die Früchte brauchen noch Zeit zur Reife.",
+  "glosses": {
+   "en": {
+    "simple": "maturity; ripeness",
+    "standard": "maturity; ripeness — being fully grown or developed"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die"
+  }
+ },
+ {
+  "lemma": "Reihenfolge",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈʁaɪ.ən.fɔl.ɡə/",
+  "tl_simple": "Die Ordnung, in der Dinge oder Menschen nacheinander kommen.",
+  "tl_standard": "Ordnung, in der etwas nacheinander folgt.",
+  "example": "Die Reihenfolge der Namen ist wichtig.",
+  "glosses": {
+   "en": {
+    "simple": "order; sequence",
+    "standard": "order; sequence — the way things follow one another"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Reihenfolgen"
+  }
+ },
+ {
+  "lemma": "Reis",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ʁaɪs/",
+  "tl_simple": "Kleine Körner einer Pflanze, die man kocht und isst.",
+  "tl_standard": "Essbare Körner einer Getreidepflanze, die gekocht gegessen werden.",
+  "example": "Zum Essen gibt es Reis und Gemüse.",
+  "glosses": {
+   "en": {
+    "simple": "rice",
+    "standard": "rice — small grains of a cereal plant, cooked as food"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der"
+  }
+ },
+ {
+  "lemma": "Rekord",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ʁe.ˈkɔʁt/",
+  "tl_simple": "Die beste Leistung, die jemand je in einem Sport oder Bereich geschafft hat.",
+  "tl_standard": "Beste bisher erreichte Leistung in einem Bereich, besonders im Sport.",
+  "example": "Sie stellte einen neuen Rekord auf.",
+  "glosses": {
+   "en": {
+    "simple": "record",
+    "standard": "record — the best performance ever achieved"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Rekorde"
+  }
+ },
+ {
+  "lemma": "Sau",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/zaʊ/",
+  "tl_simple": "Ein weibliches Schwein.",
+  "tl_standard": "Weibliches Schwein.",
+  "example": "Die Sau liegt mit ihren Jungen im Stall.",
+  "glosses": {
+   "en": {
+    "simple": "sow",
+    "standard": "sow — a female pig"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Säue"
+  }
+ }
+]

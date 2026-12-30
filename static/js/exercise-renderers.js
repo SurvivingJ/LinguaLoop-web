@@ -1160,10 +1160,17 @@ const ExRenderers = (function () {
     render();
   }
 
+  // Chinese readings are stored numbered too ("di1", "mù tou (mu4 tou5)"); show
+  // tone marks (static/js/session/pinyin-format.js). Kana and IPA pass through.
+  function shown(text) {
+    const P = window.LinguaPinyin;
+    return P && text ? P.formatPinyin(text) : text;
+  }
+
   function renderFlashcard(ex, c, w) {
     const front = c.target_word || c.front_sentence || ex.lemma || '';
     const back = c.word_definition || c.back_sentence || ex.definition || '';
-    const pron = c.pronunciation || ex.pronunciation || '';
+    const pron = shown(c.pronunciation || ex.pronunciation || '');
     const example = c.example_sentence || '';
     const h =
       (w || '') +
@@ -1225,7 +1232,7 @@ const ExRenderers = (function () {
                    </button>
                    <div class="phonetic-note">Tap to replay</div>`
         : (c.ipa ? `<div class="ipa">${escHtml(c.ipa)}</div>` : '') +
-          (c.pronunciation ? `<div class="pron">${escHtml(c.pronunciation)}</div>` : '') +
+          (c.pronunciation ? `<div class="pron">${escHtml(shown(c.pronunciation))}</div>` : '') +
           (c.syllable_count
             ? `<div class="phonetic-note">${c.syllable_count} syllables</div>`
             : '')) +
@@ -1260,7 +1267,7 @@ const ExRenderers = (function () {
   function renderDefinitionMatch(ex, c, w) {
     const prompt =
       `<div class="ex-word ex-word--brand">${escHtml(c.word || ex.lemma)}</div>` +
-      (c.pronunciation ? `<div class="ex-sub">${escHtml(c.pronunciation)}</div>` : '');
+      (c.pronunciation ? `<div class="ex-sub">${escHtml(shown(c.pronunciation))}</div>` : '');
     mcq(
       'Definition Match',
       null,
@@ -1412,9 +1419,12 @@ const ExRenderers = (function () {
    */
   function renderMeasureWord(ex, c, w) {
     const type = ex.exercise_type;
+    const readings = c.option_readings
+      ? Object.fromEntries(Object.entries(c.option_readings).map(([k, v]) => [k, shown(v)]))
+      : null;
     const prompt =
       `<div class="ex-word ex-word--md">${withBlank(c.stem)}</div>` +
-      (c.pronunciation ? `<div class="ex-sub">${escHtml(c.pronunciation)}</div>` : '');
+      (c.pronunciation ? `<div class="ex-sub">${escHtml(shown(c.pronunciation))}</div>` : '');
     mcq(
       fmtType(type),
       ex.cefr_level,
@@ -1427,7 +1437,7 @@ const ExRenderers = (function () {
         : '',
       w,
       {
-        sublabels: c.option_readings || null,
+        sublabels: readings,
         accepted: c.accepted_answers || null,
       }
     );

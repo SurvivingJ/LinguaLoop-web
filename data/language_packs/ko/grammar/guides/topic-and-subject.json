@@ -1,0 +1,132 @@
+{
+ "topic": "topic-and-subject",
+ "summary": "이/가 points at the subject, often as new information or the answer to who or what. 은/는 sets the topic: what the sentence is about, or what is being compared. First get the form right after a consonant or a vowel, then ask whether you are naming something or talking about it.",
+ "subs": [
+  {
+   "key": "form",
+   "label": "은 or 는, 이 or 가",
+   "focus": "the form after a consonant or a vowel; typical errors: 가방가, 저은."
+  },
+  {
+   "key": "special",
+   "label": "제가, 내가, 누가",
+   "focus": "저 + 가 is 제가, 나 + 가 is 내가, 누구 + 가 is 누가; typical errors: 저가, 누구가."
+  },
+  {
+   "key": "subject",
+   "label": "이/가 for new information and answers",
+   "focus": "who or what, and before 있다, 없다, 아니다, 되다, 좋다; typical errors: 누구는 왔어요."
+  },
+  {
+   "key": "topic",
+   "label": "은/는 for the topic and for contrast",
+   "focus": "introducing yourself, comparing two things; typical errors: 제가 for simple self-introduction, no 는 in a contrast."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "form",
+   "rule": "After a consonant use 은 and 이; after a vowel use 는 and 가.",
+   "examples": [
+    {
+     "tl": "가방이 비싸요.",
+     "en": "The bag is expensive."
+    },
+    {
+     "tl": "모자가 비싸요.",
+     "en": "The hat is expensive."
+    },
+    {
+     "tl": "동생은 학생이에요.",
+     "en": "My younger sibling is a student."
+    }
+   ]
+  },
+  {
+   "sub": "special",
+   "rule": "저, 나 and 누구 change before 가.",
+   "examples": [
+    {
+     "tl": "제가 할게요.",
+     "en": "I'll do it."
+    },
+    {
+     "tl": "누가 왔어요?",
+     "en": "Who came?"
+    }
+   ]
+  },
+  {
+   "sub": "subject",
+   "rule": "Use 이/가 to ask or answer who or what, and before 있다, 없다, 아니다, 되다 and 좋다 (은/는 can replace it for a contrast: 시간은 있어요).",
+   "examples": [
+    {
+     "tl": "시간이 없어요.",
+     "en": "I have no time."
+    },
+    {
+     "tl": "지영 씨가 만들었어요.",
+     "en": "Jiyoung made it."
+    },
+    {
+     "tl": "저는 의사가 아니에요.",
+     "en": "I'm not a doctor."
+    }
+   ]
+  },
+  {
+   "sub": "topic",
+   "rule": "Use 은/는 for what the sentence is about, and on both sides of a contrast.",
+   "examples": [
+    {
+     "tl": "저는 마이클이에요.",
+     "en": "I'm Michael."
+    },
+    {
+     "tl": "커피는 좋아하지만 차는 안 좋아해요.",
+     "en": "I like coffee, but I don't like tea."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "누구가 전화했어요?",
+   "right": {
+    "tl": "누가 전화했어요?",
+    "en": "Who called?"
+   },
+   "why": "누구 + 가 becomes 누가."
+  },
+  {
+   "wrong": "저가 갈게요.",
+   "right": {
+    "tl": "제가 갈게요.",
+    "en": "I'll go."
+   },
+   "why": "저 + 가 becomes 제가."
+  },
+  {
+   "wrong": "저는 학생이 있어요.",
+   "right": {
+    "tl": "저는 학생이에요.",
+    "en": "I'm a student."
+   },
+   "why": "Being something is 이에요; 이 있어요 means having."
+  },
+  {
+   "wrong": "책는 비싸요.",
+   "right": {
+    "tl": "책은 비싸요.",
+    "en": "The book is expensive."
+   },
+   "why": "책 ends in a consonant, so 은."
+  }
+ ],
+ "cheat": [
+  "Consonant: 은, 이. Vowel: 는, 가.",
+  "Who or what did it? 이/가.",
+  "As for this one, or this but not that: 은/는.",
+  "제가, 내가, 누가: never 저가, 나가, 누구가."
+ ]
+}

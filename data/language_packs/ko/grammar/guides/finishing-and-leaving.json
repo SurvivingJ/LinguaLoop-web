@@ -1,0 +1,135 @@
+{
+ "topic": "finishing-and-leaving",
+ "summary": "These helpers follow the main verb and add a view of the action. -아/어 버리다: done completely, with relief or regret. -아/어 놓다 and -아/어 두다: done in advance and left ready. -고 말다: it happened in the end, usually although nobody wanted it. -고 나서: after finishing.",
+ "subs": [
+  {
+   "key": "beorida",
+   "label": "-아/어 버리다",
+   "focus": "completely, with relief or regret; typical errors: 먹고 버렸어요, for polite good news."
+  },
+  {
+   "key": "nota",
+   "label": "-아/어 놓다",
+   "focus": "done and left so; typical errors: 열고 놓았어요, 앉아 놓다."
+  },
+  {
+   "key": "duda",
+   "label": "-아/어 두다",
+   "focus": "done in advance, kept; typical errors: 외우고 두세요."
+  },
+  {
+   "key": "malda",
+   "label": "-고 말다",
+   "focus": "it happened in the end; typical errors: 잠이 들어 말았어요, for something one wanted."
+  },
+  {
+   "key": "naseo",
+   "label": "-고 나서",
+   "focus": "after finishing; typical errors: 먹었고 나서, 먹어 나서."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "beorida",
+   "rule": "The -아/어 form + 버리다; 잊어버리다 (forget) and 잃어버리다 (lose) are written as one word.",
+   "examples": [
+    {
+     "tl": "케이크를 다 먹어 버렸어요.",
+     "en": "I ate up the whole cake."
+    },
+    {
+     "tl": "버스가 가 버렸어요.",
+     "en": "The bus has gone."
+    }
+   ]
+  },
+  {
+   "sub": "nota",
+   "rule": "The -아/어 form + 놓다: the result stays.",
+   "examples": [
+    {
+     "tl": "창문을 열어 놓았어요.",
+     "en": "I've left the window open."
+    },
+    {
+     "tl": "표를 미리 사 놓으세요.",
+     "en": "Buy the tickets in advance."
+    }
+   ]
+  },
+  {
+   "sub": "duda",
+   "rule": "The -아/어 form + 두다: kept for later.",
+   "examples": [
+    {
+     "tl": "이 번호를 적어 두세요.",
+     "en": "Write this number down and keep it."
+    },
+    {
+     "tl": "차를 저기에 세워 뒀어요.",
+     "en": "I've parked the car over there."
+    }
+   ]
+  },
+  {
+   "sub": "malda",
+   "rule": "Stem + 고 말다, usually 고 말았어요.",
+   "examples": [
+    {
+     "tl": "길에서 넘어지고 말았어요.",
+     "en": "I ended up falling in the street."
+    },
+    {
+     "tl": "결국 비밀을 말하고 말았어요.",
+     "en": "In the end I told the secret."
+    }
+   ]
+  },
+  {
+   "sub": "naseo",
+   "rule": "Stem + 고 나서; no past before it.",
+   "examples": [
+    {
+     "tl": "숙제를 하고 나서 놀아요.",
+     "en": "I play after doing my homework."
+    },
+    {
+     "tl": "밥을 먹고 나서 약을 드세요.",
+     "en": "Take the medicine after eating."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "동생이 제 빵을 먹고 버렸어요. (빵이 없어요)",
+   "right": {
+    "tl": "동생이 제 빵을 먹어 버렸어요.",
+    "en": "My brother has eaten up my bread."
+   },
+   "why": "버리다 as a helper follows the -아/어 form."
+  },
+  {
+   "wrong": "늦어서 기차를 놓쳐 말았어요.",
+   "right": {
+    "tl": "늦어서 기차를 놓치고 말았어요.",
+    "en": "I was late and ended up missing the train."
+   },
+   "why": "말다 follows 고."
+  },
+  {
+   "wrong": "영화를 봤고 나서 저녁을 먹었어요.",
+   "right": {
+    "tl": "영화를 보고 나서 저녁을 먹었어요.",
+    "en": "After seeing the film we had dinner."
+   },
+   "why": "No past goes before 고 나서."
+  }
+ ],
+ "cheat": [
+  "All gone, all done: -아/어 버리다.",
+  "Ready in advance: -아/어 놓다, -아/어 두다.",
+  "Alas, in the end: -고 말았어요.",
+  "After finishing: -고 나서."
+ ]
+}

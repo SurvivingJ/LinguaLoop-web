@@ -1,0 +1,143 @@
+{
+ "topic": "preterite-or-imperfect",
+ "summary": "Both tenses are past, but they do different jobs. The preterite moves the story on: what happened, how many times, for how long. The imperfect stops the clock and describes the scene: what was going on, how things were, what people used to do. Mientras dormía, sonó el teléfono.",
+ "subs": [
+  {
+   "key": "event",
+   "label": "one finished event, a chain of events",
+   "focus": "llegué, abrí, vi; typical errors: ayer iba al cine for one event."
+  },
+  {
+   "key": "background",
+   "label": "the scene or an action in progress",
+   "focus": "llovía cuando salí; typical errors: llovió cuando salí for was raining."
+  },
+  {
+   "key": "habit",
+   "label": "used to",
+   "focus": "todos los veranos íbamos; typical errors: siempre fui for a habit."
+  },
+  {
+   "key": "bounded",
+   "label": "how long, how many times",
+   "focus": "viví tres años, fui dos veces; typical errors: vivía allí tres años for a closed period."
+  },
+  {
+   "key": "shift",
+   "label": "verbs whose English changes",
+   "focus": "conocí, supe, quise, pude, tuve; typical errors: sabía for found out."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "event",
+   "rule": "Use the preterite for things that happened once and for the steps of a story.",
+   "examples": [
+    {
+     "tl": "Entré, vi la carta y llamé a mi hermano.",
+     "en": "I went in, saw the letter and called my brother."
+    },
+    {
+     "tl": "Anoche vi a Pablo.",
+     "en": "I saw Pablo last night."
+    }
+   ]
+  },
+  {
+   "sub": "background",
+   "rule": "Use the imperfect for what was already going on and for the weather, the time and how people felt.",
+   "examples": [
+    {
+     "tl": "Cuando llegué, todos dormían.",
+     "en": "When I arrived, everybody was asleep."
+    },
+    {
+     "tl": "Hacía sol y estábamos contentos.",
+     "en": "It was sunny and we were happy."
+    }
+   ]
+  },
+  {
+   "sub": "habit",
+   "rule": "Use the imperfect for what used to happen, with words such as siempre, a menudo or todos los días.",
+   "examples": [
+    {
+     "tl": "Todos los veranos íbamos al pueblo.",
+     "en": "Every summer we used to go to the village."
+    },
+    {
+     "tl": "De niño leía mucho.",
+     "en": "As a child I used to read a lot."
+    }
+   ]
+  },
+  {
+   "sub": "bounded",
+   "rule": "If you say how long the whole thing lasted or how many times it happened in total, the period is closed: preterite.",
+   "examples": [
+    {
+     "tl": "Viví en Lima dos años.",
+     "en": "I lived in Lima for two years."
+    },
+    {
+     "tl": "Fuimos tres veces a verla.",
+     "en": "We went to see her three times."
+    }
+   ]
+  },
+  {
+   "sub": "shift",
+   "rule": "Conocí is I met, supe I found out, tuve que I had to and did; the imperfect gives the state.",
+   "examples": [
+    {
+     "tl": "Conocí a Ana en junio.",
+     "en": "I met Ana in June."
+    },
+    {
+     "tl": "Ya conocía a Ana.",
+     "en": "I already knew Ana."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Ayer íbamos al cine y después cenamos.",
+   "right": {
+    "tl": "Ayer fuimos al cine y después cenamos.",
+    "en": "Yesterday we went to the cinema and then had dinner."
+   },
+   "why": "One step in a chain of events: preterite."
+  },
+  {
+   "wrong": "Cuando era pequeño, fui a la playa todos los veranos.",
+   "right": {
+    "tl": "Cuando era pequeño, iba a la playa todos los veranos.",
+    "en": "When I was little, I used to go to the beach every summer."
+   },
+   "why": "A repeated habit: imperfect."
+  },
+  {
+   "wrong": "Trabajaba allí durante diez años y luego cambié.",
+   "right": {
+    "tl": "Trabajé allí durante diez años y luego cambié.",
+    "en": "I worked there for ten years and then changed."
+   },
+   "why": "A closed length of time: preterite."
+  },
+  {
+   "wrong": "Salí de casa y llovió, así que volví por el paraguas.",
+   "right": {
+    "tl": "Salí de casa y llovía, así que volví por el paraguas.",
+    "en": "I left the house and it was raining, so I went back for my umbrella."
+   },
+   "why": "The rain was already going on: imperfect."
+  }
+ ],
+ "cheat": [
+  "Next step in the story: preterite.",
+  "Was doing, used to do: imperfect.",
+  "For three years, twice: preterite.",
+  "Mientras plus something in progress: imperfect."
+ ]
+}

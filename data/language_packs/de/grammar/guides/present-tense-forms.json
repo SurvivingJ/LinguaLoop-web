@@ -31,6 +31,16 @@
    "key": "irregular",
    "label": "werden, wissen, and stems in -s, -ß, -z",
    "focus": "er wird, ich weiß, du heißt; typical errors: er werdet, ich wisse, du heißst."
+  },
+  {
+   "key": "eln-ern",
+   "label": "-eln and -ern verbs: ich sammle, ich wandere",
+   "focus": "Verbs in -eln drop the e of the ending in the ich form (ich sammle, ich lächle); verbs in -ern keep it (ich wandere, ich ändere). The other persons are regular: du sammelst, er sammelt, wir sammeln; du wanderst, er wandert, wir wandern. Typical errors: ich sammlen, er sammlet, wir sammle, ich wanderst."
+  },
+  {
+   "key": "subject",
+   "label": "Which person is the subject? Pronouns stay",
+   "focus": "German normally keeps the subject pronoun (ich gehe nach Hause, never just gehe nach Hause), the finite verb stays second after a fronted time or place (heute fahre ich), and a noun subject decides the form: meine Schwester wohnt, die Leute nehmen, die Familie wohnt. Ich und Anna counts as wir, du und Marco as ihr, and formal Sie takes the sie plural form. Typical errors: a dropped pronoun, heute ich fahre, die Leute nimmt, du und Marco fahren."
   }
  ],
  "rules": [
@@ -118,6 +128,73 @@
      "en": "What's your name?"
     }
    ]
+  },
+  {
+   "sub": "eln-ern",
+   "rule": "Verbs in -eln lose the e of -en in the ich form; verbs in -ern keep an e there. Every other person follows the regular endings on the full stem.",
+   "pattern": "sammeln: ich sammle, du sammelst, er sammelt, wir sammeln, ihr sammelt | wandern: ich wandere, du wanderst, er wandert, wir wandern, ihr wandert",
+   "examples": [
+    {
+     "tl": "Ich sammle Briefmarken und alte Münzen.",
+     "en": "I collect stamps and old coins."
+    },
+    {
+     "tl": "Ich wandere am Sonntag gern im Wald.",
+     "en": "I like hiking in the forest on Sundays."
+    },
+    {
+     "tl": "Das Baby lächelt oft und spielt mit dem Hund.",
+     "en": "The baby often smiles and plays with the dog."
+    },
+    {
+     "tl": "Du änderst dein Passwort jeden Monat im Büro.",
+     "en": "You change your password every month at the office."
+    }
+   ]
+  },
+  {
+   "sub": "subject",
+   "rule": "Keep the subject pronoun, and keep the finite verb second: when a time or place phrase comes first, the subject moves behind the verb instead of the verb moving.",
+   "pattern": "Ich fahre heute mit dem Fahrrad. | Heute fahre ich mit dem Fahrrad. | Morgen fährt mein Bruder nach Berlin.",
+   "examples": [
+    {
+     "tl": "Heute fahre ich mit dem Fahrrad zur Universität.",
+     "en": "Today I am cycling to the university."
+    },
+    {
+     "tl": "Morgen fährt mein Bruder nach Berlin.",
+     "en": "Tomorrow my brother is travelling to Berlin."
+    },
+    {
+     "tl": "Am Sonntag wandern wir gern im Wald.",
+     "en": "On Sundays we like hiking in the forest."
+    }
+   ],
+   "note": "Heute ich fahre is English word order. German counts heute as the first element, so the verb must come next."
+  },
+  {
+   "sub": "subject",
+   "rule": "A noun subject decides the form by its number, and a joined subject is added up: ich plus anyone is wir, du plus anyone is ihr, anyone else plus anyone is sie. Formal Sie, always capitalised, takes the sie plural form.",
+   "pattern": "meine Schwester wohnt | die Leute nehmen | die Familie wohnt | ich und Anna sehen | du und Marco fahrt | Zeigen Sie mir den Weg!",
+   "examples": [
+    {
+     "tl": "Die Leute in meiner Straße nehmen jeden Morgen den Bus.",
+     "en": "The people in my street take the bus every morning."
+    },
+    {
+     "tl": "Du und Marco fahrt morgen nach Berlin.",
+     "en": "You and Marco are travelling to Berlin tomorrow."
+    },
+    {
+     "tl": "Ich und Anna sehen heute Abend einen Film.",
+     "en": "Anna and I are watching a film tonight."
+    },
+    {
+     "tl": "Zeigen Sie mir bitte den Weg zum Bahnhof?",
+     "en": "Could you show me the way to the station, please?"
+    }
+   ],
+   "note": "Die Leute is plural in German, so nehmen and fahren; die Familie is a singular noun, so wohnt. Neither follows the English meaning."
   }
  ],
  "contrasts": [

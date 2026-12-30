@@ -232,7 +232,9 @@ def get_test_available() -> ApiResponse:
     as the prestudy Produce stage (``services.prestudy.produce_available``: a
     two-sentence window whose references in the learner's L1 all exist and clear
     the tightness floor), with the dual-translation L1 (``users.native_language_id``,
-    English when unset). Never fails: any read error answers ``available: false``.
+    English when unset), and GET /next scoped to the test must have something to
+    serve: a test the learner has translated in full answers false (TASK-1006).
+    Never fails: any read error answers ``available: false``.
     """
     try:
         db = current_app.supabase_service
@@ -258,7 +260,11 @@ def get_test_available() -> ApiResponse:
         out = {'available': False, 'test_id': str(test['id']), 'l1_language_id': l1}
         if int(l1) != int(test['language_id']):
             from services import prestudy
-            out['available'] = prestudy.produce_available(db, test, int(l1))
+            if prestudy.produce_available(db, test, int(l1)):
+                inputs = _next_inputs(db, g.current_user_id, int(test['language_id']))
+                choice = _choose_next(db, g.current_user_id, inputs.l1, inputs.l2,
+                                      inputs=inputs, test_id=str(test['id']))
+                out['available'] = choice['kind'] != 'none'
         return api_success(out)
     except Exception as e:
         logger.warning("dual-translation test availability failed: %s", e)

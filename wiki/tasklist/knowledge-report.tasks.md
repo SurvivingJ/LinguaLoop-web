@@ -3,8 +3,8 @@ title: "Knowledge Report — Task Breakdown"
 feature: knowledge-report
 prose_page: ../features/knowledge-report.md
 tech_page: ../features/knowledge-report.tech.md
-total_tasks: 40
-done: 15
+total_tasks: 41
+done: 18
 ---
 
 # Knowledge Report — Task Breakdown
@@ -754,7 +754,7 @@ remaining version at their next 6-hourly check (tech §14).
 
 ## TASK-1054: Performance evaluation on live data
 
-**Status:** [ ] Not Started
+**Status:** [x] Done (2026-12-27)
 **Feature:** knowledge-report
 **Type:** test
 **Complexity:** S (1-3h)
@@ -766,12 +766,14 @@ pair and on a synthetic 26k-row CTE (performance research §5 method), at least 
 "healthy host" probe, and write `wiki/evaluations/knowledge-report-perf-<date>.md`.
 
 **Acceptance Criteria:**
-- [ ] Summary, `knowledge_frame_bands` and the words page meet the tech §9 budgets on the best warm run, or a follow-up task for the snapshot-plus-delta fallback is filed.
+- [x] Summary, `knowledge_frame_bands` and the words page meet the tech §9 budgets on the best warm run, or a follow-up task for the snapshot-plus-delta fallback is filed.
 - [ ] No temp-file writes at 26k rows (`work_mem` 2,184 kB).
 
 **Files to Create / Modify:** `wiki/evaluations/knowledge-report-perf-<date>.md` — new (through the wiki owner).
 
 **Verification:** the evaluation page lists every run with its SQL.
+
+**Result (2026-12-27):** Time budgets met on warm runs; temp files are written at 26,000 rows. Follow-up TASK-1398. See [[evaluations/knowledge-report-perf-2026-12-27]].
 
 ---
 
@@ -825,7 +827,7 @@ don't know" hides; (b) how often "rated known after a direct check" holds at the
 
 ## TASK-1057: Documentation reconciliation
 
-**Status:** [ ] Not Started
+**Status:** [x] Done (2026-12-27)
 **Feature:** knowledge-report
 **Type:** docs
 **Complexity:** S (1-3h)
@@ -836,16 +838,18 @@ Record the live state after the core migrations: new tables and functions, the s
 the amended 402 helper, the gate reference in TASK-997, and the calibration pool's staleness.
 
 **Acceptance Criteria:**
-- [ ] [[database/schema.tech]] documents `user_knowledge_snapshots` with its measured post-apply size, and the `reference-data` Storage bucket (path layout `word-lists/<list_code>/v<N>.json`, pointer to tech §5.2 for the file schema, measured `storage.objects` rows).
-- [ ] [[api/rpcs.tech]] documents the eight new functions (including `knowledge_list_buckets`).
-- [ ] [[features/vocabulary-knowledge.tech]] notes the report reads raw values only and that the 2-argument `bkt_effective_p_known` fails on every call.
-- [ ] [[features/calibration.tech]] links the report and notes the pool refresh affects the report's denominator.
-- [ ] [[tasklist/billing.tasks]]: TASK-993 → "Superseded by TASK-1034–TASK-1071"; TASK-980's `payment_required` amended to TASK-1038's signature; TASK-997 references TASK-1059.
-- [ ] `lint` finds no contradiction on `payment_required`, TASK-993 or the Pro gate.
+- [x] [[database/schema.tech]] documents `user_knowledge_snapshots` with its measured post-apply size, and the `reference-data` Storage bucket (path layout `word-lists/<list_code>/v<N>.json`, pointer to tech §5.2 for the file schema, measured `storage.objects` rows).
+- [x] [[api/rpcs.tech]] documents the eight new functions (including `knowledge_list_buckets`).
+- [x] [[features/vocabulary-knowledge.tech]] notes the report reads raw values only and that the 2-argument `bkt_effective_p_known` fails on every call.
+- [x] [[features/calibration.tech]] links the report and notes the pool refresh affects the report's denominator.
+- [x] [[tasklist/billing.tasks]]: TASK-993 → "Superseded by TASK-1034–TASK-1071"; TASK-980's `payment_required` amended to TASK-1038's signature; TASK-997 references TASK-1059.
+- [x] `lint` finds no contradiction on `payment_required`, TASK-993 or the Pro gate.
 
 **Files to Create / Modify:** `wiki/database/schema.tech.md`, `wiki/api/rpcs.tech.md`, `wiki/features/vocabulary-knowledge.tech.md`, `wiki/features/calibration.tech.md`, `wiki/tasklist/billing.tasks.md`, `wiki/tasklist/archive/master-pre-2026-12-22.md`, `wiki/index.md`, `wiki/log.md`.
 
 **Verification:** run the wiki `lint` operation.
+
+**Result (2026-12-27):** Most of it was already written; the gaps are filled. `knowledge_report_word_detail` and `knowledge_report_list_words` are not built, so they are listed as such.
 
 ---
 
@@ -1263,3 +1267,30 @@ Deliverables:
 **Outcome (2026-11-18):** an 8-agent research workflow (literature, products, code and data audit, 4,000-learner simulation → draft → psychometric and learner challenges → synthesis) produced [[features/vocab-placement]], [[features/vocab-placement.tech]], [[decisions/ADR-057-adaptive-placement-with-conditional-reading]], [[decisions/ADR-058-meaning-and-reading-recognition-pair-estimator]], [[decisions/ADR-059-placement-evidence-kind]] (all proposed), the record [[evaluations/vocab-placement-research-2026-11-18]] and the build tasks [[tasklist/vocab-placement.tasks]] (TASK-1074–1095). Owner questions PQ1–PQ21 are in the feature's frontmatter.
 
 ---
+
+---
+
+## TASK-1398: Knowledge report — no temp files at 26k rows, recount off the learner's request
+
+**Status:** [x] Done (2026-12-27)
+**Feature:** knowledge-report
+**Type:** infra
+**Complexity:** XS (<1h)
+**Depends On:** TASK-1054
+**LIVE-DB**
+
+**Description:**
+[[evaluations/knowledge-report-perf-2026-12-27]] found that at 26,000 rows the summary and words functions
+spill about 4 MB to temporary files (`work_mem` 2,184 kB), and that the daily recount in
+`knowledge_frame_bands` takes about 1.5 s when the data is not in memory.
+
+**Acceptance Criteria:**
+- [x] A migration with a rollback file sets `work_mem = '8MB'` on `knowledge_report_summary` and `knowledge_report_words`.
+- [x] The 26,000-row probe of the evaluation page writes no temp blocks.
+- [x] The nightly snapshot job calls `knowledge_frame_bands`, so a learner does not pay for the recount.
+
+**Files to Create / Modify:** `migrations/knowledge_report_work_mem.sql` and its rollback; `services/knowledge_snapshots.py`.
+
+**Verification:** re-run the probe after the owner applies the migration.
+
+**Result (2026-12-27):** `migrations/knowledge_report_work_mem.sql` applied live; the two CREATE files carry the same `SET`. The 26,000-row probe at 8 MB wrote no temp blocks (summary 478 ms, words 452 ms warm). The nightly job already called `knowledge_frame_bands`, but reused any answer under 24 hours old; it now marks the saved one old first, so it always recounts. That part needs a deploy.

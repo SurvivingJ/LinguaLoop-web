@@ -62,6 +62,7 @@ LANGUAGE sql
 STABLE
 SECURITY INVOKER
 SET search_path = public, pg_temp
+SET work_mem = '8MB'          -- TASK-1398: no temp files at 26k rows
 AS $$
 WITH r AS (
     SELECT k.sense_id, k.p_known, k.status,

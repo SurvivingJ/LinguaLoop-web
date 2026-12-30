@@ -1,0 +1,509 @@
+[
+ {
+  "lemma": "investieren",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ɪn.vɛs.ˈtiː.ʁən/",
+  "tl_simple": "Man gibt Geld für etwas aus, weil man später mehr Geld oder einen Vorteil bekommen will.",
+  "tl_standard": "Geld für ein Unternehmen, ein Projekt oder eine Anlage einsetzen, um später einen Gewinn oder Vorteil zu erhalten.",
+  "example": "Sie investiert ihr Geld in eine kleine Firma.",
+  "glosses": {
+   "en": {
+    "simple": "invest",
+    "standard": "invest — put money into something for a future gain"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "investierte",
+   "partizip2": "investiert",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "jenseits",
+  "pos": "preposition",
+  "confidence": 0.95,
+  "pronunciation": "/ˈjeːn.zaɪts/",
+  "tl_simple": "Auf der anderen Seite von etwas, zum Beispiel hinter einem Fluss oder einer Grenze.",
+  "tl_standard": "Wort für einen Ort auf der anderen Seite von etwas, gefolgt vom Genitiv.",
+  "example": "Jenseits des Flusses liegt ein kleines Dorf.",
+  "glosses": {
+   "en": {
+    "simple": "beyond",
+    "standard": "beyond — on the other side of"
+   }
+  },
+  "lexical": {
+   "case": "genitive"
+  }
+ },
+ {
+  "lemma": "Kabel",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈkaː.bəl/",
+  "tl_simple": "Ein langes, dünnes Ding, durch das Strom oder Nachrichten von einem Gerät zum anderen kommen.",
+  "tl_standard": "Biegsame Leitung aus Drähten, die Strom oder Signale zwischen Geräten überträgt.",
+  "example": "Das Kabel ist zu kurz für den Tisch.",
+  "glosses": {
+   "en": {
+    "simple": "cable",
+    "standard": "cable — a wire that carries electricity or signals"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Kabel"
+  }
+ },
+ {
+  "lemma": "Kleid",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/klaɪt/",
+  "tl_simple": "Kleidung aus einem Stück, die den oberen Körper bedeckt und unten weitergeht.",
+  "tl_standard": "Einteiliges Kleidungsstück, das Oberkörper und einen Teil der Beine bedeckt.",
+  "example": "Sie trägt ein rotes Kleid zur Feier.",
+  "glosses": {
+   "en": {
+    "simple": "dress",
+    "standard": "dress — a one-piece garment"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Kleider"
+  }
+ },
+ {
+  "lemma": "Küste",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈkʏs.tə/",
+  "tl_simple": "Das Land direkt neben dem Meer.",
+  "tl_standard": "Landstreifen entlang eines Meeres oder großen Sees.",
+  "example": "Wir fahren im Sommer an die Küste.",
+  "glosses": {
+   "en": {
+    "simple": "coast",
+    "standard": "coast — land next to the sea"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Küsten"
+  }
+ },
+ {
+  "lemma": "Landtag",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈlant.taːk/",
+  "tl_simple": "Die Gruppe von gewählten Menschen, die für ein Bundesland Regeln und Gesetze macht.",
+  "tl_standard": "Gewähltes Parlament eines deutschen oder österreichischen Bundeslandes.",
+  "example": "Der Landtag entscheidet über das neue Gesetz.",
+  "glosses": {
+   "en": {
+    "simple": "state parliament",
+    "standard": "state parliament — elected law-making body of a federal state"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Landtage"
+  }
+ },
+ {
+  "lemma": "laden",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈlaː.dən/",
+  "tl_simple": "Man legt viele Sachen in ein Auto, einen Wagen oder ein Schiff, damit sie weggebracht werden.",
+  "tl_standard": "Güter in ein Fahrzeug oder einen Behälter bringen, um sie zu transportieren.",
+  "example": "Die Männer laden die Kisten in den Wagen.",
+  "glosses": {
+   "en": {
+    "simple": "load",
+    "standard": "load — put goods into a vehicle or container"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "lud",
+   "partizip2": "geladen",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false,
+   "present_er": "lädt"
+  }
+ },
+ {
+  "lemma": "mega",
+  "pos": "adjective",
+  "confidence": 0.9,
+  "pronunciation": "/ˈmeː.ɡa/",
+  "tl_simple": "So sagt man, wenn etwas sehr groß oder sehr gut ist.",
+  "tl_standard": "Umgangssprachliches Wort für etwas sehr Großes oder sehr Gutes.",
+  "example": "Das ist ein mega Fest.",
+  "glosses": {
+   "en": {
+    "simple": "huge; great",
+    "standard": "huge; great — very big or very good, in informal speech"
+   }
+  },
+  "lexical": {
+   "invariable": true,
+   "register": "colloquial"
+  }
+ },
+ {
+  "lemma": "messen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈmɛ.sən/",
+  "tl_simple": "Man findet heraus, wie lang, groß, schwer oder warm etwas ist.",
+  "tl_standard": "Die Größe, Länge, Menge oder einen anderen Wert von etwas bestimmen.",
+  "example": "Er misst die Länge des Tisches.",
+  "glosses": {
+   "en": {
+    "simple": "measure",
+    "standard": "measure — find the size or amount of something"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "maß",
+   "partizip2": "gemessen",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false,
+   "present_er": "misst",
+   "imperative_du": "miss"
+  }
+ },
+ {
+  "lemma": "Note",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈnoː.tə/",
+  "tl_simple": "Eine Zahl oder ein Zeichen, das zeigt, wie gut eine Arbeit in der Schule war.",
+  "tl_standard": "Bewertung einer schulischen Leistung, oft als Zahl oder Zeichen ausgedrückt.",
+  "example": "Sie hat eine gute Note in Mathe bekommen.",
+  "glosses": {
+   "en": {
+    "simple": "grade; mark",
+    "standard": "grade; mark — a score for school work"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Noten"
+  }
+ },
+ {
+  "lemma": "Pizza",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈpɪ.tsa/",
+  "tl_simple": "Ein flaches, rundes Essen aus Teig mit Tomaten, Käse und anderen Sachen oben darauf.",
+  "tl_standard": "Flaches, meist rundes Gericht aus Hefeteig mit Tomatensauce, Käse und weiterem Belag.",
+  "example": "Wir essen heute Abend eine Pizza.",
+  "glosses": {
+   "en": {
+    "simple": "pizza",
+    "standard": "pizza — flat baked dough with toppings"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Pizzen"
+  }
+ },
+ {
+  "lemma": "Provinz",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/pʁo.ˈvɪnts/",
+  "tl_simple": "Ein Teil eines Landes, der seine eigene Verwaltung hat.",
+  "tl_standard": "Verwaltungsgebiet als Teil eines Staates oder Landes.",
+  "example": "Er lebt in einer Provinz im Norden.",
+  "glosses": {
+   "en": {
+    "simple": "province",
+    "standard": "province — a region that is part of a country"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Provinzen"
+  }
+ },
+ {
+  "lemma": "Redaktion",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ʁe.dak.ˈtsjoːn/",
+  "tl_simple": "Die Menschen bei einer Zeitung oder einem Sender, die Texte und Beiträge auswählen und verbessern.",
+  "tl_standard": "Team, das Texte oder Beiträge für Zeitung, Rundfunk oder andere Medien auswählt und bearbeitet.",
+  "example": "Die Redaktion prüft den Artikel vor dem Druck.",
+  "glosses": {
+   "en": {
+    "simple": "editorial office; editors",
+    "standard": "editorial office; editors — team that prepares texts or programmes"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Redaktionen"
+  }
+ },
+ {
+  "lemma": "räumen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈʁɔʏ.mən/",
+  "tl_simple": "Man nimmt Sachen aus einem Raum oder von einem Platz weg, damit er leer wird.",
+  "tl_standard": "Einen Raum oder Platz leer machen, indem man Gegenstände daraus entfernt.",
+  "example": "Sie räumen das Zimmer für die Gäste.",
+  "glosses": {
+   "en": {
+    "simple": "clear; empty",
+    "standard": "clear; empty — remove things so a place is empty"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "räumte",
+   "partizip2": "geräumt",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "schneiden",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈʃnaɪ.dən/",
+  "tl_simple": "Man teilt etwas mit einem Messer oder einer Schere in Stücke.",
+  "tl_standard": "Etwas mit einem scharfen Werkzeug teilen oder von etwas abtrennen.",
+  "example": "Er schneidet das Brot in Scheiben.",
+  "glosses": {
+   "en": {
+    "simple": "cut",
+    "standard": "cut — divide something with a sharp tool"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "schnitt",
+   "partizip2": "geschnitten",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Sekunde",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ze.ˈkʊn.də/",
+  "tl_simple": "Eine sehr kurze Zeit; sechzig davon sind eine Minute.",
+  "tl_standard": "Zeiteinheit, von der sechzig eine Minute ergeben.",
+  "example": "Warte bitte eine Sekunde auf mich.",
+  "glosses": {
+   "en": {
+    "simple": "second",
+    "standard": "second — a very short unit of time"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Sekunden"
+  }
+ },
+ {
+  "lemma": "seltsam",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈzɛlt.zaːm/",
+  "tl_simple": "Anders als normal, sodass man sich wundert.",
+  "tl_standard": "Ungewöhnlich und schwer zu verstehen oder zu erklären.",
+  "example": "Ich hatte einen seltsamen Traum.",
+  "glosses": {
+   "en": {
+    "simple": "strange; odd",
+    "standard": "strange; odd — unusual and hard to explain"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Set",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/zɛt/",
+  "tl_simple": "Mehrere Sachen, die zusammengehören und zusammen benutzt werden.",
+  "tl_standard": "Gruppe zusammengehöriger Gegenstände, die als Einheit verkauft oder benutzt werden.",
+  "example": "Sie kauft ein Set aus Tassen und Tellern.",
+  "glosses": {
+   "en": {
+    "simple": "set",
+    "standard": "set — a group of matching things used together"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Sets"
+  }
+ },
+ {
+  "lemma": "Signal",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/zɪɡ.ˈnaːl/",
+  "tl_simple": "Ein Zeichen, ein Ton oder ein Licht, das anderen etwas sagt oder zeigt.",
+  "tl_standard": "Zeichen, Ton oder Licht, mit dem eine Nachricht oder Warnung übermittelt wird.",
+  "example": "Das grüne Signal bedeutet freie Fahrt.",
+  "glosses": {
+   "en": {
+    "simple": "signal",
+    "standard": "signal — a sign, sound or light that sends a message"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Signale"
+  }
+ },
+ {
+  "lemma": "Sog",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/zoːk/",
+  "tl_simple": "Eine Kraft, die Wasser, Luft oder Sachen zu sich hin zieht.",
+  "tl_standard": "Strömung oder Kraft, die etwas anzieht und mit sich zieht.",
+  "example": "Der Sog des Wassers war sehr stark.",
+  "glosses": {
+   "en": {
+    "simple": "suction; pull",
+    "standard": "suction; pull — a force that draws things towards it"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der"
+  }
+ },
+ {
+  "lemma": "stoppen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈʃtɔ.pən/",
+  "tl_simple": "Man hält ein Auto oder eine Bewegung an, oder etwas hält von selbst an.",
+  "tl_standard": "Eine Bewegung anhalten oder zum Stillstand kommen; mit haben für das Anhalten durch jemanden, mit sein für das Anhalten selbst.",
+  "example": "Der Fahrer stoppt den Bus an der Ecke.",
+  "glosses": {
+   "en": {
+    "simple": "stop",
+    "standard": "stop — bring to a halt or come to a halt"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "stoppte",
+   "partizip2": "gestoppt",
+   "auxiliary": "both",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Symbol",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/zʏm.ˈboːl/",
+  "tl_simple": "Ein Zeichen oder Bild, das für eine Idee oder eine Sache steht.",
+  "tl_standard": "Zeichen oder Bild, das für etwas anderes steht und dessen Bedeutung vermittelt.",
+  "example": "Die Taube ist ein Symbol für Frieden.",
+  "glosses": {
+   "en": {
+    "simple": "symbol",
+    "standard": "symbol — a sign or picture standing for something else"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Symbole"
+  }
+ },
+ {
+  "lemma": "traditionell",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/tʁa.di.tsjo.ˈnɛl/",
+  "tl_simple": "So, wie Menschen es schon lange machen und von früher kennen.",
+  "tl_standard": "Den überlieferten Bräuchen oder Gewohnheiten entsprechend.",
+  "example": "Wir essen ein traditionelles Gericht.",
+  "glosses": {
+   "en": {
+    "simple": "traditional",
+    "standard": "traditional — following customs handed down over time"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "trocken",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈtʁɔ.kən/",
+  "tl_simple": "Nicht nass und ohne Wasser.",
+  "tl_standard": "Ohne Feuchtigkeit oder Wasser.",
+  "example": "Die Straße ist heute trocken.",
+  "glosses": {
+   "en": {
+    "simple": "dry",
+    "standard": "dry — without water or moisture"
+   }
+  },
+  "lexical": {
+   "comparative": "trockener",
+   "superlative": "am trockensten"
+  }
+ },
+ {
+  "lemma": "Unsinn",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈʊn.zɪn/",
+  "tl_simple": "Etwas, das dumm ist oder keinen Sinn hat.",
+  "tl_standard": "Äußerung oder Handlung ohne Sinn oder Vernunft.",
+  "example": "Was du sagst, ist völliger Unsinn.",
+  "glosses": {
+   "en": {
+    "simple": "nonsense",
+    "standard": "nonsense — words or actions without sense"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der"
+  }
+ }
+]

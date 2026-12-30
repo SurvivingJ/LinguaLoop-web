@@ -4,7 +4,7 @@ feature: new-language-content-packs
 prose_page: ../features/new-language-content-packs.md
 tech_page: ../features/new-language-content-packs.tech.md
 total_tasks: 7
-done: 2
+done: 3
 last_updated: 2026-12-27
 ---
 
@@ -158,7 +158,7 @@ See [[features/grammar-drills.tech]]. The browser generators are Chinese-only an
 
 ## TASK-1274: Cross-field checks for pack dictionaries
 
-**Status:** [ ] Not Started
+**Status:** [x] Done (2026-12-27, repo; not deployed)
 **Feature:** new-language-content-packs
 **Type:** feature
 **Complexity:** S (1-3h)
@@ -168,9 +168,9 @@ See [[features/grammar-drills.tech]]. The browser generators are Chinese-only an
 `validate-dict` checks one field at a time. Rules that tie fields together (the article against the noun's first sound and gender; a plural required unless the plural type is "none"; a calque being one of the wrong collocates) are only prose in the profile. Add a `rules` list to a dictionary spec and evaluate it per row.
 
 **Acceptance Criteria:**
-- [ ] A dictionary spec may carry rules of the forms "field A required when field B is X", "field A is one of list field B" and "field A matches a regex chosen by field B"
-- [ ] The Italian profile states its numbered author-note rules as such rules and all reviewed rows pass
-- [ ] Tests cover each rule form
+- [x] A dictionary spec may carry rules of the forms "field A required when field B is X", "field A is one of list field B" and "field A matches a regex chosen by field B"
+- [x] The Italian profile states its numbered author-note rules as such rules and all reviewed rows pass
+- [x] Tests cover each rule form
 
 **Technical Notes:**
 Keep the rule forms declarative (JSON); no expression evaluation.
@@ -182,6 +182,8 @@ Keep the rule forms declarative (JSON); no expression evaluation.
 
 **Verification:**
 `python scripts/language_pack.py validate-dict it noun_gender --reviewed` passes and fails on a row with `lo` before a plain consonant.
+
+**Result (2026-12-27):** `required_when`, `one_of_field` and `regex_by` in `scripts/language_pack.py`; the Italian reviewed rows pass.
 
 ---
 

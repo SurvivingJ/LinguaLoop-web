@@ -835,3 +835,27 @@ def test_a_raising_builder_costs_one_type_not_the_sense():
         assert any(i.type_code == 'hanzi_to_pinyin' for i in items)
     finally:
         det._REGISTRY.pop('__test_explodes', None)
+
+
+def test_definition_match_is_built_from_learner_language_glosses(monkeypatch):
+    """TASK-1243: with a gloss, the item needs no serve-time rebuild."""
+    from services.vocabulary_ladder import definition_serving
+
+    words = ['coffee drink', 'leaf tea', 'clear water', 'white milk', 'fruit juice']
+    rows = [{'id': 100 + i, 'vocab_id': i, 'sense_rank': 1, 'definition_level': 'standard',
+             'definition': text,
+             'dim_vocabulary': {'lemma': str(i), 'frequency_rank': 5.0, 'part_of_speech': 'n'}}
+            for i, text in enumerate(words)]
+    pool = definition_serving._build_pool(1, 2, rows)
+    monkeypatch.setattr(definition_serving, '_load_meanings',
+                        lambda db, ids: {1: (0, 1, 'standard')})
+    monkeypatch.setattr(definition_serving, 'get_pool', lambda *a, **k: pool)
+    install_lexicon(1, [])          # no own-language distractors at all
+
+    items, skips = det.generate(make_ctx(db=object()), type_codes={'definition_match'})
+
+    assert len(items) == 1, skips
+    content = items[0].content
+    assert content['correct_answer'] == content['correct_definition'] == 'coffee drink'
+    assert len(set(content['options'])) == 4 and set(content['options']) <= set(words)
+    assert content['definition_language_id'] == 2 and 'nl' not in content

@@ -1,0 +1,154 @@
+{
+ "topic": "passive-verbs",
+ "summary": "Many verbs have a partner that says what happens to a thing: 열다 opens it, 열리다 it opens. The partner adds -이-, -히-, -리- or -기-, and the thing affected takes 이/가. Only your own body part or belonging can keep 을/를: 발을 밟혔어요. Learn the pairs one by one. Many 하다 verbs use 되다: 사용되다. The person who acts takes 에게 or 한테.",
+ "subs": [
+  {
+   "key": "i",
+   "label": "-이-: 보이다, 쌓이다, 쓰이다",
+   "focus": "typical errors: 보히다, 바다를 보여요 for the sea is visible."
+  },
+  {
+   "key": "hi",
+   "label": "-히-: 닫히다, 잡히다, 막히다",
+   "focus": "typical errors: 닫이다, 문을 닫혔어요."
+  },
+  {
+   "key": "ri",
+   "label": "-리-: 열리다, 들리다, 팔리다",
+   "focus": "typical errors: 열이다, 소리를 들려요."
+  },
+  {
+   "key": "gi",
+   "label": "-기-: 끊기다, 쫓기다, 안기다",
+   "focus": "typical errors: 끊히다, 전화를 끊겼어요."
+  },
+  {
+   "key": "doe",
+   "label": "되다 for 하다 verbs",
+   "focus": "사용되다, 취소되다; typical errors: 회의를 취소됐어요, 취소하됐어요."
+  },
+  {
+   "key": "agent",
+   "label": "이/가 for the thing, 에게 or 한테 for the doer",
+   "focus": "typical errors: 경찰을 잡혔어요, active and passive mixed up."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "i",
+   "rule": "보다 to 보이다, 쌓다 to 쌓이다, 쓰다 to 쓰이다, 바꾸다 to 바뀌다.",
+   "examples": [
+    {
+     "tl": "창문에서 산이 보여요.",
+     "en": "You can see the mountains from the window."
+    },
+    {
+     "tl": "전화번호가 바뀌었어요.",
+     "en": "My phone number has changed."
+    }
+   ]
+  },
+  {
+   "sub": "hi",
+   "rule": "닫다 to 닫히다, 잡다 to 잡히다, 막다 to 막히다, 뽑다 to 뽑히다.",
+   "examples": [
+    {
+     "tl": "문이 닫혔어요.",
+     "en": "The door closed."
+    },
+    {
+     "tl": "길이 많이 막혀요.",
+     "en": "The road is very congested."
+    }
+   ]
+  },
+  {
+   "sub": "ri",
+   "rule": "열다 to 열리다, 듣다 to 들리다, 팔다 to 팔리다, 걸다 to 걸리다.",
+   "examples": [
+    {
+     "tl": "창문이 안 열려요.",
+     "en": "The window won't open."
+    },
+    {
+     "tl": "이 책이 잘 팔려요.",
+     "en": "This book sells well."
+    }
+   ]
+  },
+  {
+   "sub": "gi",
+   "rule": "끊다 to 끊기다, 쫓다 to 쫓기다, 안다 to 안기다, 빼앗다 to 빼앗기다.",
+   "examples": [
+    {
+     "tl": "전화가 갑자기 끊겼어요.",
+     "en": "The call was suddenly cut off."
+    },
+    {
+     "tl": "아기가 엄마에게 안겨 있어요.",
+     "en": "The baby is in its mother's arms."
+    }
+   ]
+  },
+  {
+   "sub": "doe",
+   "rule": "Many verbs of the type noun + 하다 become noun + 되다.",
+   "examples": [
+    {
+     "tl": "경기가 취소됐어요.",
+     "en": "The match was cancelled."
+    },
+    {
+     "tl": "이 방은 사무실로 사용돼요.",
+     "en": "This room is used as an office."
+    }
+   ]
+  },
+  {
+   "sub": "agent",
+   "rule": "The thing or person affected takes 이/가; the doer takes 에게 or 한테.",
+   "examples": [
+    {
+     "tl": "도둑이 경찰에게 잡혔어요.",
+     "en": "The thief was caught by the police."
+    },
+    {
+     "tl": "모기한테 물렸어요.",
+     "en": "I was bitten by a mosquito."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "바람 때문에 문을 닫혔어요.",
+   "right": {
+    "tl": "바람 때문에 문이 닫혔어요.",
+    "en": "The door closed because of the wind."
+   },
+   "why": "What closes takes 이/가."
+  },
+  {
+   "wrong": "여기서 바다를 보여요.",
+   "right": {
+    "tl": "여기서 바다가 보여요.",
+    "en": "You can see the sea from here."
+   },
+   "why": "What is visible takes 이/가."
+  },
+  {
+   "wrong": "도둑이 경찰을 잡혔어요.",
+   "right": {
+    "tl": "도둑이 경찰에게 잡혔어요.",
+    "en": "The thief was caught by the police."
+   },
+   "why": "The doer takes 에게."
+  }
+ ],
+ "cheat": [
+  "It happens to the thing: 이/가 + passive.",
+  "보이다, 닫히다, 열리다, 끊기다: learn the pairs.",
+  "하다 to 되다: 취소되다.",
+  "Caught by someone: 에게 or 한테 잡히다."
+ ]
+}

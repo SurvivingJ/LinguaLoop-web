@@ -1,13 +1,13 @@
 word	part_of_speech	gender	plural	prefix_or_reflexive	english	theme	zipf_frequency	level_evidence
 Nutzen	noun	m			benefit, use	argument-communication	5.03	both ratings
-erneut	adjective				renewed, again	argument-communication	4.94	both ratings
+erneut	adverb				renewed, again	argument-communication	4.94	both ratings
 entsprechend	adjective				corresponding, accordingly	argument-communication	4.85	both ratings
 Basis	noun	f	Basen		basis	argument-communication	4.8	both ratings
 Anteil	noun	m	Anteile		share, proportion	argument-communication	4.79	both ratings
 grundsätzlich	adjective				fundamental, in principle	argument-communication	4.77	both ratings
 Bezug	noun	m	Bezüge		reference, relation	argument-communication	4.72	both ratings
 Grundlage	noun	f	Grundlagen		basis	argument-communication	4.7	both ratings
-mehrfach	adjective				multiple, repeatedly	argument-communication	4.62	both ratings
+mehrfach	adverb				multiple, repeatedly	argument-communication	4.62	both ratings
 ergeben	verb				to result in (sich ergeben: to arise)	argument-communication	4.57	both ratings
 unmittelbar	adjective				immediate, direct	argument-communication	4.57	both ratings
 Haltung	noun	f	Haltungen		attitude, posture	argument-communication	4.51	both ratings
@@ -16,7 +16,7 @@ Kern	noun	m	Kerne		core	argument-communication	4.5	both ratings
 generell	adjective				general	argument-communication	4.48	both ratings
 Aufklärung	noun	f			clarification, Enlightenment	argument-communication	4.46	both ratings
 Bedenken	noun		plural only		reservations, concerns	argument-communication	4.45	both ratings
-zunehmend	adjective				increasing	argument-communication	4.45	both ratings
+zunehmend	adverb				increasing	argument-communication	4.45	both ratings
 Struktur	noun	f	Strukturen		structure	argument-communication	4.44	both ratings
 Vorgehen	noun	n			approach, procedure	argument-communication	4.44	both ratings
 ausdrücklich	adjective				explicit	argument-communication	4.43	both ratings
@@ -29,7 +29,7 @@ angebracht	adjective				appropriate	argument-communication	4.38	both ratings
 Hinsicht	noun	f	Hinsichten		respect, regard	argument-communication	4.37	both ratings
 erheblich	adjective				considerable	argument-communication	4.37	both ratings
 Existenz	noun	f	Existenzen		existence	argument-communication	4.36	both ratings
-gelegentlich	adjective				occasional	argument-communication	4.36	both ratings
+gelegentlich	adverb				occasional	argument-communication	4.36	both ratings
 Kontext	noun	m	Kontexte		context	argument-communication	4.35	both ratings
 berufen	verb			sich	to refer to, to cite (sich berufen auf)	argument-communication	4.35	both ratings
 Wandel	noun	m			change	argument-communication	4.33	both ratings
@@ -448,7 +448,7 @@ verlassen	adjective				deserted	describing	4.95	both ratings
 ehe	conjunction				before	describing	4.9	both ratings
 gefragt	adjective				in demand	describing	4.89	both ratings
 derzeit	adverb				currently	describing	4.87	both ratings
-ausschließlich	adjective				exclusive	describing	4.79	both ratings
+ausschließlich	adverb				exclusive	describing	4.79	both ratings
 hingegen	adverb				however, by contrast	describing	4.76	both ratings
 wiederum	adverb				in turn, again	describing	4.76	both ratings
 in Bezug auf	idiom				with reference to	describing	4.72	both ratings
@@ -470,8 +470,8 @@ sofern	conjunction				provided that	describing	4.49	both ratings
 soviel	conjunction				as far as	describing	4.49	both ratings
 anhand	preposition				on the basis of	describing	4.48	both ratings
 keinerlei	determiner				no (at all)	describing	4.46	both ratings
-weitgehend	adjective				extensive, largely	describing	4.45	both ratings
-überwiegend	adjective				predominant	describing	4.42	both ratings
+weitgehend	adverb				extensive, largely	describing	4.45	both ratings
+überwiegend	adverb				predominant	describing	4.42	both ratings
 einschließlich	preposition				including	describing	4.41	both ratings
 zufolge	preposition				according to	describing	4.4	both ratings
 insofern	adverb				in this respect	describing	4.37	both ratings
@@ -1270,6 +1270,214 @@ Erdteil	noun	m	Erdteile		continent	nature-environment	2.09	ratings B2 and B1: fr
 Mehrwegflasche	noun	f	Mehrwegflaschen		returnable bottle	nature-environment	1.46	ratings B2 and B1: frequency decided
 genmanipuliert	adjective				genetically modified	nature-environment	1.37	both ratings
 Einwegverpackung	noun	f	Einwegverpackungen		disposable packaging	nature-environment	0.0	both ratings
+entschieden	adjective				determined, resolute	second-pack	4.78	second German pack B2, second rating the same
+General	noun	m	Generale		general	second-pack	4.72	second German pack B2, second rating the same
+Landkreis	noun	m	Landkreise		district	second-pack	4.71	second German pack B2, second rating the same
+teils	adverb				partly, in part	second-pack	4.64	second German pack B2, second rating the same
+Bestand	noun	m	Bestände		stock, holdings	second-pack	4.63	second German pack B2, second rating the same
+beteiligt	adjective				involved	second-pack	4.61	second German pack B2, second rating the same
+hierbei	adverb				in this, in doing so	second-pack	4.61	second German pack B2, second rating the same
+Posten	noun	m	Posten		post, position	second-pack	4.59	second German pack B2, second rating the same
+Verlauf	noun	m	Verläufe		course	second-pack	4.59	second German pack B2, second rating the same
+namens	adverb				by the name of	second-pack	4.59	second German pack B2, second rating the same
+hervor	adverb				out, forth	second-pack	4.58	second German pack B2, second rating the same
+Mission	noun	f	Missionen		mission	second-pack	4.56	second German pack B2, second rating the same
+Rang	noun	m	Ränge		rank	second-pack	4.55	second German pack B2, second rating the same
+verbreitet	adjective				widespread	second-pack	4.55	second German pack B2, second rating the same
+Auflösung	noun	f	Auflösungen		dissolution	second-pack	4.54	second German pack B2, second rating the same
+einst	adverb				once, formerly	second-pack	4.54	second German pack B2, second rating the same
+versehen	verb				to provide, to equip	second-pack	4.51	second German pack B2, second rating the same
+via	preposition				via, by way of	second-pack	4.51	second German pack B2, second rating the same
+angesehen	adjective				respected, esteemed	second-pack	4.5	second German pack B2, second rating the same
+hierzu	adverb				on this, about this	second-pack	4.5	second German pack B2, second rating the same
+Maß	noun	n	Maße		measure, degree, extent	second-pack	4.49	second German pack B2, second rating the same
+Verstand	noun	m			mind, intellect, reason	second-pack	4.49	second German pack B2, second rating the same
+Stellung	noun	f	Stellungen		position, stance	second-pack	4.48	second German pack B2, second rating the same
+quasi	adverb				quasi, practically	second-pack	4.48	second German pack B2, second rating the same
+Graf	noun	m	Grafen		count	second-pack	4.47	second German pack B2, second rating the same
+Bock	noun	m	Böcke		billy goat	second-pack	4.46	second German pack B2, second rating the same
+Führer	noun	m	Führer		leader	second-pack	4.46	second German pack B2, second rating the same
+weisen	verb				to point	second-pack	4.45	second German pack B2, second rating the same
+lauter	determiner				nothing but, lots of	second-pack	4.44	second German pack B2, second rating the same
+vorgehen	verb			vor|	to proceed	second-pack	4.44	second German pack B2, second rating the same
+Dicke	noun	f	Dicken		thickness	second-pack	4.43	second German pack B2, second rating the same
+fassen	verb				to grasp, to seize	second-pack	4.42	second German pack B2, second rating the same
+gefühlt	adjective				perceived, felt	second-pack	4.39	second German pack B2, second rating the same
+vorgesehen	adjective				intended, planned	second-pack	4.39	second German pack B2, second rating the same
+wiederholt	adverb				repeatedly	second-pack	4.39	second German pack B2, second rating the same
+Edition	noun	f	Editionen		edition	second-pack	4.38	second German pack B2, second rating the same
+Front	noun	f	Fronten		front	second-pack	4.38	second German pack B2, second rating the same
+Verteidigung	noun	f	Verteidigungen		defence	second-pack	4.37	second German pack B2, second rating the same
+hinweg	adverb				over, across	second-pack	4.37	second German pack B2, second rating the same
+Erweiterung	noun	f	Erweiterungen		extension, expansion	second-pack	4.35	second German pack B2, second rating the same
+hierfür	adverb				for this	second-pack	4.35	second German pack B2, second rating the same
+Träger	noun	m	Träger		carrier, bearer	second-pack	4.34	second German pack B2, second rating the same
+voran	adverb				ahead, forward	second-pack	4.34	second German pack B2, second rating the same
+Portal	noun	n	Portale		portal, gateway	second-pack	4.33	second German pack B2, second rating the same
+begründet	adjective				well-founded, justified	second-pack	4.33	second German pack B2, second rating the same
+ehren	verb				to honour	second-pack	4.31	second German pack B2, second rating the same
+bedingt	adjective				limited, partial	second-pack	4.3	second German pack B2, second rating the same
+beschränkt	adjective				limited, restricted	second-pack	4.3	second German pack B2, second rating the same
+Partie	noun	f	Partien		game, match	second-pack	4.29	second German pack B2, second rating the same
+Index	noun	m	Indizes		index	second-pack	4.28	second German pack B2, second rating the same
+samt	preposition				together with, including	second-pack	4.28	second German pack C1, second rating B2: second rating decided
+wonach	adverb				according to which, after which	second-pack	4.28	second German pack B2, second rating the same
+Spieltag	noun	m	Spieltage		matchday	second-pack	4.27	second German pack B2, second rating the same
+derart	adverb				so, to such an extent	second-pack	4.27	second German pack B2, second rating the same
+gefasst	adjective				calm, composed, prepared (auf)	second-pack	4.27	second German pack C1, second rating B2: second rating decided
+heil	adjective				intact, unharmed	second-pack	4.27	second German pack C1, second rating B2: second rating decided
+erkennbar	adjective				recognisable, discernible	second-pack	4.26	second German pack B2, second rating the same
+reichlich	adjective				plentiful, ample	second-pack	4.26	second German pack B2, second rating the same
+Staatsanwaltschaft	noun	f	Staatsanwaltschaften		public prosecutor's office	second-pack	4.25	second German pack C1, second rating B2: second rating decided
+soeben	adverb				just now, just	second-pack	4.25	second German pack B2, second rating the same
+weichen	verb				to yield, to give way	second-pack	4.25	second German pack B2, second rating the same
+Modus	noun	m	Modi		mode	second-pack	4.24	second German pack C1, second rating B2: second rating decided
+zustande	adverb				about, in zustande kommen (to come about)	second-pack	4.24	second German pack C1, second rating B2: second rating decided
+Botschafter	noun	m	Botschafter		ambassador	second-pack	4.21	second German pack B2, second rating the same
+Erfüllung	noun	f	Erfüllungen		fulfilment	second-pack	4.21	second German pack B2, second rating the same
+angepasst	adjective				adapted, adjusted	second-pack	4.21	second German pack B2, second rating the same
+abseits	preposition				away from, off	second-pack	4.2	second German pack C1, second rating B2: second rating decided
+bemüht	adjective				eager, endeavouring	second-pack	4.2	second German pack B2, second rating the same
+werten	verb				to evaluate, to judge	second-pack	4.2	second German pack B2, second rating the same
+Buße	noun	f	Bußen		penance, fine	second-pack	4.19	second German pack C1, second rating B2: second rating decided
+Fonds	noun	m	Fonds		fund	second-pack	4.19	second German pack C1, second rating B2: second rating decided
+Güte	noun	f			kindness, goodness	second-pack	4.19	second German pack B2, second rating the same
+Hinblick	noun	m			regard, consideration	second-pack	4.19	second German pack B2, second rating the same
+bereiten	verb				to prepare	second-pack	4.19	second German pack B2, second rating the same
+gestört	adjective				disturbed, disrupted	second-pack	4.19	second German pack B2, second rating the same
+Kammer	noun	f	Kammern		chamber, small room	second-pack	4.18	second German pack B2, second rating the same
+vereinen	verb				to unite, to combine	second-pack	4.18	second German pack C1, second rating B2: second rating decided
+Doppel	noun	n	Doppel		doubles	second-pack	4.17	second German pack B2, second rating the same
+vorliegen	verb			vor|	to be available, to exist	second-pack	4.17	second German pack B2, second rating the same
+Akt	noun	m	Akte		act	second-pack	4.16	second German pack B2, second rating the same
+Aufstellung	noun	f	Aufstellungen		line-up, formation	second-pack	4.16	second German pack B2, second rating the same
+Bedrohung	noun	f	Bedrohungen		threat	second-pack	4.16	second German pack B2, second rating the same
+Erhebung	noun	f	Erhebungen		survey, data collection	second-pack	4.16	second German pack B2, second rating the same
+Funk	noun	m			radio (communication)	second-pack	4.16	second German pack B2, second rating the same
+Gestalt	noun	f	Gestalten		figure, shape	second-pack	4.16	second German pack B2, second rating the same
+Regime	noun	n	Regime		regime	second-pack	4.16	second German pack B2, second rating the same
+Vorfeld	noun	n	Vorfelder		run-up, lead-up	second-pack	4.16	second German pack B2, second rating the same
+drum	adverb				that's why (spoken), around it	second-pack	4.16	second German pack B2, second rating the same
+entschlossen	adjective				determined, resolute	second-pack	4.16	second German pack B2, second rating the same
+Allianz	noun	f	Allianzen		alliance	second-pack	4.15	second German pack B2, second rating the same
+Bestimmung	noun	f	Bestimmungen		regulation, provision	second-pack	4.15	second German pack B2, second rating the same
+Image	noun	n	Images		image, public image	second-pack	4.15	second German pack B2, second rating the same
+Performance	noun	f	Performances		performance	second-pack	4.15	second German pack C1, second rating B2: second rating decided
+Spektrum	noun	n	Spektren		spectrum, range	second-pack	4.15	second German pack C1, second rating B2: second rating decided
+Einzelfall	noun	m	Einzelfälle		individual case	second-pack	4.14	second German pack B2, second rating the same
+Genuss	noun	m	Genüsse		pleasure, enjoyment	second-pack	4.14	second German pack B2, second rating the same
+Marine	noun	f	Marinen		navy	second-pack	4.14	second German pack B2, second rating the same
+Panzer	noun	m	Panzer		tank	second-pack	4.14	second German pack B2, second rating the same
+Reife	noun	f			maturity, ripeness	second-pack	4.14	second German pack B2, second rating the same
+Vision	noun	f	Visionen		vision	second-pack	4.14	second German pack B2, second rating the same
+identifizieren	verb				to identify	second-pack	4.14	second German pack B2, second rating the same
+premium	adjective				premium	second-pack	4.14	second German pack C1, second rating B2: second rating decided
+vergleichsweise	adverb				comparatively, relatively	second-pack	4.14	second German pack B2, second rating the same
+freilich	adverb				admittedly	second-pack	4.13	second German pack C1, second rating B2: second rating decided
+heran	adverb				up to, towards	second-pack	4.13	second German pack B2, second rating the same
+inhaltlich	adjective				in terms of content	second-pack	4.13	second German pack B2, second rating the same
+Agenda	noun	f	Agenden		agenda	second-pack	4.12	second German pack B2, second rating the same
+Berücksichtigung	noun	f	Berücksichtigungen		consideration, taking into account (unter ~ = taking into account)	second-pack	4.12	second German pack C1, second rating B2: second rating decided
+Bremer	adjective				from Bremen (indeclinable, only before a noun)	second-pack	4.12	second German pack B2, second rating the same
+Einzug	noun	m	Einzüge		moving in; entry, arrival; collection (of payments)	second-pack	4.12	second German pack B2, second rating the same
+Erhalt	noun	m			receipt (formal, bei/nach ~); preservation	second-pack	4.12	second German pack C1, second rating B2: second rating decided
+Jury	noun	f	Jurys		jury, panel of judges	second-pack	4.12	second German pack B2, second rating B1: frequency decided
+Metal	noun	m			metal (music genre)	second-pack	4.12	second German pack B2, second rating B1: frequency decided
+Sicherung	noun	f	Sicherungen		securing, safeguarding; fuse; backup	second-pack	4.12	second German pack B2, second rating the same
+Spielzeit	noun	f	Spielzeiten		season (theatre/sport); playing time	second-pack	4.12	second German pack B2, second rating the same
+Zwang	noun	m	Zwänge		compulsion, coercion, constraint	second-pack	4.12	second German pack B2, second rating the same
+öfters	adverb				often, frequently (colloquial)	second-pack	4.12	second German pack B2, second rating B1: frequency decided
+Anblick	noun	m	Anblicke		sight, view (of)	second-pack	4.11	second German pack B2, second rating the same
+Einstieg	noun	m	Einstiege		entry, start, getting into (a field); boarding	second-pack	4.11	second German pack B2, second rating B1: frequency decided
+Pol	noun	m	Pole		pole (North/South Pole; electrical)	second-pack	4.11	second German pack B2, second rating the same
+Pressemitteilung	noun	f	Pressemitteilungen		press release	second-pack	4.11	second German pack B2, second rating the same
+Stamm	noun	m	Stämme		trunk (tree); tribe, clan; stem	second-pack	4.11	second German pack B2, second rating the same
+konstant	adjective				constant, steady	second-pack	4.11	second German pack B2, second rating the same
+Ausrichtung	noun	f	Ausrichtungen		orientation, alignment, focus	second-pack	4.1	second German pack B2, second rating the same
+Cover	noun	n	Covers		cover (album/book cover; cover version)	second-pack	4.1	second German pack B2, second rating B1: frequency decided
+Duo	noun	n	Duos		duo, pair	second-pack	4.1	second German pack B2, second rating the same
+Fürst	noun	m	Fürsten		prince, sovereign prince	second-pack	4.1	second German pack B2, second rating the same
+Gewerbe	noun	n	Gewerbe		trade, business, industry (small business)	second-pack	4.1	second German pack B2, second rating the same
+Hektar	noun	n	Hektar		hectare	second-pack	4.1	second German pack B2, second rating the same
+Journal	noun	n	Journale		journal, magazine; TV news programme	second-pack	4.1	second German pack B2, second rating the same
+Kürze	noun	f			shortness, brevity (in aller ~ = briefly)	second-pack	4.1	second German pack B2, second rating the same
+Schwert	noun	n	Schwerter		sword	second-pack	4.1	second German pack B2, second rating the same
+Duell	noun	n	Duelle		duel	second-pack	4.09	second German pack C1, second rating B2: second rating decided
+Elite	noun	f	Eliten		elite	second-pack	4.09	second German pack B2, second rating the same
+Flotte	noun	f	Flotten		fleet	second-pack	4.09	second German pack B2, second rating the same
+Transparenz	noun	f	Transparenzen		transparency	second-pack	4.09	second German pack B2, second rating the same
+Untergang	noun	m	Untergänge		downfall, decline; sinking, setting (sun)	second-pack	4.09	second German pack C1, second rating B2: second rating decided
+Verstärkung	noun	f	Verstärkungen		reinforcement, strengthening; amplification	second-pack	4.09	second German pack B2, second rating the same
+antreten	verb			an|	to take up (a job), start; to compete, appear	second-pack	4.09	second German pack B2, second rating the same
+bundesweit	adjective				nationwide, federal-wide	second-pack	4.09	second German pack B2, second rating the same
+vielfach	adverb				in many cases, often; many times over	second-pack	4.09	second German pack C1, second rating B2: second rating decided
+weitaus	adverb				by far, far (weitaus mehr = far more)	second-pack	4.09	second German pack C1, second rating B2: second rating decided
+zielen	verb				to aim (auf etw. ~ = aim at)	second-pack	4.09	second German pack B2, second rating the same
+Ass	noun	n	Asse		ace (cards); ace, top performer	second-pack	4.08	second German pack B2, second rating the same
+Becken	noun	n	Becken		basin, pool; pelvis	second-pack	4.08	second German pack B2, second rating the same
+Gemeinderat	noun	m	Gemeinderäte		municipal/local council; councillor	second-pack	4.08	second German pack C1, second rating B2: second rating decided
+Hintern	noun	m	Hintern		bottom, buttocks (colloquial)	second-pack	4.08	second German pack B2, second rating B1: frequency decided
+Mix	noun	m	Mixe		mix, blend	second-pack	4.08	second German pack B2, second rating B1: frequency decided
+Quote	noun	f	Quoten		quota; rate, proportion	second-pack	4.08	second German pack B2, second rating the same
+Rückzug	noun	m	Rückzüge		retreat, withdrawal	second-pack	4.08	second German pack B2, second rating the same
+Security	noun	f			security staff/service	second-pack	4.08	second German pack B2, second rating B1: frequency decided
+Vorfall	noun	m	Vorfälle		incident	second-pack	4.08	second German pack B2, second rating the same
+Abwehr	noun	f			defence, repulsion	second-pack	4.07	second German pack B2, second rating the same
+Anpassung	noun	f	Anpassungen		adaptation, adjustment	second-pack	4.07	second German pack B2, second rating the same
+Erscheinung	noun	f	Erscheinungen		appearance; phenomenon	second-pack	4.07	second German pack B2, second rating the same
+Ferne	noun	f	Fernen		distance, faraway place	second-pack	4.07	second German pack B2, second rating the same
+Historiker	noun	m	Historiker		historian	second-pack	4.07	second German pack B2, second rating the same
+Innenminister	noun	m	Innenminister		interior minister	second-pack	4.07	second German pack B2, second rating the same
+Kapelle	noun	f	Kapellen		chapel; band (music)	second-pack	4.07	second German pack B2, second rating the same
+Lizenz	noun	f	Lizenzen		licence	second-pack	4.07	second German pack B2, second rating the same
+Reserve	noun	f	Reserven		reserve, spare	second-pack	4.07	second German pack B2, second rating the same
+Testament	noun	n	Testamente		will, testament	second-pack	4.07	second German pack B2, second rating the same
+Vermittlung	noun	f	Vermittlungen		mediation; placement, agency	second-pack	4.07	second German pack B2, second rating the same
+Viertelfinale	noun	n	Viertelfinale		quarter-final	second-pack	4.07	second German pack B2, second rating the same
+Anwesenheit	noun	f			presence, attendance	second-pack	4.06	second German pack B2, second rating the same
+Anzeichen	noun	n	Anzeichen		sign, indication	second-pack	4.06	second German pack B2, second rating the same
+Bass	noun	m	Bässe		bass (instrument/voice)	second-pack	4.06	second German pack B2, second rating B1: frequency decided
+Befreiung	noun	f	Befreiungen		liberation; exemption	second-pack	4.06	second German pack B2, second rating the same
+Ergänzung	noun	f	Ergänzungen		addition, supplement	second-pack	4.06	second German pack B2, second rating the same
+Kommando	noun	n	Kommandos		command; commando unit	second-pack	4.06	second German pack B2, second rating the same
+Landesregierung	noun	f	Landesregierungen		state government	second-pack	4.06	second German pack B2, second rating the same
+Look	noun	m	Looks		look, style (fashion)	second-pack	4.06	second German pack B2, second rating B1: frequency decided
+Stadtrat	noun	m	Stadträte		city council; city councillor	second-pack	4.06	second German pack B2, second rating the same
+Vorjahr	noun	n	Vorjahre		previous year	second-pack	4.06	second German pack B2, second rating the same
+ausgenommen	preposition				except, apart from (accusative)	second-pack	4.06	second German pack B2, second rating the same
+gänzlich	adverb				entirely, completely	second-pack	4.06	second German pack B2, second rating the same
+primär	adjective				primary	second-pack	4.06	second German pack B2, second rating the same
+unfassbar	adjective				unbelievable, inconceivable	second-pack	4.06	second German pack B2, second rating the same
+Antike	noun	f	Antiken		antiquity, ancient world	second-pack	4.05	second German pack B2, second rating the same
+Bruch	noun	m	Brüche		break, fracture; fraction	second-pack	4.05	second German pack B2, second rating the same
+Echo	noun	n	Echos		echo	second-pack	4.05	second German pack B2, second rating B1: frequency decided
+Felsen	noun	m	Felsen		rock, crag	second-pack	4.05	second German pack B2, second rating B1: frequency decided
+begraben	verb				to bury	second-pack	4.05	second German pack B2, second rating B1: frequency decided
+bestehend	adjective				existing, current	second-pack	4.05	second German pack B2, second rating the same
+verlegen	verb				to move, to relocate	second-pack	4.05	second German pack B2, second rating the same
+zukommen	verb			zu|	to come to, befall; be due to	second-pack	4.05	second German pack B2, second rating the same
+zulässig	adjective				permissible, admissible	second-pack	4.05	second German pack B2, second rating the same
+Abschaffung	noun	f	Abschaffungen		abolition	second-pack	4.04	second German pack B2, second rating the same
+Ausbruch	noun	m	Ausbrüche		outbreak; escape, eruption	second-pack	4.04	second German pack B2, second rating the same
+Beleuchtung	noun	f	Beleuchtungen		lighting, illumination	second-pack	4.04	second German pack B2, second rating B1: frequency decided
+Benutzung	noun	f	Benutzungen		use, usage	second-pack	4.04	second German pack B2, second rating B1: frequency decided
+Blase	noun	f	Blasen		bubble; bladder	second-pack	4.04	second German pack B2, second rating the same
+Liebhaber	noun	m	Liebhaber		lover; enthusiast, connoisseur	second-pack	4.04	second German pack B2, second rating the same
+Mediziner	noun	m	Mediziner		doctor, medical professional	second-pack	4.04	second German pack B2, second rating the same
+Stabilität	noun	f			stability	second-pack	4.04	second German pack B2, second rating the same
+Style	noun	m			style (colloquial)	second-pack	4.04	second German pack B2, second rating B1: frequency decided
+Vergehen	noun	n	Vergehen		offence, misdemeanour	second-pack	4.04	second German pack B2, second rating the same
+keinesfalls	adverb				by no means, not at all	second-pack	4.04	second German pack B2, second rating the same
+nachkommen	verb			nach|	to follow; comply with, fulfil	second-pack	4.04	second German pack B2, second rating the same
+unverändert	adjective				unchanged	second-pack	4.04	second German pack B2, second rating the same
+Öffnung	noun	f	Öffnungen		opening	second-pack	4.04	second German pack B2, second rating B1: frequency decided
+analog	adjective				analogous; analogue	second-pack	4.03	second German pack B2, second rating the same
+aufkommen	verb			auf|	to arise, to come up, to pay for (für)	second-pack	4.03	second German pack B2, second rating the same
+aufrecht	adjective				upright; honest	second-pack	4.03	second German pack B2, second rating the same
+sämtlich	determiner				all, every	second-pack	2.97	second German pack B2, second rating the same
+anweisen	verb			an|	to instruct, direct	second-pack	2.61	second German pack B2, second rating the same
+sonstig	adjective				other, miscellaneous	second-pack	1.9	second German pack B2, second rating the same
+damalig	adjective				of that time, then	second-pack	1.71	second German pack B2, second rating the same
 Versand	noun	m			dispatch, shipping	shopping-money-services	4.0	ratings B1 and B2: frequency decided
 Einzelhandel	noun	m			retail trade	shopping-money-services	3.92	ratings B1 and B2: frequency decided
 kostbar	adjective				precious	shopping-money-services	3.25	ratings B1 and B2: frequency decided

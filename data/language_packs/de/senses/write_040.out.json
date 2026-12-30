@@ -1,0 +1,502 @@
+[
+ {
+  "lemma": "Kaiser",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈkaɪ.zɐ/",
+  "tl_simple": "Das ist ein sehr mächtiger Herrscher über ein großes Reich.",
+  "tl_standard": "Herrscher über ein Kaiserreich, im Rang über einem König.",
+  "example": "Der Kaiser regierte viele Jahre.",
+  "glosses": {
+   "en": {
+    "simple": "emperor",
+    "standard": "emperor — ruler of an empire, above a king in rank"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Kaiser",
+   "feminine": "Kaiserin"
+  }
+ },
+ {
+  "lemma": "Leiter",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ˈlaɪ.tɐ/",
+  "tl_simple": "Diese Person führt eine Gruppe oder eine Firma.",
+  "tl_standard": "Person, die eine Gruppe, Abteilung oder Firma führt.",
+  "example": "Der Leiter des Teams spricht mit uns.",
+  "glosses": {
+   "en": {
+    "simple": "leader; manager",
+    "standard": "leader; manager — person who runs a group or company"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Leiter",
+   "feminine": "Leiterin"
+  }
+ },
+ {
+  "lemma": "Meer",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/meːɐ/",
+  "tl_simple": "Das ist sehr großes, salziges Wasser an der Küste.",
+  "tl_standard": "Große Fläche salzigen Wassers zwischen den Kontinenten.",
+  "example": "Wir schwimmen im Meer und spielen am Strand.",
+  "glosses": {
+   "en": {
+    "simple": "sea",
+    "standard": "sea — large area of salt water by the coast"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Meere"
+  }
+ },
+ {
+  "lemma": "neun",
+  "pos": "numeral",
+  "confidence": 0.98,
+  "pronunciation": "/nɔʏn/",
+  "tl_simple": "Es ist eins mehr als acht.",
+  "tl_standard": "Zahl zwischen acht und zehn.",
+  "example": "Wir sind neun Kinder in der Klasse.",
+  "glosses": {
+   "en": {
+    "simple": "nine",
+    "standard": "nine — the number between eight and ten"
+   }
+  },
+  "lexical": {
+   "forms": {
+    "ordinal": "neunte"
+   }
+  }
+ },
+ {
+  "lemma": "Park",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/paʁk/",
+  "tl_simple": "Dort gibt es Bäume, Gras und Wege in der Stadt zum Spazieren.",
+  "tl_standard": "Grünanlage in einer Stadt mit Bäumen, Gras und Wegen.",
+  "example": "Die Kinder spielen im Park Fußball.",
+  "glosses": {
+   "en": {
+    "simple": "park",
+    "standard": "park — green area in a town with trees and paths"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Parks"
+  }
+ },
+ {
+  "lemma": "Theater",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/te.ˈaː.tɐ/",
+  "tl_simple": "Dort spielen Schauspieler Stücke vor Publikum auf einer Bühne.",
+  "tl_standard": "Gebäude, in dem Schauspieler Stücke auf einer Bühne aufführen.",
+  "example": "Wir gehen heute Abend ins Theater.",
+  "glosses": {
+   "en": {
+    "simple": "theatre",
+    "standard": "theatre — building where actors perform plays on stage"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Theater"
+  }
+ },
+ {
+  "lemma": "Traum",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/tʁaʊm/",
+  "tl_simple": "Das sieht man im Schlaf, wie einen kleinen Film im Kopf.",
+  "tl_standard": "Bilder und Geschichten, die man im Schlaf erlebt.",
+  "example": "Ich hatte einen schönen Traum.",
+  "glosses": {
+   "en": {
+    "simple": "dream",
+    "standard": "dream — images and stories experienced in sleep"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Träume"
+  }
+ },
+ {
+  "lemma": "Verwendung",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/fɛɐ.ˈvɛn.dʊŋ/",
+  "tl_simple": "Man nimmt etwas für einen bestimmten Zweck.",
+  "tl_standard": "Einsatz einer Sache für einen bestimmten Zweck.",
+  "example": "Die Verwendung des Wortes ist hier falsch.",
+  "glosses": {
+   "en": {
+    "simple": "use; usage",
+    "standard": "use; usage — employing something for a particular purpose"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die"
+  }
+ },
+ {
+  "lemma": "Wirkung",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈvɪʁ.kʊŋ/",
+  "tl_simple": "Das ist die Folge, die etwas auf Menschen oder Dinge hat.",
+  "tl_standard": "Folge oder Einfluss, den etwas auf Personen oder Sachen ausübt.",
+  "example": "Die Medizin hat eine starke Wirkung.",
+  "glosses": {
+   "en": {
+    "simple": "effect; impact",
+    "standard": "effect; impact — result or influence something has"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Wirkungen"
+  }
+ },
+ {
+  "lemma": "öffentlich",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈœ.fənt.lɪç/",
+  "tl_simple": "Alle Menschen dürfen es sehen oder benutzen.",
+  "tl_standard": "Für alle zugänglich oder alle betreffend.",
+  "example": "Das ist ein öffentlicher Platz.",
+  "glosses": {
+   "en": {
+    "simple": "public",
+    "standard": "public — open to or concerning everyone"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Anlage",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ˈan.laː.ɡə/",
+  "tl_simple": "Das ist eine große technische Einrichtung, zum Beispiel für Strom.",
+  "tl_standard": "Technische Einrichtung oder gebauter Komplex für einen Zweck.",
+  "example": "Die Anlage produziert Strom für die Stadt.",
+  "glosses": {
+   "en": {
+    "simple": "facility; installation",
+    "standard": "facility; installation — technical plant or built complex"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Anlagen"
+  }
+ },
+ {
+  "lemma": "Ausgabe",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ˈaʊs.ɡaː.bə/",
+  "tl_simple": "Das ist eine einzelne Nummer einer Zeitung oder eines Buches.",
+  "tl_standard": "Einzelne erschienene Nummer einer Zeitung, Zeitschrift oder eines Buches.",
+  "example": "Die neue Ausgabe der Zeitung ist da.",
+  "glosses": {
+   "en": {
+    "simple": "edition; issue",
+    "standard": "edition; issue — single published number of a paper or book"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Ausgaben"
+  }
+ },
+ {
+  "lemma": "Baby",
+  "pos": "noun",
+  "confidence": 0.98,
+  "pronunciation": "/ˈbeː.bi/",
+  "tl_simple": "Das ist ein ganz kleines Kind, das noch nicht laufen kann.",
+  "tl_standard": "Sehr kleines Kind im ersten Lebensjahr.",
+  "example": "Das Baby schläft in den Armen der Mutter.",
+  "glosses": {
+   "en": {
+    "simple": "baby",
+    "standard": "baby — very small child in its first year"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Babys"
+  }
+ },
+ {
+  "lemma": "Brief",
+  "pos": "noun",
+  "confidence": 0.98,
+  "pronunciation": "/bʁiːf/",
+  "tl_simple": "Man schreibt ihn auf Papier und schickt ihn an eine Person.",
+  "tl_standard": "Geschriebene Nachricht auf Papier, die an jemanden geschickt wird.",
+  "example": "Sie schreibt einen Brief an ihre Freundin.",
+  "glosses": {
+   "en": {
+    "simple": "letter",
+    "standard": "letter — written message on paper sent to someone"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Briefe"
+  }
+ },
+ {
+  "lemma": "enthalten",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ɛnt.ˈhal.tən/",
+  "tl_simple": "Etwas ist in einer Sache drin.",
+  "tl_standard": "In etwas als Teil vorhanden sein.",
+  "example": "Der Saft enthält viel Zucker.",
+  "glosses": {
+   "en": {
+    "simple": "contain",
+    "standard": "contain — have something inside as part of it"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "enthielt",
+   "partizip2": "enthalten",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false,
+   "present_er": "enthält"
+  }
+ },
+ {
+  "lemma": "erzählen",
+  "pos": "verb",
+  "confidence": 0.97,
+  "pronunciation": "/ɛɐ.ˈtsɛː.lən/",
+  "tl_simple": "Man sagt anderen eine Geschichte oder was passiert ist.",
+  "tl_standard": "Eine Geschichte oder ein Ereignis mündlich oder schriftlich schildern.",
+  "example": "Oma erzählt den Kindern eine Geschichte.",
+  "glosses": {
+   "en": {
+    "simple": "tell; narrate",
+    "standard": "tell; narrate — recount a story or what happened"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "erzählte",
+   "partizip2": "erzählt",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Fahrt",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/faːɐt/",
+  "tl_simple": "Man fährt mit einem Auto, Zug oder Bus von einem Ort zum anderen.",
+  "tl_standard": "Reise oder Strecke mit einem Fahrzeug von einem Ort zum anderen.",
+  "example": "Die Fahrt nach Berlin dauert vier Stunden.",
+  "glosses": {
+   "en": {
+    "simple": "journey; ride",
+    "standard": "journey; ride — travel by vehicle from one place to another"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Fahrten"
+  }
+ },
+ {
+  "lemma": "herum",
+  "pos": "adverb",
+  "confidence": 0.93,
+  "pronunciation": "/hɛ.ˈʁʊm/",
+  "tl_simple": "Man geht im Kreis um etwas oder an vielen Orten in der Nähe.",
+  "tl_standard": "Im Kreis um etwas oder in der Umgebung an verschiedenen Orten.",
+  "example": "Wir laufen um den See herum.",
+  "glosses": {
+   "en": {
+    "simple": "around",
+    "standard": "around — in a circle round something or nearby"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Kauf",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/kaʊf/",
+  "tl_simple": "Man gibt Geld und bekommt dafür eine Sache.",
+  "tl_standard": "Erwerb einer Sache gegen Bezahlung.",
+  "example": "Der Kauf des Hauses war teuer.",
+  "glosses": {
+   "en": {
+    "simple": "purchase",
+    "standard": "purchase — acquiring something by paying for it"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Käufe"
+  }
+ },
+ {
+  "lemma": "Kommentar",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/kɔ.mɛn.ˈtaːɐ/",
+  "tl_simple": "Jemand sagt oder schreibt seine Meinung zu etwas.",
+  "tl_standard": "Äußerung einer Meinung oder Erklärung zu einem Thema.",
+  "example": "Sein Kommentar zum Spiel war kurz.",
+  "glosses": {
+   "en": {
+    "simple": "comment; commentary",
+    "standard": "comment; commentary — opinion or explanation on a topic"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Kommentare"
+  }
+ },
+ {
+  "lemma": "Landkreis",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ˈlant.kʁaɪs/",
+  "tl_simple": "Das ist ein Gebiet mit vielen Dörfern und kleinen Städten, das zusammen verwaltet wird.",
+  "tl_standard": "Verwaltungsgebiet aus mehreren Gemeinden und kleinen Städten.",
+  "example": "Unser Landkreis hat viele kleine Dörfer.",
+  "glosses": {
+   "en": {
+    "simple": "district",
+    "standard": "district — administrative area of several towns and villages"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Landkreise"
+  }
+ },
+ {
+  "lemma": "Modell",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/mo.ˈdɛl/",
+  "tl_simple": "Das ist eine kleine Nachbildung von etwas Großem.",
+  "tl_standard": "Nachbildung einer Sache in kleinerem Maßstab.",
+  "example": "Das Modell des Hauses steht auf dem Tisch.",
+  "glosses": {
+   "en": {
+    "simple": "model",
+    "standard": "model — small-scale copy of something"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Modelle"
+  }
+ },
+ {
+  "lemma": "Museum",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/mu.ˈzeː.ʊm/",
+  "tl_simple": "Dort schaut man alte oder besondere Dinge an und lernt etwas.",
+  "tl_standard": "Gebäude, in dem besondere oder alte Gegenstände ausgestellt werden.",
+  "example": "Das Museum zeigt alte Bilder.",
+  "glosses": {
+   "en": {
+    "simple": "museum",
+    "standard": "museum — building displaying special or old objects"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Museen"
+  }
+ },
+ {
+  "lemma": "Religion",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ʁe.li.ˈɡi.oːn/",
+  "tl_simple": "Menschen glauben dabei an einen Gott oder an heilige Dinge.",
+  "tl_standard": "Glaube an einen Gott oder an heilige Mächte mit eigenen Regeln und Festen.",
+  "example": "Jede Religion hat ihre eigenen Feste.",
+  "glosses": {
+   "en": {
+    "simple": "religion",
+    "standard": "religion — belief in a god or sacred powers with its own customs"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Religionen"
+  }
+ },
+ {
+  "lemma": "Urteil",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ˈʊʁ.taɪl/",
+  "tl_simple": "Ein Richter entscheidet am Ende, was richtig ist oder welche Strafe es gibt.",
+  "tl_standard": "Entscheidung eines Gerichts am Ende eines Verfahrens.",
+  "example": "Das Urteil des Gerichts war gerecht.",
+  "glosses": {
+   "en": {
+    "simple": "judgement; verdict",
+    "standard": "judgement; verdict — court's decision at the end of a case"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Urteile"
+  }
+ }
+]

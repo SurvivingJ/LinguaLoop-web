@@ -1,0 +1,481 @@
+[
+ {
+  "confidence": 0.95,
+  "example": "Die Nähe zum Bahnhof ist für uns sehr praktisch.",
+  "glosses": {
+   "en": {
+    "simple": "closeness; proximity",
+    "standard": "closeness; proximity — a short distance from a place or thing"
+   }
+  },
+  "lemma": "Nähe",
+  "lexical": {
+   "article": "die",
+   "gender": "f"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈnɛː.ə/",
+  "tl_simple": "Etwas ist nicht weit weg, sondern ganz dicht bei einem anderen Ort.",
+  "tl_standard": "Geringer räumlicher Abstand zu einem Ort oder einer Sache."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Dieser Satz hat für mich keinen klaren Sinn.",
+  "glosses": {
+   "en": {
+    "simple": "sense; meaning; point",
+    "standard": "sense; meaning; point — what something means or is for"
+   }
+  },
+  "lemma": "Sinn",
+  "lexical": {
+   "article": "der",
+   "gender": "m"
+  },
+  "pos": "noun",
+  "pronunciation": "/zɪn/",
+  "tl_simple": "Das ist das, was ein Satz oder eine Sache bedeuten soll.",
+  "tl_standard": "Bedeutung oder Zweck, die in einer Äußerung, Handlung oder Sache liegen."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Vorher war ich noch kurz im Supermarkt.",
+  "glosses": {
+   "en": {
+    "simple": "before; beforehand",
+    "standard": "before; beforehand; previously — at an earlier time"
+   }
+  },
+  "lemma": "vorher",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/foːɐ.ˈheːɐ/",
+  "tl_simple": "Etwas passiert früher als etwas anderes.",
+  "tl_standard": "Zu einem früheren Zeitpunkt als ein genannter oder gedachter Bezugspunkt."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Ich bin bereit, wir können jetzt losgehen.",
+  "glosses": {
+   "en": {
+    "simple": "ready; prepared",
+    "standard": "ready; prepared — able or willing to start at once"
+   }
+  },
+  "lemma": "bereit",
+  "lexical": {
+   "construction": "bereit zu + infinitive; bereit für",
+   "predicative_only": true
+  },
+  "pos": "adjective",
+  "pronunciation": "/bə.ˈʁaɪt/",
+  "tl_simple": "Man hat alles fertig und kann jetzt anfangen.",
+  "tl_standard": "So vorbereitet oder willens, dass man etwas sofort tun oder beginnen kann."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Die Daten auf meinem Handy sind alle gesichert.",
+  "glosses": {
+   "en": {
+    "simple": "data",
+    "standard": "data — stored information and facts"
+   }
+  },
+  "lemma": "Daten",
+  "lexical": {
+   "article": "die",
+   "gender": "n",
+   "number": "plural",
+   "singular": "Datum"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈdaː.tən/",
+  "tl_simple": "Das sind Zahlen und Fakten, die ein Computer speichert.",
+  "tl_standard": "Gespeicherte Informationen und Messwerte, die verarbeitet oder ausgewertet werden können."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Deine Antwort ist leider falsch.",
+  "glosses": {
+   "en": {
+    "simple": "wrong; false; incorrect",
+    "standard": "wrong; false; incorrect — not right or not true"
+   }
+  },
+  "lemma": "falsch",
+  "lexical": {},
+  "pos": "adjective",
+  "pronunciation": "/falʃ/",
+  "tl_simple": "Etwas stimmt nicht oder passt nicht.",
+  "tl_standard": "Nicht richtig, nicht zutreffend oder nicht der Wirklichkeit entsprechend."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Das Essen ist fertig, kommt bitte an den Tisch.",
+  "glosses": {
+   "en": {
+    "simple": "finished; done",
+    "standard": "finished; done — completed, with nothing left to do"
+   }
+  },
+  "lemma": "fertig",
+  "lexical": {},
+  "pos": "adjective",
+  "pronunciation": "/ˈfɛʁ.tɪç/",
+  "tl_simple": "Etwas ist zu Ende und man muss nichts mehr daran machen.",
+  "tl_standard": "Vollständig abgeschlossen oder hergestellt, sodass nichts mehr zu tun bleibt."
+ },
+ {
+  "confidence": 0.98,
+  "example": "Dieses Foto von dir ist wirklich schön.",
+  "glosses": {
+   "en": {
+    "simple": "photo; photograph",
+    "standard": "photo; photograph — a picture taken with a camera"
+   }
+  },
+  "lemma": "Foto",
+  "lexical": {
+   "article": "das",
+   "gender": "n",
+   "plural": "Fotos"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈfoː.to/",
+  "tl_simple": "Ein Bild, das man mit einer Kamera macht.",
+  "tl_standard": "Mit einer Kamera aufgenommenes Bild einer Person, Sache oder Landschaft."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Er kommt häufig zu Besuch bei uns.",
+  "glosses": {
+   "en": {
+    "simple": "frequent; often",
+    "standard": "frequent; often — happening many times"
+   }
+  },
+  "lemma": "häufig",
+  "lexical": {},
+  "pos": "adjective",
+  "pronunciation": "/ˈhɔʏ.fɪç/",
+  "tl_simple": "Etwas passiert oft, immer wieder.",
+  "tl_standard": "Oft vorkommend oder sich in kurzen Abständen wiederholend."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Sie hat großes Interesse an Musik.",
+  "glosses": {
+   "en": {
+    "simple": "interest",
+    "standard": "interest — curiosity about or attention to something"
+   }
+  },
+  "lemma": "Interesse",
+  "lexical": {
+   "article": "das",
+   "construction": "Interesse an + dative",
+   "gender": "n",
+   "plural": "Interessen"
+  },
+  "pos": "noun",
+  "pronunciation": "/ɪn.tə.ˈʁɛ.sə/",
+  "tl_simple": "Man findet etwas spannend und will mehr darüber wissen.",
+  "tl_standard": "Aufmerksamkeit und Neugier gegenüber einer Sache, Person oder Tätigkeit."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Die Kultur dieses Landes ist sehr alt.",
+  "glosses": {
+   "en": {
+    "simple": "culture",
+    "standard": "culture — the arts, customs and way of life of a community"
+   }
+  },
+  "lemma": "Kultur",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Kulturen"
+  },
+  "pos": "noun",
+  "pronunciation": "/kʊl.ˈtuːɐ/",
+  "tl_simple": "Alles, was Menschen in einem Land zusammen machen, denken und feiern.",
+  "tl_standard": "Gesamtheit der Lebensformen, Kunst, Bräuche und Werte einer Gemeinschaft."
+ },
+ {
+  "confidence": 0.98,
+  "example": "Der König lebte in einem großen Schloss.",
+  "glosses": {
+   "en": {
+    "simple": "king",
+    "standard": "king — male ruler of a kingdom"
+   }
+  },
+  "lemma": "König",
+  "lexical": {
+   "article": "der",
+   "feminine": "Königin",
+   "gender": "m",
+   "plural": "Könige"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈkøː.nɪç/",
+  "tl_simple": "Ein Mann, der über ein ganzes Land herrscht.",
+  "tl_standard": "Männlicher Herrscher eines Königreichs, meist durch Geburt oder Erbfolge."
+ },
+ {
+  "confidence": 0.98,
+  "example": "Hier draußen ist die Luft schön frisch.",
+  "glosses": {
+   "en": {
+    "simple": "air",
+    "standard": "air — the gas around us that we breathe"
+   }
+  },
+  "lemma": "Luft",
+  "lexical": {
+   "article": "die",
+   "gender": "f"
+  },
+  "pos": "noun",
+  "pronunciation": "/lʊft/",
+  "tl_simple": "Das atmen wir ein, aber wir können es nicht sehen.",
+  "tl_standard": "Gasgemisch der Erdatmosphäre, das Lebewesen zum Atmen brauchen."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Für dieses Problem gibt es eine einfache Lösung.",
+  "glosses": {
+   "en": {
+    "simple": "solution",
+    "standard": "solution — an answer to a problem or question"
+   }
+  },
+  "lemma": "Lösung",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Lösungen"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈløː.zʊŋ/",
+  "tl_simple": "Die Antwort auf eine schwere Frage oder ein Problem.",
+  "tl_standard": "Ergebnis oder Weg, mit dem ein Problem oder eine Aufgabe bewältigt wird."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Die Stühle stehen in einer langen Reihe.",
+  "glosses": {
+   "en": {
+    "simple": "row; line; series",
+    "standard": "row; line; series — things arranged one after another"
+   }
+  },
+  "lemma": "Reihe",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Reihen"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈʁaɪ.ə/",
+  "tl_simple": "Viele Dinge stehen oder sitzen hintereinander oder nebeneinander in einer Linie.",
+  "tl_standard": "Anordnung mehrerer Personen oder Dinge hinter- oder nebeneinander."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Ihre Stimme klingt am Telefon ganz anders.",
+  "glosses": {
+   "en": {
+    "simple": "voice",
+    "standard": "voice — the sound a person makes when speaking or singing"
+   }
+  },
+  "lemma": "Stimme",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Stimmen"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈʃtɪ.mə/",
+  "tl_simple": "Das hört man, wenn ein Mensch spricht oder singt.",
+  "tl_standard": "Klang, den ein Mensch beim Sprechen oder Singen mit dem Kehlkopf erzeugt."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Der Boden in der Küche ist noch nass.",
+  "glosses": {
+   "en": {
+    "simple": "floor; ground",
+    "standard": "floor; ground — the surface you stand on"
+   }
+  },
+  "lemma": "Boden",
+  "lexical": {
+   "article": "der",
+   "gender": "m",
+   "plural": "Böden"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈboː.dən/",
+  "tl_simple": "Darauf stehen wir in einem Zimmer oder draußen auf der Erde.",
+  "tl_standard": "Fläche, auf der man in einem Raum oder im Freien steht und geht."
+ },
+ {
+  "confidence": 0.98,
+  "example": "Mein Bruder wohnt jetzt in Berlin.",
+  "glosses": {
+   "en": {
+    "simple": "brother",
+    "standard": "brother — a male sibling"
+   }
+  },
+  "lemma": "Bruder",
+  "lexical": {
+   "article": "der",
+   "feminine": "Schwester",
+   "gender": "m",
+   "plural": "Brüder"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈbʁuː.dɐ/",
+  "tl_simple": "Ein Junge oder Mann mit denselben Eltern wie man selbst.",
+  "tl_standard": "Männliches Geschwisterkind, das mindestens einen Elternteil mit jemandem teilt."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Wir erreichen den Bahnhof noch vor dem Abend.",
+  "glosses": {
+   "en": {
+    "simple": "to reach; to achieve",
+    "standard": "to reach; to achieve — to arrive at a place or attain a goal"
+   }
+  },
+  "lemma": "erreichen",
+  "lexical": {
+   "auxiliary": "haben",
+   "class": "weak",
+   "partizip2": "erreicht",
+   "praeteritum": "erreichte",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "verb",
+  "pronunciation": "/ɛɐ.ˈʁaɪ.çən/",
+  "tl_simple": "Man kommt an einem Ort an oder schafft ein Ziel.",
+  "tl_standard": "An einem Ort ankommen oder ein angestrebtes Ziel verwirklichen."
+ },
+ {
+  "confidence": 0.98,
+  "example": "Im Februar ist es hier oft sehr kalt.",
+  "glosses": {
+   "en": {
+    "simple": "February",
+    "standard": "February — the second month of the year"
+   }
+  },
+  "lemma": "Februar",
+  "lexical": {
+   "article": "der",
+   "gender": "m"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈfeː.bʁu.aʁ/",
+  "tl_simple": "Der zweite Monat im Jahr, nach dem Januar.",
+  "tl_standard": "Zweiter Monat des Jahres mit achtundzwanzig oder neunundzwanzig Tagen."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Am Samstag spielen wir zusammen Fußball.",
+  "glosses": {
+   "en": {
+    "simple": "football; soccer",
+    "standard": "football; soccer — the team sport played with a round ball"
+   }
+  },
+  "lemma": "Fußball",
+  "lexical": {
+   "article": "der",
+   "gender": "m"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈfuːs.bal/",
+  "tl_simple": "Ein Spiel mit zwei Mannschaften. Man schießt ein rundes Ding ins Tor.",
+  "tl_standard": "Mannschaftssport, bei dem ein Ball vor allem mit den Füßen ins gegnerische Tor gebracht wird."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Komm bitte heraus, das Essen ist fertig.",
+  "glosses": {
+   "en": {
+    "simple": "out",
+    "standard": "out — from inside towards the speaker"
+   }
+  },
+  "lemma": "heraus",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/hɛ.ˈʁaʊs/",
+  "tl_simple": "Von drinnen nach draußen, zu der Person hin, die spricht.",
+  "tl_standard": "Aus einem geschlossenen Raum oder Bereich nach außen in Richtung des Sprechers."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Seine Kritik an dem Plan war sehr hart.",
+  "glosses": {
+   "en": {
+    "simple": "criticism",
+    "standard": "criticism — pointing out faults or weaknesses"
+   }
+  },
+  "lemma": "Kritik",
+  "lexical": {
+   "article": "die",
+   "construction": "Kritik an + dative",
+   "gender": "f",
+   "plural": "Kritiken"
+  },
+  "pos": "noun",
+  "pronunciation": "/kʁi.ˈtiːk/",
+  "tl_simple": "Man sagt, was an einer Sache schlecht ist oder besser sein könnte.",
+  "tl_standard": "Beurteilung, die Fehler oder Schwächen einer Sache oder Person benennt."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Manche Leute trinken morgens keinen Kaffee.",
+  "glosses": {
+   "en": {
+    "simple": "some; many a",
+    "standard": "some; many a — certain ones, but not all"
+   }
+  },
+  "lemma": "manche",
+  "lexical": {
+   "forms": "mancher (m), manche (f/pl), manches (n); declined like dieser"
+  },
+  "pos": "determiner",
+  "pronunciation": "/ˈman.çə/",
+  "tl_simple": "Einige von vielen, aber nicht alle.",
+  "tl_standard": "Ein unbestimmter Teil einer größeren Menge von Personen oder Dingen."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Kannst du das bitte nochmal sagen?",
+  "glosses": {
+   "en": {
+    "simple": "again; once more",
+    "standard": "again; once more — one more time, in everyday speech"
+   }
+  },
+  "lemma": "nochmal",
+  "lexical": {
+   "register": "colloquial",
+   "variant": "noch einmal"
+  },
+  "pos": "adverb",
+  "pronunciation": "/ˈnɔx.maːl/",
+  "tl_simple": "Man tut etwas wieder, ein zweites Mal.",
+  "tl_standard": "Ein weiteres Mal; umgangssprachliche Kurzform für eine Wiederholung."
+ }
+]

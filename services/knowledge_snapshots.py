@@ -28,6 +28,7 @@ CONFLICT_COLUMNS = 'user_id,language_id,snapshot_date'
 KEEP_DAILY_DAYS = 120
 LABEL_CODES = {'low': 1, 'medium': 2, 'good': 3}
 KIND_CODES = {'none': 0, 'range': 1, 'upper_only': 2}
+BANDS_CACHE_TABLE = 'knowledge_frame_bands_cache'
 
 
 def _missing_function(exc: Exception) -> bool:
@@ -59,6 +60,20 @@ def _bands(raw: Any) -> Optional[list[list[int]]]:
     if not isinstance(raw, (list, tuple)) or len(raw) != ke.N_BANDS:
         return None
     return [[_num(r[0]), _num(r[1]), _num(r[2])] for r in raw]
+
+
+def _expire_frame_bands(db) -> None:
+    """Make the next ``knowledge_frame_bands`` call recount (TASK-1398).
+
+    The function reuses its saved answer for 24 hours. Without this the job can
+    reuse an answer a learner built during the day, which then expires while
+    learners are online.
+    """
+    try:
+        db.table(BANDS_CACHE_TABLE).update({'built_at': '1970-01-01T00:00:00+00:00'}) \
+            .eq('id', 'true').execute()
+    except Exception as exc:
+        logger.warning('knowledge_frame_bands_expire_failed (%s)', exc)
 
 
 def snapshot_row(user_id: str, language_id: int, summary: Mapping, frames: Mapping,
@@ -133,6 +148,7 @@ def run_nightly(db=None, *, source: str = 'nightly', now: Optional[datetime] = N
         if _missing_function(exc):
             return {'skipped': True, 'reason': 'knowledge_active_pairs not deployed'}
         raise
+    _expire_frame_bands(db)
     frames = _object(_rpc(db, 'knowledge_frame_bands', {}))
     pairs = [p for p in (pairs if isinstance(pairs, list) else []) if isinstance(p, dict)]
 

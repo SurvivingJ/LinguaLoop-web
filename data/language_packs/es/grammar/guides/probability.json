@@ -1,0 +1,143 @@
+{
+ "topic": "probability",
+ "summary": "Spanish uses the future to guess about now: serán las tres, it must be three o'clock. The conditional guesses about the past: serían las tres, it must have been about three. The perfect forms guess about something finished: habrá salido, he must have gone out. English shows it with must, probably or I wonder.",
+ "subs": [
+  {
+   "key": "future-now",
+   "label": "future for a guess about now",
+   "focus": "estará en casa; typical errors: debe estar being the only way known, está probablemente with a future meaning."
+  },
+  {
+   "key": "perfect",
+   "label": "habrá plus participle for a guess about something finished",
+   "focus": "se habrá perdido; typical errors: será perdido, habrá pierde."
+  },
+  {
+   "key": "conditional",
+   "label": "conditional for a guess about a past moment",
+   "focus": "tendría veinte años; typical errors: tendrá for the past."
+  },
+  {
+   "key": "question",
+   "label": "I wonder",
+   "focus": "¿quién será?, ¿dónde estarán?; typical errors: me pregunto quién ser."
+  },
+  {
+   "key": "beside",
+   "label": "deber de, seguro que, puede que",
+   "focus": "debe de ser, seguro que es, puede que sea; typical errors: puede que será, seguro que sea."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "future-now",
+   "rule": "A guess about the present takes the future.",
+   "examples": [
+    {
+     "tl": "Tendrá unos treinta años.",
+     "en": "He must be about thirty."
+    },
+    {
+     "tl": "Estarán durmiendo.",
+     "en": "They're probably asleep."
+    }
+   ]
+  },
+  {
+   "sub": "perfect",
+   "rule": "A guess about something finished, seen from now, takes the future perfect.",
+   "examples": [
+    {
+     "tl": "Habrán perdido el tren.",
+     "en": "They must have missed the train."
+    },
+    {
+     "tl": "Ya habrá llegado.",
+     "en": "She'll have arrived by now."
+    }
+   ]
+  },
+  {
+   "sub": "conditional",
+   "rule": "A guess about a moment in the past takes the conditional.",
+   "examples": [
+    {
+     "tl": "Serían las cinco cuando llegó.",
+     "en": "It must have been five when he arrived."
+    },
+    {
+     "tl": "Estaría cansada.",
+     "en": "She was probably tired."
+    }
+   ]
+  },
+  {
+   "sub": "question",
+   "rule": "In a question these tenses often mean I wonder.",
+   "examples": [
+    {
+     "tl": "¿Quién será a estas horas?",
+     "en": "I wonder who it is at this time."
+    },
+    {
+     "tl": "¿Dónde habré puesto las gafas?",
+     "en": "Where can I have put my glasses?"
+    }
+   ]
+  },
+  {
+   "sub": "beside",
+   "rule": "Deber de (or simply deber) plus infinitive and seguro que plus indicative are also guesses; puede que takes the subjunctive.",
+   "examples": [
+    {
+     "tl": "Debe de ser muy caro.",
+     "en": "It must be very expensive."
+    },
+    {
+     "tl": "Seguro que está en el bar.",
+     "en": "I bet he's in the bar."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "¿Dónde está Marta? No sé, estaría en la biblioteca ahora.",
+   "right": {
+    "tl": "¿Dónde está Marta? No sé, estará en la biblioteca ahora.",
+    "en": "Where's Marta? I don't know, she's probably in the library now."
+   },
+   "why": "A guess about now takes the future."
+  },
+  {
+   "wrong": "Cuando murió, mi bisabuelo tendrá noventa años.",
+   "right": {
+    "tl": "Cuando murió, mi bisabuelo tendría noventa años.",
+    "en": "When he died, my great-grandfather must have been about ninety."
+   },
+   "why": "A guess about a past moment takes the conditional."
+  },
+  {
+   "wrong": "No contesta. Saldrá ya de casa hace un rato.",
+   "right": {
+    "tl": "No contesta. Habrá salido ya de casa hace un rato.",
+    "en": "He isn't answering. He must have left home a while ago."
+   },
+   "why": "A guess about something finished takes habrá plus participle."
+  },
+  {
+   "wrong": "Puede que será tu hermano.",
+   "right": {
+    "tl": "Puede que sea tu hermano.",
+    "en": "It may be your brother."
+   },
+   "why": "Puede que takes the subjunctive."
+  }
+ ],
+ "cheat": [
+  "Must be now: será, estará, tendrá.",
+  "Must have done: habrá hecho.",
+  "Must have been then: sería, estaría, tendría.",
+  "I wonder: ¿quién será?"
+ ]
+}

@@ -154,7 +154,7 @@ kurz	adjective				short	describing	5.43	both ratings
 möglich	adjective				possible	describing	5.4	both ratings
 weit	adjective				far	describing	5.4	both ratings
 neu	adjective				new	describing	5.36	both ratings
-allein	adjective				alone	describing	5.34	both ratings
+allein	adverb				alone	describing	5.34	both ratings
 lang	adjective				long	describing	5.33	both ratings
 schwer	adjective				heavy, difficult	describing	5.29	both ratings
 wichtig	adjective				important	describing	5.29	both ratings
@@ -228,7 +228,7 @@ Großvater	noun	m	Großväter		grandfather	family	4.07	both ratings
 Großmutter	noun	f	Großmütter		grandmother	family	3.98	both ratings
 Großeltern	noun		plural only		grandparents	family	3.93	both ratings
 Hilfe	noun	f	Hilfen		help	feelings-people	5.24	ratings A2 and A1: frequency decided
-möchte	verb				would like	food-cooking	5.49	both ratings
+möchten	verb				would like	food-cooking	5.49	both ratings
 Essen	noun	n	Essen		food, meal	food-cooking	5.33	both ratings
 essen	verb				to eat	food-cooking	5.33	both ratings
 Wasser	noun	n			water	food-cooking	5.32	both ratings
@@ -387,7 +387,7 @@ um	preposition				around, at (a time)	grammar-words	6.46	both ratings
 noch nicht	adverb				not yet	grammar-words	6.42	ratings A2 and A1: frequency decided
 über	preposition				over, above, about	grammar-words	6.39	both ratings
 da	adverb				there	grammar-words	6.37	both ratings
-mehr	determiner				more	grammar-words	6.33	both ratings
+mehr	adverb				more	grammar-words	6.33	both ratings
 mir	pronoun				(to) me	grammar-words	6.32	ratings A2 and A1: frequency decided
 sein	determiner				his, its	grammar-words	6.32	both ratings
 vor	preposition				before, in front of, ago	grammar-words	6.31	both ratings
@@ -426,7 +426,7 @@ viele	determiner				many	grammar-words	5.83	both ratings
 zwischen	preposition				between	grammar-words	5.83	ratings A1 and A2: kept with its A1 theme
 dort	adverb				there	grammar-words	5.78	both ratings
 sondern	conjunction				but (rather)	grammar-words	5.77	ratings A1 and A2: kept with its A1 theme
-andere	determiner				other	grammar-words	5.75	ratings A1 and A2: kept with its A1 theme
+andere	adjective				other	grammar-words	5.75	ratings A1 and A2: kept with its A1 theme
 warum	adverb				why	grammar-words	5.75	both ratings
 ihnen	pronoun				(to) them	grammar-words	5.74	ratings A2 and A1: frequency decided
 vielleicht	adverb				perhaps	grammar-words	5.72	both ratings
@@ -471,12 +471,12 @@ wohin	adverb				where to	grammar-words	4.5	both ratings
 am liebsten	adverb				most of all	grammar-words	4.46	ratings A1 and A2: kept with its A1 theme
 vorn	adverb				at the front	grammar-words	4.44	ratings A1 and A2: kept with its A1 theme
 circa	adverb				about	grammar-words	4.09	ratings A1 and A2: kept with its A1 theme
-ja	particle				yes	greetings	6.33	both ratings
+ja	adverb				yes	greetings	6.33	both ratings
 doch	particle				yes (against a no)	greetings	6.22	both ratings
 bitte	interjection				please, you're welcome	greetings	5.7	both ratings
 Frau	noun	f	Frauen		Mrs, woman, wife	greetings	5.66	both ratings
 danke	interjection				thank you	greetings	5.64	both ratings
-nein	particle				no	greetings	5.52	both ratings
+nein	adverb				no	greetings	5.52	both ratings
 bis morgen	interjection				see you tomorrow	greetings	5.37	both ratings
 Dank	noun	m			thanks	greetings	5.32	both ratings
 bis bald	interjection				see you soon	greetings	5.26	ratings A1 and A2: kept with its A1 theme
@@ -621,11 +621,11 @@ Briefmarke	noun	f	Briefmarken		stamp	media-tech	3.17	ratings A1 and A2: kept wit
 Welt	noun	f	Welten		world	nature-geography	5.66	ratings A2 and A1: frequency decided
 zwei	numeral				two	numbers	5.94	both ratings
 drei	numeral				three	numbers	5.72	both ratings
-erste	numeral				first	numbers	5.57	both ratings
+erste	adjective				first	numbers	5.57	both ratings
 vier	numeral				four	numbers	5.44	both ratings
 fünf	numeral				five	numbers	5.29	both ratings
 Prozent	noun	n	Prozente		percent	numbers	5.22	ratings A1 and A2: kept with its A1 theme
-zweite	numeral				second	numbers	5.14	both ratings
+zweite	adjective				second	numbers	5.14	both ratings
 sechs	numeral				six	numbers	5.13	both ratings
 Stück	noun	n	Stücke		piece	numbers	5.09	both ratings
 Zahl	noun	f	Zahlen		number	numbers	5.08	both ratings
@@ -716,6 +716,16 @@ ankreuzen	verb			an|	to tick, to mark with a cross	school-study	3.05	both rating
 Hausaufgabe	noun	f	Hausaufgaben		homework	school-study	3.04	both ratings
 buchstabieren	verb				to spell	school-study	2.78	both ratings
 Deutschkurs	noun	m	Deutschkurse		German course	school-study	2.76	both ratings
+ganz	adjective				whole, entire	second-pack	5.98	second German pack A1, second rating the same
+bisschen	determiner				a little, a bit	second-pack	5.23	second German pack A1, second rating the same
+ok	interjection				okay	second-pack	5.16	second German pack A1, second rating the same
+na	interjection				well	second-pack	5.15	second German pack A2, second rating A1: frequency decided
+alleine	adverb				alone, by oneself	second-pack	4.96	second German pack A2, second rating A1: frequency decided
+zuhause	adverb				at home	second-pack	4.77	second German pack A2, second rating A1: frequency decided
+plus	preposition				plus	second-pack	4.74	second German pack A2, second rating A1: frequency decided
+Mail	noun	f	Mails		email	second-pack	4.67	second German pack A2, second rating A1: frequency decided
+Entschuldigung	noun	f	Entschuldigungen		apology	second-pack	4.28	second German pack A1, second rating the same
+dankeschön	interjection				thank you very much	second-pack	4.04	second German pack A1, second rating the same
 Geld	noun	n			money	shopping-money	5.59	both ratings
 Euro	noun	m	Euro		euro	shopping-money	5.42	both ratings
 kosten	verb				to cost	shopping-money	5.18	both ratings
