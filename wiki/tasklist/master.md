@@ -1,6 +1,6 @@
 ---
 title: Master Task List
-last_updated: 2026-12-27
+last_updated: 2026-12-28
 ---
 
 # Master Task List
@@ -11,11 +11,11 @@ Open work only, one table per topic, built from the task files on 2026-12-22. A 
 
 | Status | Count |
 |--------|-------|
-| `[ ]` To do | 107 |
+| `[ ]` To do | 82 |
 | `[~]` Started | 21 |
-| `[?]` Waiting for a decision, a device, data or money | 75 |
-| `[x]` Done, in files that still have open work | 318 |
-| Won't do or replaced | 6 |
+| `[?]` Waiting for a decision, a device, data or money | 78 |
+| `[x]` Done, in files that still have open work | 340 |
+| Won't do or replaced | 7 |
 
 ## Worth a decision first
 
@@ -27,12 +27,12 @@ Open work only, one table per topic, built from the task files on 2026-12-22. A 
 
 ## Two tasks, one number
 
-Branches that ran side by side reused some numbers. They were left as they are because code and commits quote them. Name the topic as well as the number for: TASK-976 to TASK-1000 (billing; mobile shell or 16 November fixes) and TASK-1034 to TASK-1043 (My vocabulary; content seeding). **The next free number is TASK-1398** (1388 to 1390 are used on other branches; 1361 to 1367 are used on the unmerged branch `claude/youthful-euler-k3gznj`).
+Branches that ran side by side reused some numbers. They were left as they are because code and commits quote them. Name the topic as well as the number for: TASK-976 to TASK-1000 (billing; mobile shell or 16 November fixes) and TASK-1034 to TASK-1043 (My vocabulary; content seeding). **The next free number is TASK-1401** (1388 to 1390 are used on other branches; 1361 to 1367 are used on the unmerged branch `claude/youthful-euler-k3gznj`).
 
 ## Open tasks
 
 ### Welcome flow for new learners
-[[tasklist/welcome-flow.tasks]] · 6 of 14 done
+[[tasklist/welcome-flow.tasks]] · 8 of 14 done
 
 | ID | Task | Status | Size | Note |
 |----|------|--------|------|------|
@@ -41,8 +41,6 @@ Branches that ran side by side reused some numbers. They were left as they are b
 | TASK-1365 | Welcome page: the guided steps | [?] Waiting | L | deploy (TASK-1367) |
 | TASK-1366 | Translate and review the welcome text | [~] Started | S | native speaker |
 | TASK-1367 | Launch and check the welcome flow | [ ] To do | S |  |
-| TASK-1395 | English meanings for nine Chinese flashcard words | [ ] To do | XS | owner's yes for the live write |
-| TASK-1396 | Rebuild the start-up gloss files | [ ] To do | XS | after TASK-1395 |
 | TASK-1397 | Warn before the learner types when grading is down | [?] Waiting | M | owner left it for now |
 
 ### Test answers that give themselves away by length
@@ -70,7 +68,7 @@ Branches that ran side by side reused some numbers. They were left as they are b
 | TASK-984 | Stripe provisioning, checkout and portal | [ ] To do | M |  |
 | TASK-986 | Scheduled billing jobs and nightly reconciliation | [ ] To do | S |  |
 | TASK-988 | Daily session and prestudy clamps for Free | [?] Waiting | M | owner decision |
-| TASK-992 | Fix DT cost logging (prerequisite for the D9 re-price data) | [ ] To do | S |  |
+| TASK-992 | Fix DT cost logging (prerequisite for the D9 re-price data) | [?] Waiting | S | drop or build the estimated-cost column (the rest is answered) |
 | TASK-995 | Billing UI — pricing page, paywall, credit chips, billing settings | [ ] To do | L |  |
 | TASK-996 | Trial and lifecycle emails (21-day Pro trial, no card) | [?] Waiting | M | needs D17 (age policy). The trial shape is decided (D5). |
 | TASK-1000 | Tutor workspace — invite students, assign tests and word lists, see results | [~] Started | XL |  |
@@ -82,6 +80,14 @@ Branches that ran side by side reused some numbers. They were left as they are b
 |---|---|---|---|---|
 | TASK-763 | Re-tune the cosine ceiling from response data | [?] Waiting | S | needs real learner traffic (harness ready) |
 | TASK-777 | Offline LLM synonym judge over the distractor cache | [?] Waiting | M | Open question — paused 2026-09-14 by decision; do not start |
+
+### Level test
+[[tasklist/level-test.tasks]] · 0 of 2 done
+
+| ID | Task | Status | Size | Note |
+|----|------|--------|------|------|
+| TASK-1399 | Every meaning and reading of an exam level | [?] Waiting | L | apply migration, deploy |
+| TASK-1400 | More of each level can be asked (English definitions, pool refresh) | [?] Waiting | L | approval: live data |
 
 ### Judges for wrong options
 [[tasklist/distractor-judge-calibration.tasks]] · 7 of 10 done
@@ -116,7 +122,6 @@ Branches that ran side by side reused some numbers. They were left as they are b
 |---|---|---|---|---|
 | TASK-936 | Shadow run of the single-call grader on real submissions | [?] Waiting | M | owner decision needed. The grader was turned on by default on 2026-11-14 without this run (no shadow run on real submissions has been done), and… |
 | TASK-938 | Native-speaker review of single-call explanations and hint templates | [?] Waiting | M | no reviewer named (open question in [[evaluations/dt-decision-grading-2026-11-14]]). More pressing since 2026-11-14: the grading model's own L1… |
-| TASK-941 | Keep whole-sentence corrections out of cloze cards and profile synthesis | [ ] To do | S |  |
 
 ### Translation: mistake types
 [[tasklist/dt-taxonomy-v6.tasks]] · 19 of 22 done
@@ -150,34 +155,27 @@ Branches that ran side by side reused some numbers. They were left as they are b
 | TASK-860 | Coverage-metric variance study (control-vs-control rerun) | [ ] To do | M |  |
 
 ### Fixes, 16 November
-[[tasklist/fixes-2026-11-16.tasks]] · 9 of 18 done
+[[tasklist/fixes-2026-11-16.tasks]] · 13 of 18 done
 
 | ID | Task | Status | Size | Note |
 |---|---|---|---|---|
-| TASK-992 | Return produce_available from test submit | [ ] To do | S |  |
-| TASK-995 | Stale stored Produce flag | [ ] To do | XS |  |
 | TASK-996 | Pinyin data clean-up (classifier display column, combined pronunciations) | [?] Waiting | M | needs LIVE-DB approval (data write) |
 | TASK-1000 | Verify the paths the 2026-11-16 fixes could not reach | [~] Started | M |  |
 | TASK-1001 | Dual translation — owner decisions left by the 2026-11-17 work | [?] Waiting | S | owner decision on (2) and (3); (1) decided 2026-11-17 |
 | TASK-1002 | Measure-word drill — owner decisions and content gaps after TASK-998 | [ ] To do | M | (content gaps); promotion question decided 2026-11-17 |
 | TASK-1004 | Basic-word knowledge — the open proposals of ADR-047 | [ ] To do | L |  |
-| TASK-1005 | Tone marks on the last numbered-pinyin surfaces | [ ] To do | S |  |
-| TASK-1006 | Dual translation — small UX gaps after the all-done / preview work | [ ] To do | XS |  |
 
 ### Fixes, 26 November
-[[tasklist/fixes-2026-11-26.tasks]] · 9 of 20 done
+[[tasklist/fixes-2026-11-26.tasks]] · 12 of 20 done
 
 | ID | Task | Status | Size | Note |
 |---|---|---|---|---|
 | TASK-1237 | Explanations for the items that have none | [~] Started | M | 673 live; steps 4 to 6 to do |
 | TASK-1238 | English glosses for Chinese words that have none | [ ] To do | L |  |
 | TASK-1240 | Serialise new-word admission per (user, language) | [ ] To do | M |  |
-| TASK-1241 | Prestudy spot-the-error / pick-the-sentence show per-option explanations | [ ] To do | S |  |
-| TASK-1243 | Generator writes NL definition options | [ ] To do | S |  |
 | TASK-1245 | OWNER — the OpenRouter key is almost out of credit | [?] Waiting | XS | the owner |
 | TASK-1246 | Chinese explanations ahead of time | [ ] To do | M |  |
 | TASK-1249 | Explanations for fill the blank, typed fill-in and word order | [ ] To do | M | (not chosen by the owner, 2026-11-27) |
-| TASK-1250 | English word definitions in fill the blank, word form and synonym questions | [ ] To do | S |  |
 | TASK-1251 | Listening questions: notes in English, wrong-option notes shown | [ ] To do | S |  |
 | TASK-1252 | OWNER — Anthropic API credit is exhausted; then finish two held-back senses | [?] Waiting | XS | the owner |
 
@@ -233,7 +231,7 @@ Branches that ran side by side reused some numbers. They were left as they are b
 | TASK-834 | Human-adjudicated entailment gold sample | [~] Started | M | model-adjudicated part done 2026-09-27; human confirmation owed |
 
 ### My vocabulary
-[[tasklist/knowledge-report.tasks]] · 15 of 40 done
+[[tasklist/knowledge-report.tasks]] · 18 of 41 done
 
 | ID | Task | Status | Size | Note |
 |---|---|---|---|---|
@@ -245,10 +243,8 @@ Branches that ran side by side reused some numbers. They were left as they are b
 | TASK-1050 | List cards (summary) and the Pro Lists tab | [~] Started | M | level path built 2026-12-22 (§18); imported-list tab not built |
 | TASK-1051 | "Add these words to my word list" (Pro study action) | [ ] To do | S |  |
 | TASK-1052 | Word-list builder and upload script [?] | [~] Started | M | builder built and used for TASK-1053 on 2026-12-22; its tests are in tests/test_word_lists.py; HSK rates not reconciled with the research table… |
-| TASK-1054 | Performance evaluation on live data | [ ] To do | S |  |
 | TASK-1055 | End-to-end smoke and visual fixtures | [ ] To do | S |  |
 | TASK-1056 | Validate the estimator and the ratings [?] | [?] Waiting | M | needs OQ6 (exclude 110fb390?), TASK-1061 (forced-choice items, OQ5) for part (a), and enough data (≥ 100 distinct senses for part (b); expect months) |
-| TASK-1057 | Documentation reconciliation | [ ] To do | S |  |
 | TASK-1059 | Pro launch gate [?] (owner) | [?] Waiting | XS | needs TASK-1053 (OQ2, OQ3; no longer the database size gate OQ13 — ADR-054, revised 2026-11-18) and the owner's acceptance of the gate (OQ28) |
 | TASK-1060 | Import not-in-dictionary words with credits [?] | [?] Waiting | L | billing's credit spend path (spend_credits(8, 'sense_import'), wiki/business/pricing-plan.tech.md:401) does not exist yet; OQ30 (database growth) and… |
 | TASK-1061 | Calibration forced-choice probe items [?] (LIVE-DB) | [?] Waiting | M | OQ5 (owner approval of a Calibration change) |
@@ -290,37 +286,29 @@ Branches that ran side by side reused some numbers. They were left as they are b
 | TASK-794 | Measure the fat-prompt route against the 13-call chain | [ ] To do | M |  |
 
 ### Mobile shell checks
-[[tasklist/mobile-redesign.tasks]] · 3 of 14 done
+[[tasklist/mobile-redesign.tasks]] · 10 of 14 done
 
 | ID | Task | Status | Size | Note |
 |---|---|---|---|---|
 | TASK-1007 | Real-device check — iOS Safari and Android Chrome | [ ] To do | M |  |
-| TASK-976 | Check rendering with the real web fonts | [ ] To do | S |  |
-| TASK-977 | Render the Forest, Inkstone and Still Water themes | [ ] To do | S |  |
-| TASK-978 | Open the bottom sheets, theme dropdown and toast | [ ] To do | S |  |
 | TASK-979 | Check pages with real data against the global restyle | [ ] To do | M |  |
-| TASK-980 | Run the full Python test suite | [ ] To do | S |  |
-| TASK-981 | Measure colour contrast of every theme | [ ] To do | S |  |
 | TASK-982 | Run the Playwright E2E specs | [?] Waiting | S | needs test credentials |
-| TASK-983 | Clear the remaining lint and format failures | [ ] To do | S |  |
 | TASK-984 | Make the preview harness reproducible | [ ] To do | S |  |
-| TASK-986 | Regression tests for the small behaviour changes | [ ] To do | S |  |
 
 ### New languages
-[[tasklist/new-language-content-packs.tasks]] · 2 of 9 done
+[[tasklist/new-language-content-packs.tasks]] · 3 of 9 done
 
 | ID | Task | Status | Size | Note |
 |---|---|---|---|---|
 | TASK-1271 | Second Italian pilot with the amended briefs | [ ] To do | M |  |
 | TASK-1272 | Scale the Italian pack to the profile's targets | [ ] To do | XL | (NQ3 answered: the pack stays in the repository) |
 | TASK-1273 | Drill page reads a pack's built files | [ ] To do | M |  |
-| TASK-1274 | Cross-field checks for pack dictionaries | [ ] To do | S |  |
 | TASK-1275 | Language registry follow-ups | [ ] To do | M |  |
 | TASK-1389 | French A1 and A2 content | [?] Waiting | XL | owner decision |
 | TASK-1390 | A page for the conjugation exercises | [ ] To do | M | after TASK-1273 |
 
 ### Japanese drills
-[[tasklist/particle-drill.tasks]] · 6 of 13 done
+[[tasklist/particle-drill.tasks]] · 7 of 13 done
 
 | ID | Task | Status | Size | Note |
 |---|---|---|---|---|
@@ -328,7 +316,6 @@ Branches that ran side by side reused some numbers. They were left as they are b
 | TASK-1290 | Progress charts for the Japanese drills | [ ] To do | M |  |
 | TASK-1281 | Count particle drilling in study time, the daily session and (optionally) ELO | [?] Waiting | M | owner decision |
 | TASK-1282 | Guides and reasons in the learner's interface language | [?] Waiting | L | owner decision |
-| TASK-1283 | "Report this sentence" from the drill | [ ] To do | S |  |
 | TASK-1293 | Listening drills (Japanese sound length; Chinese tones and initials) | [?] Waiting | L | owner decision |
 
 ### Study planner
@@ -354,7 +341,7 @@ Branches that ran side by side reused some numbers. They were left as they are b
 | TASK-1359 | ADR-062 part 2: choose the /next window in SQL | [?] Waiting | L | owner, 2026-12-18: "Leave parked for now" |
 
 ### Code review, 22 November
-[[tasklist/review-2026-11-22.tasks]] · 15 of 34 done
+[[tasklist/review-2026-11-22.tasks]] · 16 of 34 done
 
 | ID | Task | Status | Size | Note |
 |---|---|---|---|---|
@@ -369,7 +356,6 @@ Branches that ran side by side reused some numbers. They were left as they are b
 | TASK-1217 | Database size: 349 MB of the 500 MB Free-plan cap | [~] Started | L | 2026-12-13 (owner go-ahead): applied live migrations/word_assets_content_storage.sql; dropped idx_dim_character_components_components and… |
 | TASK-1218 | Pipeline script safety: align write conventions and fix the skill text | [~] Started | L | the write convention and the skill text are done (2026-11-23, branch followup/scripts-apply-convention); the two RPCs and Corpuses/ingest_corpus.py… |
 | TASK-1219 | Test-suite follow-ups | [ ] To do | L |  |
-| TASK-1220 | Unknown test slug on the submit routes probably returns 500 instead of 404 | [ ] To do | S |  |
 | TASK-1222 | LLM plumbing follow-ups that touch routing or judging | [ ] To do | L |  |
 | TASK-1225 | DT route follow-ups | [ ] To do | M |  |
 | TASK-1226 | Migrations hygiene | [ ] To do | M |  |
@@ -387,11 +373,10 @@ Branches that ran side by side reused some numbers. They were left as they are b
 | TASK-1357 | Move Portal/ out of the repository | [?] Waiting | M | owner, 2026-12-18: "No, leave it for now" |
 
 ### Security
-[[tasklist/security-hardening.tasks]] · 8 of 10 done
+[[tasklist/security-hardening.tasks]] · 9 of 10 done
 
 | ID | Task | Status | Size | Note |
 |---|---|---|---|---|
-| TASK-878 | Rule out tampering before debugging the study-plan minutes | [ ] To do | S |  |
 | TASK-884 | Rate limiting on LLM and auth endpoints (potential future improvement) | [?] Waiting | L | (developer decision 2026-10-14: do NOT implement now; filed as a potential future improvement) |
 
 ### Shadowing
@@ -434,13 +419,6 @@ Branches that ran side by side reused some numbers. They were left as they are b
 |---|---|---|---|---|
 | TASK-750 | per-test-type ELO offsets (BLOCKED) | [?] Waiting | M |  |
 | TASK-751 | per-test-type test ELO reseed | [?] Waiting | L | Design proposed 2026-09-10 — awaiting a decision (see Technical Notes); nothing reseeded |
-
-### Word uploads
-[[tasklist/word-upload-queue.tasks]] · 1 of 2 done
-
-| ID | Task | Status | Size | Note |
-|---|---|---|---|---|
-| TASK-1348 | Japanese inflection and CJK compounds in the shared word resolver | [ ] To do | S |  |
 
 ### Chinese and Japanese content
 [[tasklist/zh-ja-content-seeding.tasks]] · 0 of 10 done

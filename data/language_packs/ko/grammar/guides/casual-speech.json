@@ -1,0 +1,158 @@
+{
+ "topic": "casual-speech",
+ "summary": "반말 is for close friends, children and brothers or sisters. Take off 요: 가요 becomes 가, 했어요 becomes 했어. After a noun use 이야 or 야. 저 becomes 나, 제가 becomes 내가, 네 becomes 응. Suggest with -자. Keep one style through the whole exchange.",
+ "subs": [
+  {
+   "key": "drop",
+   "label": "the ending without 요",
+   "focus": "typical errors: 가요야, 먹다 as a spoken answer."
+  },
+  {
+   "key": "noun",
+   "label": "이야, 야, 뭐야",
+   "focus": "after nouns; typical errors: 학생이에, 친구이야."
+  },
+  {
+   "key": "words",
+   "label": "나, 내가, 너, 네가, 응, 아니",
+   "focus": "typical errors: 저는 with a casual ending, 네 for yes."
+  },
+  {
+   "key": "together",
+   "label": "-자, 지 말자",
+   "focus": "let's; typical errors: 갈자, 먹읍자."
+  },
+  {
+   "key": "ask",
+   "label": "-니, -냐, 할래, 할까",
+   "focus": "casual questions; typical errors: 갔니요."
+  },
+  {
+   "key": "level",
+   "label": "choosing and keeping the style",
+   "focus": "typical errors: casual to a stranger or a teacher, mixing 요 and no 요."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "drop",
+   "rule": "Take 요 away; 거예요 becomes 거야.",
+   "examples": [
+    {
+     "tl": "지금 집에 가.",
+     "en": "I'm going home now."
+    },
+    {
+     "tl": "어제 영화 봤어.",
+     "en": "I saw a film yesterday."
+    },
+    {
+     "tl": "내일 갈 거야.",
+     "en": "I'm going tomorrow."
+    }
+   ]
+  },
+  {
+   "sub": "noun",
+   "rule": "After a consonant 이야, after a vowel 야.",
+   "examples": [
+    {
+     "tl": "내 동생이야.",
+     "en": "This is my brother."
+    },
+    {
+     "tl": "그거 내 거야.",
+     "en": "That's mine."
+    }
+   ]
+  },
+  {
+   "sub": "words",
+   "rule": "나 and 너 replace 저 and the name; yes is 응, no is 아니.",
+   "examples": [
+    {
+     "tl": "나는 커피 마실래.",
+     "en": "I'll have coffee."
+    },
+    {
+     "tl": "응, 알았어.",
+     "en": "Yeah, got it."
+    }
+   ]
+  },
+  {
+   "sub": "together",
+   "rule": "Add 자 to the plain stem; for let's not, 지 말자.",
+   "examples": [
+    {
+     "tl": "같이 가자.",
+     "en": "Let's go together."
+    },
+    {
+     "tl": "싸우지 말자.",
+     "en": "Let's not fight."
+    }
+   ]
+  },
+  {
+   "sub": "ask",
+   "rule": "-니 is soft, -냐 is blunt; -(으)ㄹ래 and -(으)ㄹ까 also lose 요.",
+   "examples": [
+    {
+     "tl": "뭐 하니?",
+     "en": "What are you doing?"
+    },
+    {
+     "tl": "같이 먹을래?",
+     "en": "Want to eat together?"
+    }
+   ]
+  },
+  {
+   "sub": "level",
+   "rule": "Strangers, teachers, bosses and customers take 요 or -습니다.",
+   "examples": [
+    {
+     "tl": "선생님, 질문이 있어요.",
+     "en": "I have a question, sir."
+    },
+    {
+     "tl": "지영아, 질문 있어.",
+     "en": "Jiyoung, I have a question."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "지영아, 저는 내일 못 가.",
+   "right": {
+    "tl": "지영아, 나는 내일 못 가.",
+    "en": "Jiyoung, I can't go tomorrow."
+   },
+   "why": "저 does not go with a casual ending."
+  },
+  {
+   "wrong": "이거 네 책이에?",
+   "right": {
+    "tl": "이거 네 책이야?",
+    "en": "Is this your book?"
+   },
+   "why": "After a noun the casual form is 이야 or 야."
+  },
+  {
+   "wrong": "선생님, 이거 어떻게 해?",
+   "right": {
+    "tl": "선생님, 이거 어떻게 해요?",
+    "en": "How do you do this, sir?"
+   },
+   "why": "A teacher takes 요."
+  }
+ ],
+ "cheat": [
+  "Take off 요: 가요, 가. 했어요, 했어.",
+  "저 to 나, 제가 to 내가, 네 to 응.",
+  "Let's: stem + 자.",
+  "Older, new or official: keep 요."
+ ]
+}

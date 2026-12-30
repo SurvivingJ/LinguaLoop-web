@@ -1,0 +1,484 @@
+[
+ {
+  "lemma": "nö",
+  "pos": "interjection",
+  "confidence": 0.95,
+  "pronunciation": "/nøː/",
+  "tl_simple": "Man sagt kurz und locker nein.",
+  "tl_standard": "Umgangssprachliche, kurze Form der Verneinung.",
+  "example": "Kommst du mit? Nö.",
+  "glosses": {
+   "en": {
+    "simple": "nope",
+    "standard": "nope — a casual, informal way of saying no"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Reform",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ʁe.ˈfɔʁm/",
+  "tl_simple": "Man ändert Regeln oder ein System, damit es besser wird.",
+  "tl_standard": "Geplante Änderung von Regeln oder Einrichtungen zur Verbesserung.",
+  "example": "Die Reform soll Schulen verbessern.",
+  "glosses": {
+   "en": {
+    "simple": "reform",
+    "standard": "reform — a planned change meant to improve a system"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Reformen"
+  }
+ },
+ {
+  "lemma": "scheitern",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈʃaɪ.tɐn/",
+  "tl_simple": "Etwas klappt nicht, oder man erreicht sein Ziel nicht.",
+  "tl_standard": "Ein Ziel oder Vorhaben nicht erreichen.",
+  "example": "Der Plan ist leider gescheitert.",
+  "glosses": {
+   "en": {
+    "simple": "to fail",
+    "standard": "to fail — not to succeed in reaching a goal"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "scheiterte",
+   "partizip2": "gescheitert",
+   "auxiliary": "sein",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Spieltag",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈʃpiːl.taːk/",
+  "tl_simple": "An diesem Tag finden in einer Liga mehrere Wettkämpfe statt.",
+  "tl_standard": "Tag, an dem in einer Liga die angesetzten Begegnungen stattfinden.",
+  "example": "Am Spieltag ist das Stadion voll.",
+  "glosses": {
+   "en": {
+    "simple": "matchday",
+    "standard": "matchday — the day league matches are played"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Spieltage"
+  }
+ },
+ {
+  "lemma": "Ticket",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈtɪ.kət/",
+  "tl_simple": "Mit diesem Papier oder Code darf man fahren oder hineingehen.",
+  "tl_standard": "Karte oder Code, der zur Fahrt oder zum Eintritt berechtigt.",
+  "example": "Ich habe mein Ticket schon gekauft.",
+  "glosses": {
+   "en": {
+    "simple": "ticket",
+    "standard": "ticket — a card or code allowing travel or entry"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Tickets"
+  }
+ },
+ {
+  "lemma": "träumen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈtʁɔʏ.mən/",
+  "tl_simple": "Im Schlaf sieht man Bilder und erlebt Geschichten im Kopf.",
+  "tl_standard": "Im Schlaf Bilder, Gedanken oder Geschichten im Kopf erleben.",
+  "example": "Nachts träume ich oft vom Meer.",
+  "glosses": {
+   "en": {
+    "simple": "to dream",
+    "standard": "to dream — to experience images and stories in sleep"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "träumte",
+   "partizip2": "geträumt",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Verordnung",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/fɛɐ.ˈɔʁd.nʊŋ/",
+  "tl_simple": "Eine amtliche Regel sagt genau, was man tun muss oder darf.",
+  "tl_standard": "Amtliche Vorschrift, die verbindlich regelt, was zu tun oder zu lassen ist.",
+  "example": "Die neue Verordnung gilt ab morgen.",
+  "glosses": {
+   "en": {
+    "simple": "regulation; ordinance",
+    "standard": "regulation; ordinance — an official rule that must be followed"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Verordnungen"
+  }
+ },
+ {
+  "lemma": "woran",
+  "pos": "adverb",
+  "confidence": 0.92,
+  "pronunciation": "/vo.ˈʁan/",
+  "tl_simple": "Man fragt nach der Sache, an der etwas hängt oder über die man nachdenkt.",
+  "tl_standard": "Fragewort für die Sache, an der etwas ist oder an die man denkt.",
+  "example": "Woran denkst du gerade?",
+  "glosses": {
+   "en": {
+    "simple": "on what; at what",
+    "standard": "on what; at what — asking about the thing involved"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "wunderschön",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈvʊn.dɐ.ʃøːn/",
+  "tl_simple": "Etwas sieht ganz besonders gut aus und gefällt sehr.",
+  "tl_standard": "Außerordentlich schön und sehr ansprechend.",
+  "example": "Das ist ein wunderschöner Garten.",
+  "glosses": {
+   "en": {
+    "simple": "gorgeous; wonderfully beautiful",
+    "standard": "gorgeous; wonderfully beautiful — extremely pleasing to look at"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Abkommen",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈap.kɔ.mən/",
+  "tl_simple": "Zwei Seiten einigen sich fest auf etwas und halten es oft schriftlich fest.",
+  "tl_standard": "Fest vereinbarte Übereinkunft zwischen Staaten, Gruppen oder Personen.",
+  "example": "Beide Länder schlossen ein Abkommen.",
+  "glosses": {
+   "en": {
+    "simple": "agreement; treaty",
+    "standard": "agreement; treaty — a formal deal between sides"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Abkommen"
+  }
+ },
+ {
+  "lemma": "Agentur",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/a.ɡɛn.ˈtuːɐ/",
+  "tl_simple": "Ein Büro oder eine Firma hilft Kunden bei einer bestimmten Aufgabe.",
+  "tl_standard": "Unternehmen oder Büro, das für Kunden bestimmte Dienste vermittelt oder leistet.",
+  "example": "Die Agentur sucht neue Mitarbeiter.",
+  "glosses": {
+   "en": {
+    "simple": "agency",
+    "standard": "agency — a business providing a particular service"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Agenturen"
+  }
+ },
+ {
+  "lemma": "Argument",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/aʁ.ɡu.ˈmɛnt/",
+  "tl_simple": "Ein Grund soll zeigen, warum eine Meinung richtig ist.",
+  "tl_standard": "Grund, der eine Meinung stützen oder begründen soll.",
+  "example": "Das ist ein starkes Argument.",
+  "glosses": {
+   "en": {
+    "simple": "argument; reason",
+    "standard": "argument; reason — a point supporting an opinion"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Argumente"
+  }
+ },
+ {
+  "lemma": "Ausführung",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈaʊs.fyː.ʁʊŋ/",
+  "tl_simple": "Man setzt einen Plan in die Tat um, Schritt für Schritt.",
+  "tl_standard": "Umsetzung eines Plans oder einer Aufgabe in die Praxis.",
+  "example": "Die Ausführung des Plans dauert lange.",
+  "glosses": {
+   "en": {
+    "simple": "execution; implementation",
+    "standard": "execution; implementation — carrying out a plan or task"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Ausführungen"
+  }
+ },
+ {
+  "lemma": "billig",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈbɪ.lɪç/",
+  "tl_simple": "Etwas kostet nur wenig Geld.",
+  "tl_standard": "Für wenig Geld zu bekommen.",
+  "example": "Das Kleid war sehr billig.",
+  "glosses": {
+   "en": {
+    "simple": "cheap",
+    "standard": "cheap; inexpensive — costing little money"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "blind",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/blɪnt/",
+  "tl_simple": "Eine Person kann mit den Augen nichts sehen.",
+  "tl_standard": "Nicht fähig zu sehen.",
+  "example": "Der alte Hund ist fast blind.",
+  "glosses": {
+   "en": {
+    "simple": "blind",
+    "standard": "blind — unable to see"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Bonus",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈboː.nʊs/",
+  "tl_simple": "Man bekommt etwas extra, meist Geld, zusätzlich zum Normalen.",
+  "tl_standard": "Zusätzliche Leistung, meist Geld, über das Übliche hinaus.",
+  "example": "Sie bekam einen Bonus für gute Arbeit.",
+  "glosses": {
+   "en": {
+    "simple": "bonus",
+    "standard": "bonus — extra money or benefit beyond the usual"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Boni"
+  }
+ },
+ {
+  "lemma": "chinesisch",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/çi.ˈneː.zɪʃ/",
+  "tl_simple": "Etwas kommt aus China oder gehört zu den Menschen und ihrer Sprache dort.",
+  "tl_standard": "Zu China, seinen Menschen oder ihrer Sprache gehörend.",
+  "example": "Ich lerne ein chinesisches Lied.",
+  "glosses": {
+   "en": {
+    "simple": "Chinese",
+    "standard": "Chinese — relating to China, its people or language"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "dauerhaft",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈdaʊ.ɐ.haft/",
+  "tl_simple": "Etwas bleibt für lange Zeit bestehen.",
+  "tl_standard": "Für lange Zeit bestehend oder wirksam.",
+  "example": "Wir suchen eine dauerhafte Lösung.",
+  "glosses": {
+   "en": {
+    "simple": "lasting; permanent",
+    "standard": "lasting; permanent; durable — continuing for a long time"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "derselbe",
+  "pos": "determiner",
+  "confidence": 0.95,
+  "pronunciation": "/deːɐ.ˈzɛl.bə/",
+  "tl_simple": "Es ist genau die gleiche Person oder Sache, keine andere.",
+  "tl_standard": "Genau die gleiche Person oder Sache bezeichnend, nicht eine andere.",
+  "example": "Wir wohnen im selben Haus.",
+  "glosses": {
+   "en": {
+    "simple": "the same",
+    "standard": "the same — exactly that person or thing, not another"
+   }
+  },
+  "lexical": {
+   "forms": {
+    "masculine": "derselbe",
+    "feminine": "dieselbe",
+    "neuter": "dasselbe",
+    "plural": "dieselben"
+   }
+  }
+ },
+ {
+  "lemma": "durchschnittlich",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈdʊʁç.ʃnɪt.lɪç/",
+  "tl_simple": "Etwas ist normal und liegt in der Mitte, nicht besonders hoch oder tief.",
+  "tl_standard": "Dem üblichen Mittel entsprechend, weder besonders hoch noch tief.",
+  "example": "Er ist durchschnittlich groß.",
+  "glosses": {
+   "en": {
+    "simple": "average",
+    "standard": "average — typical or in the middle range"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Ehemann",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈeː.ə.man/",
+  "tl_simple": "Eine Person ist mit ihm verheiratet.",
+  "tl_standard": "Mann, mit dem eine Person verheiratet ist.",
+  "example": "Ihr Ehemann arbeitet in München.",
+  "glosses": {
+   "en": {
+    "simple": "husband",
+    "standard": "husband — the man someone is married to"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Ehemänner",
+   "feminine": "Ehefrau"
+  }
+ },
+ {
+  "lemma": "eingehen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈaɪn.ɡeː.ən/",
+  "tl_simple": "Ein Brief, Geld oder eine Nachricht kommt bei einer Stelle an.",
+  "tl_standard": "Bei einer Person oder Stelle ankommen und dort eintreffen.",
+  "example": "Das Geld ist gestern eingegangen.",
+  "glosses": {
+   "en": {
+    "simple": "to arrive; to be received",
+    "standard": "to arrive; to be received — to reach a person or office"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "ging ein",
+   "partizip2": "eingegangen",
+   "auxiliary": "sein",
+   "separable": true,
+   "reflexive": false,
+   "prefix": "ein"
+  }
+ },
+ {
+  "lemma": "Empfang",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ɛm.ˈpfaŋ/",
+  "tl_simple": "Dort begrüßt man Gäste, wenn sie ankommen, und hilft ihnen weiter.",
+  "tl_standard": "Bereich, an dem ankommende Gäste begrüßt und betreut werden.",
+  "example": "Der Empfang ist gleich am Eingang.",
+  "glosses": {
+   "en": {
+    "simple": "reception",
+    "standard": "reception — the place where arriving guests are welcomed"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Empfänge"
+  }
+ },
+ {
+  "lemma": "entsprechen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ɛnt.ˈʃpʁɛ.çən/",
+  "tl_simple": "Etwas passt genau zu einer Regel, einem Wunsch oder einer Erwartung.",
+  "tl_standard": "Mit einer Erwartung, Regel oder einem Wunsch übereinstimmen.",
+  "example": "Das Ergebnis entspricht unseren Erwartungen.",
+  "glosses": {
+   "en": {
+    "simple": "to correspond to; to meet",
+    "standard": "to correspond to; to meet — to match what is expected"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "entsprach",
+   "partizip2": "entsprochen",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false,
+   "present_er": "entspricht"
+  }
+ },
+ {
+  "lemma": "erkennbar",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ɛɐ.ˈkɛn.baːɐ/",
+  "tl_simple": "Etwas ist deutlich genug, dass man es wahrnehmen und einordnen kann.",
+  "tl_standard": "So deutlich, dass man es wahrnehmen und einordnen kann.",
+  "example": "Die Schrift ist kaum erkennbar.",
+  "glosses": {
+   "en": {
+    "simple": "recognisable; discernible",
+    "standard": "recognisable; discernible — clear enough to identify"
+   }
+  },
+  "lexical": {}
+ }
+]

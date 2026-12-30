@@ -1,0 +1,139 @@
+{
+ "topic": "pretending-and-knowing-how",
+ "summary": "Three patterns that look alike. -(으)ㄹ 줄 알다 means know how to. -(으)ㄴ, -는 or -(으)ㄹ 줄 알았다 usually means you thought so, and were wrong (but 그럴 줄 알았어요 means I knew it would be so). -는 척하다 means to pretend. -(으)ㄹ 줄 몰랐다 says that you did not expect it.",
+ "subs": [
+  {
+   "key": "cheok",
+   "label": "-는 척하다, -(으)ㄴ 척하다",
+   "focus": "pretending; typical errors: 자고 척하다, 바쁘는 척하다, 자는 척이다."
+  },
+  {
+   "key": "knowhow",
+   "label": "-(으)ㄹ 줄 알다 / 모르다",
+   "focus": "knowing how; typical errors: 하는 줄 알아요 for know how, 수영하는 줄 몰라요."
+  },
+  {
+   "key": "thought",
+   "label": "-는 / -(으)ㄴ / -(으)ㄹ 줄 알았다",
+   "focus": "a wrong belief; typical errors: 온다고 줄 알았다, 줄 알아요 for thought."
+  },
+  {
+   "key": "unexpected",
+   "label": "-(으)ㄹ 줄 몰랐다",
+   "focus": "did not expect; typical errors: 줄 모르다 for did not expect."
+  },
+  {
+   "key": "versus",
+   "label": "-(으)ㄹ 줄 알다 against -(으)ㄹ 수 있다",
+   "focus": "skill or possibility; typical errors: 오늘 갈 줄 알아요 for can go today."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "cheok",
+   "rule": "Verb now, 있다 and 없다 는, verb past (으)ㄴ, adjective (으)ㄴ, noun 인, then 척하다.",
+   "examples": [
+    {
+     "tl": "자는 척했어요.",
+     "en": "I pretended to be asleep."
+    },
+    {
+     "tl": "아픈 척하지 마세요.",
+     "en": "Don't pretend to be ill."
+    },
+    {
+     "tl": "못 들은 척했어요.",
+     "en": "They pretended not to have heard."
+    }
+   ]
+  },
+  {
+   "sub": "knowhow",
+   "rule": "Verb + (으)ㄹ 줄 알다, only for things one learns.",
+   "examples": [
+    {
+     "tl": "한글을 쓸 줄 알아요.",
+     "en": "I know how to write Hangul."
+    },
+    {
+     "tl": "운전할 줄 몰라요.",
+     "en": "I don't know how to drive."
+    }
+   ]
+  },
+  {
+   "sub": "thought",
+   "rule": "Past 알았다 after 는, (으)ㄴ, (으)ㄹ or 인 줄: I thought so, but no.",
+   "examples": [
+    {
+     "tl": "한국 사람인 줄 알았어요.",
+     "en": "I thought you were Korean."
+    },
+    {
+     "tl": "벌써 간 줄 알았어요.",
+     "en": "I thought you had already gone."
+    }
+   ]
+  },
+  {
+   "sub": "unexpected",
+   "rule": "몰랐다 after -(으)ㄹ 줄: I had no idea it would. After -는 or -(으)ㄴ 줄: I didn't realise it was so.",
+   "examples": [
+    {
+     "tl": "이렇게 추울 줄 몰랐어요.",
+     "en": "I didn't expect it to be this cold."
+    },
+    {
+     "tl": "여기서 만날 줄 몰랐어요.",
+     "en": "I didn't expect to meet you here."
+    }
+   ]
+  },
+  {
+   "sub": "versus",
+   "rule": "A learned skill takes either; whether it is possible today takes only 수 있다.",
+   "examples": [
+    {
+     "tl": "피아노를 칠 줄 알아요.",
+     "en": "I can play the piano."
+    },
+    {
+     "tl": "오늘은 바빠서 갈 수 없어요.",
+     "en": "I'm busy and can't go today."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "저는 자전거를 타는 줄 알아요.",
+   "right": {
+    "tl": "저는 자전거를 탈 줄 알아요.",
+    "en": "I know how to ride a bicycle."
+   },
+   "why": "A skill takes -(으)ㄹ 줄 알다."
+  },
+  {
+   "wrong": "동생이 자고 척했어요.",
+   "right": {
+    "tl": "동생이 자는 척했어요.",
+    "en": "My brother pretended to be asleep."
+   },
+   "why": "척하다 follows -는 or -(으)ㄴ."
+  },
+  {
+   "wrong": "오늘은 늦게까지 일할 줄 알아요.",
+   "right": {
+    "tl": "오늘은 늦게까지 일할 수 있어요.",
+    "en": "I can work late today."
+   },
+   "why": "What is possible today takes 수 있다."
+  }
+ ],
+ "cheat": [
+  "Pretend: -는 척하다.",
+  "Know how: -(으)ㄹ 줄 알다.",
+  "I thought, wrongly: -는 줄 알았어요.",
+  "I never expected: -(으)ㄹ 줄 몰랐어요."
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "flagged": 1,
+ "fixed": 8,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "degree-and-extent-01-002": {
+   "v": "fix",
+   "note": "non-word options replaced"
+  },
+  "degree-and-extent-01-009": {
+   "v": "fix",
+   "note": "non-word options replaced"
+  },
+  "degree-and-extent-01-014": {
+   "v": "fix",
+   "note": "why read as if 큰 만큼 were wrong"
+  },
+  "degree-and-extent-01-028": {
+   "v": "fix",
+   "note": "more natural orders accepted"
+  },
+  "degree-and-extent-01-030": {
+   "v": "fix",
+   "note": "more natural orders accepted"
+  },
+  "degree-and-extent-01-031": {
+   "v": "fix",
+   "note": "more natural orders accepted"
+  },
+  "degree-and-extent-01-033": {
+   "v": "fix",
+   "note": "게임을 하기만 해요 is awkward (게임만 해요 is usual); sentence changed"
+  },
+  "degree-and-extent-01-040": {
+   "v": "fix",
+   "note": "double 만 (물만 붓기만) is redundant"
+  }
+ },
+ "guide_notes": [
+  "우는 정도로, 정도로 with a noun and no 이. -> 우는 정도로 for 울 정도로, 아픈 정도로 for 아플 정도로.",
+  "Verb + 는지, adjective + (으)ㄴ지, then 모르다. -> Verb or any past + 는지, adjective + (으)ㄴ지, then 모르다."
+ ]
+}

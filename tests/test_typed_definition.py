@@ -78,7 +78,8 @@ def test_hides_the_answer_inside_the_definition():
 def test_no_typed_blank_reads_nothing():
     db = _Db([])
     items = [{'exercise_type': 'cloze_completion', 'sense_id': 11, 'content': {}}]
-    typed_definition.attach(db, items, nl_language_id=2)
+    # with no learner language there is nothing to replace it with
+    typed_definition.attach(db, items, nl_language_id=None)
     assert db.reads == 0 and items[0]['content'] == {}
 
 
@@ -93,3 +94,39 @@ def test_prestudy_sends_the_definition_to_the_page():
         'sentence_with_blank': '___', 'answer': {'accepted': ['猫']},
         'word_definition': '一种小动物'}}
     assert prestudy.trim_exercise(row)['c']['word_definition'] == '一种小动物'
+
+
+# -- replacing the stored definition on other types (TASK-1250) ----------------
+
+def _cloze(**content):
+    content.setdefault('correct_answer', '猫')
+    return {'exercise_type': 'cloze_completion', 'sense_id': 11, 'content': content}
+
+
+_GLOSS = {'vocab_id': 5, 'sense_rank': 1, 'definition_level': 'standard',
+          'definition': 'a small pet that purrs'}
+
+
+@pytest.mark.parametrize('stored', [
+    {'word_definition': '一种小动物'},
+    {'schema_version': 2, 'nl': {'en': {'definition': '一种小动物', 'explanation': 'why'}}},
+])
+def test_replaces_a_definition_in_the_studied_language(stored):
+    items = [_cloze(**stored)]
+    typed_definition.attach(_Db([_sense('一种小动物')], [_GLOSS]), items, nl_language_id=2)
+    content = items[0]['content']
+    assert content['word_definition'] == 'a small pet that purrs'
+    # nothing left in the nl block to overwrite it on the page
+    assert all('definition' not in b for b in content.get('nl', {}).values())
+
+
+def test_keeps_the_stored_definition_when_there_is_no_gloss():
+    items = [_cloze(word_definition='一种小动物')]
+    typed_definition.attach(_Db([_sense('一种小动物')], []), items, nl_language_id=2)
+    assert items[0]['content']['word_definition'] == '一种小动物'
+
+
+def test_adds_no_definition_to_an_item_that_had_none():
+    items = [_cloze()]
+    typed_definition.attach(_Db([_sense('一种小动物')], [_GLOSS]), items, nl_language_id=2)
+    assert 'word_definition' not in items[0]['content']

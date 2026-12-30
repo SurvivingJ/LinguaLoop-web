@@ -1,0 +1,143 @@
+{
+ "topic": "future-time-clauses",
+ "summary": "When you get here is about something that has not happened yet, so Spanish says cuando llegues, with the subjunctive. If it happens regularly or already happened, the indicative stays: cuando llego, cuando llegué. The same holds for en cuanto, hasta que and mientras. Antes de que always takes the subjunctive.",
+ "subs": [
+  {
+   "key": "future",
+   "label": "cuando, en cuanto, hasta que, mientras plus subjunctive",
+   "focus": "te llamo cuando llegue; typical errors: cuando llegaré, cuando llego for the future."
+  },
+  {
+   "key": "habit",
+   "label": "the same words plus indicative",
+   "focus": "cuando llego a casa, ceno; typical errors: cuando llegue a casa siempre ceno."
+  },
+  {
+   "key": "past",
+   "label": "the same words plus a past tense",
+   "focus": "cuando llegué, llamé; typical errors: cuando llegue, llamé."
+  },
+  {
+   "key": "before",
+   "label": "antes de que",
+   "focus": "always subjunctive; typical errors: antes de que llega, antes de que llegará."
+  },
+  {
+   "key": "same",
+   "label": "antes de, después de, hasta plus infinitive",
+   "focus": "same subject; typical errors: antes de que yo salga for before I leave by itself."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "future",
+   "rule": "For what is still to come, use the present subjunctive after the time word, never the future.",
+   "examples": [
+    {
+     "tl": "Cuando tenga dinero, viajaré.",
+     "en": "When I have money, I'll travel."
+    },
+    {
+     "tl": "Espera hasta que vuelva.",
+     "en": "Wait until I come back."
+    }
+   ]
+  },
+  {
+   "sub": "habit",
+   "rule": "For what happens as a rule, use the present indicative.",
+   "examples": [
+    {
+     "tl": "Cuando tengo hambre, como fruta.",
+     "en": "When I'm hungry, I eat fruit."
+    },
+    {
+     "tl": "En cuanto llega, enciende la tele.",
+     "en": "As soon as he gets in, he turns on the TV."
+    }
+   ]
+  },
+  {
+   "sub": "past",
+   "rule": "For what already happened, use the past indicative.",
+   "examples": [
+    {
+     "tl": "En cuanto me vio, sonrió.",
+     "en": "As soon as she saw me, she smiled."
+    },
+    {
+     "tl": "Esperé hasta que volvió.",
+     "en": "I waited until he came back."
+    }
+   ]
+  },
+  {
+   "sub": "before",
+   "rule": "Antes de que takes the subjunctive every time.",
+   "examples": [
+    {
+     "tl": "Vámonos antes de que llueva.",
+     "en": "Let's go before it rains."
+    },
+    {
+     "tl": "Limpia antes de que lleguen.",
+     "en": "Clean before they arrive."
+    }
+   ]
+  },
+  {
+   "sub": "same",
+   "rule": "With one subject say antes de, después de or hasta plus the infinitive.",
+   "examples": [
+    {
+     "tl": "Llámame antes de salir.",
+     "en": "Call me before you leave."
+    },
+    {
+     "tl": "Trabajé hasta terminar.",
+     "en": "I worked until I finished."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Cuando seré mayor, seré piloto.",
+   "right": {
+    "tl": "Cuando sea mayor, seré piloto.",
+    "en": "When I grow up, I'll be a pilot."
+   },
+   "why": "No future after cuando: subjunctive."
+  },
+  {
+   "wrong": "Te aviso en cuanto sé algo.",
+   "right": {
+    "tl": "Te aviso en cuanto sepa algo.",
+    "en": "I'll let you know as soon as I know something."
+   },
+   "why": "Not known yet: subjunctive."
+  },
+  {
+   "wrong": "Cierra las ventanas antes de que empieza la tormenta.",
+   "right": {
+    "tl": "Cierra las ventanas antes de que empiece la tormenta.",
+    "en": "Close the windows before the storm starts."
+   },
+   "why": "Antes de que always takes the subjunctive."
+  },
+  {
+   "wrong": "Cuando sea niño, vivía en León.",
+   "right": {
+    "tl": "Cuando era niño, vivía en León.",
+    "en": "When I was a child, I lived in León."
+   },
+   "why": "The past takes the indicative."
+  }
+ ],
+ "cheat": [
+  "Not yet: cuando llegue. Every time: cuando llego. Already: cuando llegué.",
+  "Never a future tense after cuando in this sense.",
+  "Antes de que: always subjunctive.",
+  "One subject: antes de salir."
+ ]
+}

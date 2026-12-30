@@ -1,0 +1,107 @@
+{
+ "ok": 5,
+ "fixed": 20,
+ "skipped": 0,
+ "items": {
+  "Schloss": {
+   "v": "fix",
+   "note": "Dropped large/old/former-royal requirements"
+  },
+  "Schutz": {
+   "v": "ok",
+   "note": "checked against hint; breadth, gloss, IPA and lexical correct"
+  },
+  "Studium": {
+   "v": "fix",
+   "note": "Dropped career purpose and degree-completion requirements"
+  },
+  "ständig": {
+   "v": "fix",
+   "note": "Gloss no longer requires non-stop occurrence"
+  },
+  "Unterschied": {
+   "v": "fix",
+   "note": "Standard no longer narrows difference to a distinguishing feature"
+  },
+  "verkaufen": {
+   "v": "ok",
+   "note": "checked against hint; breadth, gloss, IPA and lexical correct"
+  },
+  "Wagen": {
+   "v": "fix",
+   "note": "Dropped four-wheels requirement"
+  },
+  "Winter": {
+   "v": "fix",
+   "note": "Dropped snow/early-dark requirements"
+  },
+  "zusätzlich": {
+   "v": "ok",
+   "note": "checked against hint; breadth, gloss, IPA and lexical correct"
+  },
+  "anschließend": {
+   "v": "fix",
+   "note": "Dropped immediacy requirement"
+  },
+  "legen": {
+   "v": "fix",
+   "note": "Standard no longer broadens to putting upright/anywhere"
+  },
+  "Leid": {
+   "v": "fix",
+   "note": "Dropped great/severe requirement"
+  },
+  "Mitglied": {
+   "v": "fix",
+   "note": "Member need not be a person"
+  },
+  "naja": {
+   "v": "ok",
+   "note": "checked against hint; breadth, gloss, IPA and lexical correct"
+  },
+  "Quelle": {
+   "v": "fix",
+   "note": "Source need not be a place or person"
+  },
+  "Studie": {
+   "v": "fix",
+   "note": "Dropped specialists/writing-up/publication requirements"
+  },
+  "Technik": {
+   "v": "fix",
+   "note": "Broadened beyond devices"
+  },
+  "Tisch": {
+   "v": "fix",
+   "note": "Dropped eating/working use and legs requirements"
+  },
+  "Union": {
+   "v": "ok",
+   "note": "checked against hint; breadth, gloss, IPA and lexical correct"
+  },
+  "Urlaub": {
+   "v": "fix",
+   "note": "Dropped rest/travel purpose requirement"
+  },
+  "verletzt": {
+   "v": "fix",
+   "note": "Dropped accident/violence cause requirement"
+  },
+  "Werbung": {
+   "v": "fix",
+   "note": "Broadened beyond buy-promotion in listed media"
+  },
+  "Amt": {
+   "v": "fix",
+   "note": "Dropped paperwork requirement"
+  },
+  "Betrieb": {
+   "v": "fix",
+   "note": "Broadened beyond making/selling things"
+  },
+  "Bier": {
+   "v": "fix",
+   "note": "Alcohol-free beer and varied ingredients allowed"
+  }
+ }
+}

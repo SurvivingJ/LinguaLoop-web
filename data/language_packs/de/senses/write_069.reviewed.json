@@ -1,0 +1,491 @@
+[
+ {
+  "lemma": "Landwirtschaft",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈlant.vɪʁt.ʃaft/",
+  "tl_simple": "Menschen bauen Pflanzen an und halten Tiere, um Lebensmittel oder andere Produkte zu erzeugen.",
+  "tl_standard": "Anbau von Pflanzen und Haltung von Tieren zur Erzeugung von Lebensmitteln oder anderen Produkten.",
+  "example": "Die Landwirtschaft braucht Regen im Sommer.",
+  "glosses": {
+   "en": {
+    "simple": "agriculture; farming",
+    "standard": "agriculture; farming — growing crops and keeping animals"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die"
+  }
+ },
+ {
+  "lemma": "Last",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/last/",
+  "tl_simple": "Etwas Schweres, das man tragen oder lange ertragen muss.",
+  "tl_standard": "Schweres Gewicht oder drückende Belastung, die jemand trägt oder erträgt.",
+  "example": "Die Last auf seinen Schultern war schwer.",
+  "glosses": {
+   "en": {
+    "simple": "burden; load",
+    "standard": "burden; load — something heavy carried or endured"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Lasten"
+  }
+ },
+ {
+  "lemma": "leise",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈlaɪ.zə/",
+  "tl_simple": "Nur wenig zu hören, nicht laut.",
+  "tl_standard": "Von geringer Lautstärke, kaum oder nur schwach hörbar.",
+  "example": "Sprich bitte leise, das Baby schläft.",
+  "glosses": {
+   "en": {
+    "simple": "quiet; soft",
+    "standard": "quiet; soft — making little sound, not loud"
+   }
+  },
+  "lexical": {
+   "comparative": "leiser",
+   "superlative": "am leisesten"
+  }
+ },
+ {
+  "lemma": "locker",
+  "pos": "adjective",
+  "confidence": 0.92,
+  "pronunciation": "/ˈlɔ.kɐ/",
+  "tl_simple": "Nicht fest und nicht eng.",
+  "tl_standard": "Nicht fest angezogen oder eng anliegend.",
+  "example": "Die Schraube sitzt locker im Holz.",
+  "glosses": {
+   "en": {
+    "simple": "loose",
+    "standard": "loose — not tight or firmly fixed"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "lügen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈlyː.ɡən/",
+  "tl_simple": "Etwas sagen, von dem man weiß, dass es nicht wahr ist.",
+  "tl_standard": "Bewusst etwas Unwahres sagen.",
+  "example": "Er lügt, wenn er das behauptet.",
+  "glosses": {
+   "en": {
+    "simple": "to lie",
+    "standard": "to lie — say something you know is untrue"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "log",
+   "partizip2": "gelogen",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "merken",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈmɛʁ.kən/",
+  "tl_simple": "Sehen, hören oder fühlen, dass etwas geschieht oder anders ist.",
+  "tl_standard": "Etwas wahrnehmen oder erkennen.",
+  "example": "Ich merke, dass du müde bist.",
+  "glosses": {
+   "en": {
+    "simple": "to notice",
+    "standard": "to notice — perceive or realise that something is happening"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "merkte",
+   "partizip2": "gemerkt",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Schnee",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ʃneː/",
+  "tl_simple": "Weiße, kalte Flocken, die vom Himmel fallen.",
+  "tl_standard": "Gefrorener Niederschlag in Form weißer, leichter Flocken.",
+  "example": "Der Schnee liegt auf den Dächern.",
+  "glosses": {
+   "en": {
+    "simple": "snow",
+    "standard": "snow — white frozen flakes of precipitation"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der"
+  }
+ },
+ {
+  "lemma": "sichtbar",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈzɪçt.baːɐ/",
+  "tl_simple": "Man kann es mit den Augen sehen.",
+  "tl_standard": "Mit den Augen wahrnehmbar, nicht verborgen.",
+  "example": "Der Mond ist heute gut sichtbar.",
+  "glosses": {
+   "en": {
+    "simple": "visible",
+    "standard": "visible — able to be seen with the eyes"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Stoff",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ʃtɔf/",
+  "tl_simple": "Material, aus dem man Kleidung oder andere Dinge macht.",
+  "tl_standard": "Material, aus dem etwas hergestellt ist, besonders Gewebe für Kleidung.",
+  "example": "Der Stoff des Kleides ist weich.",
+  "glosses": {
+   "en": {
+    "simple": "material; fabric",
+    "standard": "material; fabric — what something is made of, especially cloth"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Stoffe"
+  }
+ },
+ {
+  "lemma": "Studio",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈʃtuː.di̯o/",
+  "tl_simple": "Ein Raum, in dem man zum Beispiel Kunst, Musik oder Filme macht oder aufnimmt.",
+  "tl_standard": "Arbeitsraum zum Beispiel für Kunst, Musik, Film, Fernsehen oder Aufnahmen.",
+  "example": "Sie nimmt das Lied im Studio auf.",
+  "glosses": {
+   "en": {
+    "simple": "studio",
+    "standard": "studio — room for creative, broadcast or recording work"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Studios"
+  }
+ },
+ {
+  "lemma": "Summe",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈzʊ.mə/",
+  "tl_simple": "Das Ergebnis, wenn man Zahlen oder Geldbeträge zusammenzählt.",
+  "tl_standard": "Ergebnis einer Addition oder Gesamtbetrag mehrerer Beträge.",
+  "example": "Die Summe aller Kosten ist hoch.",
+  "glosses": {
+   "en": {
+    "simple": "sum; total",
+    "standard": "sum; total — result of adding numbers or amounts"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Summen"
+  }
+ },
+ {
+  "lemma": "Tee",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/teː/",
+  "tl_simple": "Ein Getränk aus Wasser und Blättern, Kräutern oder Früchten.",
+  "tl_standard": "Getränk aus aufgebrühten Blättern, Kräutern oder Früchten.",
+  "example": "Möchtest du eine Tasse Tee?",
+  "glosses": {
+   "en": {
+    "simple": "tea",
+    "standard": "tea — drink made from leaves, herbs or fruit in water"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Tees"
+  }
+ },
+ {
+  "lemma": "Therapie",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/te.ʁa.ˈpiː/",
+  "tl_simple": "Eine Behandlung, die bei einer Krankheit oder einem Problem helfen soll.",
+  "tl_standard": "Gezielte Behandlung einer Krankheit oder Störung.",
+  "example": "Die Therapie hilft ihm gegen die Schmerzen.",
+  "glosses": {
+   "en": {
+    "simple": "therapy",
+    "standard": "therapy — treatment intended to heal illness or disorder"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Therapien"
+  }
+ },
+ {
+  "lemma": "Truppe",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈtʁʊ.pə/",
+  "tl_simple": "Eine Gruppe von Soldaten, die zusammen arbeiten oder kämpfen.",
+  "tl_standard": "Organisierte Gruppe von Soldaten oder militärische Einheit.",
+  "example": "Die Truppe zieht in die Stadt ein.",
+  "glosses": {
+   "en": {
+    "simple": "troop; unit",
+    "standard": "troop; unit — organised group of soldiers; plural: troops"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Truppen"
+  }
+ },
+ {
+  "lemma": "Umsetzung",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈʊm.zɛ.tsʊŋ/",
+  "tl_simple": "Man macht aus einem Plan oder einer Idee etwas Wirkliches.",
+  "tl_standard": "Verwirklichung eines Plans, einer Idee oder einer Vorschrift in der Praxis.",
+  "example": "Die Umsetzung des Plans dauert lange.",
+  "glosses": {
+   "en": {
+    "simple": "implementation",
+    "standard": "implementation; realisation — putting a plan or idea into practice"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Umsetzungen"
+  }
+ },
+ {
+  "lemma": "umso",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ʊm.ˈzoː/",
+  "tl_simple": "Noch mehr oder noch stärker, weil etwas anderes auch so ist.",
+  "tl_standard": "Verstärkt einen Vergleich: in entsprechend höherem Maß.",
+  "example": "Je länger wir warten, umso teurer wird es.",
+  "glosses": {
+   "en": {
+    "simple": "all the more",
+    "standard": "all the more — to a correspondingly greater degree"
+   }
+  },
+  "lexical": {
+   "construction": "umso + comparative; je ... umso ..."
+  }
+ },
+ {
+  "lemma": "Umstand",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈʊm.ʃtant/",
+  "tl_simple": "Eine Tatsache oder Lage, die für etwas wichtig ist.",
+  "tl_standard": "Einzelne Tatsache oder Bedingung, die eine Situation mitbestimmt.",
+  "example": "Unter diesen Umständen bleibe ich zu Hause.",
+  "glosses": {
+   "en": {
+    "simple": "circumstance",
+    "standard": "circumstance — a fact or condition affecting a situation"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Umstände"
+  }
+ },
+ {
+  "lemma": "Verband",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/fɛɐ.ˈbant/",
+  "tl_simple": "Viele Vereine, Firmen oder Gruppen arbeiten in einer großen Gruppe zusammen.",
+  "tl_standard": "Zusammenschluss von Vereinen, Unternehmen oder Gruppen mit gemeinsamen Zielen.",
+  "example": "Der Verband vertritt viele kleine Vereine.",
+  "glosses": {
+   "en": {
+    "simple": "association; federation",
+    "standard": "association; federation — organisation uniting groups with shared aims"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Verbände"
+  }
+ },
+ {
+  "lemma": "Vogel",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈfoː.ɡl̩/",
+  "tl_simple": "Ein Tier mit Federn und Flügeln, das oft fliegen kann.",
+  "tl_standard": "Tier mit Federn, Flügeln und Schnabel, das Eier legt.",
+  "example": "Der Vogel singt im Baum vor dem Haus.",
+  "glosses": {
+   "en": {
+    "simple": "bird",
+    "standard": "bird — feathered animal with wings and a beak"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Vögel"
+  }
+ },
+ {
+  "lemma": "weitgehend",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈvaɪt.ɡeː.ənt/",
+  "tl_simple": "Fast ganz oder zum größten Teil, aber vielleicht nicht völlig.",
+  "tl_standard": "Zum größten Teil, in hohem Maß, aber nicht unbedingt vollständig.",
+  "example": "Das Problem ist weitgehend gelöst.",
+  "glosses": {
+   "en": {
+    "simple": "largely; extensively",
+    "standard": "largely; extensively — to a great extent, almost completely"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "wissenschaftlich",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈvɪ.sən.ʃaft.lɪç/",
+  "tl_simple": "So, wie Forscher arbeiten: genau prüfen und Beweise suchen.",
+  "tl_standard": "Auf Forschung, systematischen Methoden und Beweisen beruhend.",
+  "example": "Sie liest eine wissenschaftliche Studie.",
+  "glosses": {
+   "en": {
+    "simple": "scientific; academic",
+    "standard": "scientific; academic — based on research and evidence"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "zunehmend",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈtsuː.neː.mənt/",
+  "tl_simple": "Immer mehr oder immer stärker mit der Zeit.",
+  "tl_standard": "Mit der Zeit in Menge, Stärke oder Grad wachsend.",
+  "example": "Es wird zunehmend kälter draußen.",
+  "glosses": {
+   "en": {
+    "simple": "increasingly",
+    "standard": "increasingly — more and more over time"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Öl",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/øːl/",
+  "tl_simple": "Eine glatte Flüssigkeit aus Pflanzen, Tieren oder der Erde, die sich nicht mit Wasser mischt.",
+  "tl_standard": "Flüssiger, fettiger Stoff pflanzlichen, tierischen oder mineralischen Ursprungs.",
+  "example": "Sie gibt Öl in die heiße Pfanne.",
+  "glosses": {
+   "en": {
+    "simple": "oil",
+    "standard": "oil — smooth fatty liquid from plants, animals or minerals"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Öle"
+  }
+ },
+ {
+  "lemma": "anbieten",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈan.biː.tən/",
+  "tl_simple": "Sagen, dass man jemandem etwas geben oder für ihn tun möchte.",
+  "tl_standard": "Jemandem etwas zur Verfügung stellen oder zum Kauf vorschlagen.",
+  "example": "Er bietet mir einen Kaffee an.",
+  "glosses": {
+   "en": {
+    "simple": "to offer",
+    "standard": "to offer — say someone may have or use something"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "bot an",
+   "partizip2": "angeboten",
+   "auxiliary": "haben",
+   "separable": true,
+   "reflexive": false,
+   "prefix": "an"
+  }
+ },
+ {
+  "lemma": "anschauen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈan.ʃaʊ.ən/",
+  "tl_simple": "Die Augen auf etwas richten und es sehen.",
+  "tl_standard": "Etwas oder jemanden mit den Augen betrachten oder ansehen.",
+  "example": "Wir schauen den Film heute an.",
+  "glosses": {
+   "en": {
+    "simple": "to look at; to watch",
+    "standard": "to look at; to watch — direct your eyes at something"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "schaute an",
+   "partizip2": "angeschaut",
+   "auxiliary": "haben",
+   "separable": true,
+   "reflexive": false,
+   "prefix": "an"
+  }
+ }
+]

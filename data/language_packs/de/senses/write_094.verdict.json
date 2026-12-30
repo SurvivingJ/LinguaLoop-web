@@ -1,0 +1,107 @@
+{
+ "ok": 10,
+ "fixed": 15,
+ "skipped": 0,
+ "items": {
+  "Widerspruch": {
+   "v": "fix",
+   "note": "broadened beyond statements"
+  },
+  "zerstören": {
+   "v": "fix",
+   "note": "removed violent-only narrowing"
+  },
+  "zugänglich": {
+   "v": "fix",
+   "note": "removed 'leicht' requirement"
+  },
+  "Affäre": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "anerkannt": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "Angehörige": {
+   "v": "fix",
+   "note": "plural Angehörigen"
+  },
+  "angenehm": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "aufgeben": {
+   "v": "fix",
+   "note": "removed reason; added habit breadth"
+  },
+  "beachten": {
+   "v": "fix",
+   "note": "IPA syllabification; broadened simple"
+  },
+  "befreien": {
+   "v": "fix",
+   "note": "aligned simple with constraint breadth"
+  },
+  "bestens": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "daheim": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "Dreck": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "Durchführung": {
+   "v": "fix",
+   "note": "removed step-by-step/to-end requirement"
+  },
+  "einig": {
+   "v": "fix",
+   "note": "agreement need not be all people"
+  },
+  "Entschuldigung": {
+   "v": "fix",
+   "note": "apology beyond own mistake"
+  },
+  "erzielen": {
+   "v": "fix",
+   "note": "removed through-work requirement"
+  },
+  "festlegen": {
+   "v": "fix",
+   "note": "removed binding requirement"
+  },
+  "golden": {
+   "v": "fix",
+   "note": "removed gold-coloured second sense"
+  },
+  "Grundstück": {
+   "v": "fix",
+   "note": "owner need not be a person; removed house"
+  },
+  "hinterlassen": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "Index": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "Kasse": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "Kindergarten": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "Knochen": {
+   "v": "fix",
+   "note": "singular definition for singular lemma"
+  }
+ }
+}

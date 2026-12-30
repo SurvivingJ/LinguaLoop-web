@@ -1,0 +1,143 @@
+{
+ "topic": "two-pronouns",
+ "summary": "When two pronouns meet, the person comes first and the thing second: me lo das, te la compro. Le and les cannot stand before lo, la, los, las, so they turn into se: se lo doy, I give it to him, her, them or you. Both go together, before the verb or on its end: dámelo, voy a dártelo.",
+ "subs": [
+  {
+   "key": "order",
+   "label": "person before thing",
+   "focus": "me lo, te la, nos los; typical errors: lo me das, la te compro."
+  },
+  {
+   "key": "se",
+   "label": "le or les becomes se",
+   "focus": "se lo digo; typical errors: le lo digo, les la doy."
+  },
+  {
+   "key": "place",
+   "label": "both before the verb or both at the end",
+   "focus": "te lo voy a dar, voy a dártelo; typical errors: te voy a lo dar, me puedes darlo."
+  },
+  {
+   "key": "accent",
+   "label": "dámelo, explícaselo, contártelo",
+   "focus": "an accent appears with two pronouns; typical errors: damelo, contartelo."
+  },
+  {
+   "key": "clear",
+   "label": "se lo doy a ella",
+   "focus": "a plus the person says who; typical errors: se lo doy ella."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "order",
+   "rule": "Me, te, nos, os and se go before lo, la, los, las.",
+   "examples": [
+    {
+     "tl": "¿El libro? Te lo presto.",
+     "en": "The book? I'll lend it to you."
+    },
+    {
+     "tl": "Nos la enseñaron ayer.",
+     "en": "They showed it to us yesterday."
+    }
+   ]
+  },
+  {
+   "sub": "se",
+   "rule": "Before lo, la, los, las, both le and les change to se.",
+   "examples": [
+    {
+     "tl": "Se lo dije a mi jefe.",
+     "en": "I told my boss."
+    },
+    {
+     "tl": "Se las compré.",
+     "en": "I bought them for her."
+    }
+   ]
+  },
+  {
+   "sub": "place",
+   "rule": "Keep the two together: before the conjugated verb, or on the end of an infinitive, gerund or order.",
+   "examples": [
+    {
+     "tl": "Te lo voy a contar.",
+     "en": "I'm going to tell you."
+    },
+    {
+     "tl": "Voy a contártelo.",
+     "en": "I'm going to tell you."
+    }
+   ]
+  },
+  {
+   "sub": "accent",
+   "rule": "With two pronouns on the end the stressed vowel needs an accent.",
+   "examples": [
+    {
+     "tl": "Dímelo.",
+     "en": "Tell me."
+    },
+    {
+     "tl": "Quiero regalárselo.",
+     "en": "I want to give it to him."
+    }
+   ]
+  },
+  {
+   "sub": "clear",
+   "rule": "Add a él, a ella, a usted, a ellos when se is not clear.",
+   "examples": [
+    {
+     "tl": "Se lo doy a ella, no a ti.",
+     "en": "I'm giving it to her, not to you."
+    },
+    {
+     "tl": "Se lo explico a usted.",
+     "en": "I'll explain it to you."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "¿El dinero? Le lo di ayer.",
+   "right": {
+    "tl": "¿El dinero? Se lo di ayer.",
+    "en": "The money? I gave it to him yesterday."
+   },
+   "why": "Le becomes se before lo."
+  },
+  {
+   "wrong": "Lo me dijo mi hermano.",
+   "right": {
+    "tl": "Me lo dijo mi hermano.",
+    "en": "My brother told me."
+   },
+   "why": "The person comes before the thing."
+  },
+  {
+   "wrong": "¿Me puedes darlo?",
+   "right": {
+    "tl": "¿Me lo puedes dar?",
+    "en": "Can you give it to me?"
+   },
+   "why": "The two pronouns stay together."
+  },
+  {
+   "wrong": "Es un secreto, no puedo decirtelo.",
+   "right": {
+    "tl": "Es un secreto, no puedo decírtelo.",
+    "en": "It's a secret, I can't tell you."
+   },
+   "why": "Two pronouns on the end need an accent."
+  }
+ ],
+ "cheat": [
+  "Person first, thing second.",
+  "le lo is never right: se lo.",
+  "Together, before the verb or on its end.",
+  "On the end: write the accent."
+ ]
+}

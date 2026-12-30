@@ -1,0 +1,135 @@
+{
+ "topic": "degree-and-extent",
+ "summary": "How much? -(으)ㄹ 정도로 says to such an extent that. -(으)면 -(으)ㄹ수록 means the more, the more. -는 만큼 means in the same measure. -기만 하다 says only this and nothing else. 얼마나 -는지 모르다 is an exclamation: you can't imagine how much.",
+ "subs": [
+  {
+   "key": "jeongdo",
+   "label": "-(으)ㄹ 정도로, -(으)ㄹ 정도이다",
+   "focus": "to the point that; typical errors: 우는 정도로 for 울 정도로, 아픈 정도로 for 아플 정도로."
+  },
+  {
+   "key": "surok",
+   "label": "-(으)면 -(으)ㄹ수록",
+   "focus": "the more, the more; typical errors: 먹는수록, 많으면 많수록."
+  },
+  {
+   "key": "mankeum",
+   "label": "-는 / -(으)ㄴ 만큼",
+   "focus": "as much as; typical errors: 노력하는만큼 joined, 노력할 만큼 for the past."
+  },
+  {
+   "key": "giman",
+   "label": "-기만 하다, -기만 하면",
+   "focus": "only, whenever; typical errors: 웃기 해요, 웃는만 해요."
+  },
+  {
+   "key": "eolmana",
+   "label": "얼마나 -는지 모르다",
+   "focus": "how very; typical errors: 얼마나 예쁘는지 몰라요."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "jeongdo",
+   "rule": "Stem + (으)ㄹ 정도로 before a verb, or 정도예요 at the end.",
+   "examples": [
+    {
+     "tl": "목이 아플 정도로 소리를 질렀어요.",
+     "en": "I shouted until my throat hurt."
+    },
+    {
+     "tl": "너무 바빠서 밥도 못 먹을 정도예요.",
+     "en": "I'm so busy that I can't even eat."
+    }
+   ]
+  },
+  {
+   "sub": "surok",
+   "rule": "Repeat the verb: -(으)면 -(으)ㄹ수록.",
+   "examples": [
+    {
+     "tl": "들으면 들을수록 좋아요.",
+     "en": "The more I hear it, the better I like it."
+    },
+    {
+     "tl": "빠르면 빠를수록 좋아요.",
+     "en": "The sooner the better."
+    }
+   ]
+  },
+  {
+   "sub": "mankeum",
+   "rule": "Present verb + 는, past verb or adjective + (으)ㄴ, then 만큼 with a space.",
+   "examples": [
+    {
+     "tl": "노력한 만큼 결과가 나와요.",
+     "en": "You get results in proportion to your effort."
+    },
+    {
+     "tl": "필요한 만큼 가져가세요.",
+     "en": "Take as much as you need."
+    }
+   ]
+  },
+  {
+   "sub": "giman",
+   "rule": "Stem + 기만 하다 means does nothing but; -기만 하면 means whenever.",
+   "examples": [
+    {
+     "tl": "동생은 자기만 해요.",
+     "en": "My brother does nothing but sleep."
+    },
+    {
+     "tl": "술을 마시기만 하면 얼굴이 빨개져요.",
+     "en": "My face goes red whenever I drink."
+    }
+   ]
+  },
+  {
+   "sub": "eolmana",
+   "rule": "Verb or any past + 는지, adjective + (으)ㄴ지, then 모르다.",
+   "examples": [
+    {
+     "tl": "아이가 얼마나 귀여운지 몰라요.",
+     "en": "You can't imagine how cute the child is."
+    },
+    {
+     "tl": "얼마나 놀랐는지 몰라요.",
+     "en": "I was so surprised."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "한국어는 배우면 배우는수록 재미있어요.",
+   "right": {
+    "tl": "한국어는 배우면 배울수록 재미있어요.",
+    "en": "The more you learn Korean, the more fun it is."
+   },
+   "why": "수록 follows -(으)ㄹ."
+  },
+  {
+   "wrong": "그 아이는 웃는만 해요.",
+   "right": {
+    "tl": "그 아이는 웃기만 해요.",
+    "en": "That child does nothing but smile."
+   },
+   "why": "만 하다 follows -기."
+  },
+  {
+   "wrong": "눈물이 나는 정도로 매워요.",
+   "right": {
+    "tl": "눈물이 날 정도로 매워요.",
+    "en": "It's so spicy that it brings tears to your eyes."
+   },
+   "why": "정도로 follows -(으)ㄹ."
+  }
+ ],
+ "cheat": [
+  "To the point that: -(으)ㄹ 정도로.",
+  "The more, the more: -(으)면 -(으)ㄹ수록.",
+  "In that measure: -는 만큼, -(으)ㄴ 만큼.",
+  "Nothing but: -기만 하다."
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "topic": "copula-and-existence",
+ "summary": "이다 says what something is and is written onto the noun: 학생이에요, 의사예요. 있다 says that something exists, where it is, or that you have it. Their opposites are separate words: 아니다 and 없다. English uses to be for both, so decide first: is it, or is there?",
+ "subs": [
+  {
+   "key": "form",
+   "label": "이에요 or 예요",
+   "focus": "이에요 after a consonant, 예요 after a vowel; typical errors: 의사이에요, 학생예요."
+  },
+  {
+   "key": "formal",
+   "label": "입니다, 입니까",
+   "focus": "the formal form, never spaced from the noun; typical errors: 학생습니다."
+  },
+  {
+   "key": "not",
+   "label": "이/가 아니에요",
+   "focus": "typical errors: 안 학생이에요, 학생 아니예요."
+  },
+  {
+   "key": "have",
+   "label": "있어요, 없어요",
+   "focus": "existing, being somewhere, having; typical errors: 안 있어요, 돈을 있어요."
+  },
+  {
+   "key": "choose",
+   "label": "이다 or 있다",
+   "focus": "typical errors: 저는 학생이 있어요 for I am a student."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "form",
+   "rule": "Write 이에요 after a consonant and 예요 after a vowel, with no space.",
+   "examples": [
+    {
+     "tl": "저는 학생이에요.",
+     "en": "I'm a student."
+    },
+    {
+     "tl": "여기는 학교예요.",
+     "en": "This is a school."
+    }
+   ]
+  },
+  {
+   "sub": "formal",
+   "rule": "The formal form is 입니다 after every noun; the question is 입니까.",
+   "examples": [
+    {
+     "tl": "저는 회사원입니다.",
+     "en": "I'm an office worker."
+    },
+    {
+     "tl": "누구입니까?",
+     "en": "Who is it?"
+    }
+   ]
+  },
+  {
+   "sub": "not",
+   "rule": "The negative of 이다 is 이/가 아니에요.",
+   "examples": [
+    {
+     "tl": "저는 학생이 아니에요.",
+     "en": "I'm not a student."
+    },
+    {
+     "tl": "이건 커피가 아니에요.",
+     "en": "This isn't coffee."
+    }
+   ]
+  },
+  {
+   "sub": "have",
+   "rule": "있다 and 없다 take 이/가 for what exists or is owned.",
+   "examples": [
+    {
+     "tl": "동생이 있어요.",
+     "en": "I have a younger brother."
+    },
+    {
+     "tl": "시간이 없어요.",
+     "en": "I have no time."
+    }
+   ]
+  },
+  {
+   "sub": "choose",
+   "rule": "Use 이다 for what something is, 있다 for whether or where it is.",
+   "examples": [
+    {
+     "tl": "화장실은 저기에 있어요.",
+     "en": "The toilet is over there."
+    },
+    {
+     "tl": "저기는 화장실이에요.",
+     "en": "That's the toilet."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "저는 안 학생이에요.",
+   "right": {
+    "tl": "저는 학생이 아니에요.",
+    "en": "I'm not a student."
+   },
+   "why": "안 does not go with 이다; use 이/가 아니에요."
+  },
+  {
+   "wrong": "저는 형이 안 있어요.",
+   "right": {
+    "tl": "저는 형이 없어요.",
+    "en": "I don't have an older brother."
+   },
+   "why": "The opposite of 있다 is 없다."
+  },
+  {
+   "wrong": "제 친구는 의사이에요.",
+   "right": {
+    "tl": "제 친구는 의사예요.",
+    "en": "My friend is a doctor."
+   },
+   "why": "의사 ends in a vowel, so 예요."
+  }
+ ],
+ "cheat": [
+  "Consonant 이에요, vowel 예요.",
+  "Is it? 이다. Is there, do you have? 있다.",
+  "Not a teacher: 선생님이 아니에요.",
+  "Never 안 있어요: say 없어요."
+ ]
+}

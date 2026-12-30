@@ -1,0 +1,496 @@
+[
+ {
+  "confidence": 0.95,
+  "example": "Er musste eine hohe Strafe zahlen.",
+  "glosses": {
+   "en": {
+    "simple": "punishment; fine",
+    "standard": "punishment; fine — a penalty imposed for wrongdoing"
+   }
+  },
+  "lemma": "Strafe",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Strafen"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈʃtʁaː.fə/",
+  "tl_simple": "Das bekommt jemand, weil er etwas Falsches oder Verbotenes getan hat. Es kann zum Beispiel Geld kosten.",
+  "tl_standard": "Nachteil oder Zwang, der jemandem wegen eines Fehlers oder einer verbotenen Tat auferlegt wird."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Der Sturm hat viele Bäume umgeworfen.",
+  "glosses": {
+   "en": {
+    "simple": "storm; gale",
+    "standard": "storm; gale — very strong wind, often with rain"
+   }
+  },
+  "lemma": "Sturm",
+  "lexical": {
+   "article": "der",
+   "gender": "m",
+   "plural": "Stürme"
+  },
+  "pos": "noun",
+  "pronunciation": "/ʃtʊʁm/",
+  "tl_simple": "Das ist sehr starker Wind, oft mit Regen. Bäume und Dinge draußen bewegen sich dann heftig.",
+  "tl_standard": "Sehr starker Wind, oft mit Regen und Gewitter, der Schäden verursachen kann."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Sie ist seit vielen Jahren verheiratet.",
+  "glosses": {
+   "en": {
+    "simple": "married",
+    "standard": "married — officially joined to a husband or wife"
+   }
+  },
+  "lemma": "verheiratet",
+  "lexical": {},
+  "pos": "adjective",
+  "pronunciation": "/fɛɐ̯.ˈhaɪ.ʁa.tət/",
+  "tl_simple": "Zwei Menschen haben offiziell Ja zueinander gesagt und sind ein Paar in einer Ehe.",
+  "tl_standard": "In einer Ehe lebend, also offiziell mit einem Partner oder einer Partnerin verbunden."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Der Verlust des Geldes war ein Schock.",
+  "glosses": {
+   "en": {
+    "simple": "loss",
+    "standard": "loss — no longer having something one had before"
+   }
+  },
+  "lemma": "Verlust",
+  "lexical": {
+   "article": "der",
+   "gender": "m",
+   "plural": "Verluste"
+  },
+  "pos": "noun",
+  "pronunciation": "/fɛɐ̯.ˈlʊst/",
+  "tl_simple": "Etwas oder jemand ist nicht mehr da, obwohl man es oder ihn vorher hatte.",
+  "tl_standard": "Das Wegfallen von etwas oder jemandem, das oder den man vorher hatte."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Wir haben den Bus leider verpasst.",
+  "glosses": {
+   "en": {
+    "simple": "to miss",
+    "standard": "to miss — arrive too late for transport or a chance"
+   }
+  },
+  "lemma": "verpassen",
+  "lexical": {
+   "auxiliary": "haben",
+   "class": "weak",
+   "partizip2": "verpasst",
+   "praeteritum": "verpasste",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "verb",
+  "pronunciation": "/fɛɐ̯.ˈpa.sən/",
+  "tl_simple": "Man kommt zu spät und kann etwas nicht mehr erreichen oder erleben.",
+  "tl_standard": "Zu spät kommen, sodass man etwas nicht mehr erreicht oder eine Gelegenheit nicht nutzt."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Sie versah die Kinder mit Essen und Kleidung.",
+  "glosses": {
+   "en": {
+    "simple": "to provide; to equip",
+    "standard": "to provide; to equip — supply someone with what is needed"
+   }
+  },
+  "lemma": "versehen",
+  "lexical": {
+   "auxiliary": "haben",
+   "class": "strong",
+   "government": "mit + dative",
+   "imperative_du": "versieh",
+   "partizip2": "versehen",
+   "praeteritum": "versah",
+   "present_er": "versieht",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "verb",
+  "pronunciation": "/fɛɐ̯.ˈzeː.ən/",
+  "tl_simple": "Man gibt jemandem oder etwas das, was gebraucht wird.",
+  "tl_standard": "Jemanden oder etwas mit dem Nötigen ausstatten oder beliefern."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Er verzichtet heute auf Kaffee.",
+  "glosses": {
+   "en": {
+    "simple": "to do without; to waive",
+    "standard": "to do without; to waive — give up or not claim something"
+   }
+  },
+  "lemma": "verzichten",
+  "lexical": {
+   "auxiliary": "haben",
+   "class": "weak",
+   "government": "auf + accusative",
+   "partizip2": "verzichtet",
+   "praeteritum": "verzichtete",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "verb",
+  "pronunciation": "/fɛɐ̯.ˈtsɪç.tən/",
+  "tl_simple": "Man nimmt etwas nicht, obwohl man es haben könnte, oder man lässt es freiwillig weg.",
+  "tl_standard": "Freiwillig etwas nicht nehmen oder ein Recht nicht in Anspruch nehmen."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Wir fliegen via Frankfurt nach Berlin.",
+  "glosses": {
+   "en": {
+    "simple": "via; by way of",
+    "standard": "via; by way of — through a place or by a means"
+   }
+  },
+  "lemma": "via",
+  "lexical": {
+   "case": "accusative"
+  },
+  "pos": "preposition",
+  "pronunciation": "/ˈviː.a/",
+  "tl_simple": "Etwas geht über einen Ort oder mit Hilfe von etwas an sein Ziel.",
+  "tl_standard": "Über einen Ort oder durch ein Mittel, auf dem Weg zu einem Ziel."
+ },
+ {
+  "confidence": 0.98,
+  "example": "Die Suppe ist noch warm.",
+  "glosses": {
+   "en": {
+    "simple": "warm",
+    "standard": "warm — pleasantly hot, not cold"
+   }
+  },
+  "lemma": "warm",
+  "lexical": {
+   "comparative": "wärmer",
+   "superlative": "am wärmsten"
+  },
+  "pos": "adjective",
+  "pronunciation": "/vaʁm/",
+  "tl_simple": "Etwas ist nicht kalt und nicht sehr heiß, oder es macht den Körper angenehm heiß.",
+  "tl_standard": "Von angenehmer Temperatur zwischen kalt und heiß."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Die Webseite der Schule ist neu.",
+  "glosses": {
+   "en": {
+    "simple": "web page",
+    "standard": "web page — a single page shown in an internet browser"
+   }
+  },
+  "lemma": "Webseite",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Webseiten"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈvɛp.zaɪ.tə/",
+  "tl_simple": "Das ist eine Seite im Internet, die man auf einem Bildschirm lesen oder benutzen kann.",
+  "tl_standard": "Einzelne Seite eines Angebots im Internet, die im Browser angezeigt wird."
+ },
+ {
+  "confidence": 0.95,
+  "example": "In diesem Zeitraum war sie oft krank.",
+  "glosses": {
+   "en": {
+    "simple": "period of time",
+    "standard": "period of time — a stretch between a start and an end"
+   }
+  },
+  "lemma": "Zeitraum",
+  "lexical": {
+   "article": "der",
+   "gender": "m",
+   "plural": "Zeiträume"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈtsaɪt.ʁaʊm/",
+  "tl_simple": "Das sind Stunden, Tage oder Jahre von einem Anfang bis zu einem Ende.",
+  "tl_standard": "Begrenzte Dauer zwischen einem Anfangs- und einem Endpunkt."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Er gab seine Zustimmung zu dem Plan.",
+  "glosses": {
+   "en": {
+    "simple": "approval; consent",
+    "standard": "approval; consent — saying yes to a plan or action"
+   }
+  },
+  "lemma": "Zustimmung",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Zustimmungen"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈtsuː.ʃtɪ.mʊŋ/",
+  "tl_simple": "Jemand sagt Ja zu einem Plan oder erlaubt etwas.",
+  "tl_standard": "Ausdrückliches Ja oder Einverständnis zu einem Vorschlag oder einer Handlung."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Dieser Abschnitt des Buches ist kurz.",
+  "glosses": {
+   "en": {
+    "simple": "section; part",
+    "standard": "section; part — a distinct portion of something larger"
+   }
+  },
+  "lemma": "Abschnitt",
+  "lexical": {
+   "article": "der",
+   "gender": "m",
+   "plural": "Abschnitte"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈap.ʃnɪt/",
+  "tl_simple": "Das ist ein Teil von etwas Größerem, zum Beispiel ein Teil eines Textes oder eines Weges.",
+  "tl_standard": "Abgegrenzter Teil eines Ganzen, etwa eines Textes, Weges oder Zeitraums."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Im Alltag hat sie wenig freie Zeit.",
+  "glosses": {
+   "en": {
+    "simple": "everyday life",
+    "standard": "everyday life — ordinary daily routine and activities"
+   }
+  },
+  "lemma": "Alltag",
+  "lexical": {
+   "article": "der",
+   "gender": "m"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈal.taːk/",
+  "tl_simple": "So ist das normale Leben an gewöhnlichen Tagen, mit Arbeit, Essen und anderen üblichen Dingen.",
+  "tl_standard": "Das gewöhnliche tägliche Leben mit seinen üblichen Aufgaben und Abläufen."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Anfangs war die Arbeit sehr schwer.",
+  "glosses": {
+   "en": {
+    "simple": "at first; initially",
+    "standard": "at first; initially — at the beginning, before later change"
+   }
+  },
+  "lemma": "anfangs",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/ˈan.faŋs/",
+  "tl_simple": "Am Beginn von etwas, bevor es später anders wird.",
+  "tl_standard": "Zu Beginn einer Sache oder eines Zeitraums."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Er ist ein angesehener Arzt in der Stadt.",
+  "glosses": {
+   "en": {
+    "simple": "respected; esteemed",
+    "standard": "respected; esteemed — held in high regard by others"
+   }
+  },
+  "lemma": "angesehen",
+  "lexical": {
+   "comparative": "angesehener",
+   "superlative": "am angesehensten"
+  },
+  "pos": "adjective",
+  "pronunciation": "/ˈan.ɡə.zeː.ən/",
+  "tl_simple": "Viele Menschen denken gut über diese Person und achten sie.",
+  "tl_standard": "Von vielen Menschen geachtet und für gut oder wichtig gehalten."
+ },
+ {
+  "confidence": 0.88,
+  "example": "Die Auflage des Buches ist sehr groß.",
+  "glosses": {
+   "en": {
+    "simple": "print run",
+    "standard": "print run — copies of a book printed at one time"
+   }
+  },
+  "lemma": "Auflage",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Auflagen"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈaʊf.laː.ɡə/",
+  "tl_simple": "Alle Bücher oder Hefte, die auf einmal gedruckt werden und gleich aussehen.",
+  "tl_standard": "Gesamtheit der Exemplare eines Buches oder einer Schrift, die in einem Druckgang erscheinen."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Wir haben ausreichend Wasser für alle.",
+  "glosses": {
+   "en": {
+    "simple": "sufficient; enough",
+    "standard": "sufficient; enough — as much as is needed for a purpose"
+   }
+  },
+  "lemma": "ausreichend",
+  "lexical": {},
+  "pos": "adjective",
+  "pronunciation": "/ˈaʊs.ʁaɪ.çənt/",
+  "tl_simple": "Es ist genug von etwas da, sodass man nicht mehr braucht.",
+  "tl_standard": "In Menge oder Qualität genügend für einen bestimmten Zweck."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Viele Familien sind von dem Hochwasser betroffen.",
+  "glosses": {
+   "en": {
+    "simple": "affected",
+    "standard": "affected — directly touched by an event or measure"
+   }
+  },
+  "lemma": "betroffen",
+  "lexical": {},
+  "pos": "adjective",
+  "pronunciation": "/bə.ˈtʁɔ.fən/",
+  "tl_simple": "Etwas geht eine Person direkt an, zum Beispiel ein Ereignis oder eine neue Regel.",
+  "tl_standard": "Von einem Ereignis oder einer Maßnahme unmittelbar berührt oder in Mitleidenschaft gezogen."
+ },
+ {
+  "confidence": 0.98,
+  "example": "Sie kauft frisches Brot beim Bäcker.",
+  "glosses": {
+   "en": {
+    "simple": "bread",
+    "standard": "bread — baked food made from flour and water"
+   }
+  },
+  "lemma": "Brot",
+  "lexical": {
+   "article": "das",
+   "gender": "n",
+   "plural": "Brote"
+  },
+  "pos": "noun",
+  "pronunciation": "/bʁoːt/",
+  "tl_simple": "Das isst man oft zum Frühstück. Es wird aus Mehl und Wasser gebacken.",
+  "tl_standard": "Gebackenes Nahrungsmittel aus Mehl, Wasser und meist Hefe, oft in Scheiben gegessen."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Derjenige, der zuerst kommt, bekommt den Platz.",
+  "glosses": {
+   "en": {
+    "simple": "the one who; those who",
+    "standard": "the one who; those who — the particular person meant"
+   }
+  },
+  "lemma": "derjenige",
+  "lexical": {
+   "forms": {
+    "feminine": "diejenige",
+    "masculine": "derjenige",
+    "neuter": "dasjenige",
+    "plural": "diejenigen"
+   }
+  },
+  "pos": "pronoun",
+  "pronunciation": "/ˈdeːɐ̯.jeː.nɪ.ɡə/",
+  "tl_simple": "Das meint genau die Person oder Sache, von der gleich noch mehr gesagt wird.",
+  "tl_standard": "Bezeichnet eine bestimmte Person oder Sache, die durch einen folgenden Satz näher bestimmt wird."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Die Stadt hat viele neue Einwohner.",
+  "glosses": {
+   "en": {
+    "simple": "inhabitant; resident",
+    "standard": "inhabitant; resident — a person who lives in a place"
+   }
+  },
+  "lemma": "Einwohner",
+  "lexical": {
+   "article": "der",
+   "feminine": "Einwohnerin",
+   "gender": "m",
+   "plural": "Einwohner"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈaɪn.voː.nɐ/",
+  "tl_simple": "Das ist eine Person, die in einer Stadt, einem Dorf oder einem Land lebt.",
+  "tl_standard": "Person, die in einem Ort oder Gebiet wohnt."
+ },
+ {
+  "confidence": 0.98,
+  "example": "Elf Kinder spielen im Garten.",
+  "glosses": {
+   "en": {
+    "simple": "eleven",
+    "standard": "eleven — the number after ten and before twelve"
+   }
+  },
+  "lemma": "elf",
+  "lexical": {
+   "ordinal": "elfte"
+  },
+  "pos": "numeral",
+  "pronunciation": "/ɛlf/",
+  "tl_simple": "Das ist die Zahl nach zehn und vor zwölf.",
+  "tl_standard": "Kardinalzahl zwischen zehn und zwölf."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Das ist ein ernsthaftes Problem für uns.",
+  "glosses": {
+   "en": {
+    "simple": "serious",
+    "standard": "serious — important and grave, not light or easy"
+   }
+  },
+  "lemma": "ernsthaft",
+  "lexical": {},
+  "pos": "adjective",
+  "pronunciation": "/ˈɛʁnst.haft/",
+  "tl_simple": "Etwas ist wichtig und schwer und nicht leicht zu lösen.",
+  "tl_standard": "Von erheblicher Bedeutung und Schwere."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Der Arzt stellte eine schwere Krankheit fest.",
+  "glosses": {
+   "en": {
+    "simple": "to determine; to establish",
+    "standard": "to determine; to establish — find out what is true"
+   }
+  },
+  "lemma": "feststellen",
+  "lexical": {
+   "auxiliary": "haben",
+   "class": "weak",
+   "partizip2": "festgestellt",
+   "praeteritum": "stellte fest",
+   "prefix": "fest",
+   "reflexive": false,
+   "separable": true
+  },
+  "pos": "verb",
+  "pronunciation": "/ˈfɛst.ʃtɛ.lən/",
+  "tl_simple": "Man findet heraus, was wahr ist, oder man sieht genau, wie etwas ist.",
+  "tl_standard": "Durch Prüfen oder Beobachten erkennen, wie etwas ist oder ob etwas zutrifft."
+ }
+]

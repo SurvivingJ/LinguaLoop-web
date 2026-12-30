@@ -1,0 +1,498 @@
+[
+ {
+  "lemma": "schlau",
+  "pos": "adjective",
+  "confidence": 0.92,
+  "pronunciation": "/ʃlaʊ/",
+  "tl_simple": "Jemand denkt schnell und findet geschickt einen guten Weg.",
+  "tl_standard": "Klug und geschickt im Denken und Handeln.",
+  "example": "Der schlaue Fuchs findet immer Futter.",
+  "glosses": {
+   "en": {
+    "simple": "clever; cunning",
+    "standard": "clever; cunning — quick-witted and sly"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Schock",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ʃɔk/",
+  "tl_simple": "Ein plötzlicher starker Schreck, der einen sehr trifft.",
+  "tl_standard": "Plötzliche starke seelische Erschütterung durch ein unerwartetes Ereignis.",
+  "example": "Die Nachricht war ein Schock für uns.",
+  "glosses": {
+   "en": {
+    "simple": "shock",
+    "standard": "shock — a sudden severe emotional blow"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Schocks"
+  }
+ },
+ {
+  "lemma": "schwanger",
+  "pos": "adjective",
+  "confidence": 0.97,
+  "pronunciation": "/ˈʃvaŋ.ɐ/",
+  "tl_simple": "Im Bauch wächst ein Baby, das noch nicht geboren ist.",
+  "tl_standard": "Ein Kind im Mutterleib tragend.",
+  "example": "Sie ist im fünften Monat schwanger.",
+  "glosses": {
+   "en": {
+    "simple": "pregnant",
+    "standard": "pregnant — carrying a baby in the womb"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "schwul",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/ʃvuːl/",
+  "tl_simple": "Ein Mann liebt Männer und fühlt sich zu Männern hingezogen.",
+  "tl_standard": "Als Mann sich sexuell und gefühlsmäßig zu Männern hingezogen fühlend.",
+  "example": "Er ist schwul und lebt mit seinem Mann.",
+  "glosses": {
+   "en": {
+    "simple": "gay",
+    "standard": "gay — a man attracted to men"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Sofa",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ˈzoː.fa/",
+  "tl_simple": "Ein weiches, breites Möbel, auf dem mehrere Menschen sitzen können.",
+  "tl_standard": "Gepolstertes Sitzmöbel für mehrere Personen.",
+  "example": "Wir sitzen abends auf dem Sofa.",
+  "glosses": {
+   "en": {
+    "simple": "sofa; couch",
+    "standard": "sofa; couch — a soft seat for several people"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Sofas"
+  }
+ },
+ {
+  "lemma": "Soldat",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/zɔl.ˈdaːt/",
+  "tl_simple": "Eine Person, die bei der Armee arbeitet.",
+  "tl_standard": "Angehöriger der Streitkräfte eines Landes.",
+  "example": "Der Soldat trägt eine Uniform.",
+  "glosses": {
+   "en": {
+    "simple": "soldier",
+    "standard": "soldier — a member of a country's armed forces"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Soldaten",
+   "feminine": "Soldatin",
+   "declension": "weak (n-declension)"
+  }
+ },
+ {
+  "lemma": "Spektrum",
+  "pos": "noun",
+  "confidence": 0.87,
+  "pronunciation": "/ˈʃpɛk.tʁʊm/",
+  "tl_simple": "Die ganze Reihe von Möglichkeiten, Meinungen oder Arten, die es von etwas gibt.",
+  "tl_standard": "Gesamte Bandbreite oder Vielfalt von Möglichkeiten, Meinungen oder Erscheinungen.",
+  "example": "Die Partei deckt ein breites Spektrum ab.",
+  "glosses": {
+   "en": {
+    "simple": "spectrum; range",
+    "standard": "spectrum; range — the full variety of possibilities"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Spektren"
+  }
+ },
+ {
+  "lemma": "Taxi",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ˈtak.si/",
+  "tl_simple": "Ein Auto mit Fahrer, das Menschen für Geld an einen Ort bringt.",
+  "tl_standard": "Auto mit Fahrer, das gegen Bezahlung Fahrgäste befördert.",
+  "example": "Wir nehmen ein Taxi zum Bahnhof.",
+  "glosses": {
+   "en": {
+    "simple": "taxi; cab",
+    "standard": "taxi; cab — a car with a driver for hire"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Taxis"
+  }
+ },
+ {
+  "lemma": "trainieren",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/tʁe.ˈniː.ʁən/",
+  "tl_simple": "Man übt etwas oft oder hilft anderen dabei, damit man besser oder stärker wird.",
+  "tl_standard": "Durch regelmäßiges Üben Leistung, Kraft oder Können verbessern oder andere dabei anleiten.",
+  "example": "Sie trainiert jeden Tag im Park.",
+  "glosses": {
+   "en": {
+    "simple": "to train; to practise",
+    "standard": "to train; to practise — to exercise or rehearse regularly"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "trainierte",
+   "partizip2": "trainiert",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "treu",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/tʁɔʏ/",
+  "tl_simple": "Jemand bleibt bei einer Person oder Sache und lässt sie nicht im Stich.",
+  "tl_standard": "Fest und zuverlässig zu einer Person, Gruppe oder Sache stehend.",
+  "example": "Ein treuer Freund hilft immer.",
+  "glosses": {
+   "en": {
+    "simple": "loyal; faithful",
+    "standard": "loyal; faithful — steadfast and reliable"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Tropfen",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈtʁɔp.fən/",
+  "tl_simple": "Eine ganz kleine runde Menge Wasser oder einer anderen Flüssigkeit.",
+  "tl_standard": "Kleine, meist runde Menge einer Flüssigkeit.",
+  "example": "Ein Tropfen Regen fiel auf meine Hand.",
+  "glosses": {
+   "en": {
+    "simple": "drop",
+    "standard": "drop — a small round amount of liquid"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Tropfen"
+  }
+ },
+ {
+  "lemma": "Vereinbarung",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/fɛɐ.ˈaɪn.baː.ʁʊŋ/",
+  "tl_simple": "Eine Absprache, bei der Menschen festlegen, was sie tun oder was gelten soll.",
+  "tl_standard": "Absprache zwischen Personen oder Gruppen über ein gemeinsames Vorgehen oder Regeln.",
+  "example": "Wir haben eine klare Vereinbarung getroffen.",
+  "glosses": {
+   "en": {
+    "simple": "agreement; arrangement",
+    "standard": "agreement; arrangement — something people have settled together"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Vereinbarungen"
+  }
+ },
+ {
+  "lemma": "Verletzte",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/fɛɐ.ˈlɛts.tə/",
+  "tl_simple": "Eine Person, die an ihrem Körper Schaden genommen hat, etwa bei einem Unfall.",
+  "tl_standard": "Person, die eine Verletzung erlitten hat.",
+  "example": "Die Verletzte wurde ins Krankenhaus gebracht.",
+  "glosses": {
+   "en": {
+    "simple": "injured person",
+    "standard": "injured person — someone who has been injured"
+   }
+  },
+  "lexical": {
+   "gender": "m/f",
+   "article": "der/die",
+   "plural": "Verletzten",
+   "note": "declines like an adjective: ein Verletzter, eine Verletzte"
+  }
+ },
+ {
+  "lemma": "vermuten",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/fɛɐ.ˈmuː.tən/",
+  "tl_simple": "Man glaubt, dass etwas so ist, ist aber nicht ganz sicher.",
+  "tl_standard": "Etwas für wahrscheinlich halten, ohne es sicher zu wissen.",
+  "example": "Ich vermute, dass er heute kommt.",
+  "glosses": {
+   "en": {
+    "simple": "to suspect; to suppose",
+    "standard": "to suspect; to suppose — to think something likely"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "vermutete",
+   "partizip2": "vermutet",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Zoo",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/tsoː/",
+  "tl_simple": "Ein Ort, an dem Menschen viele Tiere sehen können.",
+  "tl_standard": "Anlage, in der Tiere gehalten und Besuchern gezeigt werden.",
+  "example": "Im Zoo sehen wir Löwen und Elefanten.",
+  "glosses": {
+   "en": {
+    "simple": "zoo",
+    "standard": "zoo — a place where animals are kept and shown"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Zoos"
+  }
+ },
+ {
+  "lemma": "Abendessen",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈaː.bənt.ɛ.sən/",
+  "tl_simple": "Die Mahlzeit, die man am Ende des Tages isst.",
+  "tl_standard": "Mahlzeit am Abend.",
+  "example": "Zum Abendessen gibt es Suppe und Brot.",
+  "glosses": {
+   "en": {
+    "simple": "dinner; evening meal",
+    "standard": "dinner; evening meal — the meal eaten in the evening"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Abendessen"
+  }
+ },
+ {
+  "lemma": "abwarten",
+  "pos": "verb",
+  "confidence": 0.92,
+  "pronunciation": "/ˈap.vaʁ.tən/",
+  "tl_simple": "Man tut erst einmal nichts und sieht, wie etwas weitergeht.",
+  "tl_standard": "Nicht gleich handeln, sondern den weiteren Verlauf oder einen Zeitpunkt erwarten.",
+  "example": "Wir warten ab, bis der Regen aufhört.",
+  "glosses": {
+   "en": {
+    "simple": "to wait and see",
+    "standard": "to wait and see — to hold off until things develop"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "wartete ab",
+   "partizip2": "abgewartet",
+   "auxiliary": "haben",
+   "separable": true,
+   "reflexive": false,
+   "prefix": "ab"
+  }
+ },
+ {
+  "lemma": "Akku",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈa.ku/",
+  "tl_simple": "Eine Batterie, die man immer wieder mit Strom füllen kann.",
+  "tl_standard": "Wiederaufladbare Batterie für elektrische Geräte.",
+  "example": "Der Akku meines Handys ist leer.",
+  "glosses": {
+   "en": {
+    "simple": "rechargeable battery",
+    "standard": "rechargeable battery — a battery that can be charged again"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Akkus"
+  }
+ },
+ {
+  "lemma": "Arbeitsplatz",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ˈaʁ.baɪts.plats/",
+  "tl_simple": "Der Ort, an dem jemand arbeitet, oder sein Platz dort.",
+  "tl_standard": "Ort oder Stelle, an der jemand seine Arbeit ausübt.",
+  "example": "Mein Arbeitsplatz ist in einem Büro.",
+  "glosses": {
+   "en": {
+    "simple": "workplace",
+    "standard": "workplace — the place where someone works"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Arbeitsplätze"
+  }
+ },
+ {
+  "lemma": "Begleitung",
+  "pos": "noun",
+  "confidence": 0.86,
+  "pronunciation": "/bə.ˈɡlaɪ.tʊŋ/",
+  "tl_simple": "Eine Person, die mit jemandem mitgeht oder bei ihm bleibt.",
+  "tl_standard": "Person, die jemanden begleitet oder mit ihm geht.",
+  "example": "Sie kam in Begleitung ihres Bruders.",
+  "glosses": {
+   "en": {
+    "simple": "companion; escort",
+    "standard": "companion; escort — a person who goes with someone"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Begleitungen"
+  }
+ },
+ {
+  "lemma": "bevorzugt",
+  "pos": "adjective",
+  "confidence": 0.93,
+  "pronunciation": "/bə.ˈfoːɐ.tsuːkt/",
+  "tl_simple": "Etwas mag man lieber als anderes oder wählt es zuerst.",
+  "tl_standard": "Vor anderem ausgewählt oder lieber genommen.",
+  "example": "Das ist mein bevorzugtes Restaurant.",
+  "glosses": {
+   "en": {
+    "simple": "preferred; favoured",
+    "standard": "preferred; favoured — liked or chosen before others"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Coach",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/koːtʃ/",
+  "tl_simple": "Eine Person, die andere trainiert oder ihnen hilft, besser zu werden.",
+  "tl_standard": "Person, die Sportler trainiert oder andere beruflich berät und fördert.",
+  "example": "Unser Coach gibt uns gute Tipps.",
+  "glosses": {
+   "en": {
+    "simple": "coach",
+    "standard": "coach — a trainer or adviser who helps people improve"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Coaches",
+   "feminine": "Coachin"
+  }
+ },
+ {
+  "lemma": "Dutzend",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈdʊt.sənt/",
+  "tl_simple": "Zwölf Stück von etwas.",
+  "tl_standard": "Menge von zwölf Stück.",
+  "example": "Sie kauft ein Dutzend Eier.",
+  "glosses": {
+   "en": {
+    "simple": "dozen",
+    "standard": "dozen — a group of twelve"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Dutzende",
+   "note": "unchanged after a number: zwei Dutzend"
+  }
+ },
+ {
+  "lemma": "Einblick",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ˈaɪn.blɪk/",
+  "tl_simple": "Man sieht oder versteht ein bisschen, wie etwas innen aussieht oder funktioniert.",
+  "tl_standard": "Erstes oder teilweises Kennenlernen und Verstehen einer Sache.",
+  "example": "Der Film gibt Einblick in ihr Leben.",
+  "glosses": {
+   "en": {
+    "simple": "insight; glimpse",
+    "standard": "insight; glimpse — a first understanding of something"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Einblicke",
+   "construction": "Einblick in + accusative"
+  }
+ },
+ {
+  "lemma": "Einzelfall",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈaɪn.tsəl.fal/",
+  "tl_simple": "Ein einzelner Fall, den man für sich allein betrachtet.",
+  "tl_standard": "Einzelner, gesondert zu betrachtender Fall.",
+  "example": "Das ist nur ein Einzelfall.",
+  "glosses": {
+   "en": {
+    "simple": "individual case",
+    "standard": "individual case — a single case considered on its own"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Einzelfälle"
+  }
+ }
+]

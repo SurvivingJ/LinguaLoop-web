@@ -1,0 +1,135 @@
+{
+ "topic": "formal-concession",
+ "summary": "In writing, but is often -(으)나. -더라도 supposes something and says it changes nothing. -에도 불구하고 is despite, after a noun or after -(으)ㅁ. -기는 하지만 admits one point before the objection. -(으)ㄹ지라도 is the strongest and most formal.",
+ "subs": [
+  {
+   "key": "na",
+   "label": "-(으)나",
+   "focus": "written but; typical errors: 많나, 했나."
+  },
+  {
+   "key": "deorado",
+   "label": "-더라도",
+   "focus": "even if it should; typical errors: 갔는더라도, 바쁘어더라도."
+  },
+  {
+   "key": "bulgu",
+   "label": "에도 불구하고, -(으)ㅁ에도 불구하고",
+   "focus": "despite; typical errors: 를 불구하고, 비싸에도 불구하고."
+  },
+  {
+   "key": "gineun",
+   "label": "-기는 하지만",
+   "focus": "it is so, but; typical errors: 좋는 하지만."
+  },
+  {
+   "key": "jirado",
+   "label": "-(으)ㄹ지라도",
+   "focus": "even though it may; typical errors: 어린지라도."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "na",
+   "rule": "After a vowel 나, after a consonant 으나; ㄹ drops: 길다, 기나. The past is 았으나 or 었으나.",
+   "examples": [
+    {
+     "tl": "값은 비싸나 품질이 좋다.",
+     "en": "The price is high, but the quality is good."
+    },
+    {
+     "tl": "노력했으나 실패했다.",
+     "en": "We tried but failed."
+    }
+   ]
+  },
+  {
+   "sub": "deorado",
+   "rule": "Plain stem + 더라도.",
+   "examples": [
+    {
+     "tl": "비가 오더라도 행사는 진행된다.",
+     "en": "The event will go ahead even if it rains."
+    },
+    {
+     "tl": "힘들더라도 포기하지 마세요.",
+     "en": "Don't give up even if it's hard."
+    }
+   ]
+  },
+  {
+   "sub": "bulgu",
+   "rule": "Noun + 에도 불구하고, stem + (으)ㅁ에도 불구하고. -(으)ㄴ데도 or -는데도 불구하고 is also common.",
+   "examples": [
+    {
+     "tl": "추운 날씨에도 불구하고 많은 사람이 모였다.",
+     "en": "Many people gathered despite the cold weather."
+    },
+    {
+     "tl": "몸이 아픔에도 불구하고 출근했다.",
+     "en": "They went to work despite being ill."
+    }
+   ]
+  },
+  {
+   "sub": "gineun",
+   "rule": "Stem + 기는 하지만, spoken 긴 하지만.",
+   "examples": [
+    {
+     "tl": "맛있기는 하지만 너무 비싸다.",
+     "en": "It is good, but too expensive."
+    },
+    {
+     "tl": "가기는 하지만 오래 있지는 않을 거예요.",
+     "en": "I'll go, but I won't stay long."
+    }
+   ]
+  },
+  {
+   "sub": "jirado",
+   "rule": "Stem + (으)ㄹ지라도.",
+   "examples": [
+    {
+     "tl": "나이는 어릴지라도 생각은 깊다.",
+     "en": "They may be young, but they think deeply."
+    },
+    {
+     "tl": "실패할지라도 후회하지 않겠다.",
+     "en": "Even if I fail, I will not regret it."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "나쁜 날씨를 불구하고 배가 출발했다.",
+   "right": {
+    "tl": "나쁜 날씨에도 불구하고 배가 출발했다.",
+    "en": "The boat left despite the bad weather."
+   },
+   "why": "불구하고 takes 에도."
+  },
+  {
+   "wrong": "열심히 했나 결과가 좋지 않았다.",
+   "right": {
+    "tl": "열심히 했으나 결과가 좋지 않았다.",
+    "en": "We worked hard, but the result was not good."
+   },
+   "why": "After a consonant the form is 으나."
+  },
+  {
+   "wrong": "내일 비가 왔더라도 갈 것이다.",
+   "right": {
+    "tl": "내일 비가 오더라도 갈 것이다.",
+    "en": "I will go even if it rains tomorrow."
+   },
+   "why": "A supposition about tomorrow takes no past."
+  }
+ ],
+ "cheat": [
+  "Written but: -(으)나.",
+  "Even if it should: -더라도.",
+  "Despite: 에도 불구하고, -(으)ㅁ에도 불구하고.",
+  "True, but: -기는 하지만."
+ ]
+}

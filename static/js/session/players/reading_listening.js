@@ -969,6 +969,9 @@ export function mount(container, ctx) {
         type: state.mode,
         wrong: Math.max(0, total - score),
         prestudied: !!(res && res.prestudied),
+        // From the submit response (TASK-992); undefined from an older server,
+        // and then renderResultActions asks.
+        produceAvailable: res ? res.produce_available : undefined,
         ...(ctx.resultActions || {
           returnTo: 'session',
           beforeLeave: () =>

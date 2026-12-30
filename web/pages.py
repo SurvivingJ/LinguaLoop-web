@@ -26,6 +26,8 @@ PAGES = (
     ('/calibration', 'calibration_page', 'calibration.html'),
     # Always on for zh, en and ja; the API answers 404 for any other language.
     ('/placement', 'placement_page', 'placement.html'),
+    # Every word of one exam level; the API answers 404 for a language with no list.
+    ('/level-test', 'level_test_page', 'level_test.html'),
     ('/classifier-drill', 'classifier_drill_page', 'classifier_drill.html'),
     ('/counter-drill', 'counter_drill_page', 'counter_drill.html'),
     ('/particle-drill', 'particle_drill_page', 'particle_drill.html'),

@@ -1,0 +1,107 @@
+{
+ "ok": 8,
+ "fixed": 17,
+ "skipped": 0,
+ "items": {
+  "Gegend": {
+   "v": "fix",
+   "note": "broadened beyond part of a town/country"
+  },
+  "Holz": {
+   "v": "fix",
+   "note": "wood need not be hard or already material; dropped plural of kinds/pieces"
+  },
+  "Kommission": {
+   "v": "fix",
+   "note": "commission need not only examine/decide"
+  },
+  "kriegen": {
+   "v": "fix",
+   "note": "getting need not be without own effort"
+  },
+  "Länge": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "meistens": {
+   "v": "fix",
+   "note": "most cases is weaker than almost always"
+  },
+  "passen": {
+   "v": "fix",
+   "note": "broadened fit to suit (size, shape, timing)"
+  },
+  "Risiko": {
+   "v": "fix",
+   "note": "risk needs no action or decision"
+  },
+  "runter": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "sodass": {
+   "v": "fix",
+   "note": "clearer child definition of result"
+  },
+  "Sorge": {
+   "v": "fix",
+   "note": "concern need not be fear"
+  },
+  "Stil": {
+   "v": "fix",
+   "note": "style is not only a person's doing"
+  },
+  "Stimmung": {
+   "v": "fix",
+   "note": "kept mood sense, dropped atmosphere of a place"
+  },
+  "Tatsache": {
+   "v": "fix",
+   "note": "a fact need not be checkable/provable"
+  },
+  "teils": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "traurig": {
+   "v": "fix",
+   "note": "sadness needs no bad event or wish to cry"
+  },
+  "Täter": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Wein": {
+   "v": "fix",
+   "note": "being for adults is not part of the meaning"
+  },
+  "woher": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Zuschauer": {
+   "v": "fix",
+   "note": "viewer is not only at a match/performance"
+  },
+  "Zweck": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Bestand": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Besucher": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "bewegen": {
+   "v": "fix",
+   "note": "moving is not only putting upright/carrying"
+  },
+  "Darstellung": {
+   "v": "fix",
+   "note": "portrayal is not only picture/film/text"
+  }
+ }
+}

@@ -1,0 +1,174 @@
+{
+ "language": "ko",
+ "note": "The Hangul course: letters, closed syllables, sound changes, typing, numbers and spacing. Pronunciation is written in Hangul, as Korean dictionaries do. The app has no page that reads this yet.",
+ "lessons": [
+  {
+   "key": "vowels-1",
+   "order": 1,
+   "level": "A1",
+   "title": "The first six vowels",
+   "teaches": "ㅏ a, ㅓ eo, ㅗ o, ㅜ u, ㅡ eu, ㅣ i. A long stroke with a short one: the short stroke points right for ㅏ, left for ㅓ, up for ㅗ and down for ㅜ. A syllable that starts with a vowel is written with a silent ㅇ.",
+   "items": 8
+  },
+  {
+   "key": "consonants-1",
+   "order": 2,
+   "level": "A1",
+   "title": "Ten plain consonants",
+   "teaches": "ㄱ g/k, ㄴ n, ㄷ d/t, ㄹ r/l, ㅁ m, ㅂ b/p, ㅅ s, ㅇ silent at the start, ㅈ j, ㅎ h. The vowel goes to the right (가) or below (고), depending on its shape.",
+   "items": 10
+  },
+  {
+   "key": "aspirated",
+   "order": 3,
+   "level": "A1",
+   "title": "Four consonants with a puff of air",
+   "teaches": "ㅋ, ㅌ, ㅍ and ㅊ are the partners of ㄱ, ㄷ, ㅂ and ㅈ, said with a strong puff of air: k, t, p, ch. ㅋ, ㅌ and ㅊ are written with one more stroke; ㅍ has a shape of its own.",
+   "items": 8
+  },
+  {
+   "key": "vowels-2",
+   "order": 4,
+   "level": "A1",
+   "title": "Vowels with y, and ㅐ and ㅔ",
+   "teaches": "A second short stroke adds y: ㅑ ya, ㅕ yeo, ㅛ yo, ㅠ yu. ㅐ is ae and ㅔ is e; with the extra stroke they are ㅒ yae and ㅖ ye. ㅐ and ㅔ sound the same for most speakers today, so their spelling has to be learnt word by word.",
+   "items": 8
+  },
+  {
+   "key": "tense",
+   "order": 5,
+   "level": "A1",
+   "title": "Five tense consonants",
+   "teaches": "ㄲ, ㄸ, ㅃ, ㅆ and ㅉ are written double and said tight, with no puff of air: kk, tt, pp, ss, jj.",
+   "items": 8
+  },
+  {
+   "key": "vowels-3",
+   "order": 6,
+   "level": "A1",
+   "title": "Joined vowels",
+   "teaches": "ㅗ or ㅜ joined with another vowel: ㅘ wa, ㅝ wo, ㅙ wae, ㅞ we, ㅚ oe, ㅟ wi; ㅢ is ui. ㅙ, ㅞ and ㅚ sound the same (we) for most speakers.",
+   "items": 8
+  },
+  {
+   "key": "finals-1",
+   "order": 7,
+   "level": "A1",
+   "title": "Closed syllables",
+   "teaches": "A consonant under the vowel closes the syllable. ㄴ n, ㅁ m, ㅇ ng and ㄹ l ring on; ㄱ, ㄷ and ㅂ stop short and are not released.",
+   "items": 8
+  },
+  {
+   "key": "finals-2",
+   "order": 8,
+   "level": "A1",
+   "title": "Seven sounds at the end",
+   "teaches": "Many letters can close a syllable but only seven sounds do: ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅇ. ㅋ and ㄲ are said as ㄱ, ㅍ as ㅂ, and ㅅ ㅆ ㅈ ㅊ ㅌ ㅎ as ㄷ.",
+   "items": 7
+  },
+  {
+   "key": "linking",
+   "order": 9,
+   "level": "A1",
+   "title": "Final consonants move over",
+   "teaches": "Inside a word, and before a particle or an ending, a final consonant moves over to a following syllable that starts with the silent ㅇ and is said there with its own sound. The spelling stays as it is. A final ㅇ (ng) never moves, and a final ㅎ is not said (see the lesson on ㅎ).",
+   "items": 8
+  },
+  {
+   "key": "nasal",
+   "order": 10,
+   "level": "A2",
+   "title": "Stops before ㄴ and ㅁ",
+   "teaches": "Before ㄴ or ㅁ, a final ㄱ sound becomes ㅇ, a ㄷ sound becomes ㄴ and a ㅂ sound becomes ㅁ.",
+   "items": 8
+  },
+  {
+   "key": "tensing",
+   "order": 11,
+   "level": "A2",
+   "title": "Plain consonants after a stop",
+   "teaches": "After a ㄱ, ㄷ or ㅂ sound, the plain consonants ㄱ ㄷ ㅂ ㅅ ㅈ are said tight, like ㄲ ㄸ ㅃ ㅆ ㅉ.",
+   "items": 8
+  },
+  {
+   "key": "h-sounds",
+   "order": 12,
+   "level": "A2",
+   "title": "What ㅎ does",
+   "teaches": "ㅎ next to ㄱ, ㄷ, ㅂ or ㅈ joins with it into ㅋ, ㅌ, ㅍ or ㅊ. At the end of a verb stem, ㅎ is not said before a vowel, and nor is the ㅎ in the pairs ㄶ and ㅀ: only the ㄴ or ㄹ is left, and it moves over.",
+   "items": 8
+  },
+  {
+   "key": "liquid",
+   "order": 13,
+   "level": "A2",
+   "title": "ㄹ and its neighbours",
+   "teaches": "ㄴ next to ㄹ mostly becomes ㄹ. After ㅁ and ㅇ, ㄹ is said as ㄴ. After a ㄱ or ㅂ sound, ㄹ becomes ㄴ and the stop then turns nasal.",
+   "items": 8
+  },
+  {
+   "key": "palatal",
+   "order": 14,
+   "level": "A2",
+   "title": "ㄷ and ㅌ before 이",
+   "teaches": "A final ㄷ or ㅌ before the ending or particle 이 is said ㅈ or ㅊ. With 히, ㄷ becomes ㅊ.",
+   "items": 6
+  },
+  {
+   "key": "double-finals",
+   "order": 15,
+   "level": "A2",
+   "title": "Two letters at the end",
+   "teaches": "Of two letters under a vowel only one is said before a consonant or at the end: mostly the first (ㄳ ㄵ ㄶ ㄼ ㄽ ㄾ ㅀ ㅄ), but the second in ㄺ, ㄻ and ㄿ. There are a few exceptions, such as 밟다 [밥따] and 읽고 [일꼬]. Before a vowel both are said, the second in the next syllable, except that the ㅎ of ㄶ and ㅀ is dropped.",
+   "items": 10
+  },
+  {
+   "key": "n-insert",
+   "order": 16,
+   "level": "B1",
+   "title": "An extra ㄴ",
+   "teaches": "When two words or word parts join, the first ends in a consonant and the second begins with 이, 야, 여, 요 or 유, an extra ㄴ often comes in. After ㄹ it is said as ㄹ.",
+   "items": 8
+  },
+  {
+   "key": "compound-tense",
+   "order": 17,
+   "level": "B1",
+   "title": "Tight sounds the spelling hides",
+   "teaches": "A plain consonant is also said tight after the -(으)ㄹ ending when there is no pause, and in many compounds. In Chinese-based words ㄷ, ㅅ and ㅈ are regularly tight after ㄹ, and some syllables, such as 권, 법 and 격, are tight in certain words that have to be learnt. The spelling doesn't show it.",
+   "items": 8
+  },
+  {
+   "key": "typing",
+   "order": 18,
+   "level": "A1",
+   "title": "Typing on a Korean keyboard",
+   "teaches": "On the standard keyboard the consonants are on the left and the vowels on the right. Type the letters in the order they are said; the computer builds the blocks. Shift gives ㄲ ㄸ ㅃ ㅆ ㅉ ㅒ ㅖ.",
+   "items": 6
+  },
+  {
+   "key": "numbers",
+   "order": 19,
+   "level": "A1",
+   "title": "Two sets of numbers",
+   "teaches": "Native numbers (하나, 둘, 셋) count things, people, hours and ages; before a counter they shorten to 한, 두, 세, 네 and 스무. Chinese-based numbers (일, 이, 삼) are for dates, minutes, money, floors and phone numbers.",
+   "items": 14
+  },
+  {
+   "key": "spacing-1",
+   "order": 20,
+   "level": "A2",
+   "title": "Spaces: words, particles and endings",
+   "teaches": "A particle is written on to the word before it, and an ending on to its stem. A counter stands apart from its number word, though after figures it may be joined (3시). The \"not\" words 안 and 못 stand apart from the verb, but 못하다 (can't do) is one word.",
+   "items": 8
+  },
+  {
+   "key": "spacing-2",
+   "order": 21,
+   "level": "B1",
+   "title": "Spaces: nouns that lean on what comes before",
+   "teaches": "것, 수, 때, 만큼, 대로 and 지 stand apart after a verb form, but 만큼 and 대로 join a noun. 지 is a separate noun only when it means time since.",
+   "items": 8
+  }
+ ]
+}

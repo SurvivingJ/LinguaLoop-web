@@ -1,0 +1,162 @@
+{
+ "topic": "adjective-agreement",
+ "summary": "An adjective copies the gender and number of its noun and usually comes after it: una casa blanca, dos coches rojos. Adjectives in -o have four forms; most others change only for the plural. A few short words such as otro, mucho and buen go first.",
+ "subs": [
+  {
+   "key": "four-forms",
+   "label": "adjectives in -o",
+   "focus": "rojo, roja, rojos, rojas; typical errors: una casa blanco, los zapatos negro."
+  },
+  {
+   "key": "two-forms",
+   "label": "adjectives in -e or a consonant",
+   "focus": "verde, fácil, azul: same for both genders; typical errors: una falda azula, una pregunta fácila."
+  },
+  {
+   "key": "nationality",
+   "label": "española, trabajadora",
+   "focus": "nationalities and words in -or add -a: una amiga inglesa; typical errors: una chica español."
+  },
+  {
+   "key": "position",
+   "label": "after the noun",
+   "focus": "una camisa blanca; mucho, otro, último first; typical errors: una blanca camisa."
+  },
+  {
+   "key": "short",
+   "label": "buen, mal, primer, gran",
+   "focus": "before a masculine singular noun, gran before both; typical errors: un bueno amigo, un grande hombre."
+  },
+  {
+   "key": "mixed",
+   "label": "men and women, several nouns",
+   "focus": "Ana y Luis son altos; typical errors: Ana y Luis son altas."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "four-forms",
+   "rule": "Adjectives in -o end in -a with feminine nouns and add -s in the plural.",
+   "examples": [
+    {
+     "tl": "La cocina es pequeña.",
+     "en": "The kitchen is small."
+    },
+    {
+     "tl": "Tengo dos gatos negros.",
+     "en": "I have two black cats."
+    }
+   ]
+  },
+  {
+   "sub": "two-forms",
+   "rule": "Most adjectives in -e, -ista or a consonant do not change for gender; they only add -s or -es.",
+   "examples": [
+    {
+     "tl": "La falda es azul.",
+     "en": "The skirt is blue."
+    },
+    {
+     "tl": "Las preguntas son fáciles.",
+     "en": "The questions are easy."
+    }
+   ]
+  },
+  {
+   "sub": "nationality",
+   "rule": "Nationalities in a consonant and most adjectives in -or add -a for the feminine, but not mejor, peor, mayor and menor.",
+   "examples": [
+    {
+     "tl": "Mi profesora es inglesa.",
+     "en": "My teacher is English."
+    },
+    {
+     "tl": "Tu hermana es muy trabajadora.",
+     "en": "Your sister is very hard-working."
+    }
+   ]
+  },
+  {
+   "sub": "position",
+   "rule": "Adjectives that describe normally go after the noun; mucho, otro, último and numbers go before it.",
+   "examples": [
+    {
+     "tl": "Quiero una camisa blanca.",
+     "en": "I want a white shirt."
+    },
+    {
+     "tl": "Es el último tren.",
+     "en": "It's the last train."
+    }
+   ]
+  },
+  {
+   "sub": "short",
+   "rule": "Bueno, malo, primero and tercero lose the -o before a masculine singular noun; grande becomes gran before any singular noun and then usually means great.",
+   "examples": [
+    {
+     "tl": "Es un buen libro.",
+     "en": "It's a good book."
+    },
+    {
+     "tl": "Es una gran idea.",
+     "en": "It's a great idea."
+    }
+   ]
+  },
+  {
+   "sub": "mixed",
+   "rule": "A group with at least one masculine member takes the masculine plural.",
+   "examples": [
+    {
+     "tl": "Marta y Diego son simpáticos.",
+     "en": "Marta and Diego are nice."
+    },
+    {
+     "tl": "La mesa y el sofá son nuevos.",
+     "en": "The table and the sofa are new."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Tengo una blanca camisa.",
+   "right": {
+    "tl": "Tengo una camisa blanca.",
+    "en": "I have a white shirt."
+   },
+   "why": "Colours go after the noun."
+  },
+  {
+   "wrong": "Es un bueno restaurante.",
+   "right": {
+    "tl": "Es un buen restaurante.",
+    "en": "It's a good restaurant."
+   },
+   "why": "Bueno becomes buen before a masculine singular noun."
+  },
+  {
+   "wrong": "Mis zapatos son azul.",
+   "right": {
+    "tl": "Mis zapatos son azules.",
+    "en": "My shoes are blue."
+   },
+   "why": "Azul adds -es in the plural."
+  },
+  {
+   "wrong": "Mi amiga es francés.",
+   "right": {
+    "tl": "Mi amiga es francesa.",
+    "en": "My friend is French."
+   },
+   "why": "Nationalities in a consonant add -a, and francesa loses the accent."
+  }
+ ],
+ "cheat": [
+  "-o: four forms. -e or consonant: two forms.",
+  "Nationality and -or: add -a.",
+  "Describing word after the noun.",
+  "buen, mal, primer, gran before the noun."
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "ok": 8,
+ "fixed": 17,
+ "skipped": 0,
+ "items": {
+  "Behörde": {
+   "v": "fix",
+   "note": "authority can be municipal, not only the state"
+  },
+  "beteiligt": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Brücke": {
+   "v": "fix",
+   "note": "crossing is not only on foot over river/road"
+  },
+  "erfüllen": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "ergeben": {
+   "v": "fix",
+   "note": "yielding a result is not only calculating/checking"
+  },
+  "Förderung": {
+   "v": "fix",
+   "note": "support need not make something better"
+  },
+  "genießen": {
+   "v": "fix",
+   "note": "enjoying need not be slow or conscious"
+  },
+  "geschickt": {
+   "v": "fix",
+   "note": "skill is not only hands/head; includes dealing with people"
+  },
+  "töten": {
+   "v": "fix",
+   "note": "killing need not injure (poison example); includes plants"
+  },
+  "Glas": {
+   "v": "fix",
+   "note": "drinking glass is not only for water/juice"
+  },
+  "heiß": {
+   "v": "fix",
+   "note": "hot need not nearly burn"
+  },
+  "hierbei": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Konzert": {
+   "v": "fix",
+   "note": "concert can be solo/sung and need not be public"
+  },
+  "Nachbar": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Publikum": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "real": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Rechnung": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Sammlung": {
+   "v": "fix",
+   "note": "collection need not be many things of one kind"
+  },
+  "Service": {
+   "v": "fix",
+   "note": "service is not only when buying or with a problem"
+  },
+  "Standard": {
+   "v": "fix",
+   "note": "standard can be a quality level, not a fixed rule for many"
+  },
+  "Streit": {
+   "v": "fix",
+   "note": "dispute need not be loud, angry or spoken"
+  },
+  "Theorie": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Umgang": {
+   "v": "fix",
+   "note": "handling is not only using things"
+  },
+  "Verkauf": {
+   "v": "fix",
+   "note": "sale is not only of goods (house example)"
+  },
+  "Verständnis": {
+   "v": "fix",
+   "note": "understanding can be partial"
+  }
+ }
+}

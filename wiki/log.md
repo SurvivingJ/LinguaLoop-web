@@ -599,6 +599,12 @@ Owner: "Now plan out a complete French pack … up to a B2 level. Don't build it
 ## [2026-12-27] fix | A sense's word assets are written with one content file
 `word_asset_content.row_fields` (one file per row) became `fields_for_rows`; `VocabAssetPipeline._store_assets` writes a batch. The generator, `upload_exercises.py`, `fill_ladder_gaps.py` and `apply_zh_hsk_exercises.py` pass a sense's assets together. Generation still writes the core first, so it leaves one unused file per word instead of six.
 
+## [2026-12-27] update | Korean pack planned to B2: word lists, Hangul course, topics, grammar and conjugation exercises
+Owner: "Then build plans for German, Spanish, Korean", same scope as French (plan to B2, no build). Files only, no database write, no paid API. TOPIK chosen: levels 1 to 4 are A1 to B2. 5,690 words, 275 test topics, a Hangul course of 21 lessons, 55 grammar topics with 2,204 exercises, 408 conjugation sentences and a table of 1,479 verbs and adjectives. Levels rated twice; every exercise solved blind by another agent. No native speaker has read it.
+- **Code:** `scripts/korean_conjugator.py` with tests.
+- **Not done:** all meanings, exercises for each word, the tests, audio, wiring.
+- Pages created: 1 ([[evaluations/korean-pack-plan-2026-12-27]]). Pages updated: 6.
+
 ## [2026-12-27] maintenance | Old exercise content files deleted; two tables compacted
 Owner approved. 11,013 superseded files removed from `exercise-content` after checking that all 14,144 files in use exist and that none of the removed ones was newer. A zipped copy is in `data/exercise_content_archive/`. `VACUUM FULL` on `public.exercises` (77 to 64 MB) and `public.dim_word_senses` (74 to 65 MB); rows and checksums unchanged. Database 404 to 382 MB. The first delete request timed out on the 2 s default for that bucket; `scripts/sweep_exercise_content.py --apply` uses the same default, so a large sweep may report failed batches and need a second run.
 
@@ -623,6 +629,18 @@ Prestudied retries count half (`migrations/prestudied_retry_half_weight.sql`, NO
 ## [2026-12-27] apply | Retry weight and test explanations live (TASK-1392)
 Owner: "Yes". `migrations/prestudied_retry_half_weight.sql` applied: the live body hashes equal to the file, access unchanged. 3,087 explanations written to empty `questions.answer_explanation` fields; of 5,708 questions in active tests only the six doubtful ones have none.
 
+## [2026-12-27] update | Spanish pack planned to B2: word lists, topics, grammar and conjugation exercises
+Owner: "Then build plans for German, Spanish, Korean", same scope as French (plan to B2, no build). Files only, no database write, no paid API. DELE chosen; the pack also serves SIELE. 7,765 words in four levels (the first 1,529 usable words kept, 800 re-levelled), 275 test topics, 54 grammar topics with 2,160 exercises, 400 conjugation sentences and a table of 1,370 verbs. Levels rated twice; every exercise solved blind by another agent, the changed ones twice. No native speaker has read it.
+- **Code:** `scripts/spanish_conjugator.py` with tests.
+- **Not done:** 6,270 meanings, exercises for each word, the tests, audio, wiring.
+- Pages created: 1 ([[evaluations/spanish-pack-plan-2026-12-27]]). Pages updated: 6.
+
+## [2026-12-30] update | Spanish A1 and A2 written: meanings, word exercises, tests
+Owner, 28 Dec: "Build Spanish A1-A2". Files only, no database write, no paid API, nothing published. 2,071 meanings (1,116 new or rewritten), 1,965 exercise sets, 110 tests with 550 questions. Another agent answered all questions without the key and corrected 924 sets; the 1,131 changed questions were solved again. No native speaker has read it.
+- **Code:** `scripts/apply_es_pack.py` with tests. Order and limits: `data/language_packs/es/README.md`; what the app still needs: `data/language_packs/es/wiring/tasks.md`.
+- **Waits for the owner:** the language row, the upload (about 25 to 40 MB) and the audio.
+- Pages created: 1 ([[evaluations/spanish-a1-a2-content-2026-12-30]]). Pages updated: 4.
+
 ## [2026-12-27] fix | Six test questions, five small walkthrough fixes (TASK-1392 done, TASK-1393)
 Owner: "Fix task 1392 … Fix 5,6,8,9,10". **Live:** six questions rewritten with explanations (record: `data/test_explanations/2026-12-27-question-fixes.json`), so every question of an active test has one; English meanings for 可以 and 抓住. **Code, needs a deploy:** Today's title, the Counters name on Me, the translation guide in the learner's language, one "Fix your sentences" heading, plainer missing/extra-word hints. The causes of the word counts, the slow submit and the large practice reply are in [[reviews/learner-walkthrough-hsk7-n2-2026-12-27]]; nothing changed for them yet.
 
@@ -631,3 +649,33 @@ Owner: "Count words for 12. Fix 17 slow submit. Fix the large practice download"
 
 ## [2026-12-27] tasklist | Open items of the HSK 7 / N2 walkthrough
 Added TASK-1395 (nine missing English meanings), TASK-1396 (rebuild the start-up gloss files) and TASK-1397 (grading-down warning, waiting) to [[tasklist/welcome-flow.tasks]].
+
+## [2026-12-27] fix | Nineteen small open tasks, three questions answered
+Owner: investigate and fix 992, 995, 1006, 1220, 1348, 941, 1241, 1243, 1250, 1283 (checked only after
+three reporters), 1274, 980, 983, 981, 976, 978, 986; answer 1054, 878 and 1057.
+- **Fixed (repo, not deployed):** produce-available flag (992, 995), dual translation all-done (1006), unknown
+  test slug (1220), Japanese inflected uploads (1348), option notes in prestudy (1241), definition options and
+  word definitions in the learner's language (1243, 1250), report a drill sentence (1283), cross-field pack
+  rules (1274), lint (983), theme contrast (981), fonts (976), sheets and toast (978), shell tests (986).
+- **941:** not done, overtaken. **Billing 992:** no logging fault; waits on the owner. **980:** already green.
+- **1054:** [[evaluations/knowledge-report-perf-2026-12-27]]; follow-up TASK-1398. **878:** no tampering; the
+  minutes fault was fixed by ADR-035. **1057:** remaining doc gaps filled.
+- **Seen on the way:** every live dual translation grading and recheck call from 2026-12-25 to 2026-12-27 failed.
+- [[tasklist/archive/word-upload-queue.tasks]] moved to the archive (finished).
+
+## [2026-12-27] fix | TASK-977 (themes), 1005, 1395, 1396, 1398
+- **Live database:** 18 English gloss rows for nine Chinese words (1395); `work_mem = 8MB` on the two
+  knowledge report functions (1398). Both approved by the owner.
+- **Repo, not deployed:** tone marks on the remaining practice readings (1005), rebuilt gloss files (1396),
+  the nightly job recounts the word bands (1398).
+- **977:** Forest, Inkstone and Still Water rendered on every screen; no change needed.
+
+## [2026-12-28] feature | TASK-1399: level test, every meaning and reading of an exam level
+Owner: "we should be able to pick a level and get tested on all the meanings and readings for that list so we
+can get direct estimates of knowledge".
+- **Code:** [[decisions/ADR-095-level-test-asks-every-word]], [[features/level-test.tech]]. `/level-test`,
+  four routes under `/api/calibration/level/`, `services/calibration_level.py`, misses into the practice queue.
+- **Not applied, not deployed:** `migrations/calibration_level_test.sql` waits for the owner's approval and
+  must be applied before the deploy.
+- **Coverage:** many listed Chinese words have no English definition (TASK-1400).
+- Pages created: 4. Pages updated: 2.

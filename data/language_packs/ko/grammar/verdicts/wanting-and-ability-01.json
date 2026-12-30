@@ -1,0 +1,44 @@
+{
+ "flagged": 0,
+ "fixed": 8,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "wanting-and-ability-01-004": {
+   "v": "fix",
+   "note": "non-word option replaced"
+  },
+  "wanting-and-ability-01-007": {
+   "v": "fix",
+   "note": "사고 싶어요 is widely heard, so 요 was arguable"
+  },
+  "wanting-and-ability-01-008": {
+   "v": "fix",
+   "note": "non-word option replaced"
+  },
+  "wanting-and-ability-01-010": {
+   "v": "fix",
+   "note": "non-word option replaced"
+  },
+  "wanting-and-ability-01-011": {
+   "v": "fix",
+   "note": "non-word option replaced"
+  },
+  "wanting-and-ability-01-027": {
+   "v": "fix",
+   "note": "more natural orders accepted"
+  },
+  "wanting-and-ability-01-028": {
+   "v": "fix",
+   "note": "more natural orders accepted"
+  },
+  "wanting-and-ability-01-031": {
+   "v": "fix",
+   "note": "stray full stop in decoy tile; order added; more natural orders accepted"
+  }
+ },
+ "guide_notes": [
+  "typical errors: 먹을 수 할 수 있다, 할 수있다. -> typical errors: 먹는 수 있다, 만들을 수 있다, 할 수있다.",
+  "Add ㄹ 수 있다 after a vowel, 을 수 있다 after a consonant. -> Add ㄹ 수 있다 after a vowel, 을 수 있다 after a consonant; a stem in ㄹ adds only 수 있다: 만들 수 있다."
+ ]
+}

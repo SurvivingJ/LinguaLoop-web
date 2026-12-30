@@ -1,0 +1,506 @@
+[
+ {
+  "confidence": 0.92,
+  "example": "Ich warte bis morgen.",
+  "glosses": {
+   "en": {
+    "simple": "until; up to",
+    "standard": "until; up to — as far as a time or place"
+   }
+  },
+  "lemma": "bis",
+  "lexical": {
+   "case": "accusative"
+  },
+  "pos": "preposition",
+  "pronunciation": "/bɪs/",
+  "tl_simple": "Zeigt den Punkt, an dem etwas endet, etwa eine Uhrzeit oder ein Ort.",
+  "tl_standard": "Präposition, die den zeitlichen oder räumlichen Endpunkt eines Vorgangs angibt."
+ },
+ {
+  "confidence": 0.82,
+  "example": "Es regnet, aber wir gehen doch spazieren.",
+  "glosses": {
+   "en": {
+    "simple": "nevertheless; after all",
+    "standard": "nevertheless; after all — despite what was expected"
+   }
+  },
+  "lemma": "doch",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/dɔx/",
+  "tl_simple": "Zeigt, dass etwas trotz eines Hindernisses geschieht.",
+  "tl_standard": "Adverb, das ausdrückt, dass etwas entgegen einer Erwartung oder einem Hindernis geschieht."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Kommt ihr heute mit?",
+  "glosses": {
+   "en": {
+    "simple": "you",
+    "standard": "you — plural and informal"
+   }
+  },
+  "lemma": "ihr",
+  "lexical": {
+   "forms": {
+    "accusative": "euch",
+    "dative": "euch",
+    "nominative": "ihr",
+    "possessive": "euer"
+   }
+  },
+  "pos": "pronoun",
+  "pronunciation": "/iːɐ/",
+  "tl_simple": "Spricht mehrere vertraute Personen direkt an.",
+  "tl_standard": "Personalpronomen der zweiten Person Plural für die vertraute Anrede mehrerer Personen."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Sie kommt immer pünktlich.",
+  "glosses": {
+   "en": {
+    "simple": "always",
+    "standard": "always — at all times, on every occasion"
+   }
+  },
+  "lemma": "immer",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/ˈɪ.mɐ/",
+  "tl_simple": "Zeigt, dass etwas zu jeder Zeit oder bei jedem Mal geschieht.",
+  "tl_standard": "Adverb, das ausdrückt, dass etwas zu jeder Zeit oder in jedem Fall geschieht."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Ich gehe jetzt los.",
+  "glosses": {
+   "en": {
+    "simple": "now",
+    "standard": "now — at the present moment"
+   }
+  },
+  "lemma": "jetzt",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/jɛtst/",
+  "tl_simple": "Zeigt den Augenblick, in dem wir gerade sprechen.",
+  "tl_standard": "Adverb, das den gegenwärtigen Zeitpunkt angibt."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Dieser Mann ist mein Lehrer.",
+  "glosses": {
+   "en": {
+    "simple": "this; these",
+    "standard": "this; these — pointing to something near or specific"
+   }
+  },
+  "lemma": "dieser",
+  "lexical": {
+   "forms": {
+    "accusative": "diesen (masculine), diese (feminine and plural), dieses (neuter)",
+    "dative": "diesem (masculine and neuter), dieser (feminine), diesen (plural)",
+    "genitive": "dieses (masculine and neuter), dieser (feminine and plural)",
+    "nominative": "dieser (masculine), diese (feminine and plural), dieses (neuter)"
+   }
+  },
+  "pos": "determiner",
+  "pronunciation": "/ˈdiː.zɐ/",
+  "tl_simple": "Zeigt auf eine bestimmte Person oder Sache in unserer Nähe.",
+  "tl_standard": "Demonstrativartikel, der auf eine bestimmte, meist nahe Person oder Sache verweist."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Komm bald wieder.",
+  "glosses": {
+   "en": {
+    "simple": "again",
+    "standard": "again — once more"
+   }
+  },
+  "lemma": "wieder",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/ˈviː.dɐ/",
+  "tl_simple": "Zeigt, dass etwas noch einmal geschieht.",
+  "tl_standard": "Adverb, das die Wiederholung eines Vorgangs oder die Rückkehr in einen früheren Zustand angibt."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Ich habe kein Geld.",
+  "glosses": {
+   "en": {
+    "simple": "no; not any; not a",
+    "standard": "no; not any; not a — negates a noun"
+   }
+  },
+  "lemma": "kein",
+  "lexical": {
+   "forms": {
+    "accusative": "keinen (masculine), keine (feminine and plural), kein (neuter)",
+    "dative": "keinem (masculine and neuter), keiner (feminine), keinen (plural)",
+    "genitive": "keines (masculine and neuter), keiner (feminine and plural)",
+    "nominative": "kein (masculine and neuter), keine (feminine and plural)"
+   }
+  },
+  "pos": "determiner",
+  "pronunciation": "/kaɪn/",
+  "tl_simple": "Verneint eine Sache und meint: nicht eine einzige davon.",
+  "tl_standard": "Verneinender Artikel, der ausdrückt, dass eine Sache nicht vorhanden ist oder nicht zutrifft."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Alle Kinder spielen draußen.",
+  "glosses": {
+   "en": {
+    "simple": "all",
+    "standard": "all — every one of a group"
+   }
+  },
+  "lemma": "alle",
+  "lexical": {
+   "forms": {
+    "accusative": "alle",
+    "dative": "allen",
+    "genitive": "aller",
+    "nominative": "alle"
+   },
+   "number": "plural"
+  },
+  "pos": "determiner",
+  "pronunciation": "/ˈa.lə/",
+  "tl_simple": "Meint jede Person oder Sache in einer Gruppe zusammen.",
+  "tl_standard": "Artikelwort im Plural, das die Gesamtheit der genannten Personen oder Sachen bezeichnet."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Das Essen ist sehr gut.",
+  "glosses": {
+   "en": {
+    "simple": "very",
+    "standard": "very — to a high degree"
+   }
+  },
+  "lemma": "sehr",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/zeːɐ/",
+  "tl_simple": "Macht eine Eigenschaft viel stärker, etwa bei groß oder gut.",
+  "tl_standard": "Gradadverb, das eine Eigenschaft oder einen Zustand in hohem Maß verstärkt."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Ich muss heute arbeiten.",
+  "glosses": {
+   "en": {
+    "simple": "must; to have to",
+    "standard": "must; to have to — necessity, no choice"
+   }
+  },
+  "lemma": "müssen",
+  "lexical": {
+   "auxiliary": "haben",
+   "class": "modal",
+   "partizip2": "gemusst",
+   "praeteritum": "musste",
+   "present_er": "muss",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "verb",
+  "pronunciation": "/ˈmʏ.sən/",
+  "tl_simple": "Zeigt, dass etwas nötig ist und man keine andere Wahl hat.",
+  "tl_standard": "Modalverb, das Notwendigkeit oder Zwang ausdrückt und mit einem Infinitiv am Satzende steht."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Die Katze liegt unter dem Tisch.",
+  "glosses": {
+   "en": {
+    "simple": "under; below",
+    "standard": "under; below — lower than something, often covered by it"
+   }
+  },
+  "lemma": "unter",
+  "lexical": {
+   "case": "accusative for direction, dative for location"
+  },
+  "pos": "preposition",
+  "pronunciation": "/ˈʊn.tɐ/",
+  "tl_simple": "Zeigt, dass etwas tiefer liegt als eine andere Sache und oft von ihr bedeckt wird.",
+  "tl_standard": "Wechselpräposition für eine Lage unterhalb einer Sache oder eine Bewegung darunter."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Das ist ein gutes Buch.",
+  "glosses": {
+   "en": {
+    "simple": "good",
+    "standard": "good — of high quality or pleasing"
+   }
+  },
+  "lemma": "gut",
+  "lexical": {
+   "comparative": "besser",
+   "superlative": "am besten"
+  },
+  "pos": "adjective",
+  "pronunciation": "/ɡuːt/",
+  "tl_simple": "Zeigt, dass etwas schön, richtig oder von hoher Qualität ist.",
+  "tl_standard": "Eigenschaftswort für etwas, das hohen Ansprüchen genügt oder als positiv bewertet wird."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Ich gebe dir das Buch.",
+  "glosses": {
+   "en": {
+    "simple": "to give",
+    "standard": "to give — hand something to someone"
+   }
+  },
+  "lemma": "geben",
+  "lexical": {
+   "auxiliary": "haben",
+   "class": "strong",
+   "imperative_du": "gib",
+   "partizip2": "gegeben",
+   "praeteritum": "gab",
+   "present_er": "gibt",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "verb",
+  "pronunciation": "/ˈɡeː.bən/",
+  "tl_simple": "Zeigt, dass eine Person einer anderen etwas in die Hand legt oder schenkt.",
+  "tl_standard": "Verb, das ausdrückt, dass jemand einer anderen Person etwas überreicht oder zukommen lässt."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Das ist ihr Bruder.",
+  "glosses": {
+   "en": {
+    "simple": "her; their",
+    "standard": "her; their — belonging to her or to them"
+   }
+  },
+  "lemma": "ihr",
+  "lexical": {
+   "forms": {
+    "accusative": "ihren (masculine), ihre (feminine and plural), ihr (neuter)",
+    "dative": "ihrem (masculine and neuter), ihrer (feminine), ihren (plural)",
+    "genitive": "ihres (masculine and neuter), ihrer (feminine and plural)",
+    "nominative": "ihr (masculine and neuter), ihre (feminine and plural)"
+   }
+  },
+  "pos": "determiner",
+  "pronunciation": "/iːɐ/",
+  "tl_simple": "Zeigt, dass etwas einer Frau oder mehreren Personen gehört.",
+  "tl_standard": "Possessivartikel, der Zugehörigkeit zu einer weiblichen Person oder zu mehreren Personen ausdrückt."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Wir spielen gegen eine starke Mannschaft.",
+  "glosses": {
+   "en": {
+    "simple": "against",
+    "standard": "against — in opposition to, or towards and hitting"
+   }
+  },
+  "lemma": "gegen",
+  "lexical": {
+   "case": "accusative"
+  },
+  "pos": "preposition",
+  "pronunciation": "/ˈɡeː.ɡən/",
+  "tl_simple": "Zeigt, dass zwei Seiten einander entgegenstehen.",
+  "tl_standard": "Präposition mit Akkusativ, die Widerstand, Gegnerschaft oder eine Richtung auf ein Ziel hin ausdrückt."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Das ist sein Bruder.",
+  "glosses": {
+   "en": {
+    "simple": "his; its",
+    "standard": "his; its — belonging to him or to it"
+   }
+  },
+  "lemma": "sein",
+  "lexical": {
+   "forms": {
+    "accusative": "seinen (masculine), seine (feminine and plural), sein (neuter)",
+    "dative": "seinem (masculine and neuter), seiner (feminine), seinen (plural)",
+    "genitive": "seines (masculine and neuter), seiner (feminine and plural)",
+    "nominative": "sein (masculine and neuter), seine (feminine and plural)"
+   }
+  },
+  "pos": "determiner",
+  "pronunciation": "/zaɪn/",
+  "tl_simple": "Zeigt, dass etwas einem Mann, einem Jungen oder einer Sache gehört.",
+  "tl_standard": "Possessivartikel, der Zugehörigkeit zu einer männlichen Person oder einer sächlichen Sache ausdrückt."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Alles ist gut.",
+  "glosses": {
+   "en": {
+    "simple": "everything",
+    "standard": "everything — all things together"
+   }
+  },
+  "lemma": "alles",
+  "lexical": {
+   "forms": {
+    "accusative": "alles",
+    "nominative": "alles"
+   }
+  },
+  "pos": "pronoun",
+  "pronunciation": "/ˈa.ləs/",
+  "tl_simple": "Meint jede Sache zusammen, ohne Ausnahme.",
+  "tl_standard": "Unbestimmtes Pronomen, das die Gesamtheit aller Sachen bezeichnet."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Es regnet, also bleiben wir hier.",
+  "glosses": {
+   "en": {
+    "simple": "so; therefore",
+    "standard": "so; therefore — as a conclusion from what came before"
+   }
+  },
+  "lemma": "also",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/ˈal.zo/",
+  "tl_simple": "Zeigt, dass ein Gedanke aus dem vorigen folgt.",
+  "tl_standard": "Adverb, das eine Schlussfolgerung aus dem vorher Gesagten einleitet."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Ich gehe heute in die Schule.",
+  "glosses": {
+   "en": {
+    "simple": "to go; to walk",
+    "standard": "to go; to walk — move on foot, not by vehicle"
+   }
+  },
+  "lemma": "gehen",
+  "lexical": {
+   "auxiliary": "sein",
+   "class": "strong",
+   "imperative_du": "geh",
+   "partizip2": "gegangen",
+   "praeteritum": "ging",
+   "present_er": "geht",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "verb",
+  "pronunciation": "/ˈɡeː.ən/",
+  "tl_simple": "Zeigt, dass sich jemand zu Fuß von einem Ort zu einem anderen bewegt.",
+  "tl_standard": "Verb für eine Bewegung zu Fuß oder allgemein für das Sich-Entfernen von einem Ort."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Ich habe viel Zeit.",
+  "glosses": {
+   "en": {
+    "simple": "much; many",
+    "standard": "much; many — a large amount or number"
+   }
+  },
+  "lemma": "viel",
+  "lexical": {
+   "comparative": "mehr",
+   "forms": {
+    "dative_plural": "vielen",
+    "plural": "viele"
+   },
+   "superlative": "am meisten"
+  },
+  "pos": "determiner",
+  "pronunciation": "/fiːl/",
+  "tl_simple": "Zeigt eine große Menge oder eine große Zahl von Dingen.",
+  "tl_standard": "Artikelwort, das eine große Menge oder Anzahl bezeichnet."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Ich habe heute keine Zeit.",
+  "glosses": {
+   "en": {
+    "simple": "time",
+    "standard": "time — the passing of hours and days, or a period"
+   }
+  },
+  "lemma": "Zeit",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Zeiten"
+  },
+  "pos": "noun",
+  "pronunciation": "/tsaɪt/",
+  "tl_simple": "Ist das, was vergeht, während wir leben, arbeiten und älter werden.",
+  "tl_standard": "Weibliches Hauptwort für den Ablauf, in dem Ereignisse nacheinander geschehen, oder für eine begrenzte Dauer."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Ab morgen arbeite ich hier.",
+  "glosses": {
+   "en": {
+    "simple": "from; starting at",
+    "standard": "from; starting at — beginning at a time or place"
+   }
+  },
+  "lemma": "ab",
+  "lexical": {
+   "case": "dative"
+  },
+  "pos": "preposition",
+  "pronunciation": "/ap/",
+  "tl_simple": "Zeigt den Anfangspunkt, von dem an etwas gilt oder beginnt.",
+  "tl_standard": "Präposition mit Dativ, die den zeitlichen oder räumlichen Anfangspunkt angibt."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Die ganze Familie kommt heute.",
+  "glosses": {
+   "en": {
+    "simple": "whole; entire",
+    "standard": "whole; entire — complete, with no part missing"
+   }
+  },
+  "lemma": "ganz",
+  "lexical": {},
+  "pos": "adjective",
+  "pronunciation": "/ɡants/",
+  "tl_simple": "Meint eine Sache vollständig, von Anfang bis Ende, ohne fehlenden Teil.",
+  "tl_standard": "Eigenschaftswort für etwas, das vollständig und ohne fehlenden Teil vorhanden ist."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Was machst du heute?",
+  "glosses": {
+   "en": {
+    "simple": "to do; to make",
+    "standard": "to do; to make — carry out an activity or create something"
+   }
+  },
+  "lemma": "machen",
+  "lexical": {
+   "auxiliary": "haben",
+   "class": "weak",
+   "partizip2": "gemacht",
+   "praeteritum": "machte",
+   "present_er": "macht",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "verb",
+  "pronunciation": "/ˈma.xən/",
+  "tl_simple": "Zeigt, dass jemand etwas tut oder etwas Neues herstellt.",
+  "tl_standard": "Verb, das eine Tätigkeit oder die Herstellung einer Sache ausdrückt."
+ }
+]

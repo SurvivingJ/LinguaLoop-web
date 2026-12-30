@@ -1,0 +1,162 @@
+{
+ "topic": "verbs-with-prepositions",
+ "summary": "Many Spanish verbs come with a fixed small word that rarely matches English: you think in someone (pensar en), dream with (soñar con), depend of (depender de), and marry with (casarse con). Others need nothing where English has a word: buscar is look for, esperar wait for, mirar look at.",
+ "subs": [
+  {
+   "key": "en",
+   "label": "pensar en, insistir en, confiar en, fijarse en, tardar en",
+   "focus": "typical errors: pensar de ti, confiar a."
+  },
+  {
+   "key": "con",
+   "label": "soñar con, casarse con, contar con, encontrarse con",
+   "focus": "typical errors: soñar de, casarse a."
+  },
+  {
+   "key": "de",
+   "label": "depender de, acordarse de, olvidarse de, enamorarse de, quejarse de, tratarse de",
+   "focus": "typical errors: depender en, enamorarse con."
+  },
+  {
+   "key": "a",
+   "label": "invitar a, ayudar a, negarse a, parecerse a, acostumbrarse a",
+   "focus": "typical errors: ayudar limpiar, parecerse con."
+  },
+  {
+   "key": "none",
+   "label": "buscar, esperar, mirar, escuchar, pagar, pedir",
+   "focus": "typical errors: buscar por, escuchar a la radio; esperar por is only regional."
+  },
+  {
+   "key": "que",
+   "label": "the preposition stays before que or a question",
+   "focus": "me alegro de que, depende de cómo; typical errors: depende cómo, no te olvides que with de missing."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "en",
+   "rule": "Pensar, confiar, insistir and fijarse take en.",
+   "examples": [
+    {
+     "tl": "Pienso en ti.",
+     "en": "I'm thinking of you."
+    },
+    {
+     "tl": "Confío en mi equipo.",
+     "en": "I trust my team."
+    }
+   ]
+  },
+  {
+   "sub": "con",
+   "rule": "Soñar, casarse and contar take con.",
+   "examples": [
+    {
+     "tl": "Soñé con mi abuela.",
+     "en": "I dreamt about my grandmother."
+    },
+    {
+     "tl": "Cuenta conmigo.",
+     "en": "Count on me."
+    }
+   ]
+  },
+  {
+   "sub": "de",
+   "rule": "Depender, acordarse, olvidarse, enamorarse, quejarse and reírse take de.",
+   "examples": [
+    {
+     "tl": "No me acuerdo de su nombre.",
+     "en": "I don't remember her name."
+    },
+    {
+     "tl": "Se rio de mí.",
+     "en": "He laughed at me."
+    }
+   ]
+  },
+  {
+   "sub": "a",
+   "rule": "Ayudar, invitar, aprender, negarse, parecerse and acostumbrarse take a.",
+   "examples": [
+    {
+     "tl": "Me ayudó a cocinar.",
+     "en": "He helped me to cook."
+    },
+    {
+     "tl": "Te pareces a tu tío.",
+     "en": "You look like your uncle."
+    }
+   ]
+  },
+  {
+   "sub": "none",
+   "rule": "Buscar, esperar, mirar, escuchar, pagar and pedir take the thing directly; with an amount, pagar takes por: pagué mucho por el piso.",
+   "examples": [
+    {
+     "tl": "Busco trabajo.",
+     "en": "I'm looking for work."
+    },
+    {
+     "tl": "Escucho la radio.",
+     "en": "I listen to the radio."
+    }
+   ]
+  },
+  {
+   "sub": "que",
+   "rule": "In careful Spanish the preposition stays before que, an infinitive or a question word, though people often drop it in speech.",
+   "examples": [
+    {
+     "tl": "Me acuerdo de que llovía.",
+     "en": "I remember that it was raining."
+    },
+    {
+     "tl": "Depende de cuánto cueste.",
+     "en": "It depends how much it costs."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Estoy pensando de mi familia.",
+   "right": {
+    "tl": "Estoy pensando en mi familia.",
+    "en": "I'm thinking of my family."
+   },
+   "why": "To think of is pensar en."
+  },
+  {
+   "wrong": "Mi hermana se casó a un piloto.",
+   "right": {
+    "tl": "Mi hermana se casó con un piloto.",
+    "en": "My sister married a pilot."
+   },
+   "why": "To marry is casarse con."
+  },
+  {
+   "wrong": "Todo depende en el tiempo.",
+   "right": {
+    "tl": "Todo depende del tiempo.",
+    "en": "It all depends on the weather."
+   },
+   "why": "To depend on is depender de."
+  },
+  {
+   "wrong": "Estoy buscando por mis llaves.",
+   "right": {
+    "tl": "Estoy buscando mis llaves.",
+    "en": "I'm looking for my keys."
+   },
+   "why": "Buscar takes the thing directly."
+  }
+ ],
+ "cheat": [
+  "en: pensar, confiar, insistir. con: soñar, casarse, contar.",
+  "de: depender, acordarse, enamorarse, quejarse.",
+  "a: ayudar, invitar, parecerse, acostumbrarse.",
+  "Nothing: buscar, esperar, mirar, escuchar, pagar."
+ ]
+}

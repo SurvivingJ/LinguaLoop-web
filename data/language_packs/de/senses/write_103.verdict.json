@@ -1,0 +1,107 @@
+{
+ "ok": 13,
+ "fixed": 12,
+ "skipped": 0,
+ "items": {
+  "Maul": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Ministerpräsident": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Nahrung": {
+   "v": "fix",
+   "note": "removed growth requirement; added drink"
+  },
+  "Nationalmannschaft": {
+   "v": "fix",
+   "note": "broadened: not only during matches against other countries"
+  },
+  "Obst": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "packen": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Pech": {
+   "v": "fix",
+   "note": "removed 'through no fault of one's own' requirement"
+  },
+  "Regie": {
+   "v": "fix",
+   "note": "Regie is the directing, not the person"
+  },
+  "schuldig": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Skandal": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "sozusagen": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "streiten": {
+   "v": "fix",
+   "note": "sich is optional (sie streiten); added über government; broadened simple"
+  },
+  "Tal": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Tendenz": {
+   "v": "fix",
+   "note": "broadened: tendency as inclination, not only movement"
+  },
+  "Terror": {
+   "v": "fix",
+   "note": "gloss kept to terrorism sense; removed goal requirement in simple"
+  },
+  "Treffer": {
+   "v": "fix",
+   "note": "simple now includes Schlag, as in standard"
+  },
+  "Tunnel": {
+   "v": "fix",
+   "note": "removed 'long' requirement"
+  },
+  "Verlängerung": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Vorhaben": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "vorhin": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "zugunsten": {
+   "v": "fix",
+   "note": "removed requirement that beneficiary receives something"
+  },
+  "zurecht": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "übersehen": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Übertragung": {
+   "v": "fix",
+   "note": "added internet, as in standard"
+  },
+  "Übung": {
+   "v": "fix",
+   "note": "broadened: practice activity, not only a set task"
+  }
+ }
+}

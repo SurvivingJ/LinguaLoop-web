@@ -50,7 +50,7 @@ DELF (tout public) has one diploma per level, A1 to B2, valid for life, so one p
 
 ## Building it later
 
-1. **Wiring:** add French (planned id 6) to the registry and `dim_languages`; the drill page still reads Chinese field names ([[tasklist/new-language-content-packs.tasks|TASK-1273]]); a page for the conjugation sets (TASK-1390).
+1. **Wiring:** switch French on in the registry (it has a planned entry, id 6) and add its `dim_languages` row; the drill page still reads Chinese field names ([[tasklist/new-language-content-packs.tasks|TASK-1273]]); a page for the conjugation sets (TASK-1390).
 2. **A1 and A2:** 981 meanings, exercises for 1,998 words, 110 tests with audio, noun-gender table.
 3. **B1:** 1,875 meanings, exercises for 2,292 words, 75 tests; verb-and-preposition table.
 4. **B2:** 2,169 meanings, exercises for 2,235 words, 90 tests; collocations and false friends.

@@ -1,0 +1,190 @@
+{
+ "topic": "irregular-stems",
+ "summary": "Some stems change when a vowel follows: 춥다 becomes 추워요, 듣다 becomes 들어요, 낫다 becomes 나아요, 모르다 becomes 몰라요, 쓰다 becomes 써요. Before 고, 지 and 습니다 they stay as they are. A few look-alikes are regular: 입다, 닫다, 웃다, 좋다.",
+ "subs": [
+  {
+   "key": "b",
+   "label": "ㅂ stems",
+   "focus": "춥다, 맵다, 돕다, against regular 입다, 잡다; typical errors: 춥어요, 이워요."
+  },
+  {
+   "key": "d",
+   "label": "ㄷ stems",
+   "focus": "듣다, 걷다, 묻다 (ask), against regular 닫다, 받다, 믿다; typical errors: 듣어요, 달아요."
+  },
+  {
+   "key": "s",
+   "label": "ㅅ stems",
+   "focus": "낫다, 짓다, 붓다, against regular 웃다, 씻다, 벗다; typical errors: 낫아요, 우어요."
+  },
+  {
+   "key": "reu",
+   "label": "르 stems",
+   "focus": "모르다, 빠르다, 부르다, 고르다; typical errors: 모르어요, 빠라요."
+  },
+  {
+   "key": "eu",
+   "label": "ㅡ stems",
+   "focus": "쓰다, 바쁘다, 예쁘다, 크다; typical errors: 쓰어요, 바뻐요."
+  },
+  {
+   "key": "l",
+   "label": "ㄹ stems",
+   "focus": "살다, 만들다, 알다 before ㄴ, ㅂ and ㅅ; typical errors: 살는, 알습니다, 만들세요."
+  },
+  {
+   "key": "h",
+   "label": "ㅎ stems",
+   "focus": "빨갛다, 그렇다, 어떻다, against regular 좋다; typical errors: 빨갛아요, 어떻어요."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "b",
+   "rule": "ㅂ becomes 우 before a vowel (오 in 도와요); it stays before a consonant.",
+   "examples": [
+    {
+     "tl": "날씨가 추워요.",
+     "en": "It's cold."
+    },
+    {
+     "tl": "친구를 도와요.",
+     "en": "I help a friend."
+    },
+    {
+     "tl": "춥지만 괜찮아요.",
+     "en": "It's cold, but I'm fine."
+    }
+   ]
+  },
+  {
+   "sub": "d",
+   "rule": "ㄷ becomes ㄹ before a vowel.",
+   "examples": [
+    {
+     "tl": "음악을 들어요.",
+     "en": "I listen to music."
+    },
+    {
+     "tl": "길을 물으면 가르쳐 줘요.",
+     "en": "If you ask the way, people tell you."
+    }
+   ]
+  },
+  {
+   "sub": "s",
+   "rule": "ㅅ disappears before a vowel, and the vowels stay apart.",
+   "examples": [
+    {
+     "tl": "감기가 다 나았어요.",
+     "en": "My cold is completely gone."
+    },
+    {
+     "tl": "집을 지어요.",
+     "en": "They're building a house."
+    }
+   ]
+  },
+  {
+   "sub": "reu",
+   "rule": "Before 아 or 어, 르 usually becomes ㄹㄹ (but 들르다 and 따르다 only lose ㅡ: 들러요, 따라요).",
+   "examples": [
+    {
+     "tl": "저는 몰라요.",
+     "en": "I don't know."
+    },
+    {
+     "tl": "노래를 불렀어요.",
+     "en": "I sang a song."
+    }
+   ]
+  },
+  {
+   "sub": "eu",
+   "rule": "ㅡ drops before 아 or 어; the vowel before it decides between 아 and 어.",
+   "examples": [
+    {
+     "tl": "요즘 바빠요.",
+     "en": "I'm busy these days."
+    },
+    {
+     "tl": "편지를 썼어요.",
+     "en": "I wrote a letter."
+    }
+   ]
+  },
+  {
+   "sub": "l",
+   "rule": "ㄹ drops before ㄴ, ㅂ and ㅅ.",
+   "examples": [
+    {
+     "tl": "어디 사세요?",
+     "en": "Where do you live?"
+    },
+    {
+     "tl": "제가 아는 사람이에요.",
+     "en": "It's someone I know."
+    },
+    {
+     "tl": "잘 압니다.",
+     "en": "I know it well."
+    }
+   ]
+  },
+  {
+   "sub": "h",
+   "rule": "ㅎ drops before ㄴ and 으, and joins with 아 or 어 into ㅐ (ㅒ in 하얘요).",
+   "examples": [
+    {
+     "tl": "빨간 사과예요.",
+     "en": "It's a red apple."
+    },
+    {
+     "tl": "날씨가 어때요?",
+     "en": "How's the weather?"
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "이 음식은 너무 맵어요.",
+   "right": {
+    "tl": "이 음식은 너무 매워요.",
+    "en": "This food is too spicy."
+   },
+   "why": "맵다 is a ㅂ stem: 매워요."
+  },
+  {
+   "wrong": "문을 달아 주세요.",
+   "right": {
+    "tl": "문을 닫아 주세요.",
+    "en": "Please close the door."
+   },
+   "why": "닫다 is regular."
+  },
+  {
+   "wrong": "약을 먹고 다 낫았어요.",
+   "right": {
+    "tl": "약을 먹고 다 나았어요.",
+    "en": "I took medicine and got better."
+   },
+   "why": "낫다 loses its ㅅ before a vowel."
+  },
+  {
+   "wrong": "요즘 너무 바뻐요.",
+   "right": {
+    "tl": "요즘 너무 바빠요.",
+    "en": "I'm so busy these days."
+   },
+   "why": "The vowel before ㅡ is ㅏ, so 아."
+  }
+ ],
+ "cheat": [
+  "ㅂ: 추워요. But 입어요.",
+  "ㄷ: 들어요. But 닫아요.",
+  "ㅅ: 나아요. But 웃어요.",
+  "르: 몰라요. ㅡ: 써요, 바빠요.",
+  "ㄹ drops before ㄴ, ㅂ, ㅅ."
+ ]
+}

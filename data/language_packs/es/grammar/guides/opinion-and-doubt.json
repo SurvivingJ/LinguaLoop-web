@@ -1,0 +1,143 @@
+{
+ "topic": "opinion-and-doubt",
+ "summary": "Say what you think is true with the indicative: creo que es, está claro que es. Deny it or doubt it and the subjunctive comes in: no creo que sea, dudo que sea. Possibility works like doubt, es posible que, puede que, but a lo mejor always keeps the indicative.",
+ "subs": [
+  {
+   "key": "think",
+   "label": "creer, pensar, saber, ver que",
+   "focus": "creo que tienes razón; typical errors: creo que tengas razón."
+  },
+  {
+   "key": "deny",
+   "label": "no creer, no pensar",
+   "focus": "no creo que tengas razón; typical errors: no creo que tienes razón."
+  },
+  {
+   "key": "fact",
+   "label": "es verdad, está claro, es seguro",
+   "focus": "with no in front the subjunctive; typical errors: es verdad que sea."
+  },
+  {
+   "key": "doubt",
+   "label": "dudar, no estar seguro, es posible, puede que",
+   "focus": "es posible que llueva; typical errors: es posible que llueve."
+  },
+  {
+   "key": "maybe",
+   "label": "quizás, tal vez, a lo mejor",
+   "focus": "quizás with either mood, a lo mejor with the indicative; typical errors: a lo mejor venga."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "think",
+   "rule": "Creo que, pienso que, me parece que and sé que take the indicative.",
+   "examples": [
+    {
+     "tl": "Creo que es tarde.",
+     "en": "I think it's late."
+    },
+    {
+     "tl": "Me parece que está enferma.",
+     "en": "I think she's ill."
+    }
+   ]
+  },
+  {
+   "sub": "deny",
+   "rule": "No creo que, no pienso que and no me parece que take the subjunctive.",
+   "examples": [
+    {
+     "tl": "No creo que sea tarde.",
+     "en": "I don't think it's late."
+    },
+    {
+     "tl": "No pienso que mienta.",
+     "en": "I don't think he's lying."
+    }
+   ]
+  },
+  {
+   "sub": "fact",
+   "rule": "Es verdad que, es cierto que, está claro que and es seguro que state facts: indicative; denied, they take the subjunctive.",
+   "examples": [
+    {
+     "tl": "Es verdad que trabaja mucho.",
+     "en": "It's true that she works a lot."
+    },
+    {
+     "tl": "No es verdad que sea caro.",
+     "en": "It isn't true that it's expensive."
+    }
+   ]
+  },
+  {
+   "sub": "doubt",
+   "rule": "Dudo que, no estoy seguro de que, es posible que, es probable que and puede que take the subjunctive.",
+   "examples": [
+    {
+     "tl": "Puede que llueva.",
+     "en": "It may rain."
+    },
+    {
+     "tl": "Dudo que venga.",
+     "en": "I doubt he's coming."
+    }
+   ]
+  },
+  {
+   "sub": "maybe",
+   "rule": "A lo mejor takes the indicative; quizás and tal vez usually take the subjunctive.",
+   "examples": [
+    {
+     "tl": "A lo mejor está en casa.",
+     "en": "Maybe he's at home."
+    },
+    {
+     "tl": "Quizás esté en casa.",
+     "en": "Perhaps he's at home."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "No creo que tienes fiebre.",
+   "right": {
+    "tl": "No creo que tengas fiebre.",
+    "en": "I don't think you have a temperature."
+   },
+   "why": "Denied opinion: subjunctive."
+  },
+  {
+   "wrong": "Creo que sea una buena idea.",
+   "right": {
+    "tl": "Creo que es una buena idea.",
+    "en": "I think it's a good idea."
+   },
+   "why": "Creo que states what I hold true: indicative."
+  },
+  {
+   "wrong": "Es posible que llegamos tarde.",
+   "right": {
+    "tl": "Es posible que lleguemos tarde.",
+    "en": "We may be late."
+   },
+   "why": "Possibility takes the subjunctive."
+  },
+  {
+   "wrong": "A lo mejor vengan mañana.",
+   "right": {
+    "tl": "A lo mejor vienen mañana.",
+    "en": "Maybe they'll come tomorrow."
+   },
+   "why": "A lo mejor always takes the indicative."
+  }
+ ],
+ "cheat": [
+  "Creo que es. No creo que sea.",
+  "Es verdad que es. No es verdad que sea.",
+  "Dudo, es posible, puede que: subjunctive.",
+  "A lo mejor: indicative."
+ ]
+}

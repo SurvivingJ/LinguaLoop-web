@@ -254,7 +254,7 @@ To be defined after the decision.
 
 ## TASK-941: Keep whole-sentence corrections out of cloze cards and profile synthesis
 
-**Status:** [ ] Not Started
+**Status:** Won't do — overtaken (2026-12-27)
 **Feature:** dt-single-call-grader
 **Type:** feature
 **Complexity:** S (1-3h)
@@ -287,3 +287,5 @@ have not been measured.
 
 **Verification:**
 `pytest tests/test_dual_translation_cards.py -q` passes with the new test.
+
+**Result (2026-12-27):** The card generator was removed on 2026-12-18, the nightly synthesis reads neither `correction_source` nor `confidence`, and the profile and repair code already handle whole-sentence corrections. No code change.

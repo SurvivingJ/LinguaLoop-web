@@ -1,0 +1,50 @@
+{
+ "flagged": 1,
+ "fixed": 9,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "passive-verbs-01-003": {
+   "v": "fix",
+   "note": "with 은/는 the active 써요 is natural too (people use this word)"
+  },
+  "passive-verbs-01-004": {
+   "v": "fix",
+   "note": "invented option; the common misspelling instead"
+  },
+  "passive-verbs-01-018": {
+   "v": "fix",
+   "note": "with 은/는 the active 사용해요 is natural too"
+  },
+  "passive-verbs-01-027": {
+   "v": "fix",
+   "note": "missing natural orders"
+  },
+  "passive-verbs-01-029": {
+   "v": "fix",
+   "note": "missing natural order"
+  },
+  "passive-verbs-01-031": {
+   "v": "fix",
+   "note": "the task says to start with 도둑이, so the other order is not right"
+  },
+  "passive-verbs-01-032": {
+   "v": "fix",
+   "note": "갑자기 was missing from the source; the task fixes the first word"
+  },
+  "passive-verbs-01-033": {
+   "v": "fix",
+   "note": "오늘 아침에 was missing from the source; the task fixes the first word"
+  },
+  "passive-verbs-01-035": {
+   "v": "fix",
+   "note": "too absolute: 발을 밟혔어요 keeps 을"
+  }
+ },
+ "guide_notes": [
+  "The partner adds -이-, -히-, -리- or -기- and takes 이/가, never 을/를. -> The partner adds -이-, -히-, -리- or -기-, and the thing affected takes 이/가. Only your own body part or belonging can keep 을/를: 발을 밟혔어요.",
+  "하다 verbs use 되다: 사용되다. -> Many 하다 verbs use 되다: 사용되다.",
+  "A noun + 하다 becomes noun + 되다. -> Many verbs of the type noun + 하다 become noun + 되다.",
+  "A passive verb takes 이/가. -> What closes takes 이/가."
+ ]
+}

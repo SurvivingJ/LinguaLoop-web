@@ -1,0 +1,52 @@
+{
+ "flagged": 0,
+ "fixed": 9,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "si-clauses-01-016": {
+   "v": "fix",
+   "note": "haya frío is wrong for two reasons; the real learner mistake is haga"
+  },
+  "si-clauses-01-017": {
+   "v": "fix",
+   "note": "no saber si plus present subjunctive is standard in Mexico and Central America"
+  },
+  "si-clauses-01-018": {
+   "v": "fix",
+   "note": "padded or nonsense wrong option replaced"
+  },
+  "si-clauses-01-019": {
+   "v": "fix",
+   "note": "padded or nonsense wrong option replaced"
+  },
+  "si-clauses-01-022": {
+   "v": "fix",
+   "note": "padded or nonsense wrong option replaced"
+  },
+  "si-clauses-01-024": {
+   "v": "fix",
+   "note": "padded or nonsense wrong option replaced"
+  },
+  "si-clauses-01-030": {
+   "v": "fix",
+   "note": "no sé si pueda ir is standard in Mexico and Central America; decoy replaced, order added"
+  },
+  "si-clauses-01-031": {
+   "v": "fix",
+   "note": "other natural order added"
+  },
+  "si-clauses-01-039": {
+   "v": "fix",
+   "note": "too absolute: por si viniera is also correct"
+  }
+ },
+ "guide_notes": [
+  "por si takes the present; -> por si takes the present indicative, or -ra for something less likely;",
+  "typical errors: no sé si venga, por si llueva. -> typical errors: por si llueva, por si lloverá.",
+  "No sé si venga Mario. -> Llévate un jersey por si haga frío.",
+  "No sé si vendrá Mario. -> Llévate un jersey por si hace frío.",
+  "I don't know whether Mario will come. -> Take a jumper in case it's cold.",
+  "Whether takes the indicative, here the future. -> Por si takes the present indicative."
+ ]
+}

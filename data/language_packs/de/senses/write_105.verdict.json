@@ -1,0 +1,107 @@
+{
+ "ok": 18,
+ "fixed": 7,
+ "skipped": 0,
+ "items": {
+  "Tempel": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Ufer": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "unklar": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "unterhalb": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "verwirrt": {
+   "v": "fix",
+   "note": "removed temporary/momentary requirement"
+  },
+  "Zentimeter": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "angepasst": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "aufeinander": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "aufgeregt": {
+   "v": "fix",
+   "note": "broadened beyond before an important event"
+  },
+  "Ausgleich": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Auskunft": {
+   "v": "fix",
+   "note": "broadened: can be written and need not answer own question"
+  },
+  "Auszeichnung": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Berufung": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Botschafter": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "dazwischen": {
+   "v": "fix",
+   "note": "added time sense from standard; clearer example"
+  },
+  "Doktor": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Erfüllung": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "erwähnen": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Flagge": {
+   "v": "fix",
+   "note": "removed mast requirement"
+  },
+  "Fortschritt": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Friedhof": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Fuchs": {
+   "v": "fix",
+   "note": "reddish fur is typical, not required"
+  },
+  "Gitarre": {
+   "v": "fix",
+   "note": "added plectrum, as in standard"
+  },
+  "Grafik": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "ideal": {
+   "v": "ok",
+   "note": "ok"
+  }
+ }
+}

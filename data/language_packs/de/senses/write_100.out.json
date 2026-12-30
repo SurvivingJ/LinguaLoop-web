@@ -1,0 +1,502 @@
+[
+ {
+  "lemma": "Hobby",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈhɔ.bi/",
+  "tl_simple": "Das tut man gern in freier Zeit, weil es Freude macht.",
+  "tl_standard": "Tätigkeit, die man in der Freizeit aus Freude ausübt.",
+  "example": "Sein Hobby ist Fotografieren.",
+  "glosses": {
+   "en": {
+    "simple": "hobby",
+    "standard": "hobby — an activity done for pleasure in free time"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Hobbys"
+  }
+ },
+ {
+  "lemma": "höchst",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/høːçst/",
+  "tl_simple": "Etwas ist in einem ganz besonders starken Maß so.",
+  "tl_standard": "In sehr hohem Maß oder außerordentlich.",
+  "example": "Das ist höchst interessant.",
+  "glosses": {
+   "en": {
+    "simple": "extremely; highly",
+    "standard": "extremely; highly — to a very great degree"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Instrument",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ɪn.stʁu.ˈmɛnt/",
+  "tl_simple": "Damit erzeugt man Töne und macht Musik.",
+  "tl_standard": "Gerät, mit dem man Töne erzeugt und Musik macht.",
+  "example": "Sie spielt ein Instrument sehr gut.",
+  "glosses": {
+   "en": {
+    "simple": "instrument",
+    "standard": "instrument — a device for making musical sounds"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Instrumente"
+  }
+ },
+ {
+  "lemma": "integrieren",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ɪn.te.ˈɡʁiː.ʁən/",
+  "tl_simple": "Man nimmt eine Person oder Sache in eine Gruppe auf, sodass sie dazugehört.",
+  "tl_standard": "Eine Person oder Sache in ein Ganzes eingliedern, sodass sie dazugehört.",
+  "example": "Die Schule integriert neue Kinder gut.",
+  "glosses": {
+   "en": {
+    "simple": "to integrate",
+    "standard": "to integrate — to include in a group or system"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "integrierte",
+   "partizip2": "integriert",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Kritiker",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈkʁiː.tɪ.kɐ/",
+  "tl_simple": "Diese Person beurteilt Bücher, Filme oder andere Dinge und sagt, was gut oder schlecht ist.",
+  "tl_standard": "Person, die Werke oder Zustände beurteilt und Mängel oder Vorzüge benennt.",
+  "example": "Der Kritiker lobte den neuen Film.",
+  "glosses": {
+   "en": {
+    "simple": "critic",
+    "standard": "critic — a person who judges works or points out faults"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Kritiker",
+   "feminine": "Kritikerin"
+  }
+ },
+ {
+  "lemma": "Kämpfer",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈkɛm.pfɐ/",
+  "tl_simple": "Diese Person tritt gegen Gegner an und versucht zu gewinnen.",
+  "tl_standard": "Person, die gegen Gegner antritt oder für eine Sache streitet.",
+  "example": "Er ist ein starker Kämpfer im Ring.",
+  "glosses": {
+   "en": {
+    "simple": "fighter",
+    "standard": "fighter — a person who fights against opponents"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Kämpfer",
+   "feminine": "Kämpferin"
+  }
+ },
+ {
+  "lemma": "letztendlich",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/lɛtst.ˈɛnt.lɪç/",
+  "tl_simple": "Am Ende, nach allem Hin und Her, gilt oder geschieht etwas.",
+  "tl_standard": "Nach allen Überlegungen oder Entwicklungen am Ende.",
+  "example": "Letztendlich haben wir uns geeinigt.",
+  "glosses": {
+   "en": {
+    "simple": "ultimately; in the end",
+    "standard": "ultimately; in the end — after everything is considered"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Lohn",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/loːn/",
+  "tl_simple": "Das ist Geld, das man für seine Arbeit bekommt.",
+  "tl_standard": "Geld, das für geleistete Arbeit gezahlt wird.",
+  "example": "Sie bekommt ihren Lohn am Monatsende.",
+  "glosses": {
+   "en": {
+    "simple": "wage; pay",
+    "standard": "wage; pay — money received for work done"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Löhne"
+  }
+ },
+ {
+  "lemma": "Lüge",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈlyː.ɡə/",
+  "tl_simple": "Jemand sagt etwas, das nicht wahr ist, und weiß das.",
+  "tl_standard": "Bewusst unwahre Aussage, die andere täuschen soll.",
+  "example": "Das war eine klare Lüge.",
+  "glosses": {
+   "en": {
+    "simple": "lie",
+    "standard": "lie; falsehood — a statement known to be untrue"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Lügen"
+  }
+ },
+ {
+  "lemma": "mieten",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈmiː.tən/",
+  "tl_simple": "Man zahlt Geld und darf dafür eine Wohnung oder Sache eine Zeit lang nutzen.",
+  "tl_standard": "Gegen Zahlung eine Wohnung oder Sache für eine Zeit nutzen dürfen.",
+  "example": "Wir mieten ein Auto für den Urlaub.",
+  "glosses": {
+   "en": {
+    "simple": "to rent; to hire",
+    "standard": "to rent; to hire — to pay to use something for a time"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "mietete",
+   "partizip2": "gemietet",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Ministerium",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/mi.nɪs.ˈteː.ʁi.ʊm/",
+  "tl_simple": "Das ist ein großes Amt der Regierung für ein bestimmtes Gebiet, etwa Gesundheit.",
+  "tl_standard": "Oberste Regierungsbehörde für einen bestimmten Sachbereich.",
+  "example": "Das Ministerium plant neue Regeln.",
+  "glosses": {
+   "en": {
+    "simple": "ministry",
+    "standard": "ministry — a government department for one area"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Ministerien"
+  }
+ },
+ {
+  "lemma": "nah",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/naː/",
+  "tl_simple": "Etwas ist nur eine kurze Strecke entfernt.",
+  "tl_standard": "In geringer Entfernung befindlich.",
+  "example": "Das Geschäft ist nah bei unserem Haus.",
+  "glosses": {
+   "en": {
+    "simple": "near; close",
+    "standard": "near; close — only a short distance away"
+   }
+  },
+  "lexical": {
+   "comparative": "näher",
+   "superlative": "am nächsten",
+   "construction": "+ dative"
+  }
+ },
+ {
+  "lemma": "Psychologie",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/psy.ço.lo.ˈɡiː/",
+  "tl_simple": "Diese Wissenschaft untersucht, wie Menschen denken, fühlen und sich verhalten.",
+  "tl_standard": "Wissenschaft vom Denken, Fühlen und Verhalten des Menschen.",
+  "example": "Sie studiert Psychologie an der Universität.",
+  "glosses": {
+   "en": {
+    "simple": "psychology",
+    "standard": "psychology — the study of mind and behaviour"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die"
+  }
+ },
+ {
+  "lemma": "Senat",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ze.ˈnaːt/",
+  "tl_simple": "Eine Gruppe von Menschen hilft, ein Land oder eine Stadt zu regieren oder Gesetze zu machen.",
+  "tl_standard": "Oberstes Regierungs- oder Gesetzgebungsorgan in manchen Staaten und Städten.",
+  "example": "Der Senat beschloss das neue Gesetz.",
+  "glosses": {
+   "en": {
+    "simple": "senate",
+    "standard": "senate — a governing or law-making body"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Senate"
+  }
+ },
+ {
+  "lemma": "soeben",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/zo.ˈeː.bən/",
+  "tl_simple": "Etwas ist gerade vor einem ganz kurzen Moment geschehen.",
+  "tl_standard": "Gerade erst, vor einem kurzen Moment.",
+  "example": "Er ist soeben angekommen.",
+  "glosses": {
+   "en": {
+    "simple": "just now; just",
+    "standard": "just now; just — a very short moment ago"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Staatsanwaltschaft",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈʃtaːts.an.valt.ʃaft/",
+  "tl_simple": "Dieses Amt untersucht mögliche Straftaten und bringt Fälle vor Gericht.",
+  "tl_standard": "Behörde, die Straftaten verfolgt und Anklage vor Gericht erhebt.",
+  "example": "Die Staatsanwaltschaft ermittelt in dem Fall.",
+  "glosses": {
+   "en": {
+    "simple": "public prosecutor's office",
+    "standard": "public prosecutor's office — authority that prosecutes crimes"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Staatsanwaltschaften"
+  }
+ },
+ {
+  "lemma": "stören",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈʃtøː.ʁən/",
+  "tl_simple": "Man macht es jemandem schwer, ruhig zu arbeiten, zu schlafen oder weiterzumachen.",
+  "tl_standard": "Jemanden bei einer Tätigkeit oder Ruhe beeinträchtigen.",
+  "example": "Bitte störe mich nicht beim Arbeiten.",
+  "glosses": {
+   "en": {
+    "simple": "to disturb; to bother",
+    "standard": "to disturb; to bother; to interrupt — to break someone's peace"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "störte",
+   "partizip2": "gestört",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Wahrnehmung",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈvaːɐ.neː.mʊŋ/",
+  "tl_simple": "Man bemerkt etwas mit Augen, Ohren oder anderen Sinnen und versteht es.",
+  "tl_standard": "Aufnahme und Verarbeitung von Eindrücken über die Sinne.",
+  "example": "Die Wahrnehmung von Farben ist bei ihr gut.",
+  "glosses": {
+   "en": {
+    "simple": "perception",
+    "standard": "perception — noticing and processing through the senses"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Wahrnehmungen"
+  }
+ },
+ {
+  "lemma": "weichen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈvaɪ.çən/",
+  "tl_simple": "Man geht zur Seite oder zurück, damit jemand oder etwas Platz hat.",
+  "tl_standard": "Zur Seite oder zurück gehen und Platz machen.",
+  "example": "Sie wich einen Schritt zur Seite.",
+  "glosses": {
+   "en": {
+    "simple": "to yield; to give way",
+    "standard": "to yield; to give way — to move aside and make room"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "wich",
+   "partizip2": "gewichen",
+   "auxiliary": "sein",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Wende",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈvɛn.də/",
+  "tl_simple": "Ab diesem Moment wird etwas ganz anders als vorher.",
+  "tl_standard": "Zeitpunkt oder Vorgang, ab dem sich etwas grundlegend ändert.",
+  "example": "Das war eine wichtige Wende in seinem Leben.",
+  "glosses": {
+   "en": {
+    "simple": "turning point; change",
+    "standard": "turning point; change — a moment when things change fundamentally"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Wenden"
+  }
+ },
+ {
+  "lemma": "Werkstatt",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈvɛʁk.ʃtat/",
+  "tl_simple": "Dort reparieren Fachleute Autos oder andere Sachen.",
+  "tl_standard": "Betrieb oder Raum, in dem Sachen hergestellt oder repariert werden.",
+  "example": "Das Auto steht in der Werkstatt.",
+  "glosses": {
+   "en": {
+    "simple": "workshop; garage",
+    "standard": "workshop; garage — a place where things are repaired"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Werkstätten"
+  }
+ },
+ {
+  "lemma": "wiederholen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/viː.dɐ.ˈhoː.lən/",
+  "tl_simple": "Man sagt oder tut etwas noch einmal.",
+  "tl_standard": "Etwas noch einmal sagen oder tun.",
+  "example": "Bitte wiederholen Sie den Satz langsam.",
+  "glosses": {
+   "en": {
+    "simple": "to repeat",
+    "standard": "to repeat — to say or do something again"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "wiederholte",
+   "partizip2": "wiederholt",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Zunge",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈtsʊŋ.ə/",
+  "tl_simple": "Dieser weiche Teil im Mund hilft beim Schmecken und Sprechen.",
+  "tl_standard": "Bewegliches Organ im Mund zum Schmecken, Schlucken und Sprechen.",
+  "example": "Er verbrannte sich die Zunge am Tee.",
+  "glosses": {
+   "en": {
+    "simple": "tongue",
+    "standard": "tongue — the movable organ in the mouth"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Zungen"
+  }
+ },
+ {
+  "lemma": "zurzeit",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/tsuːɐ.ˈtsaɪt/",
+  "tl_simple": "Es ist jetzt, in diesen Tagen, so.",
+  "tl_standard": "Gegenwärtig, in der jetzigen Zeit.",
+  "example": "Zurzeit wohnen wir in Berlin.",
+  "glosses": {
+   "en": {
+    "simple": "currently; at present",
+    "standard": "currently; at present — at this time, now"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Aufenthalt",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈaʊf.ɛnt.halt/",
+  "tl_simple": "Man bleibt eine Zeit lang an einem Ort.",
+  "tl_standard": "Zeit, die man an einem Ort verbringt oder dort bleibt.",
+  "example": "Unser Aufenthalt in Wien war schön.",
+  "glosses": {
+   "en": {
+    "simple": "stay; residence",
+    "standard": "stay; residence — time spent staying in a place"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Aufenthalte"
+  }
+ }
+]

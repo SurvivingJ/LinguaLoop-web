@@ -1,0 +1,174 @@
+{
+ "topic": "honorifics",
+ "summary": "When the person doing the action deserves respect, put -(으)시- in the verb: 가세요, 가셨어요, 가실 거예요. Some verbs and nouns have their own respectful word: 계시다, 드시다, 성함, 댁. When you do something for them, lower yourself: 드리다, 뵙다, 저. Never use -시- about yourself.",
+ "subs": [
+  {
+   "key": "si",
+   "label": "-(으)시-",
+   "focus": "present, past and future; typical errors: 가셔요었어요, 읽시다, 갔으세요."
+  },
+  {
+   "key": "verbs",
+   "label": "계시다, 드시다, 주무시다, 말씀하시다, 돌아가시다",
+   "focus": "typical errors: 있으세요 for a person's place, 먹으시다, 죽으셨어요."
+  },
+  {
+   "key": "nouns",
+   "label": "성함, 연세, 댁, 생신, 분, 말씀",
+   "focus": "typical errors: 할머니 나이, 선생님 집, 할아버지 생일."
+  },
+  {
+   "key": "particles",
+   "label": "께서, 께",
+   "focus": "typical errors: 할아버지가 with full honorifics in careful speech, 선생님한테 드리다."
+  },
+  {
+   "key": "humble",
+   "label": "드리다, 뵙다, 여쭤보다, 저희",
+   "focus": "typical errors: 할머니께 주다, 선생님을 만나다 in careful speech."
+  },
+  {
+   "key": "self",
+   "label": "no -시- about yourself or things",
+   "focus": "typical errors: 저는 가세요, 커피 나오셨습니다."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "si",
+   "rule": "After a vowel 시, after a consonant 으시. 시 + 어요 is 세요, 시 + 었 is 셨.",
+   "examples": [
+    {
+     "tl": "아버지는 신문을 읽으세요.",
+     "en": "My father is reading the paper."
+    },
+    {
+     "tl": "선생님이 오셨어요.",
+     "en": "The teacher has come."
+    },
+    {
+     "tl": "언제 가실 거예요?",
+     "en": "When are you going?"
+    }
+   ]
+  },
+  {
+   "sub": "verbs",
+   "rule": "These verbs replace the plain ones. For having something, 있다 becomes 있으시다: 시간 있으세요?",
+   "examples": [
+    {
+     "tl": "할머니는 방에 계세요.",
+     "en": "Grandma is in her room."
+    },
+    {
+     "tl": "할아버지께서 주무세요.",
+     "en": "Grandpa is sleeping."
+    },
+    {
+     "tl": "많이 드셨어요?",
+     "en": "Have you had enough to eat?"
+    }
+   ]
+  },
+  {
+   "sub": "nouns",
+   "rule": "These nouns replace the plain ones.",
+   "examples": [
+    {
+     "tl": "성함이 어떻게 되세요?",
+     "en": "May I have your name?"
+    },
+    {
+     "tl": "할머니 연세가 많으세요.",
+     "en": "Grandma is very old."
+    },
+    {
+     "tl": "사장님 댁이 어디예요?",
+     "en": "Where does the boss live?"
+    }
+   ]
+  },
+  {
+   "sub": "particles",
+   "rule": "께서 replaces 이/가 and 께 replaces 에게.",
+   "examples": [
+    {
+     "tl": "할머니께서 전화하셨어요.",
+     "en": "Grandma called."
+    },
+    {
+     "tl": "선생님께 말씀드렸어요.",
+     "en": "I told the teacher."
+    }
+   ]
+  },
+  {
+   "sub": "humble",
+   "rule": "When a respected person receives your action, use 드리다, 뵙다 or 여쭤보다.",
+   "examples": [
+    {
+     "tl": "부모님께 선물을 드렸어요.",
+     "en": "I gave my parents a present."
+    },
+    {
+     "tl": "내일 뵙겠습니다.",
+     "en": "I'll see you tomorrow."
+    }
+   ]
+  },
+  {
+   "sub": "self",
+   "rule": "You, your things and lifeless things take no -시-; for a person's own things, -시- may honour the owner.",
+   "examples": [
+    {
+     "tl": "저는 학생입니다.",
+     "en": "I'm a student."
+    },
+    {
+     "tl": "커피 나왔습니다.",
+     "en": "Your coffee is ready."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "선생님은 교실에 있어요.",
+   "right": {
+    "tl": "선생님은 교실에 계세요.",
+    "en": "The teacher is in the classroom."
+   },
+   "why": "A respected person's place takes 계시다."
+  },
+  {
+   "wrong": "제가 할머니께 꽃을 줬어요.",
+   "right": {
+    "tl": "제가 할머니께 꽃을 드렸어요.",
+    "en": "I gave Grandma flowers."
+   },
+   "why": "Giving to a respected person is 드리다."
+  },
+  {
+   "wrong": "저는 내일 오실 거예요.",
+   "right": {
+    "tl": "저는 내일 올 거예요.",
+    "en": "I'm coming tomorrow."
+   },
+   "why": "No -시- about yourself."
+  },
+  {
+   "wrong": "할아버지 생일이 언제세요?",
+   "right": {
+    "tl": "할아버지 생신이 언제세요?",
+    "en": "When is your grandfather's birthday?"
+   },
+   "why": "The respectful word is 생신."
+  }
+ ],
+ "cheat": [
+  "They act: -(으)시-. Past: -(으)셨어요.",
+  "계시다, 드시다, 주무시다, 말씀하시다.",
+  "성함, 연세, 댁, 생신.",
+  "I act for them: 드리다, 뵙다, 여쭤보다."
+ ]
+}

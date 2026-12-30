@@ -1,0 +1,107 @@
+{
+ "ok": 6,
+ "fixed": 19,
+ "skipped": 0,
+ "items": {
+  "Zweifel": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Alkohol": {
+   "v": "fix",
+   "note": "breadth: not only beer/wine; may intoxicate"
+  },
+  "blau": {
+   "v": "fix",
+   "note": "lexical: regular comparative/superlative not listed (only irregular)"
+  },
+  "Bund": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Donnerstag": {
+   "v": "fix",
+   "note": "added weekday plural"
+  },
+  "Ebene": {
+   "v": "fix",
+   "note": "one sense level, removed layer"
+  },
+  "Erinnerung": {
+   "v": "fix",
+   "note": "IPA r after short vowel"
+  },
+  "erleben": {
+   "v": "fix",
+   "note": "IPA r after short vowel"
+  },
+  "euer": {
+   "v": "fix",
+   "note": "lexical forms summary was incomplete/misleading"
+  },
+  "Handel": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Hinweis": {
+   "v": "fix",
+   "note": "one sense indication, not tip joined with sign"
+  },
+  "Institut": {
+   "v": "fix",
+   "note": "breadth: institute not only research/learning"
+  },
+  "Kurs": {
+   "v": "fix",
+   "note": "breadth: course need not have many hours/a teacher/series"
+  },
+  "Lager": {
+   "v": "fix",
+   "note": "breadth: camp not only outdoors/tents/small houses"
+  },
+  "Norden": {
+   "v": "fix",
+   "note": "breadth: north is not necessarily colder"
+  },
+  "Reaktion": {
+   "v": "fix",
+   "note": "breadth: reaction not only a person speaking/acting"
+  },
+  "schlagen": {
+   "v": "fix",
+   "note": "breadth: hit need not be hard"
+  },
+  "sparen": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Veranstaltung": {
+   "v": "fix",
+   "note": "breadth: event need not be festival/concert with many people/audience; IPA ver-"
+  },
+  "Aufmerksamkeit": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Ball": {
+   "v": "fix",
+   "note": "breadth: ball not only for throwing/catching/shooting"
+  },
+  "Breite": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Bundesregierung": {
+   "v": "fix",
+   "note": "standard: Bundesstaat ambiguous (constituent state)"
+  },
+  "Dienstag": {
+   "v": "fix",
+   "note": "added weekday plural"
+  },
+  "entlang": {
+   "v": "fix",
+   "note": "lexical case: accusative postposed, dative/genitive preposed; breadth of simple"
+  }
+ }
+}

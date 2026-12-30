@@ -1,500 +1,500 @@
 {"lemma": "extranjero", "drop": true, "reason": "form of extranjero, already kept in lexicon_04.jsonl"}
-{"lemma": "gracia", "pos": "noun", "level": "B1", "zipf": 4.64, "hint": "grace, charm (funny side; thanks in plural)", "rank": 1952}
-{"lemma": "intervención", "pos": "noun", "level": "B2", "zipf": 4.64, "hint": "intervention, operation", "rank": 1953}
+{"lemma": "gracia", "pos": "noun", "level": "B1", "zipf": 4.64, "hint": "grace, charm (funny side; thanks in plural)", "rank": 1952, "gender": "f", "theme": "more-general", "level_evidence": "both ratings"}
+{"lemma": "intervención", "pos": "noun", "level": "B2", "zipf": 4.64, "hint": "intervention, operation", "rank": 1953, "gender": "f", "theme": "verbs-B2", "level_evidence": "both ratings"}
 {"lemma": "libres", "drop": true, "reason": "form of libre, already in lexicon"}
-{"lemma": "montón", "pos": "noun", "level": "B1", "zipf": 4.64, "hint": "heap, pile (a lot)", "rank": 1955}
+{"lemma": "montón", "pos": "noun", "level": "A2", "zipf": 4.64, "hint": "heap, pile (a lot)", "rank": 1955, "gender": "m", "theme": "description", "level_evidence": "ratings A2 and B1: frequency decided"}
 {"lemma": "opciones", "drop": true, "reason": "form of opción, already kept in earlier lexicon file"}
 {"lemma": "pasada", "drop": true, "reason": "feminine form of pasado, already in lexicon"}
 {"lemma": "presentó", "drop": true, "reason": "form of presentar, already kept in earlier lexicon file"}
-{"lemma": "probar", "pos": "verb", "level": "B1", "zipf": 4.64, "hint": "to try, test (taste)", "rank": 1959}
+{"lemma": "probar", "pos": "verb", "level": "A2", "zipf": 4.64, "hint": "to try, test (taste)", "rank": 1959, "theme": "food-cooking", "level_evidence": "both ratings"}
 {"lemma": "propuestas", "drop": true, "reason": "form of propuesta, already kept in earlier lexicon file"}
-{"lemma": "sensación", "pos": "noun", "level": "B1", "zipf": 4.64, "hint": "sensation, feeling", "rank": 1961}
+{"lemma": "sensación", "pos": "noun", "level": "B1", "zipf": 4.64, "hint": "sensation, feeling", "rank": 1961, "gender": "f", "theme": "feelings", "level_evidence": "both ratings"}
 {"lemma": "show", "drop": true, "reason": "English intrusion"}
 {"lemma": "similares", "drop": true, "reason": "form of similar, already kept in earlier lexicon file"}
-{"lemma": "terrible", "pos": "adjective", "level": "B1", "zipf": 4.64, "hint": "terrible, awful", "rank": 1964}
+{"lemma": "terrible", "pos": "adjective", "level": "A2", "zipf": 4.64, "hint": "terrible, awful", "rank": 1964, "theme": "description", "level_evidence": "both ratings"}
 {"lemma": "vea", "drop": true, "reason": "form of ver, already in lexicon"}
-{"lemma": "vergüenza", "pos": "noun", "level": "B1", "zipf": 4.64, "hint": "shame, embarrassment", "rank": 1966}
+{"lemma": "vergüenza", "pos": "noun", "level": "A2", "zipf": 4.64, "hint": "shame, embarrassment", "rank": 1966, "gender": "f", "theme": "character-feelings", "level_evidence": "ratings A2 and B1: frequency decided"}
 {"lemma": "víctima", "drop": true, "reason": "form of víctima, already kept in lexicon_04.jsonl"}
 {"lemma": "órdenes", "drop": true, "reason": "plural of orden, already in lexicon"}
 {"lemma": "acabar", "drop": true, "reason": "form of acabar, already kept in earlier lexicon file"}
-{"lemma": "agencia", "pos": "noun", "level": "B1", "zipf": 4.63, "hint": "agency", "rank": 1970}
-{"lemma": "anunciar", "pos": "verb", "level": "B1", "zipf": 4.63, "hint": "to announce, advertise", "rank": 1971}
-{"lemma": "apoyar", "pos": "verb", "level": "B1", "zipf": 4.63, "hint": "to support, back", "rank": 1972}
-{"lemma": "asistencia", "pos": "noun", "level": "B2", "zipf": 4.63, "hint": "attendance, assistance", "rank": 1973}
-{"lemma": "ayuntamiento", "pos": "noun", "level": "B2", "zipf": 4.63, "hint": "town hall, city council", "rank": 1974}
-{"lemma": "bajar", "pos": "verb", "level": "A2", "zipf": 4.63, "hint": "to go down, lower, get off", "rank": 1975}
-{"lemma": "caber", "pos": "verb", "level": "B2", "zipf": 4.63, "hint": "to fit (in a space)", "rank": 1976}
+{"lemma": "agencia", "pos": "noun", "level": "A2", "zipf": 4.63, "hint": "agency", "rank": 1970, "gender": "f", "theme": "more-everyday", "level_evidence": "both ratings"}
+{"lemma": "anunciar", "pos": "verb", "level": "B1", "zipf": 4.63, "hint": "to announce, advertise", "rank": 1971, "theme": "communication", "level_evidence": "both ratings"}
+{"lemma": "apoyar", "pos": "verb", "level": "B1", "zipf": 4.63, "hint": "to support, back", "rank": 1972, "theme": "relationships-society", "level_evidence": "both ratings"}
+{"lemma": "asistencia", "pos": "noun", "level": "B1", "zipf": 4.63, "hint": "attendance, assistance", "rank": 1973, "gender": "f", "theme": "action-verbs", "level_evidence": "both ratings"}
+{"lemma": "ayuntamiento", "pos": "noun", "level": "A2", "zipf": 4.63, "hint": "town hall, city council", "rank": 1974, "gender": "m", "theme": "town-services", "level_evidence": "both ratings"}
+{"lemma": "bajar", "pos": "verb", "level": "A1", "zipf": 4.63, "hint": "to go down, lower, get off", "rank": 1975, "theme": "transport-travel", "level_evidence": "ratings A2 and A1: frequency decided"}
+{"lemma": "caber", "pos": "verb", "level": "B1", "zipf": 4.63, "hint": "to fit (in a space)", "rank": 1976, "theme": "verbs-B2", "level_evidence": "ratings B2 and B1: frequency decided"}
 {"lemma": "caer", "drop": true, "reason": "form of caer, already kept in lexicon_04.jsonl"}
 {"lemma": "candidatos", "drop": true, "reason": "form of candidato, already kept in earlier lexicon file"}
-{"lemma": "comandante", "pos": "noun", "level": "B2", "zipf": 4.63, "hint": "commander, major", "rank": 1979}
-{"lemma": "constante", "pos": "adjective", "level": "B2", "zipf": 4.63, "hint": "constant", "rank": 1980}
-{"lemma": "contener", "pos": "verb", "level": "B2", "zipf": 4.63, "hint": "to contain", "rank": 1981}
-{"lemma": "convertir", "pos": "verb", "level": "B1", "zipf": 4.63, "hint": "to convert, turn into (convertirse = become)", "rank": 1982}
+{"lemma": "comandante", "pos": "noun", "level": "B2", "zipf": 4.63, "hint": "commander, major", "rank": 1979, "gender": "m/f", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "constante", "pos": "adjective", "level": "B1", "zipf": 4.63, "hint": "constant", "rank": 1980, "theme": "character", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "contener", "pos": "verb", "level": "B1", "zipf": 4.63, "hint": "to contain", "rank": 1981, "theme": "action-verbs", "level_evidence": "both ratings"}
+{"lemma": "convertir", "pos": "verb", "level": "B1", "zipf": 4.63, "hint": "to convert, turn into (convertirse = become)", "rank": 1982, "theme": "action-verbs", "level_evidence": "both ratings"}
 {"lemma": "crea", "drop": true, "reason": "form of crear, already in lexicon"}
 {"lemma": "cuerpos", "drop": true, "reason": "plural of cuerpo, already in lexicon"}
 {"lemma": "den", "drop": true, "reason": "form of dar, already in lexicon"}
 {"lemma": "diferencias", "drop": true, "reason": "plural of diferencia, already in lexicon"}
 {"lemma": "ejemplos", "drop": true, "reason": "plural of ejemplo, already in lexicon"}
-{"lemma": "euro", "pos": "noun", "level": "A1", "zipf": 4.63, "hint": "euro", "rank": 1988}
-{"lemma": "examen", "pos": "noun", "level": "A2", "zipf": 4.63, "hint": "exam, test", "rank": 1989}
+{"lemma": "euro", "pos": "noun", "level": "A1", "zipf": 4.63, "hint": "euro", "rank": 1988, "gender": "m", "theme": "shopping", "level_evidence": "both ratings"}
+{"lemma": "examen", "pos": "noun", "level": "A1", "zipf": 4.63, "hint": "exam, test", "rank": 1989, "gender": "m", "theme": "study-work", "level_evidence": "both ratings"}
 {"lemma": "felipe", "drop": true, "reason": "proper name"}
 {"lemma": "fiestas", "drop": true, "reason": "plural of fiesta, already in lexicon"}
-{"lemma": "fundamental", "pos": "adjective", "level": "B2", "zipf": 4.63, "hint": "fundamental", "rank": 1992}
-{"lemma": "igualmente", "pos": "adverb", "level": "B1", "zipf": 4.63, "hint": "equally, likewise", "rank": 1993}
+{"lemma": "fundamental", "pos": "adjective", "level": "B1", "zipf": 4.63, "hint": "fundamental", "rank": 1992, "theme": "description", "level_evidence": "both ratings"}
+{"lemma": "igualmente", "pos": "adverb", "level": "A2", "zipf": 4.63, "hint": "equally, likewise", "rank": 1993, "theme": "function", "level_evidence": "ratings A2 and A1: frequency decided"}
 {"lemma": "impuesto", "drop": true, "reason": "form of impuesto, already kept in lexicon_04.jsonl"}
-{"lemma": "indicar", "pos": "verb", "level": "B1", "zipf": 4.63, "hint": "to indicate, point out", "rank": 1995}
-{"lemma": "industrial", "pos": "adjective", "level": "B2", "zipf": 4.63, "hint": "industrial", "rank": 1996}
+{"lemma": "indicar", "pos": "verb", "level": "B1", "zipf": 4.63, "hint": "to indicate, point out", "rank": 1995, "theme": "action-verbs", "level_evidence": "both ratings"}
+{"lemma": "industrial", "pos": "adjective", "level": "B1", "zipf": 4.63, "hint": "industrial", "rank": 1996, "theme": "work", "level_evidence": "both ratings"}
 {"lemma": "juega", "drop": true, "reason": "form of jugar, already in lexicon"}
 {"lemma": "llamó", "drop": true, "reason": "form of llamar, already in lexicon"}
 {"lemma": "malas", "drop": true, "reason": "form of malo, already in lexicon"}
-{"lemma": "mapa", "pos": "noun", "level": "A1", "zipf": 4.63, "hint": "map", "rank": 2000}
-{"lemma": "masa", "pos": "noun", "level": "B2", "zipf": 4.63, "hint": "mass, dough", "rank": 2001}
-{"lemma": "mentira", "pos": "noun", "level": "B1", "zipf": 4.63, "hint": "lie", "rank": 2002}
-{"lemma": "miércoles", "pos": "noun", "level": "A1", "zipf": 4.63, "hint": "Wednesday", "rank": 2003}
-{"lemma": "novio", "pos": "noun", "level": "A2", "zipf": 4.63, "hint": "boyfriend, groom", "rank": 2004}
-{"lemma": "nuevamente", "pos": "adverb", "level": "B1", "zipf": 4.63, "hint": "again, once more", "rank": 2005}
-{"lemma": "periódico", "pos": "noun", "level": "A2", "zipf": 4.63, "hint": "newspaper", "rank": 2006}
-{"lemma": "placer", "pos": "noun", "level": "B1", "zipf": 4.63, "hint": "pleasure", "rank": 2007}
+{"lemma": "mapa", "pos": "noun", "level": "A1", "zipf": 4.63, "hint": "map", "rank": 2000, "gender": "m", "theme": "town", "level_evidence": "both ratings"}
+{"lemma": "masa", "pos": "noun", "level": "B1", "zipf": 4.63, "hint": "mass, dough", "rank": 2001, "gender": "f", "theme": "food", "level_evidence": "both ratings"}
+{"lemma": "mentira", "pos": "noun", "level": "A2", "zipf": 4.63, "hint": "lie", "rank": 2002, "gender": "f", "theme": "communication-verbs", "level_evidence": "both ratings"}
+{"lemma": "miércoles", "pos": "noun", "level": "A1", "zipf": 4.63, "hint": "Wednesday", "rank": 2003, "gender": "m", "theme": "time", "level_evidence": "both ratings"}
+{"lemma": "novio", "pos": "noun", "level": "A1", "zipf": 4.63, "hint": "boyfriend, groom", "rank": 2004, "gender": "m", "theme": "identity", "level_evidence": "both ratings"}
+{"lemma": "nuevamente", "pos": "adverb", "level": "B1", "zipf": 4.63, "hint": "again, once more", "rank": 2005, "theme": "more-general", "level_evidence": "both ratings"}
+{"lemma": "periódico", "pos": "noun", "level": "A1", "zipf": 4.63, "hint": "newspaper", "rank": 2006, "gender": "m", "theme": "leisure", "level_evidence": "both ratings"}
+{"lemma": "placer", "pos": "noun", "level": "B1", "zipf": 4.63, "hint": "pleasure", "rank": 2007, "gender": "m", "theme": "feelings", "level_evidence": "both ratings"}
 {"lemma": "podrán", "drop": true, "reason": "form of poder, already in lexicon"}
 {"lemma": "posibles", "drop": true, "reason": "plural of posible, already in lexicon"}
-{"lemma": "premio", "pos": "noun", "level": "B1", "zipf": 4.63, "hint": "prize, award", "rank": 2010}
-{"lemma": "representación", "pos": "noun", "level": "B2", "zipf": 4.63, "hint": "representation, performance", "rank": 2011}
-{"lemma": "requerir", "pos": "verb", "level": "B2", "zipf": 4.63, "hint": "to require", "rank": 2012}
-{"lemma": "resumen", "pos": "noun", "level": "B1", "zipf": 4.63, "hint": "summary", "rank": 2013}
+{"lemma": "premio", "pos": "noun", "level": "A2", "zipf": 4.63, "hint": "prize, award", "rank": 2010, "gender": "m", "theme": "leisure-sport", "level_evidence": "both ratings"}
+{"lemma": "representación", "pos": "noun", "level": "B1", "zipf": 4.63, "hint": "representation, performance", "rank": 2011, "gender": "f", "theme": "more-B2", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "requerir", "pos": "verb", "level": "B2", "zipf": 4.63, "hint": "to require", "rank": 2012, "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "resumen", "pos": "noun", "level": "A2", "zipf": 4.63, "hint": "summary", "rank": 2013, "gender": "m", "theme": "work-study", "level_evidence": "ratings A2 and B1: frequency decided"}
 {"lemma": "roma", "drop": true, "reason": "proper name"}
 {"lemma": "seas", "drop": true, "reason": "form of ser, already in lexicon"}
-{"lemma": "seguido", "pos": "adverb", "level": "B2", "zipf": 4.63, "hint": "often, frequently (straight on)", "rank": 2016}
+{"lemma": "seguido", "pos": "adverb", "level": "B1", "zipf": 4.63, "hint": "often, frequently (straight on)", "rank": 2016, "theme": "more-B2", "level_evidence": "ratings B2 and B1: frequency decided"}
 {"lemma": "sueños", "drop": true, "reason": "form of sueño, already kept in earlier lexicon file"}
-{"lemma": "titular", "pos": "noun", "level": "B2", "zipf": 4.63, "hint": "headline", "rank": 2018}
-{"lemma": "turismo", "pos": "noun", "level": "B1", "zipf": 4.63, "hint": "tourism", "rank": 2019}
-{"lemma": "unidad", "pos": "noun", "level": "B1", "zipf": 4.63, "hint": "unit, unity", "rank": 2020}
+{"lemma": "titular", "pos": "noun", "level": "B1", "zipf": 4.63, "hint": "headline", "rank": 2018, "gender": "m", "theme": "media-technology", "level_evidence": "both ratings"}
+{"lemma": "turismo", "pos": "noun", "level": "A2", "zipf": 4.63, "hint": "tourism", "rank": 2019, "gender": "m", "theme": "transport-travel", "level_evidence": "both ratings"}
+{"lemma": "unidad", "pos": "noun", "level": "B1", "zipf": 4.63, "hint": "unit, unity", "rank": 2020, "gender": "f", "theme": "abstract-nouns-B2", "level_evidence": "ratings B2 and B1: frequency decided"}
 {"lemma": "vayan", "drop": true, "reason": "form of ir, already in lexicon"}
-{"lemma": "vender", "pos": "verb", "level": "A2", "zipf": 4.63, "hint": "to sell", "rank": 2022}
+{"lemma": "vender", "pos": "verb", "level": "A1", "zipf": 4.63, "hint": "to sell", "rank": 2022, "theme": "shopping", "level_evidence": "both ratings"}
 {"lemma": "verlo", "drop": true, "reason": "form of ver with enclitic pronoun"}
 {"lemma": "verte", "drop": true, "reason": "form of ver with enclitic pronoun"}
-{"lemma": "viajar", "pos": "verb", "level": "A2", "zipf": 4.63, "hint": "to travel", "rank": 2025}
-{"lemma": "vuelo", "pos": "noun", "level": "B1", "zipf": 4.63, "hint": "flight", "rank": 2026}
+{"lemma": "viajar", "pos": "verb", "level": "A1", "zipf": 4.63, "hint": "to travel", "rank": 2025, "theme": "transport", "level_evidence": "both ratings"}
+{"lemma": "vuelo", "pos": "noun", "level": "A2", "zipf": 4.63, "hint": "flight", "rank": 2026, "gender": "m", "theme": "transport-travel", "level_evidence": "both ratings"}
 {"lemma": "you", "drop": true, "reason": "English intrusion"}
-{"lemma": "actuar", "pos": "verb", "level": "B2", "zipf": 4.62, "hint": "to act, perform", "rank": 2028}
-{"lemma": "alcance", "pos": "noun", "level": "B2", "zipf": 4.62, "hint": "reach, scope", "rank": 2029}
-{"lemma": "anual", "pos": "adjective", "level": "B2", "zipf": 4.62, "hint": "annual, yearly", "rank": 2030}
-{"lemma": "archivo", "pos": "noun", "level": "B1", "zipf": 4.62, "hint": "file, archive", "rank": 2031}
-{"lemma": "aumentar", "pos": "verb", "level": "B1", "zipf": 4.62, "hint": "to increase", "rank": 2032}
+{"lemma": "actuar", "pos": "verb", "level": "B1", "zipf": 4.62, "hint": "to act, perform", "rank": 2028, "theme": "culture-leisure", "level_evidence": "both ratings"}
+{"lemma": "alcance", "pos": "noun", "level": "B1", "zipf": 4.62, "hint": "reach, scope", "rank": 2029, "gender": "m", "theme": "abstract-general", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "anual", "pos": "adjective", "level": "B1", "zipf": 4.62, "hint": "annual, yearly", "rank": 2030, "theme": "adjectives-B2", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "archivo", "pos": "noun", "level": "A2", "zipf": 4.62, "hint": "file, archive", "rank": 2031, "gender": "m", "theme": "media-technology", "level_evidence": "both ratings"}
+{"lemma": "aumentar", "pos": "verb", "level": "B1", "zipf": 4.62, "hint": "to increase", "rank": 2032, "theme": "work", "level_evidence": "both ratings"}
 {"lemma": "beneficio", "drop": true, "reason": "form of beneficio, already kept in lexicon_04.jsonl"}
 {"lemma": "carajo", "drop": true, "reason": "strong profanity"}
-{"lemma": "cerrar", "pos": "verb", "level": "A2", "zipf": 4.62, "hint": "to close, shut", "rank": 2035}
+{"lemma": "cerrar", "pos": "verb", "level": "A1", "zipf": 4.62, "hint": "to close, shut", "rank": 2035, "theme": "shopping", "level_evidence": "both ratings"}
 {"lemma": "ciertos", "drop": true, "reason": "plural of cierto, already in lexicon"}
 {"lemma": "comerciales", "drop": true, "reason": "form of comercial, already kept in earlier lexicon file"}
-{"lemma": "continuar", "pos": "verb", "level": "A2", "zipf": 4.62, "hint": "to continue", "rank": 2038}
+{"lemma": "continuar", "pos": "verb", "level": "A2", "zipf": 4.62, "hint": "to continue", "rank": 2038, "theme": "transport-travel", "level_evidence": "both ratings"}
 {"lemma": "convierte", "drop": true, "reason": "form of convertir, already kept in this file"}
-{"lemma": "cuello", "pos": "noun", "level": "B1", "zipf": 4.62, "hint": "neck, collar", "rank": 2040}
-{"lemma": "definitivamente", "pos": "adverb", "level": "B2", "zipf": 4.62, "hint": "definitely", "rank": 2041}
-{"lemma": "dictadura", "pos": "noun", "level": "B2", "zipf": 4.62, "hint": "dictatorship", "rank": 2042}
-{"lemma": "década", "pos": "noun", "level": "B2", "zipf": 4.62, "hint": "decade", "rank": 2043}
-{"lemma": "establecer", "pos": "verb", "level": "B2", "zipf": 4.62, "hint": "to establish, set up", "rank": 2044}
-{"lemma": "famoso", "pos": "adjective", "level": "A2", "zipf": 4.62, "hint": "famous", "rank": 2045}
-{"lemma": "gato", "pos": "noun", "level": "A1", "zipf": 4.62, "hint": "cat", "rank": 2046}
-{"lemma": "gay", "pos": "adjective", "level": "B1", "zipf": 4.62, "hint": "gay", "rank": 2047}
-{"lemma": "lectura", "pos": "noun", "level": "B1", "zipf": 4.62, "hint": "reading", "rank": 2048}
+{"lemma": "cuello", "pos": "noun", "level": "A2", "zipf": 4.62, "hint": "neck, collar", "rank": 2040, "gender": "m", "theme": "body-health", "level_evidence": "both ratings"}
+{"lemma": "definitivamente", "pos": "adverb", "level": "B1", "zipf": 4.62, "hint": "definitely", "rank": 2041, "theme": "adverbs-connectors-B2", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "dictadura", "pos": "noun", "level": "B1", "zipf": 4.62, "hint": "dictatorship", "rank": 2042, "gender": "f", "theme": "news-politics-law", "level_evidence": "both ratings"}
+{"lemma": "década", "pos": "noun", "level": "A2", "zipf": 4.62, "hint": "decade", "rank": 2043, "gender": "f", "theme": "time-frequency", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "establecer", "pos": "verb", "level": "B1", "zipf": 4.62, "hint": "to establish, set up", "rank": 2044, "theme": "verbs-B2", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "famoso", "pos": "adjective", "level": "A1", "zipf": 4.62, "hint": "famous", "rank": 2045, "theme": "town-services", "level_evidence": "ratings A2 and A1: frequency decided"}
+{"lemma": "gato", "pos": "noun", "level": "A1", "zipf": 4.62, "hint": "cat", "rank": 2046, "gender": "m", "theme": "family", "level_evidence": "both ratings"}
+{"lemma": "gay", "pos": "adjective", "level": "B1", "zipf": 4.62, "hint": "gay", "rank": 2047, "theme": "society", "level_evidence": "ratings B2 and A2: middle"}
+{"lemma": "lectura", "pos": "noun", "level": "B1", "zipf": 4.62, "hint": "reading", "rank": 2048, "gender": "f", "theme": "abstract-nouns-B2", "level_evidence": "ratings B2 and A2: middle"}
 {"lemma": "mantiene", "drop": true, "reason": "form of mantener, already in lexicon"}
 {"lemma": "martín", "drop": true, "reason": "proper name"}
 {"lemma": "michael", "drop": true, "reason": "proper name"}
 {"lemma": "niñas", "drop": true, "reason": "form of niña, already kept in earlier lexicon file"}
-{"lemma": "oír", "pos": "verb", "level": "A2", "zipf": 4.62, "hint": "to hear", "rank": 2053}
-{"lemma": "porqué", "pos": "noun", "level": "B2", "zipf": 4.62, "hint": "reason why, cause", "rank": 2054}
+{"lemma": "oír", "pos": "verb", "level": "A2", "zipf": 4.62, "hint": "to hear", "rank": 2053, "theme": "communication-verbs", "level_evidence": "both ratings"}
+{"lemma": "porqué", "pos": "noun", "level": "B1", "zipf": 4.62, "hint": "reason why, cause", "rank": 2054, "gender": "m", "theme": "more-B2", "level_evidence": "ratings B2 and B1: frequency decided"}
 {"lemma": "posibilidades", "drop": true, "reason": "form of posibilidad, already kept in earlier lexicon file"}
-{"lemma": "príncipe", "pos": "noun", "level": "B1", "zipf": 4.62, "hint": "prince", "rank": 2056}
+{"lemma": "príncipe", "pos": "noun", "level": "A2", "zipf": 4.62, "hint": "prince", "rank": 2056, "gender": "m", "theme": "culture-leisure", "level_evidence": "ratings B1 and A2: frequency decided"}
 {"lemma": "pérez", "drop": true, "reason": "proper name"}
 {"lemma": "quedado", "drop": true, "reason": "form of quedar, already in lexicon"}
 {"lemma": "realiza", "drop": true, "reason": "form of realizar, already kept in earlier lexicon file"}
 {"lemma": "reyes", "drop": true, "reason": "plural of rey, already in lexicon"}
-{"lemma": "tiro", "pos": "noun", "level": "B2", "zipf": 4.62, "hint": "shot", "rank": 2061}
-{"lemma": "torno", "pos": "noun", "level": "B2", "zipf": 4.62, "hint": "lathe (en torno a = around, about)", "rank": 2062}
+{"lemma": "tiro", "pos": "noun", "level": "B1", "zipf": 4.62, "hint": "shot", "rank": 2061, "gender": "m", "theme": "more-general", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "torno", "pos": "noun", "level": "C1", "zipf": 4.62, "hint": "lathe (en torno a = around, about)", "rank": 2062, "gender": "m", "theme": "more-B2", "level_evidence": "second rating C1 or above: parked"}
 {"lemma": "usan", "drop": true, "reason": "form of usar, already in lexicon"}
 {"lemma": "abre", "drop": true, "reason": "form of abrir, already kept in earlier lexicon file"}
-{"lemma": "abuela", "pos": "noun", "level": "A1", "zipf": 4.61, "hint": "grandmother", "rank": 2065}
+{"lemma": "abuela", "pos": "noun", "level": "A1", "zipf": 4.61, "hint": "grandmother", "rank": 2065, "gender": "f", "theme": "family", "level_evidence": "both ratings"}
 {"lemma": "ahi", "drop": true, "reason": "unaccented variant of ahí, already in lexicon"}
 {"lemma": "cambiado", "drop": true, "reason": "form of cambiar, already in lexicon"}
-{"lemma": "carretera", "pos": "noun", "level": "B1", "zipf": 4.61, "hint": "road, highway", "rank": 2068}
-{"lemma": "caída", "pos": "noun", "level": "B2", "zipf": 4.61, "hint": "fall, drop", "rank": 2069}
-{"lemma": "cola", "pos": "noun", "level": "B1", "zipf": 4.61, "hint": "tail, queue", "rank": 2070}
+{"lemma": "carretera", "pos": "noun", "level": "A2", "zipf": 4.61, "hint": "road, highway", "rank": 2068, "gender": "f", "theme": "transport-travel", "level_evidence": "both ratings"}
+{"lemma": "caída", "pos": "noun", "level": "B1", "zipf": 4.61, "hint": "fall, drop", "rank": 2069, "gender": "f", "theme": "more-general", "level_evidence": "both ratings"}
+{"lemma": "cola", "pos": "noun", "level": "A2", "zipf": 4.61, "hint": "tail, queue", "rank": 2070, "gender": "f", "theme": "shopping-money", "level_evidence": "both ratings"}
 {"lemma": "continúa", "drop": true, "reason": "form of continuar, already kept in this file"}
 {"lemma": "convertido", "drop": true, "reason": "form of convertir, already kept in this file"}
 {"lemma": "cristo", "drop": true, "reason": "proper name"}
 {"lemma": "daba", "drop": true, "reason": "form of dar, already in lexicon"}
 {"lemma": "daniel", "drop": true, "reason": "proper name"}
-{"lemma": "disposición", "pos": "noun", "level": "B2", "zipf": 4.61, "hint": "disposition, availability, arrangement", "rank": 2076}
-{"lemma": "dueño", "pos": "noun", "level": "B1", "zipf": 4.61, "hint": "owner", "rank": 2077}
-{"lemma": "editorial", "pos": "noun", "level": "B2", "zipf": 4.61, "hint": "editorial, publishing house", "rank": 2078}
+{"lemma": "disposición", "pos": "noun", "level": "B2", "zipf": 4.61, "hint": "disposition, availability, arrangement", "rank": 2076, "gender": "f", "theme": "verbs-B2", "level_evidence": "both ratings"}
+{"lemma": "dueño", "pos": "noun", "level": "A2", "zipf": 4.61, "hint": "owner", "rank": 2077, "gender": "m", "theme": "house", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "editorial", "pos": "noun", "level": "B1", "zipf": 4.61, "hint": "editorial, publishing house", "rank": 2078, "gender": "f", "theme": "media-technology", "level_evidence": "both ratings"}
 {"lemma": "espacios", "drop": true, "reason": "plural of espacio, already in lexicon"}
 {"lemma": "fernández", "drop": true, "reason": "proper name"}
 {"lemma": "hagas", "drop": true, "reason": "form of hacer, already in lexicon"}
 {"lemma": "inglaterra", "drop": true, "reason": "proper name"}
-{"lemma": "labor", "pos": "noun", "level": "B2", "zipf": 4.61, "hint": "work, labour", "rank": 2083}
+{"lemma": "labor", "pos": "noun", "level": "B2", "zipf": 4.61, "hint": "work, labour", "rank": 2083, "gender": "f", "theme": "abstract-nouns-B2", "level_evidence": "both ratings"}
 {"lemma": "letra", "drop": true, "reason": "form of letra, already kept in lexicon_04.jsonl"}
-{"lemma": "lluvia", "pos": "noun", "level": "A2", "zipf": 4.61, "hint": "rain", "rank": 2085}
+{"lemma": "lluvia", "pos": "noun", "level": "A1", "zipf": 4.61, "hint": "rain", "rank": 2085, "gender": "f", "theme": "weather-nature", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
 {"lemma": "malos", "drop": true, "reason": "plural of malo, already in lexicon"}
-{"lemma": "marido", "pos": "noun", "level": "A2", "zipf": 4.61, "hint": "husband", "rank": 2087}
+{"lemma": "marido", "pos": "noun", "level": "A1", "zipf": 4.61, "hint": "husband", "rank": 2087, "gender": "m", "theme": "family", "level_evidence": "both ratings"}
 {"lemma": "modelos", "drop": true, "reason": "plural of modelo, already in lexicon"}
-{"lemma": "mostrar", "pos": "verb", "level": "B1", "zipf": 4.61, "hint": "to show", "rank": 2089}
-{"lemma": "oeste", "pos": "noun", "level": "A2", "zipf": 4.61, "hint": "west", "rank": 2090}
+{"lemma": "mostrar", "pos": "verb", "level": "B1", "zipf": 4.61, "hint": "to show", "rank": 2089, "theme": "action-verbs", "level_evidence": "both ratings"}
+{"lemma": "oeste", "pos": "noun", "level": "A1", "zipf": 4.61, "hint": "west", "rank": 2090, "gender": "m", "theme": "directions", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
 {"lemma": "opiniones", "drop": true, "reason": "plural of opinión, already in lexicon"}
 {"lemma": "periodista", "drop": true, "reason": "form of periodista, already kept in lexicon_04.jsonl"}
 {"lemma": "piensan", "drop": true, "reason": "form of pensar, already in lexicon"}
-{"lemma": "poder", "pos": "noun", "level": "B1", "zipf": 4.61, "hint": "power", "rank": 2094}
+{"lemma": "poder", "pos": "noun", "level": "B1", "zipf": 4.61, "hint": "power", "rank": 2094, "gender": "m", "theme": "abstract-general", "level_evidence": "both ratings"}
 {"lemma": "prácticas", "drop": true, "reason": "form of práctica, already kept in earlier lexicon file"}
 {"lemma": "puedas", "drop": true, "reason": "form of poder, already in lexicon"}
 {"lemma": "sentimiento", "drop": true, "reason": "form of sentimiento, already kept in lexicon_04.jsonl"}
-{"lemma": "ser", "pos": "noun", "level": "B2", "zipf": 4.61, "hint": "being, human being", "rank": 2098}
+{"lemma": "ser", "pos": "noun", "level": "A2", "zipf": 4.61, "hint": "being, human being", "rank": 2098, "gender": "m", "theme": "function", "level_evidence": "ratings A2 and B1: frequency decided"}
 {"lemma": "situaciones", "drop": true, "reason": "plural of situación, already in lexicon"}
-{"lemma": "suma", "pos": "noun", "level": "B1", "zipf": 4.61, "hint": "sum, addition", "rank": 2100}
-{"lemma": "tasa", "pos": "noun", "level": "B2", "zipf": 4.61, "hint": "rate, fee", "rank": 2101}
+{"lemma": "suma", "pos": "noun", "level": "B1", "zipf": 4.61, "hint": "sum, addition", "rank": 2100, "gender": "f", "theme": "education", "level_evidence": "both ratings"}
+{"lemma": "tasa", "pos": "noun", "level": "B2", "zipf": 4.61, "hint": "rate, fee", "rank": 2101, "gender": "f", "theme": "work-economy", "level_evidence": "both ratings"}
 {"lemma": "tenes", "drop": true, "reason": "vos form of tener, already in lexicon"}
 {"lemma": "tocar", "drop": true, "reason": "form of tocar, already kept in lexicon_04.jsonl"}
-{"lemma": "tranquilo", "pos": "adjective", "level": "A2", "zipf": 4.61, "hint": "calm, quiet", "rank": 2104}
-{"lemma": "universal", "pos": "adjective", "level": "B2", "zipf": 4.61, "hint": "universal", "rank": 2105}
-{"lemma": "usado", "pos": "adjective", "level": "B1", "zipf": 4.61, "hint": "used, second-hand", "rank": 2106}
+{"lemma": "tranquilo", "pos": "adjective", "level": "A1", "zipf": 4.61, "hint": "calm, quiet", "rank": 2104, "theme": "character-feelings", "level_evidence": "ratings A2 and A1: frequency decided"}
+{"lemma": "universal", "pos": "adjective", "level": "B1", "zipf": 4.61, "hint": "universal", "rank": 2105, "theme": "adjectives-B2", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "usado", "pos": "adjective", "level": "A2", "zipf": 4.61, "hint": "used, second-hand", "rank": 2106, "theme": "action-verbs", "level_evidence": "ratings B1 and A2: frequency decided"}
 {"lemma": "viejos", "drop": true, "reason": "plural of viejo, already in lexicon"}
-{"lemma": "vivienda", "pos": "noun", "level": "B2", "zipf": 4.61, "hint": "housing, dwelling", "rank": 2108}
+{"lemma": "vivienda", "pos": "noun", "level": "A2", "zipf": 4.61, "hint": "housing, dwelling", "rank": 2108, "gender": "f", "theme": "house", "level_evidence": "both ratings"}
 {"lemma": "viviendo", "drop": true, "reason": "form of vivir, already in lexicon"}
-{"lemma": "absolutamente", "pos": "adverb", "level": "B2", "zipf": 4.6, "hint": "absolutely", "rank": 2110}
-{"lemma": "alegría", "pos": "noun", "level": "B1", "zipf": 4.6, "hint": "joy, happiness", "rank": 2111}
-{"lemma": "amistad", "pos": "noun", "level": "B1", "zipf": 4.6, "hint": "friendship", "rank": 2112}
-{"lemma": "anteriormente", "pos": "adverb", "level": "B2", "zipf": 4.6, "hint": "previously, before", "rank": 2113}
+{"lemma": "absolutamente", "pos": "adverb", "level": "B1", "zipf": 4.6, "hint": "absolutely", "rank": 2110, "theme": "adverbs-connectors", "level_evidence": "both ratings"}
+{"lemma": "alegría", "pos": "noun", "level": "A2", "zipf": 4.6, "hint": "joy, happiness", "rank": 2111, "gender": "f", "theme": "character-feelings", "level_evidence": "both ratings"}
+{"lemma": "amistad", "pos": "noun", "level": "A2", "zipf": 4.6, "hint": "friendship", "rank": 2112, "gender": "f", "theme": "family", "level_evidence": "both ratings"}
+{"lemma": "anteriormente", "pos": "adverb", "level": "B1", "zipf": 4.6, "hint": "previously, before", "rank": 2113, "theme": "adverbs-connectors", "level_evidence": "both ratings"}
 {"lemma": "aparecen", "drop": true, "reason": "form of aparecer, already kept in earlier lexicon file"}
 {"lemma": "buscan", "drop": true, "reason": "form of buscar, already in lexicon"}
 {"lemma": "castro", "drop": true, "reason": "proper name"}
-{"lemma": "cero", "pos": "numeral", "level": "A1", "zipf": 4.6, "hint": "zero", "rank": 2117}
+{"lemma": "cero", "pos": "numeral", "level": "A1", "zipf": 4.6, "hint": "zero", "rank": 2117, "theme": "numbers", "level_evidence": "both ratings"}
 {"lemma": "cliente", "drop": true, "reason": "form of cliente, already kept in lexicon_04.jsonl"}
-{"lemma": "concierto", "pos": "noun", "level": "A2", "zipf": 4.6, "hint": "concert", "rank": 2119}
-{"lemma": "considerado", "pos": "adjective", "level": "B2", "zipf": 4.6, "hint": "considerate, regarded", "rank": 2120}
-{"lemma": "correr", "pos": "verb", "level": "A2", "zipf": 4.6, "hint": "to run", "rank": 2121}
+{"lemma": "concierto", "pos": "noun", "level": "A1", "zipf": 4.6, "hint": "concert", "rank": 2119, "gender": "m", "theme": "leisure", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "considerado", "pos": "adjective", "level": "B2", "zipf": 4.6, "hint": "considerate, regarded", "rank": 2120, "theme": "adjectives-B2", "level_evidence": "both ratings"}
+{"lemma": "correr", "pos": "verb", "level": "A1", "zipf": 4.6, "hint": "to run", "rank": 2121, "theme": "leisure", "level_evidence": "both ratings"}
 {"lemma": "culturales", "drop": true, "reason": "form of cultural, already kept in earlier lexicon file"}
 {"lemma": "córdoba", "drop": true, "reason": "proper name"}
 {"lemma": "dale", "drop": true, "reason": "form of dar with enclitic pronoun"}
-{"lemma": "descripción", "pos": "noun", "level": "B1", "zipf": 4.6, "hint": "description", "rank": 2125}
+{"lemma": "descripción", "pos": "noun", "level": "A2", "zipf": 4.6, "hint": "description", "rank": 2125, "gender": "f", "theme": "communication", "level_evidence": "ratings B1 and A2: frequency decided"}
 {"lemma": "diría", "drop": true, "reason": "form of decir, already in lexicon"}
 {"lemma": "edificios", "drop": true, "reason": "form of edificio, already kept in earlier lexicon file"}
 {"lemma": "elegido", "drop": true, "reason": "form of elegir, already kept in earlier lexicon file"}
 {"lemma": "encontré", "drop": true, "reason": "form of encontrar, already in lexicon"}
-{"lemma": "evolución", "pos": "noun", "level": "B2", "zipf": 4.6, "hint": "evolution, development", "rank": 2130}
+{"lemma": "evolución", "pos": "noun", "level": "B1", "zipf": 4.6, "hint": "evolution, development", "rank": 2130, "gender": "f", "theme": "action-verbs", "level_evidence": "both ratings"}
 {"lemma": "fuese", "drop": true, "reason": "form of ser/ir, already in lexicon"}
 {"lemma": "haría", "drop": true, "reason": "form of hacer, already in lexicon"}
 {"lemma": "iban", "drop": true, "reason": "form of ir, already in lexicon"}
 {"lemma": "iglesias", "drop": true, "reason": "plural of iglesia, already in lexicon"}
-{"lemma": "indígena", "pos": "adjective", "level": "B2", "zipf": 4.6, "hint": "indigenous", "rank": 2135}
-{"lemma": "infantil", "pos": "adjective", "level": "B1", "zipf": 4.6, "hint": "children's, childish", "rank": 2136}
+{"lemma": "indígena", "pos": "adjective", "level": "B1", "zipf": 4.6, "hint": "indigenous", "rank": 2135, "theme": "town-geography", "level_evidence": "both ratings"}
+{"lemma": "infantil", "pos": "adjective", "level": "A2", "zipf": 4.6, "hint": "children's, childish", "rank": 2136, "theme": "more-everyday", "level_evidence": "ratings A2 and B1: frequency decided"}
 {"lemma": "ingreso", "drop": true, "reason": "form of ingreso, already kept in earlier lexicon file"}
 {"lemma": "investigaciones", "drop": true, "reason": "plural of investigación, already in lexicon"}
-{"lemma": "mexicano", "pos": "noun", "level": "B1", "zipf": 4.6, "hint": "Mexican man", "rank": 2139}
-{"lemma": "moneda", "pos": "noun", "level": "B1", "zipf": 4.6, "hint": "coin, currency", "rank": 2140}
-{"lemma": "motor", "pos": "noun", "level": "B1", "zipf": 4.6, "hint": "engine, motor", "rank": 2141}
-{"lemma": "nacer", "pos": "verb", "level": "B1", "zipf": 4.6, "hint": "to be born", "rank": 2142}
+{"lemma": "mexicano", "pos": "noun", "level": "A1", "zipf": 4.6, "hint": "Mexican man", "rank": 2139, "gender": "m", "theme": "more-everyday", "level_evidence": "ratings A2 and A1: frequency decided"}
+{"lemma": "moneda", "pos": "noun", "level": "A2", "zipf": 4.6, "hint": "coin, currency", "rank": 2140, "gender": "f", "theme": "shopping-money", "level_evidence": "both ratings"}
+{"lemma": "motor", "pos": "noun", "level": "A2", "zipf": 4.6, "hint": "engine, motor", "rank": 2141, "gender": "m", "theme": "transport-travel", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "nacer", "pos": "verb", "level": "A1", "zipf": 4.6, "hint": "to be born", "rank": 2142, "theme": "identity", "level_evidence": "ratings A2 and A1: frequency decided"}
 {"lemma": "negros", "drop": true, "reason": "plural of negro, already in lexicon"}
-{"lemma": "occidental", "pos": "adjective", "level": "B2", "zipf": 4.6, "hint": "western, Western", "rank": 2144}
+{"lemma": "occidental", "pos": "adjective", "level": "B1", "zipf": 4.6, "hint": "western, Western", "rank": 2144, "theme": "town-geography", "level_evidence": "both ratings"}
 {"lemma": "panamá", "drop": true, "reason": "proper name"}
-{"lemma": "permanente", "pos": "adjective", "level": "B2", "zipf": 4.6, "hint": "permanent", "rank": 2146}
+{"lemma": "permanente", "pos": "adjective", "level": "B1", "zipf": 4.6, "hint": "permanent", "rank": 2146, "theme": "description", "level_evidence": "both ratings"}
 {"lemma": "populares", "drop": true, "reason": "plural of popular, already in lexicon"}
-{"lemma": "prácticamente", "pos": "adverb", "level": "B2", "zipf": 4.6, "hint": "practically, almost", "rank": 2148}
-{"lemma": "punta", "pos": "noun", "level": "B1", "zipf": 4.6, "hint": "tip, point, end", "rank": 2149}
+{"lemma": "prácticamente", "pos": "adverb", "level": "B1", "zipf": 4.6, "hint": "practically, almost", "rank": 2148, "theme": "adverbs-connectors", "level_evidence": "both ratings"}
+{"lemma": "punta", "pos": "noun", "level": "B1", "zipf": 4.6, "hint": "tip, point, end", "rank": 2149, "gender": "f", "theme": "description", "level_evidence": "both ratings"}
 {"lemma": "realizó", "drop": true, "reason": "form of realizar, already kept in this file"}
 {"lemma": "salga", "drop": true, "reason": "form of salir, already in lexicon"}
 {"lemma": "sub", "drop": true, "reason": "fragment, prefix"}
 {"lemma": "soler", "drop": true, "reason": "form of soler, already kept in lexicon_04.jsonl"}
-{"lemma": "traducción", "pos": "noun", "level": "B1", "zipf": 4.6, "hint": "translation", "rank": 2154}
-{"lemma": "tráfico", "pos": "noun", "level": "B1", "zipf": 4.6, "hint": "traffic", "rank": 2155}
+{"lemma": "traducción", "pos": "noun", "level": "A2", "zipf": 4.6, "hint": "translation", "rank": 2154, "gender": "f", "theme": "work-study", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "tráfico", "pos": "noun", "level": "A2", "zipf": 4.6, "hint": "traffic", "rank": 2155, "gender": "m", "theme": "transport-travel", "level_evidence": "both ratings"}
 {"lemma": "universidades", "drop": true, "reason": "plural of universidad, already in lexicon"}
-{"lemma": "ángel", "pos": "noun", "level": "B1", "zipf": 4.6, "hint": "angel", "rank": 2157}
+{"lemma": "ángel", "pos": "noun", "level": "B1", "zipf": 4.6, "hint": "angel", "rank": 2157, "gender": "m", "theme": "religion", "level_evidence": "both ratings"}
 {"lemma": "actuales", "drop": true, "reason": "plural of actual, already in lexicon"}
-{"lemma": "adentro", "pos": "adverb", "level": "B1", "zipf": 4.59, "hint": "inside, indoors", "rank": 2159}
+{"lemma": "adentro", "pos": "adverb", "level": "A2", "zipf": 4.59, "hint": "inside, indoors", "rank": 2159, "theme": "function", "level_evidence": "both ratings"}
 {"lemma": "ana", "drop": true, "reason": "proper name"}
-{"lemma": "caliente", "pos": "adjective", "level": "A2", "zipf": 4.59, "hint": "hot, warm", "rank": 2161}
+{"lemma": "caliente", "pos": "adjective", "level": "A1", "zipf": 4.59, "hint": "hot, warm", "rank": 2161, "theme": "food", "level_evidence": "both ratings"}
 {"lemma": "caracas", "drop": true, "reason": "proper name"}
-{"lemma": "cariño", "pos": "noun", "level": "B1", "zipf": 4.59, "hint": "affection, fondness", "rank": 2163}
-{"lemma": "chino", "pos": "noun", "level": "B1", "zipf": 4.59, "hint": "Chinese (language), Chinese man", "rank": 2164}
+{"lemma": "cariño", "pos": "noun", "level": "A2", "zipf": 4.59, "hint": "affection, fondness", "rank": 2163, "gender": "m", "theme": "relationships-society", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "chino", "pos": "noun", "level": "A1", "zipf": 4.59, "hint": "Chinese (language), Chinese man", "rank": 2164, "gender": "m", "theme": "more-basics", "level_evidence": "both ratings"}
 {"lemma": "consejos", "drop": true, "reason": "plural of consejo, already in lexicon"}
-{"lemma": "constitucional", "pos": "adjective", "level": "B2", "zipf": 4.59, "hint": "constitutional", "rank": 2166}
-{"lemma": "controlar", "pos": "verb", "level": "B1", "zipf": 4.59, "hint": "to control, check", "rank": 2167}
-{"lemma": "coronel", "pos": "noun", "level": "B2", "zipf": 4.59, "hint": "colonel", "rank": 2168}
+{"lemma": "constitucional", "pos": "adjective", "level": "B2", "zipf": 4.59, "hint": "constitutional", "rank": 2166, "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "controlar", "pos": "verb", "level": "B1", "zipf": 4.59, "hint": "to control, check", "rank": 2167, "theme": "verbs-B2", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "coronel", "pos": "noun", "level": "C1", "zipf": 4.59, "hint": "colonel", "rank": 2168, "gender": "m", "theme": "law-politics", "level_evidence": "second rating C1 or above: parked"}
 {"lemma": "diputado", "drop": true, "reason": "form of diputado, already kept in earlier lexicon file"}
-{"lemma": "disfrutar", "pos": "verb", "level": "B1", "zipf": 4.59, "hint": "to enjoy", "rank": 2170}
+{"lemma": "disfrutar", "pos": "verb", "level": "A2", "zipf": 4.59, "hint": "to enjoy", "rank": 2170, "theme": "leisure-sport", "level_evidence": "both ratings"}
 {"lemma": "enfermedades", "drop": true, "reason": "form of enfermedad, already kept in earlier lexicon file"}
 {"lemma": "enrique", "drop": true, "reason": "proper name"}
-{"lemma": "entero", "pos": "adjective", "level": "B1", "zipf": 4.59, "hint": "whole, entire", "rank": 2173}
+{"lemma": "entero", "pos": "adjective", "level": "A2", "zipf": 4.59, "hint": "whole, entire", "rank": 2173, "theme": "description", "level_evidence": "both ratings"}
 {"lemma": "esperaba", "drop": true, "reason": "form of esperar, already in lexicon"}
-{"lemma": "excepto", "pos": "preposition", "level": "B1", "zipf": 4.59, "hint": "except", "rank": 2175}
+{"lemma": "excepto", "pos": "preposition", "level": "A2", "zipf": 4.59, "hint": "except", "rank": 2175, "theme": "function", "level_evidence": "ratings A2 and B1: frequency decided"}
 {"lemma": "experiencias", "drop": true, "reason": "plural of experiencia, already in lexicon"}
-{"lemma": "filosofía", "pos": "noun", "level": "B2", "zipf": 4.59, "hint": "philosophy", "rank": 2177}
+{"lemma": "filosofía", "pos": "noun", "level": "A2", "zipf": 4.59, "hint": "philosophy", "rank": 2177, "gender": "f", "theme": "work-study", "level_evidence": "ratings A2 and B1: frequency decided"}
 {"lemma": "guatemala", "drop": true, "reason": "proper name"}
 {"lemma": "hiciste", "drop": true, "reason": "form of hacer, already in lexicon"}
 {"lemma": "james", "drop": true, "reason": "proper name"}
-{"lemma": "licencia", "pos": "noun", "level": "B2", "zipf": 4.59, "hint": "licence, leave, degree", "rank": 2181}
+{"lemma": "licencia", "pos": "noun", "level": "B1", "zipf": 4.59, "hint": "licence, leave, degree", "rank": 2181, "gender": "f", "theme": "work-economy", "level_evidence": "ratings B2 and B1: frequency decided"}
 {"lemma": "millón", "drop": true, "reason": "form of millón, already in lexicon"}
-{"lemma": "parlamento", "pos": "noun", "level": "B2", "zipf": 4.59, "hint": "parliament", "rank": 2183}
-{"lemma": "pecho", "pos": "noun", "level": "B1", "zipf": 4.59, "hint": "chest, breast", "rank": 2184}
-{"lemma": "pelea", "pos": "noun", "level": "B1", "zipf": 4.59, "hint": "fight, quarrel", "rank": 2185}
+{"lemma": "parlamento", "pos": "noun", "level": "B1", "zipf": 4.59, "hint": "parliament", "rank": 2183, "gender": "m", "theme": "news-politics-law", "level_evidence": "both ratings"}
+{"lemma": "pecho", "pos": "noun", "level": "A2", "zipf": 4.59, "hint": "chest, breast", "rank": 2184, "gender": "m", "theme": "body-health", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "pelea", "pos": "noun", "level": "B1", "zipf": 4.59, "hint": "fight, quarrel", "rank": 2185, "gender": "f", "theme": "relationships-society", "level_evidence": "both ratings"}
 {"lemma": "pensaba", "drop": true, "reason": "form of pensar, already in lexicon"}
-{"lemma": "perfectamente", "pos": "adverb", "level": "B1", "zipf": 4.59, "hint": "perfectly", "rank": 2187}
-{"lemma": "proteger", "pos": "verb", "level": "B1", "zipf": 4.59, "hint": "to protect", "rank": 2188}
+{"lemma": "perfectamente", "pos": "adverb", "level": "A2", "zipf": 4.59, "hint": "perfectly", "rank": 2187, "theme": "adverbs-connectors", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "proteger", "pos": "verb", "level": "B1", "zipf": 4.59, "hint": "to protect", "rank": 2188, "theme": "nature-environment", "level_evidence": "both ratings"}
 {"lemma": "publicación", "drop": true, "reason": "form of publicación, already kept in lexicon_04.jsonl"}
-{"lemma": "reducir", "pos": "verb", "level": "B1", "zipf": 4.59, "hint": "to reduce", "rank": 2190}
+{"lemma": "reducir", "pos": "verb", "level": "B1", "zipf": 4.59, "hint": "to reduce", "rank": 2190, "theme": "action-verbs", "level_evidence": "both ratings"}
 {"lemma": "salen", "drop": true, "reason": "form of salir, already in lexicon"}
-{"lemma": "secundaria", "pos": "noun", "level": "B1", "zipf": 4.59, "hint": "secondary school", "rank": 2192}
-{"lemma": "toque", "pos": "noun", "level": "B2", "zipf": 4.59, "hint": "touch, knock", "rank": 2193}
-{"lemma": "tío", "pos": "noun", "level": "A2", "zipf": 4.59, "hint": "uncle", "rank": 2194}
-{"lemma": "volumen", "pos": "noun", "level": "B2", "zipf": 4.59, "hint": "volume", "rank": 2195}
-{"lemma": "ámbito", "pos": "noun", "level": "B2", "zipf": 4.59, "hint": "sphere, field, scope", "rank": 2196}
-{"lemma": "alianza", "pos": "noun", "level": "B2", "zipf": 4.58, "hint": "alliance", "rank": 2197}
-{"lemma": "amenaza", "pos": "noun", "level": "B2", "zipf": 4.58, "hint": "threat", "rank": 2198}
+{"lemma": "secundaria", "pos": "noun", "level": "A2", "zipf": 4.59, "hint": "secondary school", "rank": 2192, "gender": "f", "theme": "more-everyday", "level_evidence": "both ratings"}
+{"lemma": "toque", "pos": "noun", "level": "B1", "zipf": 4.59, "hint": "touch, knock", "rank": 2193, "gender": "m", "theme": "more-B2", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "tío", "pos": "noun", "level": "A1", "zipf": 4.59, "hint": "uncle", "rank": 2194, "gender": "m", "theme": "family", "level_evidence": "both ratings"}
+{"lemma": "volumen", "pos": "noun", "level": "A2", "zipf": 4.59, "hint": "volume", "rank": 2195, "gender": "m", "theme": "media-technology", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "ámbito", "pos": "noun", "level": "B2", "zipf": 4.59, "hint": "sphere, field, scope", "rank": 2196, "gender": "m", "theme": "society", "level_evidence": "both ratings"}
+{"lemma": "alianza", "pos": "noun", "level": "B2", "zipf": 4.58, "hint": "alliance", "rank": 2197, "gender": "f", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "amenaza", "pos": "noun", "level": "B1", "zipf": 4.58, "hint": "threat", "rank": 2198, "gender": "f", "theme": "news-politics-law", "level_evidence": "both ratings"}
 {"lemma": "art", "drop": true, "reason": "English intrusion, fragment"}
 {"lemma": "artes", "drop": true, "reason": "plural of arte, already in lexicon"}
-{"lemma": "campeón", "pos": "noun", "level": "B1", "zipf": 4.58, "hint": "champion", "rank": 2201}
-{"lemma": "castillo", "pos": "noun", "level": "B1", "zipf": 4.58, "hint": "castle", "rank": 2202}
+{"lemma": "campeón", "pos": "noun", "level": "A2", "zipf": 4.58, "hint": "champion", "rank": 2201, "gender": "m", "theme": "leisure-sport", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "castillo", "pos": "noun", "level": "A2", "zipf": 4.58, "hint": "castle", "rank": 2202, "gender": "m", "theme": "town-services", "level_evidence": "both ratings"}
 {"lemma": "cataluña", "drop": true, "reason": "proper name"}
 {"lemma": "civiles", "drop": true, "reason": "plural of civil, already in lexicon"}
 {"lemma": "cm", "drop": true, "reason": "abbreviation"}
-{"lemma": "colectivo", "pos": "adjective", "level": "B2", "zipf": 4.58, "hint": "collective", "rank": 2206}
-{"lemma": "complejo", "pos": "adjective", "level": "B2", "zipf": 4.58, "hint": "complex", "rank": 2207}
-{"lemma": "conexión", "pos": "noun", "level": "B1", "zipf": 4.58, "hint": "connection", "rank": 2208}
-{"lemma": "consistir", "pos": "verb", "level": "B2", "zipf": 4.58, "hint": "to consist", "rank": 2209}
+{"lemma": "colectivo", "pos": "adjective", "level": "B2", "zipf": 4.58, "hint": "collective", "rank": 2206, "theme": "society", "level_evidence": "both ratings"}
+{"lemma": "complejo", "pos": "adjective", "level": "B1", "zipf": 4.58, "hint": "complex", "rank": 2207, "theme": "description", "level_evidence": "both ratings"}
+{"lemma": "conexión", "pos": "noun", "level": "A2", "zipf": 4.58, "hint": "connection", "rank": 2208, "gender": "f", "theme": "media-technology", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "consistir", "pos": "verb", "level": "B1", "zipf": 4.58, "hint": "to consist", "rank": 2209, "theme": "action-verbs", "level_evidence": "both ratings"}
 {"lemma": "decirle", "drop": true, "reason": "form of decir with enclitic pronoun"}
-{"lemma": "divertido", "pos": "adjective", "level": "A2", "zipf": 4.58, "hint": "fun, entertaining", "rank": 2211}
+{"lemma": "divertido", "pos": "adjective", "level": "A1", "zipf": 4.58, "hint": "fun, entertaining", "rank": 2211, "theme": "description", "level_evidence": "both ratings"}
 {"lemma": "económicos", "drop": true, "reason": "form of económico, already kept in earlier lexicon file"}
 {"lemma": "encontramos", "drop": true, "reason": "form of encontrar, already in lexicon"}
 {"lemma": "escucha", "drop": true, "reason": "form of escuchar, already kept in earlier lexicon file"}
-{"lemma": "fotografía", "pos": "noun", "level": "A2", "zipf": 4.58, "hint": "photograph, photography", "rank": 2215}
+{"lemma": "fotografía", "pos": "noun", "level": "A2", "zipf": 4.58, "hint": "photograph, photography", "rank": 2215, "gender": "f", "theme": "media-technology", "level_evidence": "both ratings"}
 {"lemma": "fueran", "drop": true, "reason": "form of ser/ir, already in lexicon"}
 {"lemma": "intentar", "drop": true, "reason": "form of intentar, already kept in lexicon_04.jsonl"}
 {"lemma": "leyendo", "drop": true, "reason": "form of leer, already in lexicon"}
 {"lemma": "lindo", "drop": true, "reason": "form of lindo, already kept in lexicon_04.jsonl"}
-{"lemma": "loco", "pos": "adjective", "level": "B1", "zipf": 4.58, "hint": "crazy, mad", "rank": 2220}
-{"lemma": "límite", "pos": "noun", "level": "B1", "zipf": 4.58, "hint": "limit", "rank": 2221}
-{"lemma": "mezcla", "pos": "noun", "level": "B2", "zipf": 4.58, "hint": "mixture, blend", "rank": 2222}
+{"lemma": "loco", "pos": "adjective", "level": "A2", "zipf": 4.58, "hint": "crazy, mad", "rank": 2220, "theme": "character-feelings", "level_evidence": "both ratings"}
+{"lemma": "límite", "pos": "noun", "level": "B1", "zipf": 4.58, "hint": "limit", "rank": 2221, "gender": "m", "theme": "abstract-general", "level_evidence": "both ratings"}
+{"lemma": "mezcla", "pos": "noun", "level": "B1", "zipf": 4.58, "hint": "mixture, blend", "rank": 2222, "gender": "f", "theme": "description", "level_evidence": "both ratings"}
 {"lemma": "objeto", "drop": true, "reason": "form of objeto, already kept in lexicon_04.jsonl"}
-{"lemma": "parar", "pos": "verb", "level": "B1", "zipf": 4.58, "hint": "to stop", "rank": 2224}
+{"lemma": "parar", "pos": "verb", "level": "A2", "zipf": 4.58, "hint": "to stop", "rank": 2224, "theme": "transport-travel", "level_evidence": "both ratings"}
 {"lemma": "paul", "drop": true, "reason": "proper name"}
 {"lemma": "perfecta", "drop": true, "reason": "form of perfecto, already kept in earlier lexicon file"}
-{"lemma": "poesía", "pos": "noun", "level": "B1", "zipf": 4.58, "hint": "poetry, poem", "rank": 2227}
+{"lemma": "poesía", "pos": "noun", "level": "B1", "zipf": 4.58, "hint": "poetry, poem", "rank": 2227, "gender": "f", "theme": "culture-leisure", "level_evidence": "both ratings"}
 {"lemma": "policías", "drop": true, "reason": "plural of policía, already in lexicon"}
-{"lemma": "preferir", "pos": "verb", "level": "A2", "zipf": 4.58, "hint": "to prefer", "rank": 2229}
+{"lemma": "preferir", "pos": "verb", "level": "A1", "zipf": 4.58, "hint": "to prefer", "rank": 2229, "theme": "routine-verbs", "level_evidence": "both ratings"}
 {"lemma": "rafael", "drop": true, "reason": "proper name"}
-{"lemma": "raza", "pos": "noun", "level": "B2", "zipf": 4.58, "hint": "race, breed", "rank": 2231}
-{"lemma": "reacción", "pos": "noun", "level": "B2", "zipf": 4.58, "hint": "reaction", "rank": 2232}
+{"lemma": "raza", "pos": "noun", "level": "B1", "zipf": 4.58, "hint": "race, breed", "rank": 2231, "gender": "f", "theme": "society", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "reacción", "pos": "noun", "level": "B1", "zipf": 4.58, "hint": "reaction", "rank": 2232, "gender": "f", "theme": "abstract-nouns-B2", "level_evidence": "ratings B2 and B1: frequency decided"}
 {"lemma": "representante", "drop": true, "reason": "form of representante, already kept in lexicon_04.jsonl"}
-{"lemma": "salón", "pos": "noun", "level": "B1", "zipf": 4.58, "hint": "living room, hall", "rank": 2234}
+{"lemma": "salón", "pos": "noun", "level": "A1", "zipf": 4.58, "hint": "living room, hall", "rank": 2234, "gender": "m", "theme": "house", "level_evidence": "both ratings"}
 {"lemma": "señores", "drop": true, "reason": "plural of señor, already in lexicon"}
 {"lemma": "siga", "drop": true, "reason": "form of seguir, already in lexicon"}
 {"lemma": "tendrán", "drop": true, "reason": "form of tener, already in lexicon"}
-{"lemma": "traer", "pos": "verb", "level": "A2", "zipf": 4.58, "hint": "to bring", "rank": 2238}
+{"lemma": "traer", "pos": "verb", "level": "A2", "zipf": 4.58, "hint": "to bring", "rank": 2238, "theme": "transport-travel", "level_evidence": "both ratings"}
 {"lemma": "técnica", "drop": true, "reason": "form of técnica, already kept in lexicon_04.jsonl"}
 {"lemma": "vieron", "drop": true, "reason": "form of ver, already in lexicon"}
 {"lemma": "áfrica", "drop": true, "reason": "proper name"}
-{"lemma": "árbol", "pos": "noun", "level": "A2", "zipf": 4.58, "hint": "tree", "rank": 2242}
+{"lemma": "árbol", "pos": "noun", "level": "A1", "zipf": 4.58, "hint": "tree", "rank": 2242, "gender": "m", "theme": "weather-nature", "level_evidence": "both ratings"}
 {"lemma": "árboles", "drop": true, "reason": "plural of árbol, already kept in this file"}
-{"lemma": "útil", "pos": "adjective", "level": "B1", "zipf": 4.58, "hint": "useful", "rank": 2244}
-{"lemma": "amplio", "pos": "adjective", "level": "B2", "zipf": 4.57, "hint": "wide, extensive, ample", "rank": 2245}
+{"lemma": "útil", "pos": "adjective", "level": "A2", "zipf": 4.58, "hint": "useful", "rank": 2244, "theme": "description", "level_evidence": "both ratings"}
+{"lemma": "amplio", "pos": "adjective", "level": "B1", "zipf": 4.57, "hint": "wide, extensive, ample", "rank": 2245, "theme": "home", "level_evidence": "both ratings"}
 {"lemma": "autos", "drop": true, "reason": "plural of auto, already in lexicon"}
 {"lemma": "bancos", "drop": true, "reason": "plural of banco, already in lexicon"}
-{"lemma": "bosque", "pos": "noun", "level": "B1", "zipf": 4.57, "hint": "forest, wood", "rank": 2248}
+{"lemma": "bosque", "pos": "noun", "level": "A2", "zipf": 4.57, "hint": "forest, wood", "rank": 2248, "gender": "m", "theme": "nature-weather", "level_evidence": "both ratings"}
 {"lemma": "causas", "drop": true, "reason": "plural of causa, already in lexicon"}
 {"lemma": "cuestiones", "drop": true, "reason": "plural of cuestión, already in lexicon"}
 {"lemma": "dejen", "drop": true, "reason": "form of dejar, already in lexicon"}
-{"lemma": "denuncia", "pos": "noun", "level": "B2", "zipf": 4.57, "hint": "complaint, report (to authorities)", "rank": 2252}
-{"lemma": "desarrollar", "pos": "verb", "level": "B2", "zipf": 4.57, "hint": "to develop", "rank": 2253}
+{"lemma": "denuncia", "pos": "noun", "level": "B1", "zipf": 4.57, "hint": "complaint, report (to authorities)", "rank": 2252, "gender": "f", "theme": "news-politics-law", "level_evidence": "both ratings"}
+{"lemma": "desarrollar", "pos": "verb", "level": "B1", "zipf": 4.57, "hint": "to develop", "rank": 2253, "theme": "action-verbs", "level_evidence": "both ratings"}
 {"lemma": "económicas", "drop": true, "reason": "form of económico, already kept in this file"}
 {"lemma": "estudiante", "drop": true, "reason": "form of estudiante, already kept in earlier lexicon file"}
 {"lemma": "europeo", "drop": true, "reason": "form of europeo, already kept in lexicon_04.jsonl"}
-{"lemma": "factor", "pos": "noun", "level": "B2", "zipf": 4.57, "hint": "factor", "rank": 2257}
-{"lemma": "fase", "pos": "noun", "level": "B2", "zipf": 4.57, "hint": "phase, stage", "rank": 2258}
+{"lemma": "factor", "pos": "noun", "level": "B1", "zipf": 4.57, "hint": "factor", "rank": 2257, "gender": "m", "theme": "abstract-general", "level_evidence": "both ratings"}
+{"lemma": "fase", "pos": "noun", "level": "B1", "zipf": 4.57, "hint": "phase, stage", "rank": 2258, "gender": "f", "theme": "abstract-general", "level_evidence": "both ratings"}
 {"lemma": "histórico", "drop": true, "reason": "form of histórico, already kept in lexicon_04.jsonl"}
-{"lemma": "ideal", "pos": "adjective", "level": "B1", "zipf": 4.57, "hint": "ideal", "rank": 2260}
-{"lemma": "ilegal", "pos": "adjective", "level": "B2", "zipf": 4.57, "hint": "illegal", "rank": 2261}
-{"lemma": "imperio", "pos": "noun", "level": "B2", "zipf": 4.57, "hint": "empire", "rank": 2262}
+{"lemma": "ideal", "pos": "adjective", "level": "A2", "zipf": 4.57, "hint": "ideal", "rank": 2260, "theme": "description", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "ilegal", "pos": "adjective", "level": "B1", "zipf": 4.57, "hint": "illegal", "rank": 2261, "theme": "news-politics-law", "level_evidence": "both ratings"}
+{"lemma": "imperio", "pos": "noun", "level": "B1", "zipf": 4.57, "hint": "empire", "rank": 2262, "gender": "m", "theme": "history", "level_evidence": "both ratings"}
 {"lemma": "islas", "drop": true, "reason": "plural of isla, already in lexicon"}
 {"lemma": "israel", "drop": true, "reason": "proper name"}
-{"lemma": "jornada", "pos": "noun", "level": "B2", "zipf": 4.57, "hint": "working day, day's work, conference", "rank": 2265}
+{"lemma": "jornada", "pos": "noun", "level": "B1", "zipf": 4.57, "hint": "working day, day's work, conference", "rank": 2265, "gender": "f", "theme": "work", "level_evidence": "both ratings"}
 {"lemma": "límites", "drop": true, "reason": "plural of límite, already kept in this file"}
 {"lemma": "maneras", "drop": true, "reason": "plural of manera, already in lexicon"}
-{"lemma": "nacimiento", "pos": "noun", "level": "B2", "zipf": 4.57, "hint": "birth", "rank": 2268}
-{"lemma": "participante", "pos": "noun", "level": "B1", "zipf": 4.57, "hint": "participant", "rank": 2269}
-{"lemma": "patrimonio", "pos": "noun", "level": "B2", "zipf": 4.57, "hint": "heritage, patrimony, assets", "rank": 2270}
-{"lemma": "pertenecer", "pos": "verb", "level": "B2", "zipf": 4.57, "hint": "to belong", "rank": 2271}
-{"lemma": "pese a", "pos": "preposition", "level": "B2", "zipf": 4.57, "hint": "despite, in spite of", "rank": 2272}
+{"lemma": "nacimiento", "pos": "noun", "level": "A2", "zipf": 4.57, "hint": "birth", "rank": 2268, "gender": "m", "theme": "identity", "level_evidence": "both ratings"}
+{"lemma": "participante", "pos": "noun", "level": "B1", "zipf": 4.57, "hint": "participant", "rank": 2269, "gender": "m/f", "theme": "verbs-B2-second", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "patrimonio", "pos": "noun", "level": "B1", "zipf": 4.57, "hint": "heritage, patrimony, assets", "rank": 2270, "gender": "m", "theme": "history", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "pertenecer", "pos": "verb", "level": "B1", "zipf": 4.57, "hint": "to belong", "rank": 2271, "theme": "action-verbs", "level_evidence": "both ratings"}
+{"lemma": "pese a", "pos": "preposition", "level": "B1", "zipf": 4.57, "hint": "despite, in spite of", "rank": 2272, "theme": "adverbs-connectors", "level_evidence": "ratings B1 and B2: frequency decided"}
 {"lemma": "pido", "drop": true, "reason": "form of pedir, already kept in earlier lexicon file"}
-{"lemma": "pieza", "pos": "noun", "level": "B1", "zipf": 4.57, "hint": "piece, part", "rank": 2274}
+{"lemma": "pieza", "pos": "noun", "level": "B1", "zipf": 4.57, "hint": "piece, part", "rank": 2274, "gender": "f", "theme": "abstract-general", "level_evidence": "both ratings"}
 {"lemma": "presentado", "drop": true, "reason": "form of presentar, already kept in this file"}
-{"lemma": "primavera", "pos": "noun", "level": "A2", "zipf": 4.57, "hint": "spring", "rank": 2276}
+{"lemma": "primavera", "pos": "noun", "level": "A1", "zipf": 4.57, "hint": "spring", "rank": 2276, "gender": "f", "theme": "time", "level_evidence": "both ratings"}
 {"lemma": "provincias", "drop": true, "reason": "plural of provincia, already in lexicon"}
-{"lemma": "recientemente", "pos": "adverb", "level": "B1", "zipf": 4.57, "hint": "recently", "rank": 2278}
-{"lemma": "reconocer", "pos": "verb", "level": "B2", "zipf": 4.57, "hint": "to recognise, acknowledge", "rank": 2279}
-{"lemma": "romper", "pos": "verb", "level": "B1", "zipf": 4.57, "hint": "to break", "rank": 2280}
-{"lemma": "rostro", "pos": "noun", "level": "B2", "zipf": 4.57, "hint": "face", "rank": 2281}
-{"lemma": "ruido", "pos": "noun", "level": "B1", "zipf": 4.57, "hint": "noise", "rank": 2282}
-{"lemma": "sal", "pos": "noun", "level": "A2", "zipf": 4.57, "hint": "salt", "rank": 2283}
+{"lemma": "recientemente", "pos": "adverb", "level": "B1", "zipf": 4.57, "hint": "recently", "rank": 2278, "theme": "adverbs-connectors", "level_evidence": "both ratings"}
+{"lemma": "reconocer", "pos": "verb", "level": "B1", "zipf": 4.57, "hint": "to recognise, acknowledge", "rank": 2279, "theme": "communication", "level_evidence": "both ratings"}
+{"lemma": "romper", "pos": "verb", "level": "A2", "zipf": 4.57, "hint": "to break", "rank": 2280, "theme": "media-technology", "level_evidence": "both ratings"}
+{"lemma": "rostro", "pos": "noun", "level": "B2", "zipf": 4.57, "hint": "face", "rank": 2281, "gender": "m", "theme": "health", "level_evidence": "both ratings"}
+{"lemma": "ruido", "pos": "noun", "level": "A2", "zipf": 4.57, "hint": "noise", "rank": 2282, "gender": "m", "theme": "house", "level_evidence": "both ratings"}
+{"lemma": "sal", "pos": "noun", "level": "A1", "zipf": 4.57, "hint": "salt", "rank": 2283, "gender": "f", "theme": "food", "level_evidence": "both ratings"}
 {"lemma": "sepa", "drop": true, "reason": "form of saber, already in lexicon"}
-{"lemma": "significado", "pos": "noun", "level": "B2", "zipf": 4.57, "hint": "meaning", "rank": 2285}
-{"lemma": "tomo", "pos": "noun", "level": "B2", "zipf": 4.57, "hint": "volume (of a book)", "rank": 2286}
-{"lemma": "vestido", "pos": "noun", "level": "A2", "zipf": 4.57, "hint": "dress, outfit", "rank": 2287}
-{"lemma": "virgen", "pos": "noun", "level": "B2", "zipf": 4.57, "hint": "virgin", "rank": 2288}
+{"lemma": "significado", "pos": "noun", "level": "A2", "zipf": 4.57, "hint": "meaning", "rank": 2285, "gender": "m", "theme": "work-study", "level_evidence": "both ratings"}
+{"lemma": "tomo", "pos": "noun", "level": "C1", "zipf": 4.57, "hint": "volume (of a book)", "rank": 2286, "gender": "m", "theme": "more-B2", "level_evidence": "second rating C1 or above: parked"}
+{"lemma": "vestido", "pos": "noun", "level": "A1", "zipf": 4.57, "hint": "dress, outfit", "rank": 2287, "gender": "m", "theme": "clothes", "level_evidence": "both ratings"}
+{"lemma": "virgen", "pos": "noun", "level": "B1", "zipf": 4.57, "hint": "virgin", "rank": 2288, "gender": "f", "theme": "more-B2", "level_evidence": "ratings B2 and B1: frequency decided"}
 {"lemma": "vosotros", "drop": true, "reason": "form of vosotros, already in lexicon"}
-{"lemma": "actuación", "pos": "noun", "level": "B2", "zipf": 4.56, "hint": "performance, action", "rank": 2290}
-{"lemma": "alcohol", "pos": "noun", "level": "B1", "zipf": 4.56, "hint": "alcohol", "rank": 2291}
+{"lemma": "actuación", "pos": "noun", "level": "B1", "zipf": 4.56, "hint": "performance, action", "rank": 2290, "gender": "f", "theme": "culture-leisure", "level_evidence": "both ratings"}
+{"lemma": "alcohol", "pos": "noun", "level": "A2", "zipf": 4.56, "hint": "alcohol", "rank": 2291, "gender": "m", "theme": "more-everyday", "level_evidence": "both ratings"}
 {"lemma": "altas", "drop": true, "reason": "form of alto, already in lexicon"}
 {"lemma": "ama", "drop": true, "reason": "form of amar, already kept in earlier lexicon file"}
-{"lemma": "apertura", "pos": "noun", "level": "B2", "zipf": 4.56, "hint": "opening", "rank": 2294}
-{"lemma": "caballo", "pos": "noun", "level": "A2", "zipf": 4.56, "hint": "horse", "rank": 2295}
-{"lemma": "cierre", "pos": "noun", "level": "B2", "zipf": 4.56, "hint": "closing, closure", "rank": 2296}
-{"lemma": "circunstancia", "pos": "noun", "level": "B2", "zipf": 4.56, "hint": "circumstance", "rank": 2297}
+{"lemma": "apertura", "pos": "noun", "level": "B1", "zipf": 4.56, "hint": "opening", "rank": 2294, "gender": "f", "theme": "more-general", "level_evidence": "both ratings"}
+{"lemma": "caballo", "pos": "noun", "level": "A1", "zipf": 4.56, "hint": "horse", "rank": 2295, "gender": "m", "theme": "weather-nature", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "cierre", "pos": "noun", "level": "B1", "zipf": 4.56, "hint": "closing, closure", "rank": 2296, "gender": "m", "theme": "more-general", "level_evidence": "both ratings"}
+{"lemma": "circunstancia", "pos": "noun", "level": "B1", "zipf": 4.56, "hint": "circumstance", "rank": 2297, "gender": "f", "theme": "abstract-general", "level_evidence": "both ratings"}
 {"lemma": "comenzar", "drop": true, "reason": "form of comenzar, already kept in earlier lexicon file"}
 {"lemma": "conocidos", "drop": true, "reason": "plural of conocido, already in lexicon"}
 {"lemma": "contenidos", "drop": true, "reason": "plural of contenido, already in lexicon"}
-{"lemma": "definición", "pos": "noun", "level": "B2", "zipf": 4.56, "hint": "definition", "rank": 2301}
-{"lemma": "desastre", "pos": "noun", "level": "B1", "zipf": 4.56, "hint": "disaster", "rank": 2302}
+{"lemma": "definición", "pos": "noun", "level": "B1", "zipf": 4.56, "hint": "definition", "rank": 2301, "gender": "f", "theme": "verbs-B2", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "desastre", "pos": "noun", "level": "B1", "zipf": 4.56, "hint": "disaster", "rank": 2302, "gender": "m", "theme": "nature-environment", "level_evidence": "both ratings"}
 {"lemma": "décadas", "drop": true, "reason": "plural of década, already kept in this file"}
-{"lemma": "efectivo", "pos": "adjective", "level": "B2", "zipf": 4.56, "hint": "effective (cash as noun)", "rank": 2304}
-{"lemma": "emergencia", "pos": "noun", "level": "B1", "zipf": 4.56, "hint": "emergency", "rank": 2305}
-{"lemma": "enlace", "pos": "noun", "level": "B2", "zipf": 4.56, "hint": "link, connection", "rank": 2306}
-{"lemma": "felicidad", "pos": "noun", "level": "B1", "zipf": 4.56, "hint": "happiness", "rank": 2307}
-{"lemma": "firme", "pos": "adjective", "level": "B2", "zipf": 4.56, "hint": "firm, steady", "rank": 2308}
-{"lemma": "fácilmente", "pos": "adverb", "level": "B1", "zipf": 4.56, "hint": "easily", "rank": 2309}
-{"lemma": "guía", "pos": "noun", "level": "B1", "zipf": 4.56, "hint": "guide, guidebook", "rank": 2310}
-{"lemma": "haz", "pos": "noun", "level": "B2", "zipf": 4.56, "hint": "bundle, beam (of light)", "rank": 2311}
+{"lemma": "efectivo", "pos": "adjective", "level": "B1", "zipf": 4.56, "hint": "effective (cash as noun)", "rank": 2304, "theme": "adjectives-B2", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "emergencia", "pos": "noun", "level": "A2", "zipf": 4.56, "hint": "emergency", "rank": 2305, "gender": "f", "theme": "news-politics-law", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "enlace", "pos": "noun", "level": "B1", "zipf": 4.56, "hint": "link, connection", "rank": 2306, "gender": "m", "theme": "media-technology", "level_evidence": "both ratings"}
+{"lemma": "felicidad", "pos": "noun", "level": "A2", "zipf": 4.56, "hint": "happiness", "rank": 2307, "gender": "f", "theme": "feelings", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "firme", "pos": "adjective", "level": "B1", "zipf": 4.56, "hint": "firm, steady", "rank": 2308, "theme": "description", "level_evidence": "both ratings"}
+{"lemma": "fácilmente", "pos": "adverb", "level": "A2", "zipf": 4.56, "hint": "easily", "rank": 2309, "theme": "adverbs-connectors", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "guía", "pos": "noun", "level": "A2", "zipf": 4.56, "hint": "guide, guidebook", "rank": 2310, "gender": "m/f", "theme": "transport-travel", "level_evidence": "both ratings"}
+{"lemma": "haz", "pos": "noun", "level": "C1", "zipf": 4.56, "hint": "bundle, beam (of light)", "rank": 2311, "gender": "m", "theme": "more-B2", "level_evidence": "second rating C1 or above: parked"}
 {"lemma": "hecha", "drop": true, "reason": "form of hecho, already in lexicon"}
 {"lemma": "herramienta", "drop": true, "reason": "form of herramienta, already kept in lexicon_04.jsonl"}
-{"lemma": "inmediato", "pos": "adjective", "level": "B1", "zipf": 4.56, "hint": "immediate", "rank": 2314}
+{"lemma": "inmediato", "pos": "adjective", "level": "B1", "zipf": 4.56, "hint": "immediate", "rank": 2314, "theme": "description", "level_evidence": "both ratings"}
 {"lemma": "iv", "drop": true, "reason": "roman numeral, abbreviation"}
-{"lemma": "jardín", "pos": "noun", "level": "A2", "zipf": 4.56, "hint": "garden", "rank": 2316}
+{"lemma": "jardín", "pos": "noun", "level": "A1", "zipf": 4.56, "hint": "garden", "rank": 2316, "gender": "m", "theme": "house", "level_evidence": "both ratings"}
 {"lemma": "llamadas", "drop": true, "reason": "plural of llamada, already in lexicon"}
-{"lemma": "maduro", "pos": "adjective", "level": "B2", "zipf": 4.56, "hint": "ripe, mature", "rank": 2318}
+{"lemma": "maduro", "pos": "adjective", "level": "A2", "zipf": 4.56, "hint": "ripe, mature", "rank": 2318, "theme": "food", "level_evidence": "ratings B1 and A2: frequency decided"}
 {"lemma": "martínez", "drop": true, "reason": "proper name"}
-{"lemma": "mina", "pos": "noun", "level": "B2", "zipf": 4.56, "hint": "mine", "rank": 2320}
-{"lemma": "máquina", "pos": "noun", "level": "B1", "zipf": 4.56, "hint": "machine", "rank": 2321}
-{"lemma": "personalidad", "pos": "noun", "level": "B2", "zipf": 4.56, "hint": "personality", "rank": 2322}
-{"lemma": "perspectiva", "pos": "noun", "level": "B2", "zipf": 4.56, "hint": "perspective, prospect", "rank": 2323}
+{"lemma": "mina", "pos": "noun", "level": "B1", "zipf": 4.56, "hint": "mine", "rank": 2320, "gender": "f", "theme": "more-general", "level_evidence": "both ratings"}
+{"lemma": "máquina", "pos": "noun", "level": "A2", "zipf": 4.56, "hint": "machine", "rank": 2321, "gender": "f", "theme": "media-technology", "level_evidence": "both ratings"}
+{"lemma": "personalidad", "pos": "noun", "level": "A2", "zipf": 4.56, "hint": "personality", "rank": 2322, "gender": "f", "theme": "character-feelings", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "perspectiva", "pos": "noun", "level": "B2", "zipf": 4.56, "hint": "perspective, prospect", "rank": 2323, "gender": "f", "theme": "communication-argument", "level_evidence": "both ratings"}
 {"lemma": "peña", "drop": true, "reason": "proper name"}
 {"lemma": "pierde", "drop": true, "reason": "form of perder, already in lexicon"}
 {"lemma": "podían", "drop": true, "reason": "form of poder, already in lexicon"}
 {"lemma": "publica", "drop": true, "reason": "form of publicar, already kept in earlier lexicon file"}
-{"lemma": "quedarse", "pos": "verb", "level": "B1", "zipf": 4.56, "hint": "to stay, remain", "rank": 2328}
+{"lemma": "quedarse", "pos": "verb", "level": "A2", "zipf": 4.56, "hint": "to stay, remain", "rank": 2328, "theme": "hygiene-routine", "level_evidence": "both ratings"}
 {"lemma": "quiso", "drop": true, "reason": "form of querer, already in lexicon"}
-{"lemma": "recuperar", "pos": "verb", "level": "B1", "zipf": 4.56, "hint": "to recover, get back", "rank": 2330}
+{"lemma": "recuperar", "pos": "verb", "level": "B1", "zipf": 4.56, "hint": "to recover, get back", "rank": 2330, "theme": "work-economy", "level_evidence": "ratings B2 and B1: frequency decided"}
 {"lemma": "responder", "drop": true, "reason": "form of responder, already kept in lexicon_04.jsonl"}
-{"lemma": "rock", "pos": "noun", "level": "B1", "zipf": 4.56, "hint": "rock music", "rank": 2332}
+{"lemma": "rock", "pos": "noun", "level": "A2", "zipf": 4.56, "hint": "rock music", "rank": 2332, "gender": "m", "theme": "more-everyday", "level_evidence": "both ratings"}
 {"lemma": "salido", "drop": true, "reason": "form of salir, already in lexicon"}
 {"lemma": "seguros", "drop": true, "reason": "plural of seguro, already in lexicon"}
 {"lemma": "viajes", "drop": true, "reason": "plural of viaje, already in lexicon"}
 {"lemma": "xd", "drop": true, "reason": "internet slang, fragment"}
-{"lemma": "agricultura", "pos": "noun", "level": "B2", "zipf": 4.55, "hint": "agriculture", "rank": 2337}
-{"lemma": "alemán", "pos": "noun", "level": "B1", "zipf": 4.55, "hint": "German (language), German man", "rank": 2338}
-{"lemma": "alternativa", "pos": "noun", "level": "B2", "zipf": 4.55, "hint": "alternative", "rank": 2339}
+{"lemma": "agricultura", "pos": "noun", "level": "B1", "zipf": 4.55, "hint": "agriculture", "rank": 2337, "gender": "f", "theme": "work", "level_evidence": "both ratings"}
+{"lemma": "alemán", "pos": "noun", "level": "A1", "zipf": 4.55, "hint": "German (language), German man", "rank": 2338, "gender": "m", "theme": "more-basics", "level_evidence": "both ratings"}
+{"lemma": "alternativa", "pos": "noun", "level": "B1", "zipf": 4.55, "hint": "alternative", "rank": 2339, "gender": "f", "theme": "verbs-B2", "level_evidence": "ratings B2 and B1: frequency decided"}
 {"lemma": "amplio", "drop": true, "reason": "form of amplio, already kept in this file"}
 {"lemma": "aquellas", "drop": true, "reason": "form of aquel, already in lexicon"}
-{"lemma": "arena", "pos": "noun", "level": "B1", "zipf": 4.55, "hint": "sand, arena", "rank": 2342}
-{"lemma": "argumento", "pos": "noun", "level": "B2", "zipf": 4.55, "hint": "argument, plot", "rank": 2343}
+{"lemma": "arena", "pos": "noun", "level": "A2", "zipf": 4.55, "hint": "sand, arena", "rank": 2342, "gender": "f", "theme": "nature-weather", "level_evidence": "both ratings"}
+{"lemma": "argumento", "pos": "noun", "level": "B1", "zipf": 4.55, "hint": "argument, plot", "rank": 2343, "gender": "m", "theme": "culture-leisure", "level_evidence": "both ratings"}
 {"lemma": "ataques", "drop": true, "reason": "form of ataque, already kept in earlier lexicon file"}
 {"lemma": "bajos", "drop": true, "reason": "plural of bajo, already in lexicon"}
 {"lemma": "by", "drop": true, "reason": "English intrusion"}
-{"lemma": "caminar", "pos": "verb", "level": "A2", "zipf": 4.55, "hint": "to walk", "rank": 2347}
+{"lemma": "caminar", "pos": "verb", "level": "A1", "zipf": 4.55, "hint": "to walk", "rank": 2347, "theme": "transport", "level_evidence": "both ratings"}
 {"lemma": "canales", "drop": true, "reason": "form of canal, already kept in earlier lexicon file"}
 {"lemma": "capaces", "drop": true, "reason": "plural of capaz, already in lexicon"}
-{"lemma": "cientos", "pos": "numeral", "level": "B1", "zipf": 4.55, "hint": "hundreds", "rank": 2350}
+{"lemma": "cientos", "pos": "numeral", "level": "A2", "zipf": 4.55, "hint": "hundreds", "rank": 2350, "theme": "more-general", "level_evidence": "ratings B1 and A2: frequency decided"}
 {"lemma": "co", "drop": true, "reason": "fragment"}
-{"lemma": "combate", "pos": "noun", "level": "B2", "zipf": 4.55, "hint": "combat, fight, bout", "rank": 2352}
-{"lemma": "consulta", "pos": "noun", "level": "B1", "zipf": 4.55, "hint": "consultation, query, doctor's office", "rank": 2353}
+{"lemma": "combate", "pos": "noun", "level": "B2", "zipf": 4.55, "hint": "combat, fight, bout", "rank": 2352, "gender": "m", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "consulta", "pos": "noun", "level": "A2", "zipf": 4.55, "hint": "consultation, query, doctor's office", "rank": 2353, "gender": "f", "theme": "body-health", "level_evidence": "ratings A2 and B1: frequency decided"}
 {"lemma": "convertirse", "drop": true, "reason": "form of convertir, already kept in this file"}
-{"lemma": "corresponder", "pos": "verb", "level": "B2", "zipf": 4.55, "hint": "to correspond, be due to", "rank": 2355}
+{"lemma": "corresponder", "pos": "verb", "level": "B1", "zipf": 4.55, "hint": "to correspond, be due to", "rank": 2355, "theme": "verbs-B2", "level_evidence": "ratings B2 and B1: frequency decided"}
 {"lemma": "daños", "drop": true, "reason": "form of daño, already kept in earlier lexicon file"}
-{"lemma": "decidido", "pos": "adjective", "level": "B1", "zipf": 4.55, "hint": "determined, decided", "rank": 2357}
+{"lemma": "decidido", "pos": "adjective", "level": "B1", "zipf": 4.55, "hint": "determined, decided", "rank": 2357, "theme": "character", "level_evidence": "ratings B2 and B1: frequency decided"}
 {"lemma": "dejaron", "drop": true, "reason": "form of dejar, already in lexicon"}
-{"lemma": "demostrar", "pos": "verb", "level": "B2", "zipf": 4.55, "hint": "to show, prove, demonstrate", "rank": 2359}
-{"lemma": "dignidad", "pos": "noun", "level": "B2", "zipf": 4.55, "hint": "dignity", "rank": 2360}
-{"lemma": "enviar", "pos": "verb", "level": "B1", "zipf": 4.55, "hint": "to send", "rank": 2361}
-{"lemma": "extremo", "pos": "noun", "level": "B2", "zipf": 4.55, "hint": "end, extreme point", "rank": 2362}
-{"lemma": "generar", "pos": "verb", "level": "B2", "zipf": 4.55, "hint": "to generate", "rank": 2363}
-{"lemma": "gol", "pos": "noun", "level": "B1", "zipf": 4.55, "hint": "goal (in sport)", "rank": 2364}
-{"lemma": "inferior", "pos": "adjective", "level": "B2", "zipf": 4.55, "hint": "lower, inferior", "rank": 2365}
+{"lemma": "demostrar", "pos": "verb", "level": "B1", "zipf": 4.55, "hint": "to show, prove, demonstrate", "rank": 2359, "theme": "mental-verbs", "level_evidence": "both ratings"}
+{"lemma": "dignidad", "pos": "noun", "level": "B2", "zipf": 4.55, "hint": "dignity", "rank": 2360, "gender": "f", "theme": "abstract-nouns-B2", "level_evidence": "both ratings"}
+{"lemma": "enviar", "pos": "verb", "level": "A2", "zipf": 4.55, "hint": "to send", "rank": 2361, "theme": "transport-travel", "level_evidence": "both ratings"}
+{"lemma": "extremo", "pos": "noun", "level": "B1", "zipf": 4.55, "hint": "end, extreme point", "rank": 2362, "gender": "m", "theme": "description", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "generar", "pos": "verb", "level": "B2", "zipf": 4.55, "hint": "to generate", "rank": 2363, "theme": "verbs-B2", "level_evidence": "both ratings"}
+{"lemma": "gol", "pos": "noun", "level": "A2", "zipf": 4.55, "hint": "goal (in sport)", "rank": 2364, "gender": "m", "theme": "leisure-sport", "level_evidence": "both ratings"}
+{"lemma": "inferior", "pos": "adjective", "level": "B1", "zipf": 4.55, "hint": "lower, inferior", "rank": 2365, "theme": "description", "level_evidence": "both ratings"}
 {"lemma": "mario", "drop": true, "reason": "proper name"}
-{"lemma": "mental", "pos": "adjective", "level": "B2", "zipf": 4.55, "hint": "mental", "rank": 2367}
-{"lemma": "montaña", "pos": "noun", "level": "A2", "zipf": 4.55, "hint": "mountain", "rank": 2368}
-{"lemma": "musical", "pos": "adjective", "level": "B1", "zipf": 4.55, "hint": "musical", "rank": 2369}
+{"lemma": "mental", "pos": "adjective", "level": "B1", "zipf": 4.55, "hint": "mental", "rank": 2367, "theme": "mental-verbs", "level_evidence": "both ratings"}
+{"lemma": "montaña", "pos": "noun", "level": "A1", "zipf": 4.55, "hint": "mountain", "rank": 2368, "gender": "f", "theme": "weather-nature", "level_evidence": "both ratings"}
+{"lemma": "musical", "pos": "adjective", "level": "A2", "zipf": 4.55, "hint": "musical", "rank": 2369, "theme": "more-everyday", "level_evidence": "both ratings"}
 {"lemma": "necesaria", "drop": true, "reason": "form of necesario, already in lexicon"}
-{"lemma": "orgullo", "pos": "noun", "level": "B2", "zipf": 4.55, "hint": "pride", "rank": 2371}
-{"lemma": "oriente", "pos": "noun", "level": "B2", "zipf": 4.55, "hint": "east, Orient", "rank": 2372}
-{"lemma": "paciente", "pos": "noun", "level": "B1", "zipf": 4.55, "hint": "patient", "rank": 2373}
-{"lemma": "paga", "pos": "noun", "level": "B2", "zipf": 4.55, "hint": "pay, wages", "rank": 2374}
-{"lemma": "pasión", "pos": "noun", "level": "B2", "zipf": 4.55, "hint": "passion", "rank": 2375}
+{"lemma": "orgullo", "pos": "noun", "level": "B1", "zipf": 4.55, "hint": "pride", "rank": 2371, "gender": "m", "theme": "character", "level_evidence": "both ratings"}
+{"lemma": "oriente", "pos": "noun", "level": "B2", "zipf": 4.55, "hint": "east, Orient", "rank": 2372, "gender": "m", "theme": "more-B2", "level_evidence": "both ratings"}
+{"lemma": "paciente", "pos": "noun", "level": "A2", "zipf": 4.55, "hint": "patient", "rank": 2373, "gender": "m/f", "theme": "body-health", "level_evidence": "both ratings"}
+{"lemma": "paga", "pos": "noun", "level": "B1", "zipf": 4.55, "hint": "pay, wages", "rank": 2374, "gender": "f", "theme": "work-economy", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "pasión", "pos": "noun", "level": "B1", "zipf": 4.55, "hint": "passion", "rank": 2375, "gender": "f", "theme": "feelings", "level_evidence": "both ratings"}
 {"lemma": "permitir", "drop": true, "reason": "form of permitir, already in lexicon"}
 {"lemma": "pieza", "drop": true, "reason": "form of pieza, already kept in this file"}
-{"lemma": "pintura", "pos": "noun", "level": "B1", "zipf": 4.55, "hint": "painting, paint", "rank": 2378}
-{"lemma": "pista", "pos": "noun", "level": "B1", "zipf": 4.55, "hint": "track, court, runway, clue", "rank": 2379}
+{"lemma": "pintura", "pos": "noun", "level": "A2", "zipf": 4.55, "hint": "painting, paint", "rank": 2378, "gender": "f", "theme": "culture-leisure", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "pista", "pos": "noun", "level": "B1", "zipf": 4.55, "hint": "track, court, runway, clue", "rank": 2379, "gender": "f", "theme": "sport", "level_evidence": "both ratings"}
 {"lemma": "poniendo", "drop": true, "reason": "form of poner, already in lexicon"}
-{"lemma": "positivo", "pos": "adjective", "level": "B1", "zipf": 4.55, "hint": "positive", "rank": 2381}
-{"lemma": "promoción", "pos": "noun", "level": "B2", "zipf": 4.55, "hint": "promotion", "rank": 2382}
+{"lemma": "positivo", "pos": "adjective", "level": "A2", "zipf": 4.55, "hint": "positive", "rank": 2381, "theme": "communication", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "promoción", "pos": "noun", "level": "B1", "zipf": 4.55, "hint": "promotion", "rank": 2382, "gender": "f", "theme": "verbs-B2-second", "level_evidence": "ratings B2 and B1: frequency decided"}
 {"lemma": "quedo", "drop": true, "reason": "form of quedar, already in lexicon"}
-{"lemma": "reciente", "pos": "adjective", "level": "B1", "zipf": 4.55, "hint": "recent", "rank": 2384}
-{"lemma": "regresar", "pos": "verb", "level": "B1", "zipf": 4.55, "hint": "to return, go back", "rank": 2385}
-{"lemma": "relacionado", "pos": "adjective", "level": "B2", "zipf": 4.55, "hint": "related", "rank": 2386}
-{"lemma": "reserva", "pos": "noun", "level": "B1", "zipf": 4.55, "hint": "reservation, reserve", "rank": 2387}
-{"lemma": "ritmo", "pos": "noun", "level": "B1", "zipf": 4.55, "hint": "rhythm, pace", "rank": 2388}
-{"lemma": "robo", "pos": "noun", "level": "B1", "zipf": 4.55, "hint": "theft, robbery", "rank": 2389}
+{"lemma": "reciente", "pos": "adjective", "level": "B1", "zipf": 4.55, "hint": "recent", "rank": 2384, "theme": "description", "level_evidence": "both ratings"}
+{"lemma": "regresar", "pos": "verb", "level": "A2", "zipf": 4.55, "hint": "to return, go back", "rank": 2385, "theme": "action-verbs", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "relacionado", "pos": "adjective", "level": "B1", "zipf": 4.55, "hint": "related", "rank": 2386, "theme": "more-B2", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "reserva", "pos": "noun", "level": "A2", "zipf": 4.55, "hint": "reservation, reserve", "rank": 2387, "gender": "f", "theme": "food-cooking", "level_evidence": "both ratings"}
+{"lemma": "ritmo", "pos": "noun", "level": "B1", "zipf": 4.55, "hint": "rhythm, pace", "rank": 2388, "gender": "m", "theme": "culture-leisure", "level_evidence": "both ratings"}
+{"lemma": "robo", "pos": "noun", "level": "A2", "zipf": 4.55, "hint": "theft, robbery", "rank": 2389, "gender": "m", "theme": "town-services", "level_evidence": "ratings A2 and B1: frequency decided"}
 {"lemma": "siglos", "drop": true, "reason": "plural of siglo, already in lexicon"}
-{"lemma": "suyo", "pos": "pronoun", "level": "B1", "zipf": 4.55, "hint": "his, hers, theirs, yours (possessive)", "rank": 2391}
-{"lemma": "temperatura", "pos": "noun", "level": "B1", "zipf": 4.55, "hint": "temperature", "rank": 2392}
-{"lemma": "tono", "pos": "noun", "level": "B2", "zipf": 4.55, "hint": "tone", "rank": 2393}
+{"lemma": "suyo", "pos": "pronoun", "level": "A2", "zipf": 4.55, "hint": "his, hers, theirs, yours (possessive)", "rank": 2391, "theme": "function", "level_evidence": "both ratings"}
+{"lemma": "temperatura", "pos": "noun", "level": "A1", "zipf": 4.55, "hint": "temperature", "rank": 2392, "gender": "f", "theme": "weather-nature", "level_evidence": "ratings A1 and A2: kept with its A1 theme"}
+{"lemma": "tono", "pos": "noun", "level": "B1", "zipf": 4.55, "hint": "tone", "rank": 2393, "gender": "m", "theme": "abstract-nouns-B2", "level_evidence": "ratings B2 and B1: frequency decided"}
 {"lemma": "us", "drop": true, "reason": "English intrusion"}
-{"lemma": "variedad", "pos": "noun", "level": "B2", "zipf": 4.55, "hint": "variety", "rank": 2395}
+{"lemma": "variedad", "pos": "noun", "level": "B1", "zipf": 4.55, "hint": "variety", "rank": 2395, "gender": "f", "theme": "description", "level_evidence": "both ratings"}
 {"lemma": "washington", "drop": true, "reason": "proper name"}
-{"lemma": "únicamente", "pos": "adverb", "level": "B2", "zipf": 4.55, "hint": "only, solely", "rank": 2397}
-{"lemma": "academia", "pos": "noun", "level": "B2", "zipf": 4.54, "hint": "academy, school", "rank": 2398}
-{"lemma": "activo", "pos": "adjective", "level": "B1", "zipf": 4.54, "hint": "active", "rank": 2399}
+{"lemma": "únicamente", "pos": "adverb", "level": "B1", "zipf": 4.55, "hint": "only, solely", "rank": 2397, "theme": "adverbs-connectors", "level_evidence": "both ratings"}
+{"lemma": "academia", "pos": "noun", "level": "A2", "zipf": 4.54, "hint": "academy, school", "rank": 2398, "gender": "f", "theme": "more-general", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "activo", "pos": "adjective", "level": "A2", "zipf": 4.54, "hint": "active", "rank": 2399, "theme": "character", "level_evidence": "ratings B1 and A2: frequency decided"}
 {"lemma": "activo", "drop": true, "reason": "form of activo, already kept in this file"}
 {"lemma": "agente", "drop": true, "reason": "form of agente, already kept in lexicon_04.jsonl"}
 {"lemma": "antiguos", "drop": true, "reason": "form of antiguo, already kept in earlier lexicon file"}
-{"lemma": "ausencia", "pos": "noun", "level": "B2", "zipf": 4.54, "hint": "absence", "rank": 2403}
+{"lemma": "ausencia", "pos": "noun", "level": "B1", "zipf": 4.54, "hint": "absence", "rank": 2403, "gender": "f", "theme": "action-verbs", "level_evidence": "both ratings"}
 {"lemma": "bogotá", "drop": true, "reason": "proper name"}
-{"lemma": "cabello", "pos": "noun", "level": "B1", "zipf": 4.54, "hint": "hair", "rank": 2405}
-{"lemma": "cercano", "pos": "adjective", "level": "B1", "zipf": 4.54, "hint": "nearby, close", "rank": 2406}
+{"lemma": "cabello", "pos": "noun", "level": "A2", "zipf": 4.54, "hint": "hair", "rank": 2405, "gender": "m", "theme": "body-health", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "cercano", "pos": "adjective", "level": "B1", "zipf": 4.54, "hint": "nearby, close", "rank": 2406, "theme": "description", "level_evidence": "both ratings"}
 {"lemma": "considerar", "drop": true, "reason": "form of considerar, already kept in earlier lexicon file"}
 {"lemma": "críticas", "drop": true, "reason": "form of crítica, already kept in earlier lexicon file"}
-{"lemma": "dispuesto", "pos": "adjective", "level": "B2", "zipf": 4.54, "hint": "willing, ready", "rank": 2409}
-{"lemma": "diálogo", "pos": "noun", "level": "B1", "zipf": 4.54, "hint": "dialogue", "rank": 2410}
+{"lemma": "dispuesto", "pos": "adjective", "level": "B1", "zipf": 4.54, "hint": "willing, ready", "rank": 2409, "theme": "description", "level_evidence": "both ratings"}
+{"lemma": "diálogo", "pos": "noun", "level": "A2", "zipf": 4.54, "hint": "dialogue", "rank": 2410, "gender": "m", "theme": "education", "level_evidence": "ratings B1 and A2: frequency decided"}
 {"lemma": "enemigo", "drop": true, "reason": "form of enemigo, already kept in lexicon_04.jsonl"}
 {"lemma": "esfuerzos", "drop": true, "reason": "form of esfuerzo, already kept in earlier lexicon file"}
-{"lemma": "estadio", "pos": "noun", "level": "B1", "zipf": 4.54, "hint": "stadium", "rank": 2413}
+{"lemma": "estadio", "pos": "noun", "level": "A2", "zipf": 4.54, "hint": "stadium", "rank": 2413, "gender": "m", "theme": "leisure-sport", "level_evidence": "both ratings"}
 {"lemma": "et", "drop": true, "reason": "Latin fragment"}
 {"lemma": "goles", "drop": true, "reason": "plural of gol, already kept in this file"}
 {"lemma": "incluyen", "drop": true, "reason": "form of incluir, already kept in earlier lexicon file"}
-{"lemma": "inicial", "pos": "adjective", "level": "B2", "zipf": 4.54, "hint": "initial", "rank": 2417}
+{"lemma": "inicial", "pos": "adjective", "level": "B1", "zipf": 4.54, "hint": "initial", "rank": 2417, "theme": "adjectives-B2", "level_evidence": "ratings B2 and B1: frequency decided"}
 {"lemma": "joder", "drop": true, "reason": "strong profanity"}
-{"lemma": "locura", "pos": "noun", "level": "B2", "zipf": 4.54, "hint": "madness, crazy thing", "rank": 2419}
+{"lemma": "locura", "pos": "noun", "level": "B1", "zipf": 4.54, "hint": "madness, crazy thing", "rank": 2419, "gender": "f", "theme": "more-general", "level_evidence": "both ratings"}
 {"lemma": "logró", "drop": true, "reason": "form of lograr, already kept in earlier lexicon file"}
 {"lemma": "líderes", "drop": true, "reason": "form of líder, already kept in earlier lexicon file"}
 {"lemma": "madres", "drop": true, "reason": "plural of madre, already in lexicon"}
 {"lemma": "maestros", "drop": true, "reason": "form of maestro, already kept in earlier lexicon file"}
-{"lemma": "molestar", "pos": "verb", "level": "B1", "zipf": 4.54, "hint": "to bother, annoy", "rank": 2424}
+{"lemma": "molestar", "pos": "verb", "level": "A2", "zipf": 4.54, "hint": "to bother, annoy", "rank": 2424, "theme": "character-feelings", "level_evidence": "both ratings"}
 {"lemma": "muere", "drop": true, "reason": "form of morir, already kept in earlier lexicon file"}
 {"lemma": "método", "drop": true, "reason": "form of método, already kept in lexicon_04.jsonl"}
-{"lemma": "obvio", "pos": "adjective", "level": "B2", "zipf": 4.54, "hint": "obvious", "rank": 2427}
+{"lemma": "obvio", "pos": "adjective", "level": "B1", "zipf": 4.54, "hint": "obvious", "rank": 2427, "theme": "description", "level_evidence": "both ratings"}
 {"lemma": "ofrecer", "drop": true, "reason": "form of ofrecer, already kept in earlier lexicon file"}
 {"lemma": "pacientes", "drop": true, "reason": "plural of paciente, already kept in this file"}
 {"lemma": "pidiendo", "drop": true, "reason": "form of pedir, already kept in this file"}
-{"lemma": "plano", "pos": "noun", "level": "B1", "zipf": 4.54, "hint": "plan, map", "rank": 2431}
+{"lemma": "plano", "pos": "noun", "level": "A2", "zipf": 4.54, "hint": "plan, map", "rank": 2431, "gender": "m", "theme": "town-services", "level_evidence": "both ratings"}
 {"lemma": "pongo", "drop": true, "reason": "form of poner, already in lexicon"}
-{"lemma": "poquito", "pos": "adverb", "level": "B1", "zipf": 4.54, "hint": "a little bit", "rank": 2433}
+{"lemma": "poquito", "pos": "adverb", "level": "A2", "zipf": 4.54, "hint": "a little bit", "rank": 2433, "theme": "more-everyday", "level_evidence": "both ratings"}
 {"lemma": "producir", "drop": true, "reason": "form of producir, already kept in lexicon_04.jsonl"}
-{"lemma": "puro", "pos": "adjective", "level": "B2", "zipf": 4.54, "hint": "pure", "rank": 2435}
+{"lemma": "puro", "pos": "adjective", "level": "B1", "zipf": 4.54, "hint": "pure", "rank": 2435, "theme": "description", "level_evidence": "both ratings"}
 {"lemma": "quieran", "drop": true, "reason": "form of querer, already in lexicon"}
-{"lemma": "risa", "pos": "noun", "level": "B1", "zipf": 4.54, "hint": "laughter, laugh", "rank": 2437}
-{"lemma": "rural", "pos": "adjective", "level": "B2", "zipf": 4.54, "hint": "rural", "rank": 2438}
-{"lemma": "ruso", "pos": "noun", "level": "B1", "zipf": 4.54, "hint": "Russian (language), Russian man", "rank": 2439}
+{"lemma": "risa", "pos": "noun", "level": "A2", "zipf": 4.54, "hint": "laughter, laugh", "rank": 2437, "gender": "f", "theme": "feelings", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "rural", "pos": "adjective", "level": "A2", "zipf": 4.54, "hint": "rural", "rank": 2438, "theme": "town-geography", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "ruso", "pos": "noun", "level": "A2", "zipf": 4.54, "hint": "Russian (language), Russian man", "rank": 2439, "gender": "m", "theme": "more-everyday", "level_evidence": "ratings A2 and A1: frequency decided"}
 {"lemma": "servir", "drop": true, "reason": "form of servir, already kept in earlier lexicon file"}
-{"lemma": "socialista", "pos": "adjective", "level": "B2", "zipf": 4.54, "hint": "socialist", "rank": 2441}
-{"lemma": "triunfo", "pos": "noun", "level": "B2", "zipf": 4.54, "hint": "triumph, victory", "rank": 2442}
-{"lemma": "tropa", "pos": "noun", "level": "B2", "zipf": 4.54, "hint": "troop, troops", "rank": 2443}
-{"lemma": "ventana", "pos": "noun", "level": "A2", "zipf": 4.54, "hint": "window", "rank": 2444}
+{"lemma": "socialista", "pos": "adjective", "level": "B2", "zipf": 4.54, "hint": "socialist", "rank": 2441, "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "triunfo", "pos": "noun", "level": "B1", "zipf": 4.54, "hint": "triumph, victory", "rank": 2442, "gender": "m", "theme": "abstract-nouns-B2", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "tropa", "pos": "noun", "level": "B2", "zipf": 4.54, "hint": "troop, troops", "rank": 2443, "gender": "f", "theme": "law-politics", "level_evidence": "both ratings"}
+{"lemma": "ventana", "pos": "noun", "level": "A1", "zipf": 4.54, "hint": "window", "rank": 2444, "gender": "f", "theme": "house", "level_evidence": "both ratings"}
 {"lemma": "vuelva", "drop": true, "reason": "form of volver, already in lexicon"}
-{"lemma": "ánimo", "pos": "noun", "level": "B2", "zipf": 4.54, "hint": "mood, spirits, encouragement", "rank": 2446}
-{"lemma": "absoluto", "pos": "adjective", "level": "B2", "zipf": 4.53, "hint": "absolute", "rank": 2447}
-{"lemma": "acceder", "pos": "verb", "level": "B2", "zipf": 4.53, "hint": "to access, gain entry", "rank": 2448}
-{"lemma": "actor", "pos": "noun", "level": "B1", "zipf": 4.53, "hint": "actor", "rank": 2449}
+{"lemma": "ánimo", "pos": "noun", "level": "B1", "zipf": 4.54, "hint": "mood, spirits, encouragement", "rank": 2446, "gender": "m", "theme": "feelings", "level_evidence": "both ratings"}
+{"lemma": "absoluto", "pos": "adjective", "level": "B1", "zipf": 4.53, "hint": "absolute", "rank": 2447, "theme": "adjectives-B2", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "acceder", "pos": "verb", "level": "B1", "zipf": 4.53, "hint": "to access, gain entry", "rank": 2448, "theme": "verbs-B2", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "actor", "pos": "noun", "level": "A2", "zipf": 4.53, "hint": "actor", "rank": 2449, "gender": "m", "theme": "work-study", "level_evidence": "ratings A2 and A1: frequency decided"}
 {"lemma": "andar", "drop": true, "reason": "form of andar, already kept in earlier lexicon file"}

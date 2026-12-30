@@ -1,0 +1,73 @@
+{
+ "flagged": 1,
+ "fixed": 14,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "time-expressions-01-003": {
+   "v": "fix",
+   "note": "padded option Tengo desde; tengo cinco años trabajando is Latin American standard"
+  },
+  "time-expressions-01-004": {
+   "v": "fix",
+   "note": "padded option has tocado en"
+  },
+  "time-expressions-01-006": {
+   "v": "fix",
+   "note": "circular why"
+  },
+  "time-expressions-01-011": {
+   "v": "fix",
+   "note": "de martes hasta el domingo can be defended"
+  },
+  "time-expressions-01-015": {
+   "v": "fix",
+   "note": "unreal option en hace"
+  },
+  "time-expressions-01-017": {
+   "v": "fix",
+   "note": "en viernes and siempre el viernes can be defended"
+  },
+  "time-expressions-01-019": {
+   "v": "fix",
+   "note": "en la mañana and a la mañana are standard in Latin America"
+  },
+  "time-expressions-01-025": {
+   "v": "fix",
+   "note": "circular why"
+  },
+  "time-expressions-01-027": {
+   "v": "fix",
+   "note": "natural order missing"
+  },
+  "time-expressions-01-028": {
+   "v": "fix",
+   "note": "natural order missing"
+  },
+  "time-expressions-01-029": {
+   "v": "fix",
+   "note": "natural order missing"
+  },
+  "time-expressions-01-030": {
+   "v": "fix",
+   "note": "natural order missing"
+  },
+  "time-expressions-01-032": {
+   "v": "fix",
+   "note": "natural order missing"
+  },
+  "time-expressions-01-033": {
+   "v": "fix",
+   "note": "possible order missing"
+  }
+ },
+ "guide_notes": [
+  "typical errors: he vivido aquí por diez años, desde diez años. -> typical errors: vivo aquí por diez años, desde diez años.",
+  "typical errors: dos días hace antes, desde dos días. -> typical errors: dos días antes for two days ago, desde dos días.",
+  "typical errors: por tres horas for during, durante la película with mientras. -> typical errors: mientras la película for during the film, de martes hasta domingo.",
+  "Dentro de counts from now; en says how long something takes. -> Dentro de counts from now; en says how long something takes, though many speakers also use en for from now: vuelvo en una hora.",
+  "with a clock time say de la tarde, without one por la tarde. -> with a clock time say de la tarde, without one por la tarde (en la tarde in much of Latin America).",
+  "En domingo comemos paella. -> En los domingos comemos paella.",
+  "no en before days; typical errors: en lunes, a las tres por la tarde. -> no en before el or los; typical errors: en el lunes, a las tres por la tarde."
+ ]
+}

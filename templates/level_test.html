@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% set defer_base_scripts = true %}
+{# Level test (wiki/features/level-test.tech.md): every word of one exam level.
+   One task per screen (FOUNDATION.md): Back pill header, a progress strip while
+   testing, the levels / word / reveal / missed words in a scrolling stage, and
+   the item's actions in a pinned dock. Rendered by
+   static/js/pages/level-test.js. Reuses the vocabulary check's .cal-page styles
+   and the placement's reveal (.plc-*); its own are .lvl-*. #}
+{% set task_mode = true %}
+
+{% block title %}Level test | LinguaDojo{% endblock %}
+
+{% block body_class %}bg-slate-50 trainer-page{% endblock %}
+
+{% block task_title %}<span data-i18n="level_test.title">Level test</span>{% endblock %}
+{% block task_glyph %}级{% endblock %}
+{% block task_subtitle %}<span id="lvlListName"></span>{% endblock %}
+
+{% block content %}
+<div class="ld-screen cal-page plc-page lvl-page">
+    <div id="lvlStrip" class="drill-strip" hidden>
+        <div class="drill-strip__row">
+            <span id="lvlProgress" class="lvl-progress" role="status" aria-live="polite"></span>
+            <button type="button" id="lvlStopBtn" class="ld-btn ld-btn--sm ld-btn--ghost lvl-stop"
+                    data-i18n="level_test.stop">Stop for now</button>
+        </div>
+        <div class="ld-bar" aria-hidden="true"><i id="lvlBar" style="width:0%"></i></div>
+    </div>
+
+    <div class="ld-stage cal-scroll">
+        <div id="lvlLoading" class="cal-msg" role="status" data-i18n="level_test.loading">Loading the word list…</div>
+
+        <div id="lvlLevels" class="lvl-levels" hidden></div>
+
+        <div id="lvlItem" class="cal-stage" hidden>
+            <div id="lvlPrompt" class="cal-prompt"></div>
+            <div id="lvlInstruction" class="cal-instruction ld-eyebrow"></div>
+            <div id="lvlOptions" class="cal-options"></div>
+            <p id="lvlSaveError" class="ld-small ld-muted" role="alert" data-i18n="level_test.save_error" hidden>That answer was not saved. Try again.</p>
+        </div>
+
+        <div id="lvlReveal" class="plc-reveal ld-card" role="status" hidden></div>
+
+        <div id="lvlMissed" class="lvl-missed" hidden></div>
+
+        <div id="lvlMessage" class="cal-msg" role="status" hidden></div>
+    </div>
+
+    <div class="ld-dock cal-dock" id="lvlDock" hidden>
+        <div class="cal-actions" id="lvlItemActions" hidden>
+            <button type="button" id="lvlIdkBtn" class="ld-btn ld-btn--ghost" data-i18n="level_test.idk">I don't know</button>
+        </div>
+        <div class="cal-actions" id="lvlRevealActions" hidden>
+            <button type="button" id="lvlNextBtn" class="ld-btn" data-i18n="level_test.next">Next word</button>
+            <span class="cal-next-hint ld-wide-only" data-i18n="calibration.next_hint">or press Enter</span>
+        </div>
+        <div class="cal-actions" id="lvlBackActions" hidden>
+            <button type="button" id="lvlBackBtn" class="ld-btn" data-i18n="level_test.back_to_levels">All levels</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script defer src="{{ url_for('static', filename='js/pages/level-test.js') }}"></script>
+{% endblock %}

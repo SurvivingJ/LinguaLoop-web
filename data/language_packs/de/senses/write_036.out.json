@@ -1,0 +1,515 @@
+[
+ {
+  "lemma": "vorhanden",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/foːɐ.ˈhan.dən/",
+  "tl_simple": "Es gibt etwas schon, man kann es benutzen.",
+  "tl_standard": "Bereits existierend und für einen Zweck verfügbar.",
+  "example": "Es sind noch Karten vorhanden.",
+  "glosses": {
+   "en": {
+    "simple": "available; present",
+    "standard": "available; present and ready to use"
+   }
+  },
+  "lexical": {
+   "predicative_only": true
+  }
+ },
+ {
+  "lemma": "wünschen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈvʏn.ʃən/",
+  "tl_simple": "Man hofft, dass man etwas bekommt oder dass etwas geschieht.",
+  "tl_standard": "Etwas für sich erhoffen und es sich als Ziel vorstellen.",
+  "example": "Ich wünsche mir ein neues Fahrrad.",
+  "glosses": {
+   "en": {
+    "simple": "wish for",
+    "standard": "wish for — hope to get or experience something"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "wünschte",
+   "partizip2": "gewünscht",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": true
+  }
+ },
+ {
+  "lemma": "zuhause",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/tsu.ˈhaʊ.zə/",
+  "tl_simple": "Man ist in der eigenen Wohnung und nicht woanders.",
+  "tl_standard": "In der eigenen Wohnung oder am eigenen Wohnort.",
+  "example": "Ich bin heute den ganzen Tag zuhause.",
+  "glosses": {
+   "en": {
+    "simple": "at home",
+    "standard": "at home — in one's own house or flat"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Autor",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/aʊ.ˈtoːɐ/",
+  "tl_simple": "Diese Person schreibt Bücher oder andere Texte.",
+  "tl_standard": "Person, die einen Text oder ein Buch verfasst hat.",
+  "example": "Der Autor liest aus seinem neuen Buch.",
+  "glosses": {
+   "en": {
+    "simple": "author",
+    "standard": "author — person who writes books or texts"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Autoren",
+   "feminine": "Autorin"
+  }
+ },
+ {
+  "lemma": "bezahlen",
+  "pos": "verb",
+  "confidence": 0.97,
+  "pronunciation": "/bə.ˈtsaː.lən/",
+  "tl_simple": "Man gibt Geld für etwas, das man gekauft hat.",
+  "tl_standard": "Für eine Ware oder Leistung den verlangten Preis geben.",
+  "example": "Wir bezahlen das Essen an der Kasse.",
+  "glosses": {
+   "en": {
+    "simple": "pay",
+    "standard": "pay — give money for something bought"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "bezahlte",
+   "partizip2": "bezahlt",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Dienst",
+  "pos": "noun",
+  "confidence": 0.85,
+  "pronunciation": "/diːnst/",
+  "tl_simple": "Das ist Arbeit, die man für andere Menschen oder eine Firma macht.",
+  "tl_standard": "Berufliche Tätigkeit für andere oder für eine Einrichtung.",
+  "example": "Sie leistet ihren Dienst im Krankenhaus.",
+  "glosses": {
+   "en": {
+    "simple": "service; duty",
+    "standard": "service; duty — work done for others or an organisation"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Dienste"
+  }
+ },
+ {
+  "lemma": "dumm",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/dʊm/",
+  "tl_simple": "Jemand versteht wenig oder macht etwas ohne nachzudenken.",
+  "tl_standard": "Von geringer Klugheit oder ohne vernünftige Überlegung.",
+  "example": "Das war eine dumme Entscheidung.",
+  "glosses": {
+   "en": {
+    "simple": "stupid; silly",
+    "standard": "stupid; silly — showing little sense or thought"
+   }
+  },
+  "lexical": {
+   "comparative": "dümmer",
+   "superlative": "am dümmsten"
+  }
+ },
+ {
+  "lemma": "Eindruck",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈaɪn.dʁʊk/",
+  "tl_simple": "So wirkt etwas auf dich, wenn du es zum ersten Mal siehst.",
+  "tl_standard": "Wirkung, die etwas auf eine Person ausübt und in ihr bleibt.",
+  "example": "Die Stadt machte einen guten Eindruck auf uns.",
+  "glosses": {
+   "en": {
+    "simple": "impression",
+    "standard": "impression — effect something has on a person"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Eindrücke"
+  }
+ },
+ {
+  "lemma": "entstehen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ɛnt.ˈʃteː.ən/",
+  "tl_simple": "Etwas Neues beginnt es zu geben.",
+  "tl_standard": "Neu gebildet werden und zu existieren beginnen.",
+  "example": "Hier entsteht ein neues Haus.",
+  "glosses": {
+   "en": {
+    "simple": "arise; come into being",
+    "standard": "arise; come into being — begin to exist or develop"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "entstand",
+   "partizip2": "entstanden",
+   "auxiliary": "sein",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "feiern",
+  "pos": "verb",
+  "confidence": 0.97,
+  "pronunciation": "/ˈfaɪ.ɐn/",
+  "tl_simple": "Man macht ein Fest, weil etwas Schönes passiert ist.",
+  "tl_standard": "Ein Ereignis mit einem Fest oder in froher Runde begehen.",
+  "example": "Wir feiern heute ihren Geburtstag.",
+  "glosses": {
+   "en": {
+    "simple": "celebrate",
+    "standard": "celebrate — mark an occasion with a party or gathering"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "feierte",
+   "partizip2": "gefeiert",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Feuer",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ˈfɔʏ.ɐ/",
+  "tl_simple": "Das ist heiß und hell und brennt, zum Beispiel im Ofen.",
+  "tl_standard": "Verbrennung mit Flammen, Hitze und Licht.",
+  "example": "Das Feuer im Ofen wärmt das Zimmer.",
+  "glosses": {
+   "en": {
+    "simple": "fire",
+    "standard": "fire — flames, heat and light from burning"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Feuer"
+  }
+ },
+ {
+  "lemma": "geschehen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ɡə.ˈʃeː.ən/",
+  "tl_simple": "Etwas passiert, oft ohne dass jemand es geplant hat.",
+  "tl_standard": "Sich ereignen oder vorfallen.",
+  "example": "Was ist gestern hier geschehen?",
+  "glosses": {
+   "en": {
+    "simple": "happen; occur",
+    "standard": "happen; occur — take place, often unplanned"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "geschah",
+   "partizip2": "geschehen",
+   "auxiliary": "sein",
+   "separable": false,
+   "reflexive": false,
+   "present_er": "geschieht"
+  }
+ },
+ {
+  "lemma": "Halle",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈha.lə/",
+  "tl_simple": "Das ist ein großer Raum in einem Gebäude, oft für viele Menschen.",
+  "tl_standard": "Großer, meist hoher Raum in einem Gebäude für viele Personen.",
+  "example": "Die Halle ist voller Menschen.",
+  "glosses": {
+   "en": {
+    "simple": "hall",
+    "standard": "hall — large room in a building for many people"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Hallen"
+  }
+ },
+ {
+  "lemma": "hingegen",
+  "pos": "adverb",
+  "confidence": 0.93,
+  "pronunciation": "/hɪn.ˈɡeː.ɡən/",
+  "tl_simple": "Man sagt damit: Bei der anderen Sache ist es anders.",
+  "tl_standard": "Im Gegensatz dazu; dagegen.",
+  "example": "Er ist ruhig, sie hingegen redet viel.",
+  "glosses": {
+   "en": {
+    "simple": "however; by contrast",
+    "standard": "however; by contrast — introducing an opposing point"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Interview",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ˈɪn.tɐ.vjuː/",
+  "tl_simple": "Eine Person stellt Fragen und eine andere antwortet, oft für eine Zeitung.",
+  "tl_standard": "Gespräch, in dem eine Person Fragen stellt und eine andere antwortet.",
+  "example": "Das Interview steht in der Zeitung.",
+  "glosses": {
+   "en": {
+    "simple": "interview",
+    "standard": "interview — conversation of questions and answers"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Interviews"
+  }
+ },
+ {
+  "lemma": "Kamera",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ˈka.mə.ʁa/",
+  "tl_simple": "Damit macht man Fotos oder Filme.",
+  "tl_standard": "Gerät zum Aufnehmen von Fotos oder Filmen.",
+  "example": "Sie macht mit der Kamera ein Foto.",
+  "glosses": {
+   "en": {
+    "simple": "camera",
+    "standard": "camera — device for taking photos or films"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Kameras"
+  }
+ },
+ {
+  "lemma": "lachen",
+  "pos": "verb",
+  "confidence": 0.98,
+  "pronunciation": "/ˈla.xən/",
+  "tl_simple": "Man macht ein frohes Geräusch, weil etwas lustig ist.",
+  "tl_standard": "Aus Freude oder Belustigung hörbar froh reagieren.",
+  "example": "Die Kinder lachen über den Witz.",
+  "glosses": {
+   "en": {
+    "simple": "laugh",
+    "standard": "laugh — make a happy sound when amused"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "lachte",
+   "partizip2": "gelacht",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Praxis",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ˈpʁa.k.sɪs/",
+  "tl_simple": "Dort arbeitet ein Arzt und behandelt kranke Menschen.",
+  "tl_standard": "Räume, in denen ein Arzt Patienten behandelt.",
+  "example": "Die Praxis ist heute geschlossen.",
+  "glosses": {
+   "en": {
+    "simple": "doctor's practice; surgery",
+    "standard": "doctor's practice; surgery — rooms where a doctor treats patients"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Praxen"
+  }
+ },
+ {
+  "lemma": "ruhig",
+  "pos": "adjective",
+  "confidence": 0.97,
+  "pronunciation": "/ˈʁuː.ɪç/",
+  "tl_simple": "Es ist still und nichts stört, oder jemand bleibt gelassen.",
+  "tl_standard": "Ohne Lärm oder Aufregung; gelassen und still.",
+  "example": "Das Zimmer ist sehr ruhig.",
+  "glosses": {
+   "en": {
+    "simple": "quiet; calm",
+    "standard": "quiet; calm — without noise or excitement"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Szene",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈstseː.nə/",
+  "tl_simple": "Das ist ein Teil eines Films oder Theaterstücks an einem Ort.",
+  "tl_standard": "Abgeschlossener Teil eines Films oder Stücks an einem Ort.",
+  "example": "Diese Szene spielt in einem Garten.",
+  "glosses": {
+   "en": {
+    "simple": "scene",
+    "standard": "scene — part of a film or play in one place"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Szenen"
+  }
+ },
+ {
+  "lemma": "Telefon",
+  "pos": "noun",
+  "confidence": 0.98,
+  "pronunciation": "/te.le.ˈfoːn/",
+  "tl_simple": "Damit spricht man mit Menschen, die weit weg sind.",
+  "tl_standard": "Gerät, mit dem man mit entfernten Personen sprechen kann.",
+  "example": "Das Telefon klingelt im Büro.",
+  "glosses": {
+   "en": {
+    "simple": "telephone; phone",
+    "standard": "telephone; phone — device for speaking to people far away"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Telefone"
+  }
+ },
+ {
+  "lemma": "trinken",
+  "pos": "verb",
+  "confidence": 0.98,
+  "pronunciation": "/ˈtʁɪŋ.kən/",
+  "tl_simple": "Man nimmt Wasser oder Saft durch den Mund in den Körper.",
+  "tl_standard": "Eine Flüssigkeit durch den Mund zu sich nehmen.",
+  "example": "Er trinkt ein Glas Wasser.",
+  "glosses": {
+   "en": {
+    "simple": "drink",
+    "standard": "drink — take liquid into the body through the mouth"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "trank",
+   "partizip2": "getrunken",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "unterstützen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ʊn.tɐ.ˈʃtʏ.tsən/",
+  "tl_simple": "Man hilft jemandem, damit etwas leichter geht.",
+  "tl_standard": "Jemandem Hilfe geben, damit er etwas schaffen kann.",
+  "example": "Sie unterstützt ihren Bruder beim Lernen.",
+  "glosses": {
+   "en": {
+    "simple": "support",
+    "standard": "support — help someone so something becomes easier"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "unterstützte",
+   "partizip2": "unterstützt",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "verhindern",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/fɛɐ.ˈhɪn.dɐn/",
+  "tl_simple": "Man sorgt dafür, dass etwas Schlechtes nicht passiert.",
+  "tl_standard": "Dafür sorgen, dass etwas nicht geschieht.",
+  "example": "Das Gesetz soll Unfälle verhindern.",
+  "glosses": {
+   "en": {
+    "simple": "prevent",
+    "standard": "prevent — stop something from happening"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "verhinderte",
+   "partizip2": "verhindert",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Wetter",
+  "pos": "noun",
+  "confidence": 0.98,
+  "pronunciation": "/ˈvɛ.tɐ/",
+  "tl_simple": "Das sagt, ob es draußen regnet, schneit oder die Sonne scheint.",
+  "tl_standard": "Zustand der Luft draußen mit Regen, Wind oder Sonnenschein.",
+  "example": "Heute ist das Wetter schön und warm.",
+  "glosses": {
+   "en": {
+    "simple": "weather",
+    "standard": "weather — rain, wind or sunshine outdoors"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das"
+  }
+ }
+]

@@ -1,0 +1,28 @@
+{
+ "flagged": 0,
+ "fixed": 4,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "more-particles-01-029": {
+   "v": "fix",
+   "note": "missing possible order"
+  },
+  "more-particles-01-030": {
+   "v": "fix",
+   "note": "missing possible order"
+  },
+  "more-particles-01-031": {
+   "v": "fix",
+   "note": "decoy tile carried a full stop, which gave it away"
+  },
+  "more-particles-01-033": {
+   "v": "fix",
+   "note": "missing possible order"
+  }
+ },
+ "guide_notes": [
+  "마다 after a noun is every; 씩 after a number is each or at a time. -> 마다 after a noun or a stretch of time (오 분마다) is every; 씩 after a number is each or at a time.",
+  "typical errors: 마다 주말, 매일마다, 두 개마다 for two each. -> typical errors: 마다 주말, 두 개마다 for two each, 매일마다 (says every twice; 매일 is enough)."
+ ]
+}

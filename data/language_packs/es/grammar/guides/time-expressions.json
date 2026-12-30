@@ -1,0 +1,162 @@
+{
+ "topic": "time-expressions",
+ "summary": "For an action that is still going on, Spanish uses the present: vivo aquí desde hace diez años, or llevo diez años viviendo aquí. Desde takes a starting point, desde hace a length of time. Hace with the preterite is ago, and dentro de is in, for the future.",
+ "subs": [
+  {
+   "key": "since",
+   "label": "desde, desde hace, llevar",
+   "focus": "present for what still goes on; typical errors: vivo aquí por diez años, desde diez años."
+  },
+  {
+   "key": "ago",
+   "label": "hace dos días",
+   "focus": "with the preterite; typical errors: dos días antes for two days ago, desde dos días."
+  },
+  {
+   "key": "during",
+   "label": "durante, hasta, de ... a",
+   "focus": "typical errors: mientras la película for during the film, de martes hasta domingo."
+  },
+  {
+   "key": "in-future",
+   "label": "dentro de, en",
+   "focus": "dentro de from now, en for the time needed; typical errors: después de dos horas for in two hours."
+  },
+  {
+   "key": "days",
+   "label": "el lunes, los lunes, por la tarde, de la tarde",
+   "focus": "no en before el or los; typical errors: en el lunes, a las tres por la tarde."
+  },
+  {
+   "key": "order",
+   "label": "antes de, después de, al plus infinitive",
+   "focus": "typical errors: antes salir, después de comiendo."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "since",
+   "rule": "Use the present with desde plus a date or desde hace plus a length of time, or llevar plus a gerund.",
+   "examples": [
+    {
+     "tl": "Trabajo aquí desde mayo.",
+     "en": "I've worked here since May."
+    },
+    {
+     "tl": "Llevo un año estudiando español.",
+     "en": "I've been studying Spanish for a year."
+    }
+   ]
+  },
+  {
+   "sub": "ago",
+   "rule": "Hace plus a length of time with the preterite is ago.",
+   "examples": [
+    {
+     "tl": "Llegué hace una semana.",
+     "en": "I arrived a week ago."
+    },
+    {
+     "tl": "Hace dos años viajé a Perú.",
+     "en": "Two years ago I travelled to Peru."
+    }
+   ]
+  },
+  {
+   "sub": "during",
+   "rule": "Durante goes before a noun or a length of time; hasta is until; de ... a and desde ... hasta give both ends.",
+   "examples": [
+    {
+     "tl": "Durante la clase no hablamos.",
+     "en": "We don't talk during the class."
+    },
+    {
+     "tl": "Abren de nueve a dos.",
+     "en": "They open from nine to two."
+    }
+   ]
+  },
+  {
+   "sub": "in-future",
+   "rule": "Dentro de counts from now; en says how long something takes, though many speakers also use en for from now: vuelvo en una hora.",
+   "examples": [
+    {
+     "tl": "Vuelvo dentro de una hora.",
+     "en": "I'll be back in an hour."
+    },
+    {
+     "tl": "Lo hice en una hora.",
+     "en": "I did it in an hour."
+    }
+   ]
+  },
+  {
+   "sub": "days",
+   "rule": "Days take el for one and los for every; with a clock time say de la tarde, without one por la tarde (en la tarde in much of Latin America).",
+   "examples": [
+    {
+     "tl": "El lunes tengo clase.",
+     "en": "I have a class on Monday."
+    },
+    {
+     "tl": "Son las tres de la tarde.",
+     "en": "It's three in the afternoon."
+    }
+   ]
+  },
+  {
+   "sub": "order",
+   "rule": "After antes de, después de and al use the infinitive.",
+   "examples": [
+    {
+     "tl": "Antes de cenar, leo.",
+     "en": "Before having dinner, I read."
+    },
+    {
+     "tl": "Al llegar, llámame.",
+     "en": "Call me when you arrive."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Estudio español por dos años y me gusta mucho.",
+   "right": {
+    "tl": "Estudio español desde hace dos años y me gusta mucho.",
+    "en": "I've been studying Spanish for two years and I like it a lot."
+   },
+   "why": "For, with something still going on, is desde hace."
+  },
+  {
+   "wrong": "Vivo aquí desde tres meses.",
+   "right": {
+    "tl": "Vivo aquí desde hace tres meses.",
+    "en": "I've lived here for three months."
+   },
+   "why": "A length of time needs desde hace."
+  },
+  {
+   "wrong": "En los domingos comemos paella.",
+   "right": {
+    "tl": "Los domingos comemos paella.",
+    "en": "On Sundays we eat paella."
+   },
+   "why": "Days take el or los, without en."
+  },
+  {
+   "wrong": "Antes de salgo, apago la luz.",
+   "right": {
+    "tl": "Antes de salir, apago la luz.",
+    "en": "Before I go out, I turn off the light."
+   },
+   "why": "After de the verb is an infinitive."
+  }
+ ],
+ "cheat": [
+  "Since May: desde mayo. For two years: desde hace dos años.",
+  "Two years ago: hace dos años plus preterite.",
+  "In two hours from now: dentro de dos horas.",
+  "On Monday: el lunes. On Mondays: los lunes."
+ ]
+}

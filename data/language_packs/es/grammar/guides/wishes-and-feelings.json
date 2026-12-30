@@ -1,0 +1,162 @@
+{
+ "topic": "wishes-and-feelings",
+ "summary": "When one person wants, asks, advises or feels something about what another person does, the second verb goes in the subjunctive after que: quiero que vengas, me alegra que estés aquí. If it is the same person, use the infinitive: quiero ir. English says I want you to come, but Spanish always needs que.",
+ "subs": [
+  {
+   "key": "want",
+   "label": "querer, preferir, esperar, ojalá",
+   "focus": "quiero que vengas; typical errors: quiero te venir, quiero que vienes."
+  },
+  {
+   "key": "ask",
+   "label": "pedir, aconsejar, recomendar, dejar, prohibir",
+   "focus": "me pide que vaya; typical errors: me pide ir with another subject, le aconsejo que va."
+  },
+  {
+   "key": "feel",
+   "label": "alegrarse, gustar, molestar, sentir, tener miedo",
+   "focus": "me molesta que fumes; typical errors: me molesta que fumas."
+  },
+  {
+   "key": "judge",
+   "label": "es mejor, es normal, es una pena",
+   "focus": "es mejor que esperes; typical errors: es mejor que esperas, es normal que tener."
+  },
+  {
+   "key": "same",
+   "label": "same subject: infinitive",
+   "focus": "quiero ir, me alegro de verte; typical errors: quiero que yo vaya."
+  },
+  {
+   "key": "say",
+   "label": "decir with an order or with news",
+   "focus": "dice que vengas, dice que vienes; typical errors: mixing the two."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "want",
+   "rule": "After querer que, esperar que, preferir que and ojalá use the subjunctive.",
+   "examples": [
+    {
+     "tl": "Quiero que me escuches.",
+     "en": "I want you to listen to me."
+    },
+    {
+     "tl": "Ojalá haga sol.",
+     "en": "I hope it's sunny."
+    }
+   ]
+  },
+  {
+   "sub": "ask",
+   "rule": "Asking somebody to do something is pedir que plus subjunctive. Advising, allowing and forbidding take it too, though the infinitive is also heard: me dejan salir.",
+   "examples": [
+    {
+     "tl": "Me pide que lo ayude.",
+     "en": "He asks me to help him."
+    },
+    {
+     "tl": "Te recomiendo que pruebes el pulpo.",
+     "en": "I recommend you try the octopus."
+    }
+   ]
+  },
+  {
+   "sub": "feel",
+   "rule": "A feeling about what somebody does or what happens takes the subjunctive.",
+   "examples": [
+    {
+     "tl": "Me alegro de que estés mejor.",
+     "en": "I'm glad you're better."
+    },
+    {
+     "tl": "Nos molesta que griten.",
+     "en": "It bothers us that they shout."
+    }
+   ]
+  },
+  {
+   "sub": "judge",
+   "rule": "Es plus an opinion plus que takes the subjunctive; with nobody named, use the infinitive.",
+   "examples": [
+    {
+     "tl": "Es normal que tengas miedo.",
+     "en": "It's normal that you're afraid."
+    },
+    {
+     "tl": "Es mejor esperar.",
+     "en": "It's better to wait."
+    }
+   ]
+  },
+  {
+   "sub": "same",
+   "rule": "If the subject does not change, use the infinitive without que.",
+   "examples": [
+    {
+     "tl": "Espero verte pronto.",
+     "en": "I hope to see you soon."
+    },
+    {
+     "tl": "Siento llegar tarde.",
+     "en": "I'm sorry I'm late."
+    }
+   ]
+  },
+  {
+   "sub": "say",
+   "rule": "Decir que gives news with the indicative and an order with the subjunctive.",
+   "examples": [
+    {
+     "tl": "Dice que está cansada.",
+     "en": "She says she's tired."
+    },
+    {
+     "tl": "Dice que te calles.",
+     "en": "She says you're to be quiet."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Quiero que tú venir a mi fiesta.",
+   "right": {
+    "tl": "Quiero que vengas a mi fiesta.",
+    "en": "I want you to come to my party."
+   },
+   "why": "Another person after querer: que plus subjunctive."
+  },
+  {
+   "wrong": "Me alegro que estás aquí.",
+   "right": {
+    "tl": "Me alegro de que estés aquí.",
+    "en": "I'm glad you're here."
+   },
+   "why": "A feeling takes the subjunctive, and alegrarse goes with de."
+  },
+  {
+   "wrong": "Mis padres esperan que ellos viajen a Cuba este verano.",
+   "right": {
+    "tl": "Mis padres esperan viajar a Cuba este verano.",
+    "en": "My parents hope to travel to Cuba this summer."
+   },
+   "why": "The same subject takes the infinitive."
+  },
+  {
+   "wrong": "El médico me aconseja que no como sal.",
+   "right": {
+    "tl": "El médico me aconseja que no coma sal.",
+    "en": "The doctor advises me not to eat salt."
+   },
+   "why": "Advice takes the subjunctive."
+  }
+ ],
+ "cheat": [
+  "Two people: que plus subjunctive. One person: infinitive.",
+  "I want you to: quiero que.",
+  "Feelings and es mejor que, es normal que: subjunctive.",
+  "Decir: news, indicative; order, subjunctive."
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "ok": 13,
+ "fixed": 12,
+ "skipped": 0,
+ "items": {
+  "Übersicht": {
+   "v": "ok",
+   "note": "checked against hint; breadth, IPA, lexical and glosses correct"
+  },
+  "Arbeitgeber": {
+   "v": "ok",
+   "note": "checked against hint; breadth, IPA, lexical and glosses correct"
+  },
+  "aufbauen": {
+   "v": "fix",
+   "note": "removed abstract build-up from standard/gloss"
+  },
+  "begleiten": {
+   "v": "ok",
+   "note": "checked against hint; breadth, IPA, lexical and glosses correct"
+  },
+  "beides": {
+   "v": "fix",
+   "note": "tl_simple over-narrow and used beide"
+  },
+  "benötigen": {
+   "v": "fix",
+   "note": "tl_simple made need absolute"
+  },
+  "Besitzer": {
+   "v": "fix",
+   "note": "rechtlich wrong: possessor vs owner distinction"
+  },
+  "Beteiligte": {
+   "v": "fix",
+   "note": "lexical gave only feminine form"
+  },
+  "Blog": {
+   "v": "fix",
+   "note": "required a single person writing"
+  },
+  "Bundesrepublik": {
+   "v": "ok",
+   "note": "checked against hint; breadth, IPA, lexical and glosses correct"
+  },
+  "diskutieren": {
+   "v": "fix",
+   "note": "removed streiten (argue) second sense"
+  },
+  "ermöglichen": {
+   "v": "ok",
+   "note": "checked against hint; breadth, IPA, lexical and glosses correct"
+  },
+  "Fakt": {
+   "v": "ok",
+   "note": "checked against hint; breadth, IPA, lexical and glosses correct"
+  },
+  "Feuerwehr": {
+   "v": "ok",
+   "note": "checked against hint; breadth, IPA, lexical and glosses correct"
+  },
+  "Flug": {
+   "v": "fix",
+   "note": "removed generic movement (bird flight) from standard"
+  },
+  "Hochschule": {
+   "v": "fix",
+   "note": "university gloss too specific/wrong"
+  },
+  "Infrastruktur": {
+   "v": "ok",
+   "note": "checked against hint; breadth, IPA, lexical and glosses correct"
+  },
+  "Katze": {
+   "v": "fix",
+   "note": "removed mouse-catching as defining"
+  },
+  "kritisieren": {
+   "v": "ok",
+   "note": "checked against hint; breadth, IPA, lexical and glosses correct"
+  },
+  "Maß": {
+   "v": "fix",
+   "note": "unnatural example"
+  },
+  "Messer": {
+   "v": "ok",
+   "note": "checked against hint; breadth, IPA, lexical and glosses correct"
+  },
+  "Nachfolger": {
+   "v": "fix",
+   "note": "required an important role"
+  },
+  "Oma": {
+   "v": "ok",
+   "note": "checked against hint; breadth, IPA, lexical and glosses correct"
+  },
+  "Operation": {
+   "v": "ok",
+   "note": "checked against hint; breadth, IPA, lexical and glosses correct"
+  },
+  "Pfarrer": {
+   "v": "ok",
+   "note": "checked against hint; breadth, IPA, lexical and glosses correct"
+  }
+ }
+}

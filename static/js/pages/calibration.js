@@ -247,6 +247,8 @@
     el.reading.style.display = item.pronunciation ? '' : 'none';
 
     const isPron = item.mode === 'pronunciation';
+    // The last word's reveal dims the options it did not mark; a new word starts clear.
+    el.options.classList.remove('answered');
     el.options.classList.toggle('pron', isPron);
     el.instruction.textContent = tr(
       isPron ? 'calibration.instruction_pronunciation' : 'calibration.instruction'
@@ -694,6 +696,8 @@
 
   function boot() {
     syncModeToggle();
+    const levelTest = document.getElementById('calLevelTestLink');
+    if (levelTest) levelTest.hidden = !LANGS.hasFeature(wordLanguageId(), 'exam_word_list');
     // The header seal in the study language's script (測 for Japanese).
     if (window.LinguaShell && window.LinguaShell.setTaskHeader) {
       window.LinguaShell.setTaskHeader({ glyph: wordLanguageId() === 3 ? '測' : '测' });

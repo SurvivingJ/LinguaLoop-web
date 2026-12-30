@@ -1,0 +1,154 @@
+{
+ "topic": "causative-verbs",
+ "summary": "Causative verbs say that someone makes another do or be something: 먹다 eat, 먹이다 feed. They add -이-, -히-, -리-, -기-, -우- or -추-, and only some verbs have them. Any verb can use -게 하다, which also means let. With action nouns use 시키다: 청소를 시키다.",
+ "subs": [
+  {
+   "key": "ihi",
+   "label": "-이-, -히-: 먹이다, 끓이다, 입히다, 앉히다",
+   "focus": "typical errors: 먹히다 for feed, 물이 끓였어요."
+  },
+  {
+   "key": "rigi",
+   "label": "-리-, -기-: 울리다, 살리다, 웃기다, 벗기다",
+   "focus": "typical errors: 울이다, 웃히다."
+  },
+  {
+   "key": "uchu",
+   "label": "-우-, -추-: 깨우다, 재우다, 늦추다, 낮추다",
+   "focus": "typical errors: 깨이다, 자우다."
+  },
+  {
+   "key": "ge",
+   "label": "-게 하다",
+   "focus": "making or letting; typical errors: 가 하다 for 가게 하다, 기다리고 했어요 for made me wait."
+  },
+  {
+   "key": "sikida",
+   "label": "시키다",
+   "focus": "청소를 시키다; typical errors: 청소하를 시키다, 시키다 for doing it oneself."
+  },
+  {
+   "key": "choose",
+   "label": "plain, causative or passive",
+   "focus": "typical errors: 아이가 옷을 입혔어요 for dressed itself."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "ihi",
+   "rule": "먹다 to 먹이다, 보다 to 보이다, 끓다 to 끓이다; 입다 to 입히다, 앉다 to 앉히다, 읽다 to 읽히다.",
+   "examples": [
+    {
+     "tl": "아기에게 밥을 먹였어요.",
+     "en": "I fed the baby."
+    },
+    {
+     "tl": "아이에게 옷을 입혔어요.",
+     "en": "I dressed the child."
+    }
+   ]
+  },
+  {
+   "sub": "rigi",
+   "rule": "울다 to 울리다, 살다 to 살리다, 알다 to 알리다; 웃다 to 웃기다, 벗다 to 벗기다, 남다 to 남기다.",
+   "examples": [
+    {
+     "tl": "동생을 울렸어요.",
+     "en": "I made my brother cry."
+    },
+    {
+     "tl": "그 배우는 사람들을 웃겨요.",
+     "en": "That actor makes people laugh."
+    }
+   ]
+  },
+  {
+   "sub": "uchu",
+   "rule": "깨다 to 깨우다, 자다 to 재우다, 타다 to 태우다; 늦다 to 늦추다, 낮다 to 낮추다, 맞다 to 맞추다.",
+   "examples": [
+    {
+     "tl": "일곱 시에 깨워 주세요.",
+     "en": "Please wake me at seven."
+    },
+    {
+     "tl": "출발을 늦췄어요.",
+     "en": "We put off the departure."
+    }
+   ]
+  },
+  {
+   "sub": "ge",
+   "rule": "Any stem + 게 하다 means make or let.",
+   "examples": [
+    {
+     "tl": "아이를 일찍 자게 했어요.",
+     "en": "I made the child go to bed early."
+    },
+    {
+     "tl": "엄마가 게임을 못 하게 해요.",
+     "en": "Mum doesn't let me play games."
+    }
+   ]
+  },
+  {
+   "sub": "sikida",
+   "rule": "Noun + 을/를 시키다 means have someone do it.",
+   "examples": [
+    {
+     "tl": "선생님이 학생들에게 청소를 시켰어요.",
+     "en": "The teacher had the students clean."
+    },
+    {
+     "tl": "짜장면을 시켰어요.",
+     "en": "We ordered jajangmyeon."
+    }
+   ]
+  },
+  {
+   "sub": "choose",
+   "rule": "Ask who acts on whom: 입다 puts on, 입히다 dresses someone.",
+   "examples": [
+    {
+     "tl": "아이가 혼자 옷을 입었어요.",
+     "en": "The child got dressed alone."
+    },
+    {
+     "tl": "엄마가 아이에게 옷을 입혔어요.",
+     "en": "Mum dressed the child."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "아침에 저를 일곱 시에 깨 주세요.",
+   "right": {
+    "tl": "아침에 저를 일곱 시에 깨워 주세요.",
+    "en": "Please wake me at seven in the morning."
+   },
+   "why": "Waking someone is 깨우다."
+  },
+  {
+   "wrong": "물이 끓였어요.",
+   "right": {
+    "tl": "물이 끓었어요.",
+    "en": "The water boiled."
+   },
+   "why": "The water boils by itself: 끓다; 끓이다 needs someone who boils it."
+  },
+  {
+   "wrong": "친구가 저를 한 시간이나 기다리고 했어요.",
+   "right": {
+    "tl": "친구가 저를 한 시간이나 기다리게 했어요.",
+    "en": "My friend made me wait for a whole hour."
+   },
+   "why": "Making someone do something is -게 하다."
+  }
+ ],
+ "cheat": [
+  "Feed 먹이다, dress 입히다, wake 깨우다, put to bed 재우다.",
+  "Any verb: -게 하다, make or let.",
+  "Have someone do a job: 시키다.",
+  "Who acts on whom? Then choose the verb."
+ ]
+}

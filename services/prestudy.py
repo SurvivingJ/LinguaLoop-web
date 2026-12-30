@@ -59,8 +59,8 @@ EXERCISE_FIELDS = {
     'cloze_completion': ['sentence_with_blank', 'options', 'correct_answer', 'explanation', 'original_sentence'],
     'cloze_typed': ['sentence_with_blank', 'answer', 'original_sentence', 'target_word',
                     'word_definition'],
-    'semantic_discrimination': ['sentences', 'explanation', 'target_word'],
-    'spot_incorrect_sentence': ['sentences'],
+    'semantic_discrimination': ['sentences', 'explanation', 'target_word', 'option_explanations'],
+    'spot_incorrect_sentence': ['sentences', 'option_explanations'],
     'tl_nl_translation': ['tl_sentence', 'options', 'correct_nl'],
     'jumbled_sentence': ['chunks', 'correct_ordering', 'original_sentence'],
     'definition_match': ['word', 'options', 'correct_definition', 'pronunciation'],
@@ -351,7 +351,8 @@ def _load_exercises(db, sense_ids: list[int], *, language_id: Optional[int] = No
 
     ``nl_language_id``: the learner's definition language; definition_match
     options are rebuilt in it, or the item dropped (definition_serving).
-    cloze_typed items get the word's definition (typed_definition)."""
+    cloze_typed items get the word's definition (typed_definition), and the
+    two sentence types their already-written explanations (ADR-064)."""
     rows: list[dict] = []
     columns = store.select_columns('id, word_sense_id, exercise_type, {content}, ladder_level')
     for part in _chunks(sense_ids):
@@ -368,9 +369,21 @@ def _load_exercises(db, sense_ids: list[int], *, language_id: Optional[int] = No
         definition_serving.localise(db, rows, language_id=language_id,
                                     nl_language_id=nl_language_id, sense_key='word_sense_id')
     from services.vocabulary_ladder import form_names, typed_definition
-    typed_definition.attach(db, rows, nl_language_id=nl_language_id, sense_key='word_sense_id')
+    # replace=False: of these definitions, prestudy draws only the typed blank's.
+    typed_definition.attach(db, rows, nl_language_id=nl_language_id, sense_key='word_sense_id',
+                            replace=False)
     form_names.attach(rows, nl_language_id=nl_language_id)
     show_in_exercises(rows, language_id)
+    if nl_language_id and language_id:
+        from services import exercise_explanations
+        for row in rows:
+            # copies: what is attached must not stay on the shared, cached content
+            if isinstance(row.get('content'), dict):
+                row['content'] = dict(row['content'])
+        # warm_limit=0: prestudy shows what is written and calls no model
+        exercise_explanations.prepare_items(
+            db, rows, language_id=language_id, nl_language_id=nl_language_id,
+            id_key='id', warm_limit=0)
     return group_exercises(rows)
 
 

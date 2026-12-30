@@ -1,0 +1,115 @@
+{
+ "topic": "earlier-past",
+ "summary": "Había plus a participle is the past before the past: cuando llegué, el tren había salido. You need it when you are already telling something in the past and step back to what was done before. If the events are simply told in order, the preterite is enough: salió el tren y yo llegué.",
+ "subs": [
+  {
+   "key": "form",
+   "label": "había, habías, había, habíamos, habíais, habían plus participle",
+   "focus": "typical errors: habían salidos, había ido y vuelta, he salido."
+  },
+  {
+   "key": "before",
+   "label": "already done before a past moment",
+   "focus": "cuando llegué, ya se había ido; typical errors: cuando llegué, se fue for had left."
+  },
+  {
+   "key": "words",
+   "label": "ya, todavía no, nunca, antes",
+   "focus": "ya había, todavía no había; typical errors: no todavía había comido."
+  },
+  {
+   "key": "contrast",
+   "label": "had done, did, has done",
+   "focus": "against comió and ha comido; typical errors: ayer había ido al cine for a plain past."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "form",
+   "rule": "Put haber in the imperfect and add a participle that never changes.",
+   "examples": [
+    {
+     "tl": "Habíamos comido.",
+     "en": "We had eaten."
+    },
+    {
+     "tl": "Nunca había visto la nieve.",
+     "en": "I had never seen snow."
+    }
+   ]
+  },
+  {
+   "sub": "before",
+   "rule": "Use it for what was finished before another past event.",
+   "examples": [
+    {
+     "tl": "Cuando llegué, la clase había terminado.",
+     "en": "When I arrived, the class had finished."
+    },
+    {
+     "tl": "Me dijo que había perdido las llaves.",
+     "en": "He told me he had lost his keys."
+    }
+   ]
+  },
+  {
+   "sub": "words",
+   "rule": "Ya, nunca and todavía no normally go before había; keep había and the participle together.",
+   "examples": [
+    {
+     "tl": "Ya habían cenado.",
+     "en": "They had already had dinner."
+    },
+    {
+     "tl": "Todavía no se había despertado.",
+     "en": "She hadn't woken up yet."
+    }
+   ]
+  },
+  {
+   "sub": "contrast",
+   "rule": "For one past event on its own use the preterite, for something seen from now the present perfect.",
+   "examples": [
+    {
+     "tl": "Ayer vi a Rosa.",
+     "en": "I saw Rosa yesterday."
+    },
+    {
+     "tl": "Hoy he visto a Rosa.",
+     "en": "I've seen Rosa today."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Cuando llegamos al cine, la película ya empezó hacía rato.",
+   "right": {
+    "tl": "Cuando llegamos al cine, la película ya había empezado hacía rato.",
+    "en": "When we got to the cinema, the film had started a while before."
+   },
+   "why": "It started before we arrived: había empezado."
+  },
+  {
+   "wrong": "Las niñas se habían dormidas en el coche.",
+   "right": {
+    "tl": "Las niñas se habían dormido en el coche.",
+    "en": "The girls had fallen asleep in the car."
+   },
+   "why": "The participle never changes after haber."
+  },
+  {
+   "wrong": "Ayer había comido con mi hermana.",
+   "right": {
+    "tl": "Ayer comí con mi hermana.",
+    "en": "Yesterday I had lunch with my sister."
+   },
+   "why": "One past event on its own takes the preterite."
+  }
+ ],
+ "cheat": [
+  "había plus participle: had done.",
+  "Only when you step back from a past moment.",
+  "Keep había and the participle together: ya había comido."
+ ]
+}

@@ -1,0 +1,143 @@
+{
+ "topic": "quantifiers",
+ "summary": "Muy goes before adjectives and adverbs, mucho with verbs and nouns. Mucho, poco, demasiado, alguno and ninguno agree with their noun. Algún and ningún lose their final o before a masculine singular noun. Another is otro, never un otro, and every day is todos los días or cada día.",
+ "subs": [
+  {
+   "key": "muy-mucho",
+   "label": "muy caro, mucho dinero, come mucho",
+   "focus": "typical errors: mucho caro, muy dinero, muy mejor."
+  },
+  {
+   "key": "amount",
+   "label": "poco, un poco de, demasiado, bastante",
+   "focus": "agreement with nouns, none with verbs and adjectives; typical errors: demasiados caro, pocas leche."
+  },
+  {
+   "key": "algun-ningun",
+   "label": "algún día, ningún problema, ninguno",
+   "focus": "typical errors: alguno día, tengo ningún problema without no before the verb."
+  },
+  {
+   "key": "todo-cada",
+   "label": "todo el día, todos los días, cada día",
+   "focus": "typical errors: todo día, cada días, cada el día."
+  },
+  {
+   "key": "otro",
+   "label": "otro café, varios, ambos",
+   "focus": "typical errors: un otro café."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "muy-mucho",
+   "rule": "Muy goes before an adjective or adverb; mucho goes after a verb or before a noun, where it agrees; much more is mucho más.",
+   "examples": [
+    {
+     "tl": "Es muy tarde.",
+     "en": "It's very late."
+    },
+    {
+     "tl": "Tengo muchos amigos.",
+     "en": "I have a lot of friends."
+    }
+   ]
+  },
+  {
+   "sub": "amount",
+   "rule": "Before a noun, poco and demasiado agree and bastante takes -s in the plural; before an adjective they do not change; a little is un poco de.",
+   "examples": [
+    {
+     "tl": "Hay pocas sillas.",
+     "en": "There are few chairs."
+    },
+    {
+     "tl": "Es demasiado caro.",
+     "en": "It's too expensive."
+    }
+   ]
+  },
+  {
+   "sub": "algun-ningun",
+   "rule": "Algún and ningún go before a masculine singular noun, alguna and ninguna before a feminine one; alguno and ninguno stand alone.",
+   "examples": [
+    {
+     "tl": "¿Hay algún banco aquí?",
+     "en": "Is there a bank here?"
+    },
+    {
+     "tl": "No tengo ninguna duda.",
+     "en": "I have no doubt."
+    }
+   ]
+  },
+  {
+   "sub": "todo-cada",
+   "rule": "Todo normally needs an article: todo el día is all day, todos los días every day (but toda Europa, with a place name); cada never changes and takes no article.",
+   "examples": [
+    {
+     "tl": "Llueve todo el día.",
+     "en": "It rains all day."
+    },
+    {
+     "tl": "Cada persona es diferente.",
+     "en": "Every person is different."
+    }
+   ]
+  },
+  {
+   "sub": "otro",
+   "rule": "Otro takes no un and no una; varios and ambos are plural.",
+   "examples": [
+    {
+     "tl": "¿Quieres otra galleta?",
+     "en": "Do you want another biscuit?"
+    },
+    {
+     "tl": "Hay varias opciones.",
+     "en": "There are several options."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Esta sopa está mucho caliente.",
+   "right": {
+    "tl": "Esta sopa está muy caliente.",
+    "en": "This soup is very hot."
+   },
+   "why": "Before an adjective use muy."
+  },
+  {
+   "wrong": "Quiero un otro café, por favor.",
+   "right": {
+    "tl": "Quiero otro café, por favor.",
+    "en": "I want another coffee, please."
+   },
+   "why": "Otro never takes un."
+  },
+  {
+   "wrong": "¿Conoces alguno restaurante barato?",
+   "right": {
+    "tl": "¿Conoces algún restaurante barato?",
+    "en": "Do you know any cheap restaurant?"
+   },
+   "why": "Before a masculine singular noun use algún."
+  },
+  {
+   "wrong": "Voy al gimnasio cada los lunes.",
+   "right": {
+    "tl": "Voy al gimnasio todos los lunes.",
+    "en": "I go to the gym every Monday."
+   },
+   "why": "Cada takes no article: todos los lunes or cada lunes."
+  }
+ ],
+ "cheat": [
+  "muy caro, mucho dinero, trabaja mucho.",
+  "algún día, ningún problema; alone: alguno, ninguno.",
+  "todo el día: all day. todos los días: every day.",
+  "Another: otro, without un."
+ ]
+}

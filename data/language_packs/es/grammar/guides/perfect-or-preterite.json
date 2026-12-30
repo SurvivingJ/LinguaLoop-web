@@ -1,0 +1,124 @@
+{
+ "topic": "perfect-or-preterite",
+ "summary": "He comido links the past with now: this morning, this week, ever, already, not yet. Comí closes it off: yesterday, last year, in May. That is how Spain uses the two and how DELE texts from Spain do too; in much of Latin America comí covers most of both. Here the time word always decides.",
+ "subs": [
+  {
+   "key": "participle",
+   "label": "-ado, -ido and the irregular ones",
+   "focus": "hecho, dicho, escrito, visto, puesto, vuelto, abierto, roto; typical errors: he hacido, he escribido, he ponido."
+  },
+  {
+   "key": "build",
+   "label": "haber plus participle",
+   "focus": "nothing in between, no agreement; typical errors: he no comido, ha siempre vivido, hemos comidos."
+  },
+  {
+   "key": "today",
+   "label": "time that includes now",
+   "focus": "hoy, esta semana, este año, ya, todavía no, alguna vez; typical errors: ayer he comido."
+  },
+  {
+   "key": "finished",
+   "label": "time that is over",
+   "focus": "ayer, el lunes, en marzo, hace dos días, el año pasado; typical errors: el año pasado he ido."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "participle",
+   "rule": "Verbs in -ar give -ado and the rest give -ido; learn hecho, dicho, escrito, visto, puesto, vuelto, abierto, roto and muerto.",
+   "examples": [
+    {
+     "tl": "He visto esa película.",
+     "en": "I've seen that film."
+    },
+    {
+     "tl": "¿Has hecho la cama?",
+     "en": "Have you made the bed?"
+    }
+   ]
+  },
+  {
+   "sub": "build",
+   "rule": "Haber and the participle stay together, no and pronouns go before haber, and the participle never changes.",
+   "examples": [
+    {
+     "tl": "No he dormido bien.",
+     "en": "I haven't slept well."
+    },
+    {
+     "tl": "Las hemos comprado hoy.",
+     "en": "We've bought them today."
+    }
+   ]
+  },
+  {
+   "sub": "today",
+   "rule": "With hoy, esta mañana, esta semana, este año, ya, todavía no, nunca and alguna vez, Spain normally uses the perfect.",
+   "examples": [
+    {
+     "tl": "Hoy he comido en casa.",
+     "en": "Today I've eaten at home."
+    },
+    {
+     "tl": "Todavía no han llegado.",
+     "en": "They haven't arrived yet."
+    }
+   ]
+  },
+  {
+   "sub": "finished",
+   "rule": "With ayer, anoche, el lunes, en abril, hace un año and el verano pasado, use the preterite, in Spain and in Latin America.",
+   "examples": [
+    {
+     "tl": "Ayer comí en casa.",
+     "en": "Yesterday I ate at home."
+    },
+    {
+     "tl": "Nació en mil novecientos noventa.",
+     "en": "She was born in nineteen ninety."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "He escribido tres correos esta mañana.",
+   "right": {
+    "tl": "He escrito tres correos esta mañana.",
+    "en": "I've written three emails this morning."
+   },
+   "why": "Escribir has the irregular participle escrito."
+  },
+  {
+   "wrong": "Ayer he visto a tu madre.",
+   "right": {
+    "tl": "Ayer vi a tu madre.",
+    "en": "Yesterday I saw your mother."
+   },
+   "why": "Ayer is over, so the preterite."
+  },
+  {
+   "wrong": "He no desayunado todavía.",
+   "right": {
+    "tl": "No he desayunado todavía.",
+    "en": "I haven't had breakfast yet."
+   },
+   "why": "Nothing goes between haber and the participle."
+  },
+  {
+   "wrong": "Mis hermanas han llegadas esta mañana.",
+   "right": {
+    "tl": "Mis hermanas han llegado esta mañana.",
+    "en": "My sisters have arrived this morning."
+   },
+   "why": "After haber the participle does not agree."
+  }
+ ],
+ "cheat": [
+  "hoy, esta semana, ya, todavía no: he hecho.",
+  "ayer, el lunes, en mayo, hace dos años: hice.",
+  "Haber and its participle never separate.",
+  "hecho, dicho, visto, puesto, escrito, abierto, vuelto, roto."
+ ]
+}

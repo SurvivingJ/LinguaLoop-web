@@ -1,0 +1,85 @@
+{
+ "flagged": 5,
+ "fixed": 18,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "probability-01-003": {
+   "v": "fix",
+   "note": "padded or unreal wrong option replaced"
+  },
+  "probability-01-005": {
+   "v": "fix",
+   "note": "the conditional is also a correct guess about a finished event; option replaced"
+  },
+  "probability-01-006": {
+   "v": "fix",
+   "note": "the conditional is also a correct guess about a finished event; option replaced"
+  },
+  "probability-01-007": {
+   "v": "fix",
+   "note": "the conditional is also a correct guess about a finished event; option replaced"
+  },
+  "probability-01-008": {
+   "v": "fix",
+   "note": "the conditional is also a correct guess about a finished event; option replaced"
+  },
+  "probability-01-010": {
+   "v": "fix",
+   "note": "tendrá fits too, as he is still about fifty; the time is now fixed in the past"
+  },
+  "probability-01-016": {
+   "v": "fix",
+   "note": "the conditional is also a correct guess about a finished event; option replaced"
+  },
+  "probability-01-017": {
+   "v": "fix",
+   "note": "haber de is a real construction (habrá de tener); option replaced"
+  },
+  "probability-01-024": {
+   "v": "fix",
+   "note": "context made no sense with the question"
+  },
+  "probability-01-026": {
+   "v": "fix",
+   "note": "aterrizaría could be read as a guess about the past; option replaced"
+  },
+  "probability-01-027": {
+   "v": "fix",
+   "note": "natural tile orders added"
+  },
+  "probability-01-028": {
+   "v": "fix",
+   "note": "natural tile orders added"
+  },
+  "probability-01-029": {
+   "v": "fix",
+   "note": "natural tile orders added"
+  },
+  "probability-01-030": {
+   "v": "fix",
+   "note": "natural tile orders added"
+  },
+  "probability-01-031": {
+   "v": "fix",
+   "note": "natural tile orders added"
+  },
+  "probability-01-032": {
+   "v": "fix",
+   "note": "natural tile orders added"
+  },
+  "probability-01-033": {
+   "v": "fix",
+   "note": "natural tile orders added"
+  },
+  "probability-01-035": {
+   "v": "fix",
+   "note": "the sentence had two errors (ser for estar as well) and no clear time"
+  }
+ },
+ "guide_notes": [
+  "No sé, sería en la biblioteca ahora. -> No sé, estaría en la biblioteca ahora.",
+  "Deber de plus infinitive and seguro que plus indicative are also guesses -> Deber de (or simply deber) plus infinitive and seguro que plus indicative are also guesses",
+  "In a question these tenses mean I wonder. -> In a question these tenses often mean I wonder."
+ ]
+}

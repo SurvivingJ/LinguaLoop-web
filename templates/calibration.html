@@ -28,6 +28,8 @@
         </div>
         {# Entry point to the placement (vocab-placement tech §15, TASK-1085). #}
         <a class="ld-link ld-link--quiet cal-placement-link" href="{{ url_for('placement_page') }}" data-i18n="calibration.placement_instead">Short placement instead</a>
+        {# Every word of one exam level; shown for a language that has a list. #}
+        <a id="calLevelTestLink" class="ld-link ld-link--quiet cal-placement-link" href="{{ url_for('level_test_page') }}" data-i18n="calibration.level_test" hidden>Test every word of an exam level</a>
     </div>
 
     <div class="ld-stage cal-scroll">

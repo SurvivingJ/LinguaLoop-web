@@ -1,0 +1,138 @@
+{
+ "topic": "wanting-and-ability",
+ "summary": "-고 싶어요 says what you want to do, and as a question what the other person wants; for a third person it becomes -고 싶어 해요. -(으)ㄹ 수 있어요 says what someone can do, and -(으)ㄹ 수 없어요 what is not possible. 못 is the shorter way to say cannot.",
+ "subs": [
+  {
+   "key": "want",
+   "label": "-고 싶다",
+   "focus": "what I or you want to do; typical errors: 가고 십어요, 먹어 싶어요."
+  },
+  {
+   "key": "others",
+   "label": "-고 싶어 하다",
+   "focus": "what someone else wants; typical errors: 동생은 가고 싶어요."
+  },
+  {
+   "key": "noun",
+   "label": "을/를 원하다, 갖고 싶다",
+   "focus": "wanting a thing; typical errors: 차가 싶어요."
+  },
+  {
+   "key": "can",
+   "label": "-(으)ㄹ 수 있다",
+   "focus": "ability and possibility; typical errors: 먹는 수 있다, 만들을 수 있다, 할 수있다."
+  },
+  {
+   "key": "cannot",
+   "label": "-(으)ㄹ 수 없다, 못",
+   "focus": "typical errors: 못 할 수 있다, 안 할 수 있다 for cannot."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "want",
+   "rule": "Add 고 싶다 to the plain stem.",
+   "examples": [
+    {
+     "tl": "저는 쉬고 싶어요.",
+     "en": "I want to rest."
+    },
+    {
+     "tl": "뭐 먹고 싶어요?",
+     "en": "What do you want to eat?"
+    }
+   ]
+  },
+  {
+   "sub": "others",
+   "rule": "For someone else, add 하다: 고 싶어 하다.",
+   "examples": [
+    {
+     "tl": "동생은 의사가 되고 싶어 해요.",
+     "en": "My brother wants to become a doctor."
+    },
+    {
+     "tl": "아이가 집에 가고 싶어 해요.",
+     "en": "The child wants to go home."
+    }
+   ]
+  },
+  {
+   "sub": "noun",
+   "rule": "싶다 needs a verb: to want a thing, say 갖고 싶다, 사고 싶다 or 먹고 싶다.",
+   "examples": [
+    {
+     "tl": "저는 새 가방을 갖고 싶어요.",
+     "en": "I want a new bag."
+    },
+    {
+     "tl": "물을 마시고 싶어요.",
+     "en": "I want some water."
+    }
+   ]
+  },
+  {
+   "sub": "can",
+   "rule": "Add ㄹ 수 있다 after a vowel, 을 수 있다 after a consonant; a stem in ㄹ adds only 수 있다: 만들 수 있다.",
+   "examples": [
+    {
+     "tl": "저는 운전할 수 있어요.",
+     "en": "I can drive."
+    },
+    {
+     "tl": "이 물은 마실 수 있어요.",
+     "en": "This water is safe to drink."
+    },
+    {
+     "tl": "여기에서 먹을 수 있어요.",
+     "en": "You can eat here."
+    }
+   ]
+  },
+  {
+   "sub": "cannot",
+   "rule": "For cannot, use 수 없다 or put 못 before the verb.",
+   "examples": [
+    {
+     "tl": "지금은 갈 수 없어요.",
+     "en": "I can't go now."
+    },
+    {
+     "tl": "저는 피아노를 못 쳐요.",
+     "en": "I can't play the piano."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "제 친구는 한국에 가고 싶어요.",
+   "right": {
+    "tl": "제 친구는 한국에 가고 싶어 해요.",
+    "en": "My friend wants to go to Korea."
+   },
+   "why": "A third person takes -고 싶어 하다."
+  },
+  {
+   "wrong": "저는 커피를 싶어요.",
+   "right": {
+    "tl": "저는 커피를 마시고 싶어요.",
+    "en": "I want a coffee."
+   },
+   "why": "싶다 always follows a verb with 고."
+  },
+  {
+   "wrong": "저는 못 수영할 수 있어요.",
+   "right": {
+    "tl": "저는 수영할 수 없어요.",
+    "en": "I can't swim."
+   },
+   "why": "Use either 못 or 수 없다, not both."
+  }
+ ],
+ "cheat": [
+  "I want to: -고 싶어요. They want to: -고 싶어 해요.",
+  "Can: -(으)ㄹ 수 있어요. Cannot: -(으)ㄹ 수 없어요, 못.",
+  "Want a thing: add a verb, 사고 싶어요."
+ ]
+}

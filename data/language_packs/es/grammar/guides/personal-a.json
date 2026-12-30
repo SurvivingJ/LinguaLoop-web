@@ -1,0 +1,115 @@
+{
+ "topic": "personal-a",
+ "summary": "When the direct object is a person, Spanish puts a in front: veo a Juan, busco a mi hermana. It has no translation in English. Things do not take it, pets usually do, and tener and hay normally do without it. With somebody you cannot yet name, busco un médico has no a.",
+ "subs": [
+  {
+   "key": "person",
+   "label": "a before a known person",
+   "focus": "veo a Ana, al profesor; typical errors: veo Ana, conozco tu padre."
+  },
+  {
+   "key": "thing",
+   "label": "no a before a thing",
+   "focus": "veo la casa; typical errors: veo a la casa."
+  },
+  {
+   "key": "pronoun",
+   "label": "a alguien, a nadie, a quién",
+   "focus": "indefinite words for people; typical errors: no veo nadie, ¿quién buscas?"
+  },
+  {
+   "key": "none",
+   "label": "tener, hay, somebody not yet known",
+   "focus": "tengo dos hijos, busco un médico; typical errors: tengo a dos hijos."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "person",
+   "rule": "Put a before a known person, a named group or a loved animal; a plus el is al.",
+   "examples": [
+    {
+     "tl": "Conozco a tus padres.",
+     "en": "I know your parents."
+    },
+    {
+     "tl": "Busco al director.",
+     "en": "I'm looking for the headteacher."
+    }
+   ]
+  },
+  {
+   "sub": "thing",
+   "rule": "Do not use a before things.",
+   "examples": [
+    {
+     "tl": "Busco mis llaves.",
+     "en": "I'm looking for my keys."
+    },
+    {
+     "tl": "Conozco esa ciudad.",
+     "en": "I know that city."
+    }
+   ]
+  },
+  {
+   "sub": "pronoun",
+   "rule": "Alguien, nadie and quién take a when they are direct objects.",
+   "examples": [
+    {
+     "tl": "No conozco a nadie.",
+     "en": "I don't know anybody."
+    },
+    {
+     "tl": "¿A quién esperas?",
+     "en": "Who are you waiting for?"
+    }
+   ]
+  },
+  {
+   "sub": "none",
+   "rule": "Hay takes no a, tener normally takes none (but tengo a mi madre enferma, with a known person in a certain state), and neither does a person you only need or imagine.",
+   "examples": [
+    {
+     "tl": "Tengo tres hermanos.",
+     "en": "I have three brothers."
+    },
+    {
+     "tl": "Necesitan un cocinero.",
+     "en": "They need a cook."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Ayer vi tu hermano en el cine.",
+   "right": {
+    "tl": "Ayer vi a tu hermano en el cine.",
+    "en": "I saw your brother at the cinema yesterday."
+   },
+   "why": "A known person needs a."
+  },
+  {
+   "wrong": "No veo nadie en la playa.",
+   "right": {
+    "tl": "No veo a nadie en la playa.",
+    "en": "I can't see anybody on the beach."
+   },
+   "why": "Nadie as an object takes a."
+  },
+  {
+   "wrong": "Miro a la televisión por la noche.",
+   "right": {
+    "tl": "Miro la televisión por la noche.",
+    "en": "I watch television at night."
+   },
+   "why": "A thing takes no a."
+  }
+ ],
+ "cheat": [
+  "Known person: a. Thing: nothing.",
+  "a alguien, a nadie, ¿a quién?",
+  "tengo, hay: no a."
+ ]
+}

@@ -507,8 +507,10 @@ class NewWordAdmissionMixin:
         admitted: List[int] = []
         taken = set(exclude)
 
-        recent, wrong_by_question, ledger, rows, (pledger, native) = (
+        recent, wrong_by_question, ledger, rows, (pledger, native), level = (
             evidence or run_parallel(*self._nomination_reads(user_id, language_id)))
+        if any(level.values()):                 # level tests feed the placement's queues (ADR-095)
+            pledger, native = _with_level_test(pledger, level), None
         a1 = self._evidence_candidates(
             user_id, language_id, recency_first=True,
             wrong_by_question=wrong_by_question, ledger=ledger, rows=rows,
@@ -557,6 +559,7 @@ class NewWordAdmissionMixin:
             lambda: self._calibration_ledger(user_id, language_id),
             lambda: self._evidence_rows(user_id, language_id),
             placement,
+            lambda: self._level_ledger(user_id, language_id),
         ]
 
     def _nominate_from_lookahead(
@@ -770,6 +773,24 @@ class NewWordAdmissionMixin:
             logger.warning('known-word veto read failed: %s', e)
             return None
         return {r['sense_id'] for r in rows if r.get('status') in ('known', 'probably_known')}
+
+    # -- level test misses (ADR-095) ---------------------------------------
+
+    def _level_ledger(self, user_id: str, language_id: int) -> Dict[str, Dict[int, str]]:
+        """Latest level-test outcome per word within CALIBRATION_EVIDENCE_MAX_AGE_DAYS:
+        ``{'a2' | 'a2r' | 'ok': {vocab_id: answered_at}}``. A level test writes ordinary
+        direct-check evidence, so unlike a placement nothing is subtracted from A1.
+        Fails soft to an empty dict."""
+        since = datetime.now(timezone.utc) - timedelta(days=CALIBRATION_EVIDENCE_MAX_AGE_DAYS)
+        try:
+            data = self.db.rpc('calibration_level_ledger', {
+                'p_user_id': user_id, 'p_word_language_id': language_id, 'p_since': since.isoformat(),
+            }).execute().data
+            return {kind: {int(v): str(at) for v, at in (data.get(kind) or {}).items()}
+                    for kind in ('a2', 'a2r', 'ok')}
+        except Exception as e:
+            logger.warning('level ledger read failed for user=%s lang=%s: %s', user_id, language_id, e)
+            return {}
 
     # -- vocabulary placement evidence (TASK-1081, ADR-059) -----------------
 
@@ -1237,6 +1258,20 @@ class NewWordAdmissionMixin:
             from services.request_cache import invalidate
             invalidate('new_word_state', str(user_id))
         return True
+
+
+def _with_level_test(pledger: Dict[str, Any], level: Dict[str, Dict[int, str]]) -> Dict[str, Any]:
+    """The placement ledger with level-test outcomes: the latest of the two decides a word."""
+    out = {'a2': dict(pledger['a2']), 'a2r': dict(pledger['a2r']), 'written': pledger['written']}
+    for kind in ('a2', 'a2r', 'ok'):
+        for vid, at in level.get(kind, {}).items():
+            if at < max(out['a2'].get(vid, ''), out['a2r'].get(vid, '')):
+                continue
+            out['a2'].pop(vid, None)
+            out['a2r'].pop(vid, None)
+            if kind != 'ok':
+                out[kind][vid] = at
+    return out
 
 
 def _interleave(first: List[int], second: List[int]) -> List[int]:

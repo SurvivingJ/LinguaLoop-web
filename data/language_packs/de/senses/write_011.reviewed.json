@@ -1,0 +1,488 @@
+[
+ {
+  "confidence": 0.97,
+  "example": "Wir essen heute zusammen zu Hause.",
+  "glosses": {
+   "en": {
+    "simple": "to eat",
+    "standard": "to eat — take food into the mouth and swallow it"
+   }
+  },
+  "lemma": "essen",
+  "lexical": {
+   "auxiliary": "haben",
+   "class": "strong",
+   "imperative_du": "iss",
+   "partizip2": "gegessen",
+   "praeteritum": "aß",
+   "present_er": "isst",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "verb",
+  "pronunciation": "/ˈɛ.sən/",
+  "tl_simple": "Man nimmt etwas in den Mund und schluckt es hinunter.",
+  "tl_standard": "Nahrung durch den Mund aufnehmen und hinunterschlucken."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Am Abend lesen wir ein Buch.",
+  "glosses": {
+   "en": {
+    "simple": "evening",
+    "standard": "evening — the last part of the day before night"
+   }
+  },
+  "lemma": "Abend",
+  "lexical": {
+   "article": "der",
+   "gender": "m",
+   "plural": "Abende"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈaː.bənt/",
+  "tl_simple": "Das ist die Zeit am Ende des Tages, vor der Nacht.",
+  "tl_standard": "Letzter Teil des Tages vor der Nacht."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Dank deiner Hilfe sind wir fertig.",
+  "glosses": {
+   "en": {
+    "simple": "thanks to",
+    "standard": "thanks to — because of a cause that made something possible"
+   }
+  },
+  "lemma": "dank",
+  "lexical": {
+   "case": "genitive; dative"
+  },
+  "pos": "preposition",
+  "pronunciation": "/daŋk/",
+  "tl_simple": "Man benutzt das vor einer Person oder Sache, durch die etwas möglich wurde oder geschehen ist.",
+  "tl_standard": "Präposition, die die Person oder Sache nennt, durch die etwas möglich wurde oder geschehen ist."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Ich komme ebenfalls morgen mit.",
+  "glosses": {
+   "en": {
+    "simple": "also; likewise",
+    "standard": "also; likewise; as well — in the same way too"
+   }
+  },
+  "lemma": "ebenfalls",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/ˈeː.bən.fals/",
+  "tl_simple": "Das sagt man, wenn etwas für eine andere Person oder Sache genauso gilt.",
+  "tl_standard": "Adverb, das ausdrückt, dass etwas in gleicher Weise auch für jemand anderen gilt."
+ },
+ {
+  "confidence": 0.88,
+  "example": "Ich trinke eher Tee als Kaffee.",
+  "glosses": {
+   "en": {
+    "simple": "rather; more likely",
+    "standard": "rather; more likely — in preference to an alternative"
+   }
+  },
+  "lemma": "eher",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/ˈeː.ɐ/",
+  "tl_simple": "Eine Sache stimmt, passt oder gefällt ein bisschen mehr als eine andere Möglichkeit.",
+  "tl_standard": "Adverb, das eine leichte Bevorzugung oder größere Wahrscheinlichkeit gegenüber einer Alternative ausdrückt."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Der Hund schläft hinter dem Haus.",
+  "glosses": {
+   "en": {
+    "simple": "behind",
+    "standard": "behind — at the back of something"
+   }
+  },
+  "lemma": "hinter",
+  "lexical": {
+   "case": "dative for location; accusative for direction"
+  },
+  "pos": "preposition",
+  "pronunciation": "/ˈhɪn.tɐ/",
+  "tl_simple": "Eine Sache ist oder geht auf der anderen Seite von etwas, weg von der Vorderseite.",
+  "tl_standard": "Präposition für eine Lage oder Richtung auf der Rückseite oder jenseits von etwas."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Sie mag ihren neuen Lehrer.",
+  "glosses": {
+   "en": {
+    "simple": "to like",
+    "standard": "to like — find someone or something pleasant"
+   }
+  },
+  "lemma": "mögen",
+  "lexical": {
+   "auxiliary": "haben",
+   "class": "modal",
+   "partizip2": "gemocht",
+   "praeteritum": "mochte",
+   "present_er": "mag",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "verb",
+  "pronunciation": "/ˈmøː.ɡən/",
+  "tl_simple": "Man findet eine Person oder Sache gut und hat sie gern.",
+  "tl_standard": "Eine Person oder Sache gern haben oder angenehm finden."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Sie hört jeden Tag Musik.",
+  "glosses": {
+   "en": {
+    "simple": "music",
+    "standard": "music — organised sounds that people listen to or play"
+   }
+  },
+  "lemma": "Musik",
+  "lexical": {
+   "article": "die",
+   "gender": "f"
+  },
+  "pos": "noun",
+  "pronunciation": "/mu.ˈziːk/",
+  "tl_simple": "Das sind Töne und Klänge, die zusammen geordnet sind.",
+  "tl_standard": "Geordnete Töne und Klänge, die man hört oder spielt."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Das kostet zehn Euro pro Person.",
+  "glosses": {
+   "en": {
+    "simple": "per; for each",
+    "standard": "per; for each — for every single unit"
+   }
+  },
+  "lemma": "pro",
+  "lexical": {
+   "case": "accusative"
+  },
+  "pos": "preposition",
+  "pronunciation": "/pʁoː/",
+  "tl_simple": "Für jede einzelne Person, Sache oder Zeit zählt man einen bestimmten Teil.",
+  "tl_standard": "Präposition, die eine Menge auf jede einzelne Einheit verteilt."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Das Wasser ist kalt und klar.",
+  "glosses": {
+   "en": {
+    "simple": "water",
+    "standard": "water — the liquid in rain, rivers, lakes and seas"
+   }
+  },
+  "lemma": "Wasser",
+  "lexical": {
+   "article": "das",
+   "gender": "n"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈva.sɐ/",
+  "tl_simple": "Das ist die Flüssigkeit in Regen, Flüssen, Seen und Meeren.",
+  "tl_standard": "Flüssigkeit, die in Regen, Flüssen, Seen und Meeren vorkommt."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Das alte Haus steht am Fluss.",
+  "glosses": {
+   "en": {
+    "simple": "old",
+    "standard": "old — having existed for a long time"
+   }
+  },
+  "lemma": "alt",
+  "lexical": {
+   "comparative": "älter",
+   "superlative": "am ältesten"
+  },
+  "pos": "adjective",
+  "pronunciation": "/alt/",
+  "tl_simple": "Eine Person oder Sache gibt es schon seit langer Zeit.",
+  "tl_standard": "Seit langer Zeit bestehend oder ein hohes Lebensalter habend."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Der Zug kommt bald an.",
+  "glosses": {
+   "en": {
+    "simple": "soon",
+    "standard": "soon — in a short time from now"
+   }
+  },
+  "lemma": "bald",
+  "lexical": {
+   "comparative": "eher",
+   "superlative": "am ehesten"
+  },
+  "pos": "adverb",
+  "pronunciation": "/balt/",
+  "tl_simple": "Etwas passiert in kurzer Zeit, nicht erst viel später.",
+  "tl_standard": "Adverb, das einen Zeitpunkt in naher Zukunft bezeichnet."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Sie hat gestern einen Brief erhalten.",
+  "glosses": {
+   "en": {
+    "simple": "to receive; to get",
+    "standard": "to receive; to get — be given something sent or awarded"
+   }
+  },
+  "lemma": "erhalten",
+  "lexical": {
+   "auxiliary": "haben",
+   "class": "strong",
+   "partizip2": "erhalten",
+   "praeteritum": "erhielt",
+   "present_er": "erhält",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "verb",
+  "pronunciation": "/ɛɐ.ˈhal.tən/",
+  "tl_simple": "Jemand bekommt etwas, das ihm gegeben oder geschickt wird.",
+  "tl_standard": "Etwas bekommen, das einem gegeben, geschickt oder zuerkannt wird."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Der Junge spielt mit seinem Hund.",
+  "glosses": {
+   "en": {
+    "simple": "boy; lad",
+    "standard": "boy; lad — a male child or young man"
+   }
+  },
+  "lemma": "Junge",
+  "lexical": {
+   "article": "der",
+   "gender": "m",
+   "genitive": "Jungen",
+   "plural": "Jungen"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈjʊ.ŋə/",
+  "tl_simple": "Das ist ein männliches Kind oder ein junger Mann.",
+  "tl_standard": "Männliches Kind oder junger Mann."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Ich bleibe lieber zu Hause.",
+  "glosses": {
+   "en": {
+    "simple": "rather; preferably",
+    "standard": "rather; preferably — choosing one thing over another"
+   }
+  },
+  "lemma": "lieber",
+  "lexical": {
+   "comparative_of": "gern",
+   "superlative": "am liebsten"
+  },
+  "pos": "adverb",
+  "pronunciation": "/ˈliː.bɐ/",
+  "tl_simple": "Man mag eine Sache mehr als eine andere und wählt sie deshalb.",
+  "tl_standard": "Adverb, das ausdrückt, dass man eine Möglichkeit einer anderen vorzieht."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Nachdem wir gegessen hatten, gingen wir spazieren.",
+  "glosses": {
+   "en": {
+    "simple": "after",
+    "standard": "after — following an earlier completed event"
+   }
+  },
+  "lemma": "nachdem",
+  "lexical": {
+   "subordinate": true
+  },
+  "pos": "conjunction",
+  "pronunciation": "/naːx.ˈdeːm/",
+  "tl_simple": "Das verbindet zwei Dinge und sagt: Das erste war schon fertig, dann kam das zweite.",
+  "tl_standard": "Konjunktion, die ein früher abgeschlossenes Geschehen vor einem späteren einführt."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Das ist ein ruhiger Ort am See.",
+  "glosses": {
+   "en": {
+    "simple": "place; location",
+    "standard": "place; location — where someone or something is"
+   }
+  },
+  "lemma": "Ort",
+  "lexical": {
+   "article": "der",
+   "gender": "m",
+   "plural": "Orte"
+  },
+  "pos": "noun",
+  "pronunciation": "/ɔʁt/",
+  "tl_simple": "Das ist eine Stelle, an der jemand oder etwas ist oder sein kann.",
+  "tl_standard": "Bestimmte Stelle, an der sich jemand oder etwas befindet."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Komm bitte sofort hierher!",
+  "glosses": {
+   "en": {
+    "simple": "immediately; right away",
+    "standard": "immediately; right away — without any delay"
+   }
+  },
+  "lemma": "sofort",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/zo.ˈfɔʁt/",
+  "tl_simple": "Etwas passiert gleich jetzt, ohne zu warten.",
+  "tl_standard": "Adverb, das ausdrückt, dass etwas ohne Verzögerung geschieht."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Sie wohnt im zweiten Stock.",
+  "glosses": {
+   "en": {
+    "simple": "second",
+    "standard": "second — next after the first in order"
+   }
+  },
+  "lemma": "zweite",
+  "lexical": {
+   "forms": "der zweite, die zweite, das zweite",
+   "ordinal": true
+  },
+  "pos": "adjective",
+  "pronunciation": "/ˈtsvaɪ.tə/",
+  "tl_simple": "Nach dem ersten kommt diese Stelle in einer Reihe.",
+  "tl_standard": "Ordnungszahl für die Stelle, die auf die erste folgt."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Unser Auto steht vor dem Haus.",
+  "glosses": {
+   "en": {
+    "simple": "car",
+    "standard": "car — a motor vehicle for carrying people on roads"
+   }
+  },
+  "lemma": "Auto",
+  "lexical": {
+   "article": "das",
+   "gender": "n",
+   "plural": "Autos"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈaʊ.to/",
+  "tl_simple": "Das ist ein Fahrzeug, mit dem man fährt und andere mitnehmen kann.",
+  "tl_standard": "Motorisiertes Fahrzeug, das zum Fahren auf Wegen und Straßen gebaut ist."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Sie bringt mir ein Glas Wasser.",
+  "glosses": {
+   "en": {
+    "simple": "to bring; to take",
+    "standard": "to bring; to take — carry something to a person or place"
+   }
+  },
+  "lemma": "bringen",
+  "lexical": {
+   "auxiliary": "haben",
+   "class": "mixed",
+   "partizip2": "gebracht",
+   "praeteritum": "brachte",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "verb",
+  "pronunciation": "/ˈbʁɪ.ŋən/",
+  "tl_simple": "Man nimmt etwas oder jemanden mit an einen Ort oder zu einer Person.",
+  "tl_standard": "Etwas oder jemanden an einen Ort oder zu einer Person mitnehmen oder begleiten."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Wir essen und gehen danach spazieren.",
+  "glosses": {
+   "en": {
+    "simple": "after that; afterwards",
+    "standard": "after that; afterwards — following something in time"
+   }
+  },
+  "lemma": "danach",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/da.ˈnaːx/",
+  "tl_simple": "Etwas kommt zeitlich nach einer anderen Sache.",
+  "tl_standard": "Adverb, das ein Geschehen als zeitlich folgend auf ein anderes bezeichnet."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Sie spricht langsam und deutlich.",
+  "glosses": {
+   "en": {
+    "simple": "clear; distinct",
+    "standard": "clear; distinct — easy to see, hear or understand"
+   }
+  },
+  "lemma": "deutlich",
+  "lexical": {
+   "comparative": "deutlicher",
+   "superlative": "am deutlichsten"
+  },
+  "pos": "adjective",
+  "pronunciation": "/ˈdɔʏt.lɪç/",
+  "tl_simple": "Man kann etwas gut sehen, hören oder verstehen, weil es klar zu erkennen ist.",
+  "tl_standard": "Klar erkennbar und leicht wahrzunehmen oder zu verstehen."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Sie hält das Buch in der Hand.",
+  "glosses": {
+   "en": {
+    "simple": "hand",
+    "standard": "hand — the part at the end of the arm with fingers"
+   }
+  },
+  "lemma": "Hand",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Hände"
+  },
+  "pos": "noun",
+  "pronunciation": "/hant/",
+  "tl_simple": "Das ist der Teil am Ende des Arms mit den Fingern.",
+  "tl_standard": "Körperteil am Ende des Arms mit Fingern."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Er trägt eine Mütze auf dem Kopf.",
+  "glosses": {
+   "en": {
+    "simple": "head",
+    "standard": "head — the top part of the body with the face"
+   }
+  },
+  "lemma": "Kopf",
+  "lexical": {
+   "article": "der",
+   "gender": "m",
+   "plural": "Köpfe"
+  },
+  "pos": "noun",
+  "pronunciation": "/kɔpf/",
+  "tl_simple": "Das ist der obere Teil des Körpers mit Augen, Ohren, Nase und Mund.",
+  "tl_standard": "Oberster Körperteil mit Gesicht und Gehirn."
+ }
+]

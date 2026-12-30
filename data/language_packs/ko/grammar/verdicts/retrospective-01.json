@@ -1,0 +1,48 @@
+{
+ "flagged": 1,
+ "fixed": 9,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "retrospective-01-006": {
+   "v": "fix",
+   "note": "조용하ㄹ cannot be written; blank the whole word"
+  },
+  "retrospective-01-023": {
+   "v": "fix",
+   "note": "있곤요 is not Korean"
+  },
+  "retrospective-01-027": {
+   "v": "fix",
+   "note": "자주 can stand before 우리가"
+  },
+  "retrospective-01-028": {
+   "v": "fix",
+   "note": "한국에 처음 왔던 is just as natural"
+  },
+  "retrospective-01-029": {
+   "v": "fix",
+   "note": "요리를 생각보다 잘하다 is natural"
+  },
+  "retrospective-01-030": {
+   "v": "fix",
+   "note": "one more natural order"
+  },
+  "retrospective-01-031": {
+   "v": "fix",
+   "note": "매일 탄 자전거 is also correct, so the task must ask for -던; one more order"
+  },
+  "retrospective-01-032": {
+   "v": "fix",
+   "note": "object can come first"
+  },
+  "retrospective-01-033": {
+   "v": "fix",
+   "note": "만나 보니까 and 아주 were not in the source; full stop marked the decoy"
+  }
+ },
+ "guide_notes": [
+  "-곤 하다 tells past habits. -> -곤 하다 tells habits, mostly past ones.",
+  "typical errors: 갔은, 예쁘던 for a finished state. -> typical errors: 갔은, 가았던."
+ ]
+}

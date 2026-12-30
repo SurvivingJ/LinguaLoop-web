@@ -150,6 +150,7 @@ describe('standalone DT page: GET /next', () => {
     document.getElementById('dtReserve').click();
     for (let i = 0; i < 4; i++) await flush();
     expect(document.getElementById('dtReserve').hidden).toBe(true);
+    expect(document.getElementById('dtEmptyMsg').textContent).not.toContain('earlier one again');
   });
 
   it('NO_PASSAGES is an honest empty state that points to the tests', async () => {

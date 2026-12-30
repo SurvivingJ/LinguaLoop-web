@@ -1,0 +1,143 @@
+{
+ "topic": "possessives-and-demonstratives",
+ "summary": "Mi, tu and su agree with the thing owned, not with the owner: mis libros, nuestra casa. Su can mean his, her, their or your, so Spanish adds de él or de ella when it matters. To point at things, este is near me, ese near you, and aquel far from both of us.",
+ "subs": [
+  {
+   "key": "short",
+   "label": "mi, tu, su, nuestro, vuestro",
+   "focus": "agreement with the thing; typical errors: mi libros, nuestro casa, sus casa for their house."
+  },
+  {
+   "key": "su-owner",
+   "label": "su for four owners",
+   "focus": "su casa, la casa de él; typical errors: su casa de Ana."
+  },
+  {
+   "key": "long",
+   "label": "mío, tuyo, suyo",
+   "focus": "un amigo mío, este es mío, el tuyo; typical errors: un amigo de mí, es mi for it's mine."
+  },
+  {
+   "key": "point",
+   "label": "este, ese, aquel",
+   "focus": "distance and gender: esta mesa, esos zapatos, aquel monte; typical errors: este casa, estos ciudad."
+  },
+  {
+   "key": "neuter",
+   "label": "esto, eso, aquello",
+   "focus": "things without a name, whole ideas; typical errors: esto libro, este es difícil for an idea."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "short",
+   "rule": "Mi, tu and su add only -s; nuestro and vuestro change for gender as well.",
+   "examples": [
+    {
+     "tl": "Mis padres son mayores.",
+     "en": "My parents are old."
+    },
+    {
+     "tl": "Nuestra casa es pequeña.",
+     "en": "Our house is small."
+    }
+   ]
+  },
+  {
+   "sub": "su-owner",
+   "rule": "Su is his, her, its, their and your; to make it clear, use el or la with de él, de ella or de ellos after the noun: el coche de ella.",
+   "examples": [
+    {
+     "tl": "Es su coche.",
+     "en": "It's his car."
+    },
+    {
+     "tl": "Es el coche de ella, no de él.",
+     "en": "It's her car, not his."
+    }
+   ]
+  },
+  {
+   "sub": "long",
+   "rule": "After ser, after un or on its own use mío, tuyo, suyo, nuestro, vuestro, which agree with the thing.",
+   "examples": [
+    {
+     "tl": "Esta bolsa es mía.",
+     "en": "This bag is mine."
+    },
+    {
+     "tl": "Un amigo nuestro vive allí.",
+     "en": "A friend of ours lives there."
+    }
+   ]
+  },
+  {
+   "sub": "point",
+   "rule": "Este is close to the speaker, ese a little away or near the listener, aquel far away.",
+   "examples": [
+    {
+     "tl": "Este café está frío.",
+     "en": "This coffee is cold."
+    },
+    {
+     "tl": "¿Ves aquella torre?",
+     "en": "Do you see that tower over there?"
+    }
+   ]
+  },
+  {
+   "sub": "neuter",
+   "rule": "Esto, eso and aquello never go before a noun; they point at an idea or a thing without a name.",
+   "examples": [
+    {
+     "tl": "¿Qué es esto?",
+     "en": "What is this?"
+    },
+    {
+     "tl": "Eso no es verdad.",
+     "en": "That isn't true."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Mi hermanos viven en Quito.",
+   "right": {
+    "tl": "Mis hermanos viven en Quito.",
+    "en": "My brothers live in Quito."
+   },
+   "why": "The possessive agrees with hermanos: mis."
+  },
+  {
+   "wrong": "Es una amiga de mí.",
+   "right": {
+    "tl": "Es una amiga mía.",
+    "en": "She's a friend of mine."
+   },
+   "why": "Of mine is mío, mía after the noun."
+  },
+  {
+   "wrong": "Este ciudad es muy grande.",
+   "right": {
+    "tl": "Esta ciudad es muy grande.",
+    "en": "This city is very big."
+   },
+   "why": "Ciudad is feminine: esta."
+  },
+  {
+   "wrong": "«¿Qué es este?», pregunta mirando una fruta desconocida.",
+   "right": {
+    "tl": "«¿Qué es esto?», pregunta mirando una fruta desconocida.",
+    "en": "What is this?, he asks, looking at an unknown fruit."
+   },
+   "why": "A thing without a name takes the neuter esto."
+  }
+ ],
+ "cheat": [
+  "Look at the thing owned, not at the owner.",
+  "Before the noun: mi, tu, su. Alone or after un amigo: mío, tuyo, suyo.",
+  "Near me este, near you ese, far away aquel.",
+  "No noun, no name: esto, eso, aquello."
+ ]
+}

@@ -1,0 +1,154 @@
+{
+ "topic": "emphasis-particles",
+ "summary": "These particles add a feeling. 조차 and 마저 both mean even: 조차 for the least you would expect, 마저 for the last one left. (이)라도 means at least this, if nothing better. (이)야말로 says that this is the very one. 은커녕 says far from it. 치고 measures against the usual.",
+ "subs": [
+  {
+   "key": "jocha",
+   "label": "조차",
+   "focus": "not even; with a negative or something bad; typical errors: for good news, 시간이조차."
+  },
+  {
+   "key": "majeo",
+   "label": "마저",
+   "focus": "even the last one; typical errors: for the first of many."
+  },
+  {
+   "key": "rado",
+   "label": "(이)라도",
+   "focus": "at least; typical errors: 이라도 after a vowel (우유이라도), for a real preference."
+  },
+  {
+   "key": "yamallo",
+   "label": "(이)야말로",
+   "focus": "the very one; typical errors: 이거이야말로."
+  },
+  {
+   "key": "keonyeong",
+   "label": "은/는커녕, -기는커녕",
+   "focus": "far from; typical errors: 커녕 with the bigger thing second."
+  },
+  {
+   "key": "chigo",
+   "label": "치고",
+   "focus": "for a; without exception; typical errors: 치고 with no surprise or rule."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "jocha",
+   "rule": "Noun + 조차, in place of 이/가 or 을/를.",
+   "examples": [
+    {
+     "tl": "너무 놀라서 말조차 할 수 없었다.",
+     "en": "I was so shocked that I couldn't even speak."
+    },
+    {
+     "tl": "이름조차 기억나지 않는다.",
+     "en": "I can't even remember the name."
+    }
+   ]
+  },
+  {
+   "sub": "majeo",
+   "rule": "Noun + 마저: the last one is included too.",
+   "examples": [
+    {
+     "tl": "막차마저 떠나 버렸다.",
+     "en": "Even the last train had gone."
+    },
+    {
+     "tl": "너마저 나를 믿지 않는구나.",
+     "en": "So even you don't believe me."
+    }
+   ]
+  },
+  {
+   "sub": "rado",
+   "rule": "After a consonant 이라도, after a vowel 라도.",
+   "examples": [
+    {
+     "tl": "시간이 없으면 우유라도 마시고 가.",
+     "en": "If you have no time, at least drink some milk before you go."
+    },
+    {
+     "tl": "잠깐이라도 쉬세요.",
+     "en": "Rest, even if only for a moment."
+    }
+   ]
+  },
+  {
+   "sub": "yamallo",
+   "rule": "After a consonant 이야말로, after a vowel 야말로.",
+   "examples": [
+    {
+     "tl": "건강이야말로 가장 큰 재산이다.",
+     "en": "Health is truly the greatest wealth."
+    },
+    {
+     "tl": "이거야말로 제가 찾던 거예요.",
+     "en": "This is the very thing I was looking for."
+    }
+   ]
+  },
+  {
+   "sub": "keonyeong",
+   "rule": "A 은/는커녕 B도: not only not A, not even B.",
+   "examples": [
+    {
+     "tl": "비행기표는커녕 버스표도 못 샀다.",
+     "en": "I couldn't even get a bus ticket, let alone a plane ticket."
+    },
+    {
+     "tl": "쉬기는커녕 앉지도 못했다.",
+     "en": "Far from resting, I couldn't even sit down."
+    }
+   ]
+  },
+  {
+   "sub": "chigo",
+   "rule": "Noun + 치고: for one of its kind, or every one without exception.",
+   "examples": [
+    {
+     "tl": "외국인치고 한국말을 잘한다.",
+     "en": "They speak Korean well for a foreigner."
+    },
+    {
+     "tl": "한국 사람치고 김치를 모르는 사람은 없다.",
+     "en": "There is no Korean who doesn't know kimchi."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "어제 상을 받아서 부모님조차 기뻐하셨다.",
+   "right": {
+    "tl": "어제 상을 받아서 부모님도 기뻐하셨다.",
+    "en": "I won a prize yesterday, and my parents were pleased too."
+   },
+   "why": "조차 is for something bad or negative."
+  },
+  {
+   "wrong": "이런 날에는 물라도 마시고 싶다.",
+   "right": {
+    "tl": "이런 날에는 물이라도 마시고 싶다.",
+    "en": "On a day like this I'd like at least some water."
+   },
+   "why": "물 ends in a consonant, so 이라도."
+  },
+  {
+   "wrong": "천 원은커녕 만 원도 없다.",
+   "right": {
+    "tl": "만 원은커녕 천 원도 없다.",
+    "en": "I don't even have a thousand won, let alone ten thousand."
+   },
+   "why": "The bigger thing comes first, the smaller one second."
+  }
+ ],
+ "cheat": [
+  "Not even: 조차. Even the last one: 마저.",
+  "At least: (이)라도.",
+  "This is truly the one: (이)야말로.",
+  "Far from A, not even B: A는커녕 B도."
+ ]
+}

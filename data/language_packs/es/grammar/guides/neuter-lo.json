@@ -1,0 +1,143 @@
+{
+ "topic": "neuter-lo",
+ "summary": "Lo with an adjective makes an idea out of it: lo bueno is the good thing, lo difícil the hard part. Lo que is what, the thing that, and lo de points to a matter both people know: lo de ayer. It never goes before a noun and never changes for gender or number.",
+ "subs": [
+  {
+   "key": "adjective",
+   "label": "lo bueno, lo mejor, lo importante",
+   "focus": "masculine singular adjective; typical errors: el bueno es, la mejor cosa es for the best thing, lo buena."
+  },
+  {
+   "key": "lo-que",
+   "label": "lo que dices, todo lo que",
+   "focus": "typical errors: qué dices me gusta, todo que."
+  },
+  {
+   "key": "lo-de",
+   "label": "lo de ayer, lo de tu hermano",
+   "focus": "the matter of; typical errors: el de ayer for that business."
+  },
+  {
+   "key": "degree",
+   "label": "lo antes posible, lo más pronto posible, lo bien que",
+   "focus": "how, as ... as possible; typical errors: el más pronto posible, cómo bien canta."
+  },
+  {
+   "key": "article",
+   "label": "el, la, los with a noun understood",
+   "focus": "el bueno, la roja; typical errors: lo rojo for the red one."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "adjective",
+   "rule": "Lo plus a masculine singular adjective is the ... thing or part.",
+   "examples": [
+    {
+     "tl": "Lo mejor es descansar.",
+     "en": "The best thing is to rest."
+    },
+    {
+     "tl": "Eso es lo raro.",
+     "en": "That's the odd thing."
+    }
+   ]
+  },
+  {
+   "sub": "lo-que",
+   "rule": "Lo que is what when it means the thing that, not in a question; todo lo que is everything that.",
+   "examples": [
+    {
+     "tl": "Haz lo que quieras.",
+     "en": "Do what you want."
+    },
+    {
+     "tl": "Te di todo lo que tenía.",
+     "en": "I gave you everything I had."
+    }
+   ]
+  },
+  {
+   "sub": "lo-de",
+   "rule": "Lo de plus a noun or a time is the business of.",
+   "examples": [
+    {
+     "tl": "¿Sabes lo de Marta?",
+     "en": "Have you heard about Marta?"
+    },
+    {
+     "tl": "Siento lo de ayer.",
+     "en": "I'm sorry about yesterday."
+    }
+   ]
+  },
+  {
+   "sub": "degree",
+   "rule": "Lo más plus adverb plus posible, and the fixed lo antes posible, is as ... as possible; lo plus adjective or adverb plus que is how.",
+   "examples": [
+    {
+     "tl": "Ven lo antes posible.",
+     "en": "Come as soon as possible."
+    },
+    {
+     "tl": "No sabes lo cansada que estoy.",
+     "en": "You don't know how tired I am."
+    }
+   ]
+  },
+  {
+   "sub": "article",
+   "rule": "When a noun is understood, use el, la, los or las.",
+   "examples": [
+    {
+     "tl": "Me gusta el rojo, no el azul.",
+     "en": "I like the red one, not the blue one."
+    },
+    {
+     "tl": "Las grandes cuestan más.",
+     "en": "The big ones cost more."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "El importante es participar.",
+   "right": {
+    "tl": "Lo importante es participar.",
+    "en": "The important thing is to take part."
+   },
+   "why": "An idea, not a noun: lo."
+  },
+  {
+   "wrong": "No me creo todo que dices.",
+   "right": {
+    "tl": "No me creo todo lo que dices.",
+    "en": "I don't believe everything you say."
+   },
+   "why": "Everything that is todo lo que."
+  },
+  {
+   "wrong": "Llámame el antes posible.",
+   "right": {
+    "tl": "Llámame lo antes posible.",
+    "en": "Call me as soon as possible."
+   },
+   "why": "As soon as possible is lo antes posible."
+  },
+  {
+   "wrong": "De estas dos camisas, prefiero lo blanca.",
+   "right": {
+    "tl": "De estas dos camisas, prefiero la blanca.",
+    "en": "Of these two shirts, I prefer the white one."
+   },
+   "why": "The noun camisa is understood: la."
+  }
+ ],
+ "cheat": [
+  "An idea: lo bueno. A thing with a noun understood: el bueno, la buena.",
+  "What, the thing that: lo que.",
+  "That business of: lo de.",
+  "How tired she is: lo cansada que está."
+ ]
+}

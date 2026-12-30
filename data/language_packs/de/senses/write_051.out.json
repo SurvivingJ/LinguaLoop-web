@@ -1,0 +1,485 @@
+[
+ {
+  "lemma": "zweimal",
+  "pos": "adverb",
+  "confidence": 0.97,
+  "pronunciation": "/ˈtsvaɪ.maːl/",
+  "tl_simple": "Etwas passiert nicht nur einmal, sondern noch einmal.",
+  "tl_standard": "Angabe, dass etwas in zwei Fällen oder bei zwei Gelegenheiten geschieht.",
+  "example": "Ich habe den Film zweimal gesehen.",
+  "glosses": {
+   "en": {
+    "simple": "twice",
+    "standard": "twice; on two occasions"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "übrig",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈyː.bʁɪç/",
+  "tl_simple": "Etwas ist noch da, nachdem man einen Teil genommen hat.",
+  "tl_standard": "Nach dem Verbrauch oder der Verwendung eines Teils noch vorhanden.",
+  "example": "Nach dem Essen ist noch Brot übrig.",
+  "glosses": {
+   "en": {
+    "simple": "left over; remaining",
+    "standard": "left over; still remaining after part has been used"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "betrachten",
+  "pos": "verb",
+  "confidence": 0.9,
+  "pronunciation": "/bə.ˈtʁax.tən/",
+  "tl_simple": "Man schaut eine Sache lange und genau an.",
+  "tl_standard": "Etwas aufmerksam und längere Zeit ansehen, um es genau wahrzunehmen.",
+  "example": "Sie betrachtet das Bild lange und still.",
+  "glosses": {
+   "en": {
+    "simple": "to look at; to view",
+    "standard": "to look at closely; to view with attention"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "betrachtete",
+   "partizip2": "betrachtet",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "eindeutig",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈaɪn.dɔʏ.tɪç/",
+  "tl_simple": "Man kann es nur auf eine Art verstehen. Es ist ganz klar.",
+  "tl_standard": "So klar, dass nur eine Deutung oder Entscheidung möglich ist.",
+  "example": "Seine Antwort war kurz und eindeutig.",
+  "glosses": {
+   "en": {
+    "simple": "clear; unambiguous",
+    "standard": "clear; unambiguous, allowing only one meaning"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Einrichtung",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/ˈaɪn.ʁɪç.tʊŋ/",
+  "tl_simple": "Es ist ein Haus oder eine Gruppe mit einer festen Aufgabe für viele Menschen.",
+  "tl_standard": "Organisation oder öffentliche Stelle mit einer festgelegten Aufgabe, etwa in Bildung, Kultur oder Verwaltung.",
+  "example": "Diese Einrichtung hilft alten Menschen in der Stadt.",
+  "glosses": {
+   "en": {
+    "simple": "institution",
+    "standard": "institution; organisation with a set public task"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Einrichtungen"
+  }
+ },
+ {
+  "lemma": "Eis",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ˈaɪs/",
+  "tl_simple": "Es ist eine kalte, süße Speise. Kinder essen sie gern im Sommer.",
+  "tl_standard": "Gefrorene süße Speise, die meist aus Milch, Sahne, Zucker und Aromen besteht.",
+  "example": "Die Kinder essen ein Eis im Park.",
+  "glosses": {
+   "en": {
+    "simple": "ice cream",
+    "standard": "ice cream; frozen sweet dessert"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das"
+  }
+ },
+ {
+  "lemma": "erhöhen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ɛɐ.ˈhøː.ən/",
+  "tl_simple": "Man macht eine Zahl oder einen Preis größer.",
+  "tl_standard": "Einen Wert, eine Menge oder einen Preis größer machen.",
+  "example": "Die Firma erhöht die Preise im Januar.",
+  "glosses": {
+   "en": {
+    "simple": "to increase; to raise",
+    "standard": "to increase; to raise a price, amount or level"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "erhöhte",
+   "partizip2": "erhöht",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Experte",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ɛks.ˈpɛʁ.tə/",
+  "tl_simple": "Diese Person weiß sehr viel über ein Thema und kann gut helfen.",
+  "tl_standard": "Person mit besonderem Fachwissen auf einem Gebiet.",
+  "example": "Ein Experte erklärt uns das Problem.",
+  "glosses": {
+   "en": {
+    "simple": "expert",
+    "standard": "expert; person with specialist knowledge"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Experten",
+   "feminine": "Expertin",
+   "declension": "weak (n-declension)"
+  }
+ },
+ {
+  "lemma": "Gast",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈɡast/",
+  "tl_simple": "Diese Person ist zu Besuch bei anderen Menschen.",
+  "tl_standard": "Person, die von anderen eingeladen ist oder sich vorübergehend bei ihnen aufhält.",
+  "example": "Unser Gast bleibt bis morgen bei uns.",
+  "glosses": {
+   "en": {
+    "simple": "guest",
+    "standard": "guest; person visiting or staying with others"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Gäste"
+  }
+ },
+ {
+  "lemma": "Gegenteil",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈɡeː.ɡən.taɪl/",
+  "tl_simple": "Es ist genau das Andere: Aus warm wird kalt, aus groß wird klein.",
+  "tl_standard": "Das, was einer Sache in ihrer Bedeutung oder Eigenschaft genau entgegengesetzt ist.",
+  "example": "Das Gegenteil von heiß ist kalt.",
+  "glosses": {
+   "en": {
+    "simple": "opposite",
+    "standard": "opposite; the exact reverse of something"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Gegenteile"
+  }
+ },
+ {
+  "lemma": "gelingen",
+  "pos": "verb",
+  "confidence": 0.92,
+  "pronunciation": "/ɡə.ˈlɪŋ.ən/",
+  "tl_simple": "Etwas klappt gut, auch wenn es zuerst schwer war.",
+  "tl_standard": "Für jemanden erfolgreich ausgehen, sodass ein Ziel erreicht wird.",
+  "example": "Es gelingt ihr, den Zug zu erreichen.",
+  "glosses": {
+   "en": {
+    "simple": "to succeed",
+    "standard": "to succeed; to turn out successfully for someone"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "gelang",
+   "partizip2": "gelungen",
+   "auxiliary": "sein",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "gemäß",
+  "pos": "preposition",
+  "confidence": 0.93,
+  "pronunciation": "/ɡə.ˈmɛːs/",
+  "tl_simple": "Man folgt einer Regel oder einem Plan und macht es so, wie es dort steht.",
+  "tl_standard": "Entsprechend einer Regel, Vorschrift oder Vereinbarung.",
+  "example": "Gemäß dem Vertrag zahlen wir im Mai.",
+  "glosses": {
+   "en": {
+    "simple": "according to",
+    "standard": "according to; in line with a rule or agreement"
+   }
+  },
+  "lexical": {
+   "case": "dative"
+  }
+ },
+ {
+  "lemma": "Homepage",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈhoʊm.peɪtʃ/",
+  "tl_simple": "Es ist die erste Seite, die man von einer Firma oder Person im Internet sieht.",
+  "tl_standard": "Startseite eines Angebots im Internet, von der aus weitere Seiten erreichbar sind.",
+  "example": "Die Homepage der Schule ist neu.",
+  "glosses": {
+   "en": {
+    "simple": "homepage",
+    "standard": "homepage; main starting page of a website"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Homepages"
+  }
+ },
+ {
+  "lemma": "Jugendliche",
+  "pos": "noun",
+  "confidence": 0.85,
+  "pronunciation": "/ˈjuː.ɡən.tlɪ.çə/",
+  "tl_simple": "Diese Person ist kein Kind mehr, aber auch noch nicht ganz erwachsen.",
+  "tl_standard": "Weibliche junge Person zwischen Kindheit und Erwachsenenalter.",
+  "example": "Die Jugendliche liest ein Buch im Garten.",
+  "glosses": {
+   "en": {
+    "simple": "young person; youth",
+    "standard": "young person; girl or young woman between childhood and adulthood"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Jugendlichen",
+   "masculine": "Jugendlicher",
+   "declension": "adjectival"
+  }
+ },
+ {
+  "lemma": "jährlich",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/ˈjɛːɐ.lɪç/",
+  "tl_simple": "Etwas passiert in jedem Jahr einmal.",
+  "tl_standard": "Einmal in jedem Jahr geschehend oder für ein Jahr geltend.",
+  "example": "Das Fest findet jährlich im Sommer statt.",
+  "glosses": {
+   "en": {
+    "simple": "annual; yearly",
+    "standard": "annual; yearly, happening once every year"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Kategorie",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ka.te.ɡo.ˈʁiː/",
+  "tl_simple": "Es ist eine Gruppe für Dinge, die in einer Art gleich sind.",
+  "tl_standard": "Gruppe oder Klasse, in die Dinge nach gemeinsamen Merkmalen eingeordnet werden.",
+  "example": "Dieses Buch gehört in eine andere Kategorie.",
+  "glosses": {
+   "en": {
+    "simple": "category",
+    "standard": "category; group things are sorted into by shared features"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Kategorien"
+  }
+ },
+ {
+  "lemma": "Krankheit",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈkʁaŋk.haɪt/",
+  "tl_simple": "Der Körper oder der Kopf ist nicht gesund, und man fühlt sich schlecht.",
+  "tl_standard": "Störung der Gesundheit mit bestimmten Beschwerden oder Veränderungen im Körper.",
+  "example": "Die Krankheit dauert zwei Wochen.",
+  "glosses": {
+   "en": {
+    "simple": "illness; disease",
+    "standard": "illness; disease, a disorder of health"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Krankheiten"
+  }
+ },
+ {
+  "lemma": "morgens",
+  "pos": "adverb",
+  "confidence": 0.96,
+  "pronunciation": "/ˈmɔʁ.ɡəns/",
+  "tl_simple": "Es ist die Zeit am Anfang des Tages, wenn man aufsteht.",
+  "tl_standard": "Am Morgen, besonders als regelmäßige Zeit am Tagesanfang.",
+  "example": "Morgens trinke ich zuerst Wasser.",
+  "glosses": {
+   "en": {
+    "simple": "in the morning",
+    "standard": "in the morning; regularly at the start of the day"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "nachts",
+  "pos": "adverb",
+  "confidence": 0.96,
+  "pronunciation": "/ˈnaxts/",
+  "tl_simple": "Es ist dunkel draußen, und die meisten Menschen schlafen.",
+  "tl_standard": "In der Nacht, besonders als regelmäßige Zeit zwischen Abend und Morgen.",
+  "example": "Nachts ist es hier sehr still.",
+  "glosses": {
+   "en": {
+    "simple": "at night",
+    "standard": "at night; regularly during the hours of darkness"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "namens",
+  "pos": "adverb",
+  "confidence": 0.93,
+  "pronunciation": "/ˈnaː.məns/",
+  "tl_simple": "Man sagt so, wie eine Person heißt.",
+  "tl_standard": "Mit dem Namen; so genannt.",
+  "example": "Ein Mann namens Paul wartet draußen.",
+  "glosses": {
+   "en": {
+    "simple": "named",
+    "standard": "named; by the name of, called"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Nazi",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈnaː.tsi/",
+  "tl_simple": "Diese Person gehörte zu einer Partei in Deutschland, die viele Menschen verfolgt und getötet hat.",
+  "tl_standard": "Anhänger der nationalsozialistischen Partei oder ihrer Ideologie.",
+  "example": "Der Film zeigt einen Nazi in der Zeit des Krieges.",
+  "glosses": {
+   "en": {
+    "simple": "Nazi",
+    "standard": "Nazi; member or supporter of the National Socialist party"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Nazis"
+  }
+ },
+ {
+  "lemma": "Nutzer",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈnʊt.sɐ/",
+  "tl_simple": "Diese Person arbeitet mit einem Gerät, einem Programm oder einer Seite im Internet.",
+  "tl_standard": "Person, die ein Gerät, ein Programm oder ein Angebot im Internet verwendet.",
+  "example": "Jeder Nutzer braucht ein eigenes Passwort.",
+  "glosses": {
+   "en": {
+    "simple": "user",
+    "standard": "user; person who uses a device, program or service"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Nutzer",
+   "feminine": "Nutzerin"
+  }
+ },
+ {
+  "lemma": "Nutzung",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈnʊt.sʊŋ/",
+  "tl_simple": "Es ist das Arbeiten mit einer Sache, zum Beispiel mit einem Handy oder einem Raum.",
+  "tl_standard": "Verwendung einer Sache, eines Angebots oder eines Rechts für einen bestimmten Zweck.",
+  "example": "Die Nutzung des Raums ist kostenlos.",
+  "glosses": {
+   "en": {
+    "simple": "use; usage",
+    "standard": "use; usage, the act of using something"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Nutzungen"
+  }
+ },
+ {
+  "lemma": "Papier",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/pa.ˈpiːɐ/",
+  "tl_simple": "Man schreibt oder malt darauf. Es ist dünn und meist weiß.",
+  "tl_standard": "Dünnes Material aus Pflanzenfasern, das zum Schreiben, Drucken und Verpacken dient.",
+  "example": "Sie schreibt den Namen auf ein Papier.",
+  "glosses": {
+   "en": {
+    "simple": "paper",
+    "standard": "paper; thin material for writing and printing"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Papiere"
+  }
+ },
+ {
+  "lemma": "Pflanze",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈpflan.tsə/",
+  "tl_simple": "Es wächst in der Erde und braucht Wasser und Licht.",
+  "tl_standard": "Lebewesen, das meist in der Erde wurzelt und mit Licht, Wasser und Luft wächst.",
+  "example": "Die Pflanze steht am Fenster.",
+  "glosses": {
+   "en": {
+    "simple": "plant",
+    "standard": "plant; living thing that grows in soil with light and water"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Pflanzen"
+  }
+ }
+]

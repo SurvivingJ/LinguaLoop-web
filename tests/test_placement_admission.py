@@ -115,6 +115,33 @@ def test_unapplied_sessions_are_ignored_and_reads_fail_soft():
     assert broken._placement_ledger('u', 1) == {'a2': {}, 'a2r': {}, 'written': {}}
 
 
+def test_level_test_outcomes_join_the_queues():
+    """The latest of a placement and a level-test answer decides a word; a level test's own misses join."""
+    pledger = {'a2': {100: '2026-01-02', 101: '2026-01-02'}, 'a2r': {102: '2026-01-02'}, 'written': {1: 1}}
+    level = {'a2': {103: '2026-01-03', 102: '2026-01-03'}, 'a2r': {104: '2026-01-03'},
+             'ok': {100: '2026-01-03', 101: '2026-01-01'}}
+    merged = nwa._with_level_test(pledger, level)
+    assert set(merged['a2']) == {101, 102, 103} and set(merged['a2r']) == {104}
+    assert merged['written'] == {1: 1} and 100 in pledger['a2']          # the input is left as it was
+
+
+def test_level_ledger_reads_one_rpc_and_fails_soft():
+    class _Rpc:
+        def __init__(self, data):
+            self.data = data
+
+        def rpc(self, name, params):
+            assert name == 'calibration_level_ledger' and params['p_word_language_id'] == 1
+            return self
+
+        def execute(self):
+            return _Resp(self.data)
+
+    assert _Svc(_Rpc({'a2': {'100': 't'}, 'a2r': {}, 'ok': {}}))._level_ledger('u', 1) == {
+        'a2': {100: 't'}, 'a2r': {}, 'ok': {}}
+    assert _Svc(_DB({}))._level_ledger('u', 1) == {}
+
+
 def test_interleave():
     assert nwa._interleave([1, 2, 3], [9]) == [1, 9, 2, 3]
     assert nwa._interleave([], [5, 6]) == [5, 6]

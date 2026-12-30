@@ -1,0 +1,531 @@
+{
+ "code": "ko",
+ "name": "Korean",
+ "native_name": "한국어",
+ "proposed_language_id": 8,
+ "variety": "Contemporary standard Korean of Seoul (표준어) as used in TOPIK: 해요체 and 합니다체 in speech, plain 한다체 in written texts, spelling and spacing by the 한글 맞춤법, pronunciation by the 표준 발음법. No dialect, no North Korean forms.",
+ "learner": "An adult English speaker with no Korean and no Chinese characters, from the first letter to TOPIK level 4 (B2); explanations and glosses are in English. C1 is used only as a label for parked words.",
+ "text": {
+  "allowed_regex": "^[가-힣ㄱ-ㅎㅏ-ㅣA-Za-z ,.?!~…:;()'\"“”‘’·%-]+$",
+  "forbidden_regex": "[0-9]",
+  "punctuation": " ,.?!~…:;()'\"“”‘’",
+  "token_joiner": " ",
+  "casefold_tokens": false,
+  "length_unit": "words",
+  "sentence_min": 2,
+  "sentence_max": 18,
+  "romanisation": null
+ },
+ "pronunciation": {
+  "format": "Hangul in square brackets, as Korean dictionaries write it",
+  "rule": "Give the standard pronunciation in Hangul with the sound changes applied: 국물 [궁물], 같이 [가치], 읽다 [익따]. Give it only where it differs from the spelling. No IPA and no romanisation after the first letters: romanised Korean teaches the wrong sounds. Vowel length is left out."
+ },
+ "levels": {
+  "scheme": "TOPIK levels 1 to 4 = CEFR A1 to B2 (table of the National Institute for International Education, 28 December 2023)",
+  "bands": [
+   "A1",
+   "A2",
+   "B1",
+   "B2",
+   "C1"
+  ],
+  "drill_levels": {
+   "1": "TOPIK 1 and 2 words; one clause of 2 to 7 word groups; 해요체 or 합니다체; -고, -지만, -아서",
+   "2": "TOPIK 3 words; up to 12 word groups, one dependent clause; modifiers, -는데, -(으)면, reported speech, passive verbs",
+   "3": "TOPIK 4 words; up to 18 word groups, two dependent clauses; plain written style, formal links such as -(으)므로 and -(으)ㄴ 반면에"
+  }
+ },
+ "gloss_languages": [
+  "en"
+ ],
+ "tts_voices": [
+  "ko-KR-SunHiNeural",
+  "ko-KR-InJoonNeural"
+ ],
+ "nlp": {
+  "tokeniser": "kiwipiepy (LGPL-3.0, no Java or system dictionary needed); python-mecab-ko with mecab-ko-dic (Apache-2.0) as the alternative",
+  "lemmatiser": "The same analyser: join stem and 다 for verbs and adjectives (들어요 to 듣다), join noun and 하다 when the lexicon lists the verb",
+  "notes": "A space-separated group (어절) is not a word: 학교에서는 is 학교 + 에서 + 는. Word lookup, coverage and tap-for-meaning must work on morphemes, while tiles, blanks and reading keep the written groups. Particles and endings are never counted as vocabulary. Normalise all text and typed answers to NFC: macOS file names and some keyboards give decomposed jamo. Homographs (배, 눈, 말, 차) need the sense chosen in context. The analyser's reading of irregular stems is checked against conjugation/verbs.jsonl. Frequency: wordfreq's small Korean list has no dictionary forms of verbs, so zipf 0 means not listed, not rare. Typed answers: ignore spacing slips and report them, because spacing is a separate skill; never ignore a wrong letter."
+ },
+ "ladder": [
+  {
+   "type_code": "phonetic_recognition",
+   "ladder_level": 1,
+   "generator": "llm",
+   "status": "adapt",
+   "pos_classes": [
+    "all"
+   ],
+   "requires": [
+    "p1_sentences",
+    "tts"
+   ],
+   "note": "Same block. Distractors differ from the headword in what English ears miss: plain, tense and aspirated consonants (달 / 딸 / 탈, 방 / 빵), ㅓ against ㅗ, ㅡ against ㅜ, final ㄴ / ㅁ / ㅇ. ㅐ and ㅔ sound alike and cannot be a pair."
+  },
+  {
+   "type_code": "definition_match",
+   "ladder_level": 2,
+   "generator": "deterministic",
+   "status": "reuse",
+   "pos_classes": [
+    "all"
+   ],
+   "requires": [
+    "same_tier_senses"
+   ],
+   "note": ""
+  },
+  {
+   "type_code": "cloze_completion",
+   "ladder_level": 3,
+   "generator": "llm",
+   "status": "adapt",
+   "pos_classes": [
+    "all"
+   ],
+   "requires": [
+    "p1_sentences"
+   ],
+   "note": "The blank is the whole stem or noun, with its particle or ending left visible. A visible 을 / 를, 이 / 가 or 은 / 는 gives away whether the word ends in a consonant, so every wrong option must end the same way as the answer."
+  },
+  {
+   "type_code": "cloze_typed",
+   "ladder_level": 4,
+   "generator": "deterministic",
+   "status": "adapt",
+   "pos_classes": [
+    "concrete",
+    "abstract",
+    "action",
+    "property"
+   ],
+   "requires": [
+    "cloze_asset"
+   ],
+   "note": "Needs a Korean keyboard, so it stays off until the learner has done the typing lesson. Compare after NFC; a spacing slip is reported and accepted."
+  },
+  {
+   "type_code": "morphology_slot",
+   "ladder_level": 4,
+   "generator": "llm",
+   "status": "adapt",
+   "pos_classes": [
+    "action",
+    "property"
+   ],
+   "requires": [
+    "morph_forms>=2",
+    "inflecting_pos"
+   ],
+   "note": "Options are four forms of the same verb or adjective, built by scripts/korean_conjugator.py and its learner errors."
+  },
+  {
+   "type_code": "collocation_gap_fill",
+   "ladder_level": 5,
+   "generator": "llm",
+   "status": "adapt",
+   "pos_classes": [
+    "concrete",
+    "abstract",
+    "action",
+    "property"
+   ],
+   "requires": [
+    "primary_collocate",
+    "collocations_dict"
+   ],
+   "note": "Noun and verb pairs that English says differently: 사진을 찍다, 약을 먹다, 우산을 쓰다, 전화를 걸다. Only pairs in a reviewed collocation table."
+  },
+  {
+   "type_code": "semantic_discrimination",
+   "ladder_level": 6,
+   "generator": "llm",
+   "status": "reuse",
+   "pos_classes": [
+    "all"
+   ],
+   "requires": [
+    "p1_definition"
+   ],
+   "note": ""
+  },
+  {
+   "type_code": "synonym_antonym_match",
+   "ladder_level": 6,
+   "generator": "llm",
+   "status": "adapt",
+   "pos_classes": [
+    "concrete",
+    "abstract",
+    "action",
+    "property"
+   ],
+   "requires": [
+    "sense_embedding"
+   ],
+   "note": "Pairs of a native and a Sino-Korean word (생각 / 사고, 나라 / 국가) are near-synonyms that differ in register; never offer both as options."
+  },
+  {
+   "type_code": "spot_incorrect_sentence",
+   "ladder_level": 7,
+   "generator": "llm",
+   "status": "adapt",
+   "pos_classes": [
+    "all"
+   ],
+   "requires": [
+    "p1_sentences"
+   ],
+   "note": "The error is one an English speaker makes: particle, stem change, honorific for oneself, native against Sino-Korean number."
+  },
+  {
+   "type_code": "collocation_repair",
+   "ladder_level": 8,
+   "generator": "llm",
+   "status": "adapt",
+   "pos_classes": [
+    "concrete",
+    "abstract",
+    "action",
+    "property"
+   ],
+   "requires": [
+    "primary_collocate",
+    "collocations_dict"
+   ],
+   "note": "As collocation_gap_fill."
+  },
+  {
+   "type_code": "jumbled_sentence",
+   "ladder_level": 9,
+   "generator": "deterministic",
+   "status": "adapt",
+   "pos_classes": [
+    "concrete",
+    "abstract",
+    "action",
+    "property"
+   ],
+   "requires": [
+    "p1_sentences"
+   ],
+   "note": "Tiles are the written groups between spaces. Order before the verb is free, so the check must accept every order that keeps the verb last and modifiers before their noun; until it can, use reviewed items with listed orders only."
+  },
+  {
+   "type_code": "word_family",
+   "ladder_level": 4,
+   "generator": "llm",
+   "status": "adapt",
+   "pos_classes": [
+    "abstract",
+    "concrete"
+   ],
+   "requires": [
+    "hanja"
+   ],
+   "note": "Sino-Korean families from the hanja column: 학 in 학생, 학교, 방학, 입학."
+  },
+  {
+   "type_code": "tl_nl_translation",
+   "ladder_level": 3,
+   "generator": "llm",
+   "status": "reuse",
+   "pos_classes": [
+    "all"
+   ],
+   "requires": [
+    "p1_sentences",
+    "nl_gloss"
+   ],
+   "note": ""
+  },
+  {
+   "type_code": "nl_tl_translation",
+   "ladder_level": 3,
+   "generator": "llm",
+   "status": "adapt",
+   "pos_classes": [
+    "all"
+   ],
+   "requires": [
+    "p1_sentences",
+    "nl_gloss"
+   ],
+   "note": "The prompt names the speech level (to a friend, to a customer), since English does not show it."
+  },
+  {
+   "type_code": "text_flashcard",
+   "ladder_level": null,
+   "generator": "deterministic",
+   "status": "reuse",
+   "pos_classes": [
+    "all"
+   ],
+   "requires": [
+    "p1_sentences"
+   ],
+   "note": ""
+  },
+  {
+   "type_code": "listening_flashcard",
+   "ladder_level": null,
+   "generator": "deterministic",
+   "status": "reuse",
+   "pos_classes": [
+    "all"
+   ],
+   "requires": [
+    "p1_sentences",
+    "tts"
+   ],
+   "note": ""
+  },
+  {
+   "type_code": "timed_speed_round",
+   "ladder_level": null,
+   "generator": "deterministic",
+   "status": "reuse",
+   "pos_classes": [
+    "all"
+   ],
+   "requires": [
+    "same_tier_senses"
+   ],
+   "note": ""
+  },
+  {
+   "type_code": "hanzi_to_pinyin",
+   "ladder_level": null,
+   "generator": null,
+   "status": "not_applicable",
+   "pos_classes": [],
+   "requires": [],
+   "note": "Hangul gives the sound. What spelling hides is the sound changes: see sound_change."
+  },
+  {
+   "type_code": "pinyin_to_hanzi",
+   "ladder_level": null,
+   "generator": null,
+   "status": "not_applicable",
+   "pos_classes": [],
+   "requires": [],
+   "note": "No characters to recover. Spelling from sound is dictation: see hangul_dictation."
+  },
+  {
+   "type_code": "tone_id_word",
+   "ladder_level": null,
+   "generator": null,
+   "status": "not_applicable",
+   "pos_classes": [],
+   "requires": [],
+   "note": "Standard Korean has no lexical tone."
+  },
+  {
+   "type_code": "kanji_to_reading",
+   "ladder_level": null,
+   "generator": null,
+   "status": "not_applicable",
+   "pos_classes": [],
+   "requires": [],
+   "note": "No characters in everyday text. Hanja are shown as word parts only (word_family)."
+  },
+  {
+   "type_code": "reading_to_kanji",
+   "ladder_level": null,
+   "generator": null,
+   "status": "not_applicable",
+   "pos_classes": [],
+   "requires": [],
+   "note": "As above."
+  },
+  {
+   "type_code": "classifier_match",
+   "ladder_level": null,
+   "generator": null,
+   "status": "not_applicable",
+   "pos_classes": [],
+   "requires": [],
+   "note": "Korean counters also choose the number system: counter_match."
+  },
+  {
+   "type_code": "counter_match",
+   "ladder_level": 4,
+   "generator": "deterministic",
+   "status": "adapt",
+   "pos_classes": [
+    "concrete"
+   ],
+   "requires": [
+    "counters_dict"
+   ],
+   "note": "From dictionaries/counters: the learner picks both the counter and the right number (세 시 삼십 분), with the short forms 한, 두, 세, 네, 스무."
+  },
+  {
+   "type_code": "particle_selection",
+   "ladder_level": 4,
+   "generator": "llm",
+   "status": "adapt",
+   "pos_classes": [
+    "concrete",
+    "abstract",
+    "action",
+    "property"
+   ],
+   "requires": [
+    "p1_sentences"
+   ],
+   "note": "The Japanese type with Korean particles. Where 은 / 는 and 이 / 가 are both natural the item needs a context sentence or is dropped."
+  },
+  {
+   "type_code": "conjugation_form",
+   "ladder_level": 4,
+   "generator": "deterministic",
+   "status": "new",
+   "pos_classes": [
+    "action",
+    "property"
+   ],
+   "requires": [
+    "verbs_table"
+   ],
+   "note": "One form of a listed verb or adjective, from conjugation/verbs.jsonl. The French and Italian packs need the same page."
+  },
+  {
+   "type_code": "sound_change",
+   "ladder_level": 1,
+   "generator": "deterministic",
+   "status": "new",
+   "pos_classes": [
+    "all"
+   ],
+   "requires": [
+    "pronunciation",
+    "tts"
+   ],
+   "note": "The written word, four pronunciations in Hangul, then the audio. Seeded by hangul/items.jsonl."
+  },
+  {
+   "type_code": "hangul_dictation",
+   "ladder_level": 1,
+   "generator": "deterministic",
+   "status": "new",
+   "pos_classes": [
+    "all"
+   ],
+   "requires": [
+    "tts"
+   ],
+   "note": "Hear a syllable or word and build it from letter tiles, then type it. No analogue in the app; the nearest is the kana input of the Japanese drills."
+  },
+  {
+   "type_code": "speech_level_switch",
+   "ladder_level": 7,
+   "generator": "llm",
+   "status": "new",
+   "pos_classes": [
+    "action",
+    "property"
+   ],
+   "requires": [
+    "p1_sentences"
+   ],
+   "note": "Turn a sentence from 반말 to 해요체 or 합니다체, or add the honorific for the person named."
+  }
+ ],
+ "unique_features": [
+  {
+   "key": "hangul",
+   "title": "The alphabet, closed syllables and typing",
+   "why": "A beginner cannot read one word before the letters. The app has no page that teaches a script.",
+   "delivered_by": "generator"
+  },
+  {
+   "key": "sound_changes",
+   "title": "Sounds that change where syllables meet",
+   "why": "국물 is said 궁물 and 같이 is said 가치. A learner who reads letter by letter does not recognise known words in listening.",
+   "delivered_by": "generator"
+  },
+  {
+   "key": "particles",
+   "title": "Particles, and 은/는 against 이/가",
+   "why": "They mark what English shows by word order, and change shape after a consonant.",
+   "delivered_by": "grammar"
+  },
+  {
+   "key": "stem_changes",
+   "title": "Irregular stems",
+   "why": "Ten patterns decide the form of every verb and adjective; look-alikes (듣다 / 닫다, 춥다 / 입다) follow different ones.",
+   "delivered_by": "generator"
+  },
+  {
+   "key": "speech_levels",
+   "title": "Speech levels and honorifics",
+   "why": "Every sentence ending says how the speaker stands to the listener, and a second system honours the person spoken about.",
+   "delivered_by": "grammar"
+  },
+  {
+   "key": "two_number_systems",
+   "title": "Two number systems and counters",
+   "why": "세 시 삼십 분 uses both in one phrase. The counter decides.",
+   "delivered_by": "dictionary",
+   "dictionary": "counters"
+  },
+  {
+   "key": "spacing",
+   "title": "Word spacing",
+   "why": "Particles join, counters and dependent nouns stand apart. TOPIK writing is marked on it.",
+   "delivered_by": "generator"
+  },
+  {
+   "key": "hanja_families",
+   "title": "Word families from Chinese characters",
+   "why": "More than half of the listed words are built from Chinese characters; one part opens many words.",
+   "delivered_by": "ladder"
+  }
+ ],
+ "dictionaries": [
+  {
+   "key": "counters",
+   "title": "Counters and the numbers they take",
+   "unit": "one counter in one use",
+   "target": 60,
+   "unique": [
+    "counter",
+    "numbers",
+    "counts"
+   ],
+   "fields": {
+    "counter": {
+     "regex": "^[가-힣]+$"
+    },
+    "numbers": [
+     "native",
+     "sino"
+    ],
+    "counts": "str",
+    "level": [
+     "A1",
+     "A2",
+     "B1",
+     "B2"
+    ],
+    "example": {
+     "regex": "^[가-힣 ]+$"
+    },
+    "example_en": "str"
+   },
+   "exercises": [
+    "counter_match"
+   ],
+   "author_notes": "Examples write numbers in Hangul with the counter apart, except months, which are one word (삼월, 유월, 시월)."
+  }
+ ],
+ "targets": {
+  "lexicon": 5690,
+  "senses": 5690,
+  "grammar_items": 4400,
+  "grammar_topics": 55,
+  "fat_seed_documents": 5690,
+  "dictionary_rows": 60
+ }
+}

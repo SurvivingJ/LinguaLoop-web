@@ -1,0 +1,494 @@
+[
+ {
+  "confidence": 0.97,
+  "example": "Sie liest jeden Abend ein Buch.",
+  "glosses": {
+   "en": {
+    "simple": "to read",
+    "standard": "to read — understand written words"
+   }
+  },
+  "lemma": "lesen",
+  "lexical": {
+   "auxiliary": "haben",
+   "class": "strong",
+   "imperative_du": "lies",
+   "partizip2": "gelesen",
+   "praeteritum": "las",
+   "present_er": "liest",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "verb",
+  "pronunciation": "/ˈleː.zən/",
+  "tl_simple": "Man schaut auf Buchstaben und Wörter und versteht, was sie bedeuten.",
+  "tl_standard": "Geschriebene Zeichen erkennen und ihren Inhalt verstehen."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Oh, das habe ich vergessen!",
+  "glosses": {
+   "en": {
+    "simple": "oh",
+    "standard": "oh — expressing surprise or sudden realisation"
+   }
+  },
+  "lemma": "oh",
+  "lexical": {},
+  "pos": "interjection",
+  "pronunciation": "/oː/",
+  "tl_simple": "Das sagt man, wenn man überrascht ist oder etwas plötzlich versteht.",
+  "tl_standard": "Ausruf der Überraschung, des plötzlichen Verstehens oder eines Gefühls."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Die Regierung plant neue Schulen.",
+  "glosses": {
+   "en": {
+    "simple": "government",
+    "standard": "government — the people who run a country"
+   }
+  },
+  "lemma": "Regierung",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Regierungen"
+  },
+  "pos": "noun",
+  "pronunciation": "/ʁe.ˈɡiː.ʁʊŋ/",
+  "tl_simple": "Das sind die Menschen, die ein Land leiten und wichtige Entscheidungen treffen.",
+  "tl_standard": "Gruppe von Personen, die einen Staat politisch leitet und verwaltet."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Der Zug fährt in Richtung Berlin.",
+  "glosses": {
+   "en": {
+    "simple": "direction",
+    "standard": "direction — the way something moves or points"
+   }
+  },
+  "lemma": "Richtung",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Richtungen"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈʁɪç.tʊŋ/",
+  "tl_simple": "Das sagt, wohin etwas zeigt oder wohin man geht.",
+  "tl_standard": "Linie oder Weg, auf dem sich etwas bewegt oder zeigt."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Schließlich kamen alle gut zu Hause an.",
+  "glosses": {
+   "en": {
+    "simple": "finally; in the end",
+    "standard": "finally; in the end — after a long process"
+   }
+  },
+  "lemma": "schließlich",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/ˈʃliːs.lɪç/",
+  "tl_simple": "Nach langer Zeit oder am Ende passiert etwas doch noch.",
+  "tl_standard": "Adverb, das den Abschluss einer Entwicklung oder einen späten Zeitpunkt bezeichnet."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Unser Team hat das Spiel gewonnen.",
+  "glosses": {
+   "en": {
+    "simple": "team",
+    "standard": "team — people working or playing together"
+   }
+  },
+  "lemma": "Team",
+  "lexical": {
+   "article": "das",
+   "gender": "n",
+   "plural": "Teams"
+  },
+  "pos": "noun",
+  "pronunciation": "/tiːm/",
+  "tl_simple": "Das sind Menschen, die zusammen arbeiten oder zusammen Sport machen.",
+  "tl_standard": "Gruppe von Personen, die gemeinsam an einer Aufgabe arbeiten oder Sport treiben."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Das Buch liegt auf dem Tisch.",
+  "glosses": {
+   "en": {
+    "simple": "book",
+    "standard": "book — bound pages of printed text"
+   }
+  },
+  "lemma": "Buch",
+  "lexical": {
+   "article": "das",
+   "gender": "n",
+   "plural": "Bücher"
+  },
+  "pos": "noun",
+  "pronunciation": "/buːx/",
+  "tl_simple": "Das hat viele Seiten mit Text, die man zusammen liest.",
+  "tl_standard": "Gebundenes Werk aus vielen Seiten mit gedrucktem Text."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Darf ich hier sitzen?",
+  "glosses": {
+   "en": {
+    "simple": "may; to be allowed to",
+    "standard": "may; to be allowed to — have permission"
+   }
+  },
+  "lemma": "dürfen",
+  "lexical": {
+   "auxiliary": "haben",
+   "class": "modal",
+   "partizip2": "gedurft",
+   "praeteritum": "durfte",
+   "present_er": "darf",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "auxiliary",
+  "pronunciation": "/ˈdʏʁ.fən/",
+  "tl_simple": "Etwas ist erlaubt, man hat die Erlaubnis dafür.",
+  "tl_standard": "Modalverb, das ausdrückt, dass etwas erlaubt ist."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Früher wohnten wir auf dem Land.",
+  "glosses": {
+   "en": {
+    "simple": "earlier; formerly",
+    "standard": "earlier; formerly — at a time before now"
+   }
+  },
+  "lemma": "früher",
+  "lexical": {
+   "comparative_of": "früh"
+  },
+  "pos": "adverb",
+  "pronunciation": "/ˈfʁyː.ɐ/",
+  "tl_simple": "Das war in einer Zeit vor heute oder vor einem anderen Moment.",
+  "tl_standard": "Adverb für eine Zeit vor dem jetzigen oder einem genannten Zeitpunkt."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Fünf Prozent der Leute sind dagegen.",
+  "glosses": {
+   "en": {
+    "simple": "percent",
+    "standard": "percent — parts out of a hundred"
+   }
+  },
+  "lemma": "Prozent",
+  "lexical": {
+   "article": "das",
+   "gender": "n",
+   "plural": "Prozent"
+  },
+  "pos": "noun",
+  "pronunciation": "/pʁo.ˈtsɛnt/",
+  "tl_simple": "Das ist ein Teil von hundert gleichen Teilen.",
+  "tl_standard": "Anteil von hundert gleichen Teilen einer Menge."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Ihr Sohn geht schon zur Schule.",
+  "glosses": {
+   "en": {
+    "simple": "son",
+    "standard": "son — a male child of parents"
+   }
+  },
+  "lemma": "Sohn",
+  "lexical": {
+   "article": "der",
+   "gender": "m",
+   "plural": "Söhne"
+  },
+  "pos": "noun",
+  "pronunciation": "/zoːn/",
+  "tl_simple": "Das ist das männliche Kind von Eltern.",
+  "tl_standard": "Männliches Kind im Verhältnis zu seinen Eltern."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Das Spiel macht den Kindern Spaß.",
+  "glosses": {
+   "en": {
+    "simple": "fun",
+    "standard": "fun — enjoyment in doing something"
+   }
+  },
+  "lemma": "Spaß",
+  "lexical": {
+   "article": "der",
+   "gender": "m"
+  },
+  "pos": "noun",
+  "pronunciation": "/ʃpaːs/",
+  "tl_simple": "Das ist ein gutes Gefühl, wenn man etwas gern macht und dabei lacht.",
+  "tl_standard": "Freude und Vergnügen an einer Tätigkeit oder einem Erlebnis."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Sie sucht eine neue Stelle in Berlin.",
+  "glosses": {
+   "en": {
+    "simple": "job; position",
+    "standard": "job; position — work with an employer"
+   }
+  },
+  "lemma": "Stelle",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Stellen"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈʃtɛ.lə/",
+  "tl_simple": "Das ist eine Arbeit, die man bei einer Firma bekommen kann.",
+  "tl_standard": "Arbeitsplatz oder berufliche Position bei einem Arbeitgeber."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Dieses Wort kenne ich nicht.",
+  "glosses": {
+   "en": {
+    "simple": "word",
+    "standard": "word — a unit of language with meaning"
+   }
+  },
+  "lemma": "Wort",
+  "lexical": {
+   "article": "das",
+   "gender": "n",
+   "plural": "Wörter"
+  },
+  "pos": "noun",
+  "pronunciation": "/vɔʁt/",
+  "tl_simple": "Das ist ein Teil der Sprache, zum Beispiel Haus oder laufen.",
+  "tl_standard": "Einheit der Sprache mit eigener Bedeutung, aus Lauten oder Buchstaben gebildet."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Sie arbeitet im Bereich Gesundheit.",
+  "glosses": {
+   "en": {
+    "simple": "area; field; sector",
+    "standard": "area; field — part of a larger domain"
+   }
+  },
+  "lemma": "Bereich",
+  "lexical": {
+   "article": "der",
+   "gender": "m",
+   "plural": "Bereiche"
+  },
+  "pos": "noun",
+  "pronunciation": "/bə.ˈʁaɪç/",
+  "tl_simple": "Das ist ein Teil von einem größeren Gebiet oder Thema.",
+  "tl_standard": "Abgegrenzter Teil eines Gebiets, Sachgebiets oder Zuständigkeitsfelds."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Das ist ein ernstes Problem.",
+  "glosses": {
+   "en": {
+    "simple": "serious",
+    "standard": "serious — important and not joking"
+   }
+  },
+  "lemma": "ernst",
+  "lexical": {
+   "comparative": "ernster",
+   "superlative": "am ernstesten"
+  },
+  "pos": "adjective",
+  "pronunciation": "/ɛʁnst/",
+  "tl_simple": "Etwas ist wichtig und nicht zum Lachen, oder jemand meint es wirklich so.",
+  "tl_standard": "Nicht scherzhaft, sondern bedeutsam oder aufrichtig gemeint."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Das Mädchen liest ein Buch.",
+  "glosses": {
+   "en": {
+    "simple": "girl",
+    "standard": "girl — a female child or young woman"
+   }
+  },
+  "lemma": "Mädchen",
+  "lexical": {
+   "article": "das",
+   "gender": "n",
+   "plural": "Mädchen"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈmɛːt.çən/",
+  "tl_simple": "Das ist ein weibliches Kind oder eine junge Frau.",
+  "tl_standard": "Weibliches Kind oder junge weibliche Jugendliche."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Mein Vater arbeitet in einer Schule.",
+  "glosses": {
+   "en": {
+    "simple": "father",
+    "standard": "father — a male parent"
+   }
+  },
+  "lemma": "Vater",
+  "lexical": {
+   "article": "der",
+   "gender": "m",
+   "plural": "Väter"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈfaː.tɐ/",
+  "tl_simple": "Das ist der Mann, der ein Kind hat und es großzieht.",
+  "tl_standard": "Männlicher Elternteil eines Kindes."
+ },
+ {
+  "confidence": 0.96,
+  "example": "In der Zukunft möchte sie reisen.",
+  "glosses": {
+   "en": {
+    "simple": "future",
+    "standard": "future — the time still to come"
+   }
+  },
+  "lemma": "Zukunft",
+  "lexical": {
+   "article": "die",
+   "gender": "f"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈtsuː.kʊnft/",
+  "tl_simple": "Das ist die Zeit, die noch kommt, nach heute.",
+  "tl_standard": "Zeit, die nach der Gegenwart noch bevorsteht."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Alle Leute warten vor dem Haus.",
+  "glosses": {
+   "en": {
+    "simple": "all",
+    "standard": "all — every one in a group"
+   }
+  },
+  "lemma": "all",
+  "lexical": {
+   "forms": "alle, alles, allen, aller"
+  },
+  "pos": "determiner",
+  "pronunciation": "/al/",
+  "tl_simple": "Jede Person oder Sache in einer Gruppe ist gemeint, keine fehlt.",
+  "tl_standard": "Bestimmungswort, das die Gesamtheit einer Gruppe ohne Ausnahme bezeichnet."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Es regnet, darum bleiben wir zu Hause.",
+  "glosses": {
+   "en": {
+    "simple": "therefore; that is why",
+    "standard": "therefore; that is why — for that reason"
+   }
+  },
+  "lemma": "darum",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/da.ˈʁʊm/",
+  "tl_simple": "Aus diesem Grund passiert etwas oder macht man etwas.",
+  "tl_standard": "Adverb, das eine Folge oder Begründung aus dem vorher Genannten einführt."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Wir fahren morgen mit dem Zug nach Hamburg.",
+  "glosses": {
+   "en": {
+    "simple": "to travel; to go by vehicle",
+    "standard": "to travel; to go — move by vehicle to a place"
+   }
+  },
+  "lemma": "fahren",
+  "lexical": {
+   "auxiliary": "sein",
+   "class": "strong",
+   "partizip2": "gefahren",
+   "praeteritum": "fuhr",
+   "present_er": "fährt",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "verb",
+  "pronunciation": "/ˈfaː.ʁən/",
+  "tl_simple": "Man ist mit einem Fahrzeug unterwegs, zum Beispiel mit einem Bus oder Zug.",
+  "tl_standard": "Sich mit einem Fahrzeug von einem Ort zu einem anderen bewegen."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Der Tisch steht fest auf dem Boden.",
+  "glosses": {
+   "en": {
+    "simple": "firm; solid",
+    "standard": "firm; solid — stable and not easily moved"
+   }
+  },
+  "lemma": "fest",
+  "lexical": {
+   "comparative": "fester",
+   "superlative": "am festesten"
+  },
+  "pos": "adjective",
+  "pronunciation": "/fɛst/",
+  "tl_simple": "Etwas ist hart und stabil und bewegt sich nicht leicht.",
+  "tl_standard": "Stabil, hart und nicht leicht zu bewegen oder zu verändern."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Der Kuchen hat eine runde Form.",
+  "glosses": {
+   "en": {
+    "simple": "form; shape",
+    "standard": "form; shape — the outer appearance of something"
+   }
+  },
+  "lemma": "Form",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Formen"
+  },
+  "pos": "noun",
+  "pronunciation": "/fɔʁm/",
+  "tl_simple": "Das sagt, wie etwas von außen aussieht, zum Beispiel rund oder eckig.",
+  "tl_standard": "Äußere Gestalt eines Gegenstands oder einer Figur."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Ist dieser Platz noch frei?",
+  "glosses": {
+   "en": {
+    "simple": "free; available",
+    "standard": "free; available — not occupied or taken"
+   }
+  },
+  "lemma": "frei",
+  "lexical": {
+   "comparative": "freier",
+   "superlative": "am freiesten"
+  },
+  "pos": "adjective",
+  "pronunciation": "/fʁaɪ/",
+  "tl_simple": "Ein Platz oder eine Zeit ist noch nicht besetzt und man kann sie nutzen.",
+  "tl_standard": "Nicht besetzt oder nicht belegt und daher verfügbar."
+ }
+]

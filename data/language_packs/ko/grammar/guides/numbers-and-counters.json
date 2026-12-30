@@ -1,0 +1,147 @@
+{
+ "topic": "numbers-and-counters",
+ "summary": "Korean has two sets of numbers. Native numbers, 하나, 둘, 셋, count things, people, hours and age. Sino-Korean numbers, 일, 이, 삼, are for dates, money, minutes, floors and phone numbers. Before a counter the native 하나, 둘, 셋, 넷 and 스물 become 한, 두, 세, 네 and 스무.",
+ "subs": [
+  {
+   "key": "short",
+   "label": "한, 두, 세, 네, 스무",
+   "focus": "the short forms before a counter; typical errors: 하나 개, 둘 명, 스물 살."
+  },
+  {
+   "key": "native",
+   "label": "native numbers for counting",
+   "focus": "things, people, hours, age; typical errors: 이 개, 삼 명, 오 시."
+  },
+  {
+   "key": "sino",
+   "label": "Sino-Korean numbers",
+   "focus": "dates, money, minutes, floors, phone numbers; typical errors: 다섯 층, 열 분 for ten minutes."
+  },
+  {
+   "key": "counter",
+   "label": "the right counter",
+   "focus": "개, 명, 분, 마리, 권, 잔, 병, 장, 대, 벌, 켤레; typical errors: 고양이 두 명."
+  },
+  {
+   "key": "order",
+   "label": "noun, number, counter",
+   "focus": "커피 두 잔; typical errors: 두 커피."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "short",
+   "rule": "Shorten 하나, 둘, 셋, 넷 and 스물 before a counter.",
+   "examples": [
+    {
+     "tl": "사과 한 개 주세요.",
+     "en": "One apple, please."
+    },
+    {
+     "tl": "동생은 스무 살이에요.",
+     "en": "My brother is twenty."
+    }
+   ]
+  },
+  {
+   "sub": "native",
+   "rule": "Count things, people, hours and years of age with native numbers. From a hundred up, use Sino-Korean: 백 명.",
+   "examples": [
+    {
+     "tl": "지금 세 시예요.",
+     "en": "It's three o'clock."
+    },
+    {
+     "tl": "학생이 다섯 명 있어요.",
+     "en": "There are five students."
+    }
+   ]
+  },
+  {
+   "sub": "sino",
+   "rule": "Use Sino-Korean numbers for dates, money, minutes, floors and phone numbers.",
+   "examples": [
+    {
+     "tl": "오늘은 삼월 이 일이에요.",
+     "en": "Today is the second of March."
+    },
+    {
+     "tl": "오천 원이에요.",
+     "en": "It's five thousand won."
+    },
+    {
+     "tl": "사무실은 육 층에 있어요.",
+     "en": "The office is on the sixth floor."
+    }
+   ]
+  },
+  {
+   "sub": "counter",
+   "rule": "Pick the counter by the thing: 명 or 분 for people, 마리 for animals, 권 for books, 장 for flat things, 대 for machines, 잔 for cups.",
+   "examples": [
+    {
+     "tl": "고양이 두 마리가 있어요.",
+     "en": "There are two cats."
+    },
+    {
+     "tl": "표 네 장 주세요.",
+     "en": "Four tickets, please."
+    }
+   ]
+  },
+  {
+   "sub": "order",
+   "rule": "Say the noun first, then the number, then the counter.",
+   "examples": [
+    {
+     "tl": "맥주 두 병 주세요.",
+     "en": "Two bottles of beer, please."
+    },
+    {
+     "tl": "책을 세 권 샀어요.",
+     "en": "I bought three books."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "사과 둘 개 주세요.",
+   "right": {
+    "tl": "사과 두 개 주세요.",
+    "en": "Two apples, please."
+   },
+   "why": "둘 becomes 두 before a counter."
+  },
+  {
+   "wrong": "저는 이십 살이에요.",
+   "right": {
+    "tl": "저는 스무 살이에요.",
+    "en": "I'm twenty."
+   },
+   "why": "살 takes native numbers, and 스물 shortens to 스무."
+  },
+  {
+   "wrong": "우리 집은 셋 층이에요.",
+   "right": {
+    "tl": "우리 집은 삼 층이에요.",
+    "en": "Our flat is on the third floor."
+   },
+   "why": "Floors take Sino-Korean numbers."
+  },
+  {
+   "wrong": "강아지가 두 명 있어요.",
+   "right": {
+    "tl": "강아지가 두 마리 있어요.",
+    "en": "There are two puppies."
+   },
+   "why": "Animals take 마리."
+  }
+ ],
+ "cheat": [
+  "Count it: 하나, 둘, 셋. Read it as a figure: 일, 이, 삼.",
+  "한, 두, 세, 네, 스무 before a counter.",
+  "Hours native, minutes Sino: 두 시 십 분.",
+  "Noun, number, counter: 커피 두 잔."
+ ]
+}

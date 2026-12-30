@@ -1,0 +1,307 @@
+{
+ "topic": "present-tense-forms",
+ "summary": "German keeps the subject pronoun and puts the finite verb second, so ending and stem together say who is acting. Regular verbs add -e, -st, -t, -en, -t, -en; spelling rules add or drop a letter after certain stems; and strong verbs change their stem vowel in du and er/sie/es only. Find the subject, turn it into ich, du, er/sie/es, wir, ihr or sie/Sie, then pick that form.",
+ "subs": [
+  {
+   "key": "regular-endings",
+   "label": "Regular endings: ich mache, du machst, er macht",
+   "focus": "The six person endings -e, -st, -t, -en, -t, -en, including ihr with the same -t as er. Typical errors: the er form for every person (ich macht, wir macht), -en for ihr (ihr machen), and -st for er (er machst)."
+  },
+  {
+   "key": "spelling-e-sibilant",
+   "label": "Extra -e- and missing -s-: du arbeitest, du reist",
+   "focus": "Stems ending in -t or -d (and consonant + -m/-n) insert -e- before -st and -t: du arbeitest, er findet, ihr wartet. Stems ending in a sibilant (s, ß, x, z) drop the s of du -st: du reist, du heißt, du tanzt. Typical errors: du arbeitst, er findt, du reisst, du heißst, du tanzst."
+  },
+  {
+   "key": "eln-ern",
+   "label": "-eln and -ern verbs: ich sammle, ich wandere",
+   "focus": "Verbs in -eln drop the e of the ending in the ich form (ich sammle, ich lächle); verbs in -ern keep it (ich wandere, ich ändere). The other persons are regular: du sammelst, er sammelt, wir sammeln; du wanderst, er wandert, wir wandern. Typical errors: ich sammlen, er sammlet, wir sammle, ich wanderst."
+  },
+  {
+   "key": "stem-e-i",
+   "label": "Stem change e to i/ie: du gibst, er liest",
+   "focus": "Strong verbs such as geben, sehen, lesen, sprechen, nehmen, essen, helfen, treffen and vergessen change e to i or ie in du and er/sie/es only: du gibst, er gibt, sie liest, er nimmt, sie spricht, er isst, sie hilft, er trifft, sie vergisst. Wir, ihr and Sie keep e: wir geben, ihr gebt. Typical errors: er gebt, er lest, wir gibt, ihr gibt."
+  },
+  {
+   "key": "stem-umlaut",
+   "label": "Stem umlaut a/au/o to ä/äu/ö: er fährt, sie läuft",
+   "focus": "Strong verbs such as fahren, schlafen, laufen, tragen, halten, waschen and stoßen take an umlaut in du and er/sie/es only: du fährst, er fährt, sie schläft, er läuft, sie trägt, er stößt. Wir, ihr and Sie keep the plain vowel: wir fahren, ihr fahrt. Typical errors: er fahrt, wir fährt, ihr fährt, du lauft."
+  },
+  {
+   "key": "subject-agreement",
+   "label": "Which person is the subject? Pronouns stay",
+   "focus": "German normally keeps the subject pronoun (ich gehe nach Hause, never just gehe nach Hause), the finite verb stays second after a fronted time or place (heute fahre ich), and a noun subject decides the form: meine Schwester wohnt, die Leute nehmen, die Familie wohnt. Ich und Anna counts as wir, du und Marco as ihr, and formal Sie takes the sie plural form. Typical errors: a dropped pronoun, heute ich fahre, die Leute nimmt, du und Marco fahren."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "regular-endings",
+   "rule": "Take the infinitive, drop -en (or -n), and add the ending of the person. Ihr and er/sie/es share -t, so the subject, not the ending alone, tells them apart.",
+   "pattern": "machen: ich mache, du machst, er/sie/es macht, wir machen, ihr macht, sie/Sie machen",
+   "examples": [
+    {
+     "tl": "Ich mache heute Abend Pasta für meine Freunde.",
+     "en": "I am making pasta for my friends tonight."
+    },
+    {
+     "tl": "Meine Schwester wohnt in Berlin und lernt Deutsch.",
+     "en": "My sister lives in Berlin and is learning German."
+    },
+    {
+     "tl": "Ihr lernt jeden Tag neue Wörter im Kurs.",
+     "en": "You learn new words in the course every day."
+    },
+    {
+     "tl": "Die Kinder spielen im Zug Karten.",
+     "en": "The children are playing cards on the train."
+    }
+   ],
+   "note": "Nouns are always capitalised (Pasta, Schwester, Berlin, Deutsch, Wörter, Kurs, Kinder, Zug, Karten); verbs and pronouns are not, except formal Sie."
+  },
+  {
+   "sub": "spelling-e-sibilant",
+   "rule": "If the stem ends in -t or -d, insert an extra -e- before the du and er/ihr endings so the form can be pronounced: arbeiten, finden, warten, reden, öffnen.",
+   "pattern": "ich arbeite, du arbeitest, er arbeitet, wir arbeiten, ihr arbeitet | ich finde, du findest, er findet, wir finden, ihr findet",
+   "examples": [
+    {
+     "tl": "Du arbeitest heute lange im Büro.",
+     "en": "You are working late in the office today."
+    },
+    {
+     "tl": "Er findet seinen Schlüssel nicht.",
+     "en": "He cannot find his key."
+    },
+    {
+     "tl": "Ihr wartet auf den Lehrer vor der Schule.",
+     "en": "You are waiting for the teacher in front of the school."
+    }
+   ],
+   "note": "A stem-change verb in -t does not insert -e-: er hält, er tritt, er rät. The changed vowel already separates stem and ending."
+  },
+  {
+   "sub": "spelling-e-sibilant",
+   "rule": "If the stem ends in a sibilant — s, ß, x or z — the du form drops the s of -st and ends in -t alone. Du and er then look identical, and the pronoun carries the difference.",
+   "pattern": "reisen: du reist, er reist | heißen: du heißt, er heißt | tanzen: du tanzt, er tanzt | sitzen: du sitzt, er sitzt",
+   "examples": [
+    {
+     "tl": "Du reist im Sommer nach Italien.",
+     "en": "You are travelling to Italy in the summer."
+    },
+    {
+     "tl": "Wie heißt du? Ich heiße Anna.",
+     "en": "What is your name? My name is Anna."
+    },
+    {
+     "tl": "Du tanzt sehr gut und singst laut.",
+     "en": "You dance very well and sing loudly."
+    }
+   ],
+   "note": "Write ß where the standard spelling has it: heißen, heißt. Du heißst and du reisst add an s that German never writes here."
+  },
+  {
+   "sub": "eln-ern",
+   "rule": "Verbs in -eln lose the e of -en in the ich form; verbs in -ern keep an e there. Every other person follows the regular endings on the full stem.",
+   "pattern": "sammeln: ich sammle, du sammelst, er sammelt, wir sammeln, ihr sammelt | wandern: ich wandere, du wanderst, er wandert, wir wandern, ihr wandert",
+   "examples": [
+    {
+     "tl": "Ich sammle Briefmarken und alte Münzen.",
+     "en": "I collect stamps and old coins."
+    },
+    {
+     "tl": "Ich wandere am Sonntag gern im Wald.",
+     "en": "I like hiking in the forest on Sundays."
+    },
+    {
+     "tl": "Das Baby lächelt oft und spielt mit dem Hund.",
+     "en": "The baby often smiles and plays with the dog."
+    },
+    {
+     "tl": "Du änderst dein Passwort jeden Monat im Büro.",
+     "en": "You change your password every month at the office."
+    }
+   ]
+  },
+  {
+   "sub": "stem-e-i",
+   "rule": "A group of strong verbs changes the stem vowel e to i or ie, but only in du and er/sie/es. Ich, wir, ihr and Sie keep the e of the infinitive.",
+   "pattern": "geben: ich gebe, du gibst, er gibt, wir geben, ihr gebt | sehen: du siehst, er sieht | lesen: du liest, er liest | sprechen: du sprichst, er spricht | nehmen: du nimmst, er nimmt",
+   "examples": [
+    {
+     "tl": "Er gibt seiner Schwester ein Stück Kuchen.",
+     "en": "He gives his sister a piece of cake."
+    },
+    {
+     "tl": "Meine Mutter liest jeden Abend ein Buch.",
+     "en": "My mother reads a book every evening."
+    },
+    {
+     "tl": "Du sprichst sehr gut Deutsch.",
+     "en": "You speak German very well."
+    },
+    {
+     "tl": "Er nimmt den Zug um acht Uhr.",
+     "en": "He takes the train at eight o'clock."
+    }
+   ],
+   "note": "The same change appears in essen (er isst), helfen (sie hilft), treffen (er trifft) and vergessen (sie vergisst). Ihr never has it: ihr esst, ihr gebt, ihr lest."
+  },
+  {
+   "sub": "stem-umlaut",
+   "rule": "Another group of strong verbs puts an umlaut on a, au or o, again only in du and er/sie/es. Ich, wir, ihr and Sie keep the plain vowel.",
+   "pattern": "fahren: ich fahre, du fährst, er fährt, wir fahren, ihr fahrt | schlafen: du schläfst, er schläft | laufen: er läuft | tragen: sie trägt | stoßen: er stößt",
+   "examples": [
+    {
+     "tl": "Er fährt morgen mit dem Bus zur Arbeit.",
+     "en": "He is taking the bus to work tomorrow."
+    },
+    {
+     "tl": "Du schläfst am Wochenende lange.",
+     "en": "You sleep late at the weekend."
+    },
+    {
+     "tl": "Meine Tochter läuft jeden Morgen im Park.",
+     "en": "My daughter runs in the park every morning."
+    },
+    {
+     "tl": "Wir fahren am Freitag mit dem Zug nach München.",
+     "en": "We are travelling to Munich by train on Friday."
+    }
+   ],
+   "note": "Halten, fallen, fangen and waschen behave the same way: er hält, sie fällt, er fängt, sie wäscht — but wir halten, ihr wascht."
+  },
+  {
+   "sub": "subject-agreement",
+   "rule": "Keep the subject pronoun, and keep the finite verb second: when a time or place phrase comes first, the subject moves behind the verb instead of the verb moving.",
+   "pattern": "Ich fahre heute mit dem Fahrrad. | Heute fahre ich mit dem Fahrrad. | Morgen fährt mein Bruder nach Berlin.",
+   "examples": [
+    {
+     "tl": "Heute fahre ich mit dem Fahrrad zur Universität.",
+     "en": "Today I am cycling to the university."
+    },
+    {
+     "tl": "Morgen fährt mein Bruder nach Berlin.",
+     "en": "Tomorrow my brother is travelling to Berlin."
+    },
+    {
+     "tl": "Am Sonntag wandern wir gern im Wald.",
+     "en": "On Sundays we like hiking in the forest."
+    }
+   ],
+   "note": "Heute ich fahre is English word order. German counts heute as the first element, so the verb must come next."
+  },
+  {
+   "sub": "subject-agreement",
+   "rule": "A noun subject decides the form by its number, and a joined subject is added up: ich plus anyone is wir, du plus anyone is ihr, anyone else plus anyone is sie. Formal Sie, always capitalised, takes the sie plural form.",
+   "pattern": "meine Schwester wohnt | die Leute nehmen | die Familie wohnt | ich und Anna sehen | du und Marco fahrt | Zeigen Sie mir den Weg!",
+   "examples": [
+    {
+     "tl": "Die Leute in meiner Straße nehmen jeden Morgen den Bus.",
+     "en": "The people in my street take the bus every morning."
+    },
+    {
+     "tl": "Du und Marco fahrt morgen nach Berlin.",
+     "en": "You and Marco are travelling to Berlin tomorrow."
+    },
+    {
+     "tl": "Ich und Anna sehen heute Abend einen Film.",
+     "en": "Anna and I are watching a film tonight."
+    },
+    {
+     "tl": "Zeigen Sie mir bitte den Weg zum Bahnhof?",
+     "en": "Could you show me the way to the station, please?"
+    }
+   ],
+   "note": "Die Leute is plural in German, so nehmen and fahren; die Familie is a singular noun, so wohnt. Neither follows the English meaning."
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Er fahrt morgen nach Berlin.",
+   "right": {
+    "tl": "Er fährt morgen nach Berlin.",
+    "en": "He is travelling to Berlin tomorrow."
+   },
+   "why": "Fahren takes an umlaut in the er form: er fährt. Fahrt is the ihr form, as in ihr fahrt."
+  },
+  {
+   "wrong": "Wir fährt am Wochenende mit dem Zug ans Meer.",
+   "right": {
+    "tl": "Wir fahren am Wochenende mit dem Zug ans Meer.",
+    "en": "We are travelling to the seaside by train at the weekend."
+   },
+   "why": "The umlaut belongs only to du and er/sie/es. Wir keeps the plain stem and the -en ending: wir fahren."
+  },
+  {
+   "wrong": "Sehe heute Abend einen Film und lerne Deutsch.",
+   "right": {
+    "tl": "Ich sehe heute Abend einen Film und lerne Deutsch.",
+    "en": "I am watching a film this evening and learning German."
+   },
+   "why": "German keeps the subject pronoun: ich cannot be dropped the way Italian io can. Sehe is not a command either — the du-imperative of sehen is sieh — so the sentence only works with ich in front."
+  },
+  {
+   "wrong": "Heute ich fahre mit dem Fahrrad zur Universität.",
+   "right": {
+    "tl": "Heute fahre ich mit dem Fahrrad zur Universität.",
+    "en": "Today I am cycling to the university."
+   },
+   "why": "The finite verb is the second element of a main clause. Heute comes first, so fahre comes next and ich follows it."
+  },
+  {
+   "wrong": "Du arbeitst heute lange im Büro.",
+   "right": {
+    "tl": "Du arbeitest heute lange im Büro.",
+    "en": "You are working late in the office today."
+   },
+   "why": "A stem ending in -t inserts an extra -e- before -st and -t: du arbeitest, er arbeitet, ihr arbeitet."
+  },
+  {
+   "wrong": "Wie heißst du?",
+   "right": {
+    "tl": "Wie heißt du?",
+    "en": "What is your name?"
+   },
+   "why": "After a sibilant stem (ß here) the du form drops the s of -st: du heißt, like du reist and du tanzt."
+  },
+  {
+   "wrong": "Er gebt seiner Schwester ein Stück Kuchen.",
+   "right": {
+    "tl": "Er gibt seiner Schwester ein Stück Kuchen.",
+    "en": "He gives his sister a piece of cake."
+   },
+   "why": "Geben changes e to i in du and er: du gibst, er gibt. Gebt is the ihr form, which keeps the e."
+  },
+  {
+   "wrong": "Ihr gibt mir bitte das Buch für den Deutschkurs.",
+   "right": {
+    "tl": "Ihr gebt mir bitte das Buch für den Deutschkurs.",
+    "en": "Please give me the book for the German course."
+   },
+   "why": "The stem change never reaches ihr. Ihr keeps the infinitive vowel: ihr gebt, ihr lest, ihr fahrt."
+  },
+  {
+   "wrong": "Die Leute nimmt jeden Morgen den Bus.",
+   "right": {
+    "tl": "Die Leute nehmen jeden Morgen den Bus.",
+    "en": "The people take the bus every morning."
+   },
+   "why": "Die Leute is plural, so the verb is the sie form nehmen, with no stem change. Nimmt belongs to er or sie singular."
+  },
+  {
+   "wrong": "Er sammlet Briefmarken und alte Münzen.",
+   "right": {
+    "tl": "Er sammelt Briefmarken und alte Münzen.",
+    "en": "He collects stamps and old coins."
+   },
+   "why": "Only the ich form of an -eln verb drops the e (ich sammle). Er keeps the full stem plus -t: er sammelt."
+  }
+ ],
+ "cheat": [
+  "Find the subject, turn it into ich, du, er/sie/es, wir, ihr or sie/Sie, then choose that one form. Keep the pronoun: ich gehe, never just gehe.",
+  "Regular endings: -e, -st, -t, -en, -t, -en (ich mache, du machst, er macht, wir machen, ihr macht, sie machen).",
+  "Stem in -t/-d: add -e- (du arbeitest, er findet). Stem in s/ß/x/z: du loses the s (du reist, du heißt, du tanzt).",
+  "-eln drops e only in ich (ich sammle, er sammelt); -ern keeps it (ich wandere, er wandert).",
+  "Stem changes hit du and er/sie/es only: er gibt, sie liest, er nimmt, sie spricht, er fährt, sie läuft, er stößt — but wir geben, ihr gebt, wir fahren, ihr fahrt.",
+  "Verb second, always: Heute fahre ich. Die Leute is plural (sie nehmen); die Familie is singular (sie wohnt); du und Marco is ihr (ihr fahrt)."
+ ]
+}

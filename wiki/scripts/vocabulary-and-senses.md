@@ -23,6 +23,18 @@ Creates dictionary rows for a word list (a JLPT level, say) through the shared w
 python scripts/load_vocab_list.py --input words.json --language ja --apply
 ```
 
+## `apply_es_pack.py`
+
+Loads the Spanish A1 and A2 words (`data/language_packs/es/`, whose README has the full order). `check` runs the app's validators on all 1,965 exercise sets and needs no keys; `status` counts; `meanings` creates the words and their Spanish and English meanings; `exercises` stores the exercise content of live meanings that have none; `judging` lists stored sets as run folders for `exercise_stage_runner.py`. It stops until `dim_languages` has a Spanish row, never overwrites and can be run again after a stop.
+
+- **Writes:** `dim_vocabulary` and `dim_word_senses` (`meanings --apply`); `word_assets` and empty class, IPA and word-form fields (`exercises --apply`); local files (`judging`)
+- **Cost:** None
+- **Options:** `{check,status,meanings,exercises,judging} [--apply] [--dry-run] [--level {A1,A2}] [--limit LIMIT] [--out OUT] [--batch-size BATCH_SIZE]`
+
+```bash
+python scripts/apply_es_pack.py check
+```
+
 ## `apply_ja_jlpt_pack.py`
 
 Applies the Japanese JLPT gap pack (`data/exercise_seeding/ja/jlpt_gaps_2026-12-23/`), whose README has the full order. `status` counts, `meanings` creates the missing words and definitions, `exercises` writes upload batches with live sense ids for `upload_exercises.py`. It only adds rows and can be run again after a stop.

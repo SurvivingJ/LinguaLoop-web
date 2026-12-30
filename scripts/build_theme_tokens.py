@@ -107,9 +107,14 @@ def block(name, mode, p):
     need('brand-ink',brand_ink,brand)
     ink3=p['ink2']
     for c in (bg,surf,p['lq3']): need('ink-3',ink3,c)
-    need('glow-text',p['gold2'],surf); need('glow-text/bg',p['gold2'],bg)
+    # also the selected tab's label, which sits on the sunken surface
+    gold2=p['gold2']
+    if not dark:
+        while cr(gold2,p['lq3'])<4.5: gold2=mix(gold2,'#000000',0.97)
+    for c in (surf,bg,p['lq3']): need('glow-text',gold2,c)
     need('glow-ink',p['ongold'],p['gold'])
-    hl = LRED.get(name)
+    # a theme's paper variant (name '<theme>/paper') keeps the theme's accent
+    hl = LRED.get(name.split('/')[0])
     if hl: need('accent-text',hl[0] if dark else hl[1],surf)
     else:
         for k,v in LANG_RED[mode].items(): need('accent-text-'+k,v,surf)
@@ -136,12 +141,19 @@ def block(name, mode, p):
     wash=mix(brand,surf,t)
     a(f'--brand-wash: {wash};')
     need('brand on brand-wash',brand,wash)
-    a(f'--glow: {p["gold"].lower()};'); a(f'--glow-text: {p["gold2"].lower()};'); a(f'--glow-wash: {mix(p["gold"],surf,0.16)};'); a(f'--glow-ink: {p["ongold"].lower()};')
+    a(f'--glow: {p["gold"].lower()};'); a(f'--glow-text: {gold2.lower()};'); a(f'--glow-wash: {mix(p["gold"],surf,0.16)};'); a(f'--glow-ink: {p["ongold"].lower()};')
     if hl: a(f'--accent-text: {(hl[0] if dark else hl[1]).lower()};')
-    a(f'--good: {s["good"].lower()};'); a(f'--good-hover: {s["goodh"].lower()};'); a(f'--good-wash: {mix(s["good"],surf,0.16)};')
-    a(f'--bad: {s["bad"].lower()};'); a(f'--bad-hover: {s["badh"].lower()};'); a(f'--bad-wash: {mix(s["bad"],surf,0.16)};')
-    a(f'--warn: {s["warn"].lower()};'); a(f'--warn-core: {s["warncore"].lower()};'); a(f'--warn-wash: {mix(s["warncore"],surf,0.18)};')
-    a(f'--info: {s["info"].lower()};'); a(f'--info-wash: {mix(s["info"],surf,0.16)};')
+    # A tag is its colour on its own wash: thin the wash until the text reads.
+    washes={}
+    for k,share in (('good',0.16),('bad',0.16),('warn',0.18),('info',0.16)):
+        base=s['warncore'] if k=='warn' else s[k]
+        while cr(s[k],mix(base,surf,share))<4.5 and share>0.06: share-=0.01
+        washes[k]=mix(base,surf,share)
+        need(f'{k} on its wash',s[k],washes[k])
+    a(f'--good: {s["good"].lower()};'); a(f'--good-hover: {s["goodh"].lower()};'); a(f'--good-wash: {washes["good"]};')
+    a(f'--bad: {s["bad"].lower()};'); a(f'--bad-hover: {s["badh"].lower()};'); a(f'--bad-wash: {washes["bad"]};')
+    a(f'--warn: {s["warn"].lower()};'); a(f'--warn-core: {s["warncore"].lower()};'); a(f'--warn-wash: {washes["warn"]};')
+    a(f'--info: {s["info"].lower()};'); a(f'--info-wash: {washes["info"]};')
     for i,c in enumerate(s['t'],1): a(f'--t{i}: {c.lower()};')
     for k,c in TYPE[name.split('/')[0]].items():
         if dark:

@@ -61,7 +61,10 @@ export function loadSettings(lang) {
 
 export function saveSettings(lang, settings) {
   try {
-    localStorage.setItem(`${SETTINGS_KEY}:${lang || 'any'}`, JSON.stringify(cleanSettings(settings)));
+    localStorage.setItem(
+      `${SETTINGS_KEY}:${lang || 'any'}`,
+      JSON.stringify(cleanSettings(settings))
+    );
   } catch {
     /* storage full or blocked: settings last for this visit */
   }
@@ -210,7 +213,8 @@ export function mount(container, ctx) {
     } catch (err) {
       console.error('Shadowing init error:', err);
       setLoading(container, false);
-      q('errorMessage').textContent = err.message || t('shadowing.error.load', 'Could not load this test.');
+      q('errorMessage').textContent =
+        err.message || t('shadowing.error.load', 'Could not load this test.');
       showView('error');
     }
   }
@@ -274,10 +278,15 @@ export function mount(container, ctx) {
     });
     const hasReading = state.lines.some((l) => Array.isArray(l.reading) && l.reading.length);
     container.querySelectorAll('[data-sh-reading-row]').forEach((el) => (el.hidden = !hasReading));
-    const label = state.lang === 'ja' ? t('shadowing.settings.furigana', 'Furigana') : t('shadowing.settings.pinyin', 'Pinyin');
+    const label =
+      state.lang === 'ja'
+        ? t('shadowing.settings.furigana', 'Furigana')
+        : t('shadowing.settings.pinyin', 'Pinyin');
     container.querySelectorAll('[data-sh-reading-label]').forEach((el) => (el.textContent = label));
     if (!micSupported()) {
-      container.querySelectorAll('[data-sh-setting="handsFree"]').forEach((el) => (el.disabled = true));
+      container
+        .querySelectorAll('[data-sh-setting="handsFree"]')
+        .forEach((el) => (el.disabled = true));
     }
   }
 
@@ -622,10 +631,11 @@ export function mount(container, ctx) {
       if (el) el.hidden = v !== name;
     });
     const dockFor = { intro: 'shDockIntro', run: 'shDockRun', done: 'shDockDone' };
-    ['shDockIntro', 'shDockRun', 'shDockDone'].forEach((id) => (q(id).hidden = dockFor[name] !== id));
+    ['shDockIntro', 'shDockRun', 'shDockDone'].forEach(
+      (id) => (q(id).hidden = dockFor[name] !== id)
+    );
     if (name === 'intro') state.phase = 'intro';
   }
-
 
   function setPhase(phase) {
     state.phase = phase;
@@ -647,7 +657,10 @@ export function mount(container, ctx) {
       );
     } else if (phase === 'paused' && state.pauseReason === 'settings') {
       reason.hidden = false;
-      reason.textContent = t('shadowing.paused.settings', 'Press Resume to carry on with the new setting.');
+      reason.textContent = t(
+        'shadowing.paused.settings',
+        'Press Resume to carry on with the new setting.'
+      );
     } else {
       reason.hidden = true;
     }
@@ -659,7 +672,9 @@ export function mount(container, ctx) {
       : t('shadowing.control.pause', 'Pause');
     q('shDone').hidden = !(phase === 'listen' || phase === 'speaking');
     q('shNext').querySelector('span').textContent =
-      phase === 'tap' ? t('shadowing.control.said_it', 'Next') : t('shadowing.control.next', 'Skip');
+      phase === 'tap'
+        ? t('shadowing.control.said_it', 'Next')
+        : t('shadowing.control.next', 'Skip');
     q('shMicNote').hidden = !state.micNote;
     if (state.micNote) q('shMicNote').textContent = state.micNote;
     if (phase === 'gap' || phase === 'paused') renderLine();
@@ -686,10 +701,11 @@ export function mount(container, ctx) {
     }
     if (line.chunk_count > 1) {
       passEl.hidden = false;
-      passEl.textContent = t('shadowing.part', 'Part {part} of {parts}', {
-        part: line.chunk_idx + 1,
-        parts: line.chunk_count,
-      }) + (state.settings.repeats > 1 ? ` · ${passEl.textContent}` : '');
+      passEl.textContent =
+        t('shadowing.part', 'Part {part} of {parts}', {
+          part: line.chunk_idx + 1,
+          parts: line.chunk_count,
+        }) + (state.settings.repeats > 1 ? ` · ${passEl.textContent}` : '');
     }
 
     const textEl = q('shText');
@@ -736,7 +752,11 @@ export function mount(container, ctx) {
 const sleep = (ms) => new Promise((r) => window.setTimeout(r, ms));
 
 const PHASES = {
-  calibrate: { icon: 'bi-soundwave', key: 'shadowing.phase.calibrate', en: 'Checking your mic. Stay quiet a moment.' },
+  calibrate: {
+    icon: 'bi-soundwave',
+    key: 'shadowing.phase.calibrate',
+    en: 'Checking your mic. Stay quiet a moment.',
+  },
   play: { icon: 'bi-volume-up', key: 'shadowing.phase.listen', en: 'Listen' },
   listen: { icon: 'bi-mic', key: 'shadowing.phase.your_turn', en: 'Your turn: say it back' },
   speaking: { icon: 'bi-mic-fill', key: 'shadowing.phase.speaking', en: 'Listening…' },

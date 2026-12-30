@@ -1,0 +1,499 @@
+[
+ {
+  "lemma": "erster",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈeːɐ.stɐ/",
+  "tl_simple": "Niemand oder nichts kommt davor. Es steht ganz am Anfang.",
+  "tl_standard": "Wort für die vorderste Stelle in einer Reihenfolge.",
+  "example": "Er ist der erste Schüler in der Reihe.",
+  "glosses": {
+   "en": {
+    "simple": "first",
+    "standard": "first — before all others in order"
+   }
+  },
+  "lexical": {
+   "ordinal": true,
+   "forms": "erster, erste, erstes"
+  }
+ },
+ {
+  "lemma": "Gefühl",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ɡə.ˈfyːl/",
+  "tl_simple": "Du spürst in dir Freude, Angst oder Trauer.",
+  "tl_standard": "Inneres Empfinden wie Freude, Angst oder Trauer.",
+  "example": "Ich habe ein gutes Gefühl dabei.",
+  "glosses": {
+   "en": {
+    "simple": "feeling",
+    "standard": "feeling — an inner sense such as joy or fear"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Gefühle"
+  }
+ },
+ {
+  "lemma": "laufen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈlaʊ.fən/",
+  "tl_simple": "Du bewegst dich schnell mit deinen Beinen, schneller als beim Gehen.",
+  "tl_standard": "Sich schnell zu Fuß fortbewegen, mit kurzen Flugphasen zwischen den Schritten.",
+  "example": "Sie läuft jeden Morgen im Park.",
+  "glosses": {
+   "en": {
+    "simple": "run",
+    "standard": "run — to move quickly on foot"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "lief",
+   "partizip2": "gelaufen",
+   "auxiliary": "sein",
+   "separable": false,
+   "reflexive": false,
+   "present_er": "läuft",
+   "imperative_du": "lauf"
+  }
+ },
+ {
+  "lemma": "Medien",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈmeː.di.ən/",
+  "tl_simple": "Zum Beispiel geben Zeitungen, Fernsehen und Internet vielen Menschen Nachrichten, Bilder und Unterhaltung.",
+  "tl_standard": "Gesamtheit der Mittel, die Informationen und Unterhaltung verbreiten.",
+  "example": "Die Medien berichten über den Fall.",
+  "glosses": {
+   "en": {
+    "simple": "media",
+    "standard": "media — newspapers, television and online sources together"
+   }
+  },
+  "lexical": {
+   "article": "die",
+   "number": "plural",
+   "singular": "Medium",
+   "singular_article": "das"
+  }
+ },
+ {
+  "lemma": "Saison",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/zɛ.ˈzɔ̃ː/",
+  "tl_simple": "Das ist die bestimmte Zeit im Jahr für einen Sport oder für Urlaub an einem Ort.",
+  "tl_standard": "Bestimmter Zeitraum im Jahr für Sport, Tourismus oder Veranstaltungen.",
+  "example": "Die Saison beginnt im September.",
+  "glosses": {
+   "en": {
+    "simple": "season",
+    "standard": "season — a period of the year for sport or tourism"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Saisons"
+  }
+ },
+ {
+  "lemma": "weiterhin",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈvaɪ.tɐ.hɪn/",
+  "tl_simple": "Etwas bleibt auch in Zukunft so wie jetzt.",
+  "tl_standard": "Wort dafür, dass ein Zustand auch künftig andauert.",
+  "example": "Er arbeitet weiterhin hier.",
+  "glosses": {
+   "en": {
+    "simple": "still; continuing",
+    "standard": "still; continuing to — remaining as before into the future"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "ziehen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈtsiː.ən/",
+  "tl_simple": "Du hältst etwas fest und bewegst es zu dir oder hinter dir her.",
+  "tl_standard": "Etwas mit Kraft zu sich oder hinter sich her bewegen.",
+  "example": "Das Pferd zieht den Wagen.",
+  "glosses": {
+   "en": {
+    "simple": "pull",
+    "standard": "pull — to move something towards you with force"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "zog",
+   "partizip2": "gezogen",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "überall",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/yː.bɐ.ˈal/",
+  "tl_simple": "Etwas ist an jedem Ort, nicht nur an einem.",
+  "tl_standard": "Wort für jeden Ort ohne Ausnahme.",
+  "example": "Überall liegen Bücher herum.",
+  "glosses": {
+   "en": {
+    "simple": "everywhere",
+    "standard": "everywhere — in every place without exception"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Antwort",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈant.vɔʁt/",
+  "tl_simple": "Du sagst oder schreibst das, wenn dich jemand etwas gefragt hat.",
+  "tl_standard": "Gesprochene oder geschriebene Reaktion auf eine Frage.",
+  "example": "Ihre Antwort war sehr kurz.",
+  "glosses": {
+   "en": {
+    "simple": "answer; reply",
+    "standard": "answer; reply — what is said or written in response to a question"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Antworten"
+  }
+ },
+ {
+  "lemma": "Bahn",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/baːn/",
+  "tl_simple": "Sie fährt auf Schienen und bringt Menschen oder Sachen von Ort zu Ort.",
+  "tl_standard": "Zug oder Straßenbahn, die auf Schienen fährt.",
+  "example": "Die Bahn kommt gleich an.",
+  "glosses": {
+   "en": {
+    "simple": "train; tram",
+    "standard": "train; tram — a vehicle that runs on rails"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Bahnen"
+  }
+ },
+ {
+  "lemma": "dennoch",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈdɛ.nɔx/",
+  "tl_simple": "Etwas geschieht, auch wenn man es nach dem Vorherigen nicht erwartet.",
+  "tl_standard": "Wort, das einen Gegensatz zum vorher Gesagten ausdrückt.",
+  "example": "Es regnete, dennoch gingen wir hinaus.",
+  "glosses": {
+   "en": {
+    "simple": "nevertheless; still",
+    "standard": "nevertheless; still — despite what was said before"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Dezember",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/de.ˈtsɛm.bɐ/",
+  "tl_simple": "Das ist ein Monat. Er kommt nach dem November.",
+  "tl_standard": "Zwölfter Monat des Jahres, zwischen November und Januar.",
+  "example": "Im Dezember ist es oft kalt.",
+  "glosses": {
+   "en": {
+    "simple": "December",
+    "standard": "December — the twelfth month of the year"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der"
+  }
+ },
+ {
+  "lemma": "Gesicht",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ɡə.ˈzɪçt/",
+  "tl_simple": "Das ist der vordere Teil von deinem Kopf mit Augen, Nase und Mund.",
+  "tl_standard": "Vorderseite des Kopfes mit Augen, Nase und Mund.",
+  "example": "Ihr Gesicht ist sehr freundlich.",
+  "glosses": {
+   "en": {
+    "simple": "face",
+    "standard": "face — the front of the head"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Gesichter"
+  }
+ },
+ {
+  "lemma": "somit",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/zo.ˈmɪt/",
+  "tl_simple": "Darum geschieht etwas oder darum ist etwas wahr.",
+  "tl_standard": "Wort, das eine Folge oder Schlussfolgerung aus dem Vorherigen nennt.",
+  "example": "Er war krank und somit nicht da.",
+  "glosses": {
+   "en": {
+    "simple": "thus; therefore",
+    "standard": "thus; therefore — as a result of what came before"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "toll",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/tɔl/",
+  "tl_simple": "Etwas ist sehr gut oder beeindruckend.",
+  "tl_standard": "Sehr gut, beeindruckend oder erfreulich.",
+  "example": "Das war ein toller Film.",
+  "glosses": {
+   "en": {
+    "simple": "great; fantastic",
+    "standard": "great; fantastic — very good and enjoyable"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "tragen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈtʁaː.ɡən/",
+  "tl_simple": "Du hältst etwas an deinem Körper und bringst es woandershin.",
+  "tl_standard": "Etwas in den Händen oder auf dem Körper halten und transportieren.",
+  "example": "Er trägt die Tasche nach Hause.",
+  "glosses": {
+   "en": {
+    "simple": "carry",
+    "standard": "carry — to hold and move something from place to place"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "trug",
+   "partizip2": "getragen",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false,
+   "present_er": "trägt",
+   "imperative_du": "trag"
+  }
+ },
+ {
+  "lemma": "Vergleich",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/fɛɐ.ˈɡlaɪç/",
+  "tl_simple": "Du schaust zwei Dinge an und sagst, was gleich und was anders ist.",
+  "tl_standard": "Betrachtung zweier Dinge, um Gemeinsamkeiten und Unterschiede zu erkennen.",
+  "example": "Ein Vergleich der Preise hilft beim Kauf.",
+  "glosses": {
+   "en": {
+    "simple": "comparison",
+    "standard": "comparison — examining things to see how they differ"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Vergleiche"
+  }
+ },
+ {
+  "lemma": "versuchen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/fɛɐ.ˈzuː.xən/",
+  "tl_simple": "Du tust etwas und möchtest sehen, ob es gelingt.",
+  "tl_standard": "Sich bemühen, etwas zu erreichen, ohne sicher zu sein, dass es gelingt.",
+  "example": "Ich versuche es noch einmal.",
+  "glosses": {
+   "en": {
+    "simple": "try; attempt",
+    "standard": "try; attempt — to make an effort to do something"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "versuchte",
+   "partizip2": "versucht",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Entscheidung",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ɛnt.ˈʃaɪ.dʊŋ/",
+  "tl_simple": "Du wählst eine Möglichkeit und nicht die anderen.",
+  "tl_standard": "Wahl oder Festlegung zwischen mehreren Möglichkeiten.",
+  "example": "Das war eine schwere Entscheidung.",
+  "glosses": {
+   "en": {
+    "simple": "decision",
+    "standard": "decision — a choice made between possibilities"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Entscheidungen"
+  }
+ },
+ {
+  "lemma": "gehören",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ɡə.ˈhøː.ʁən/",
+  "tl_simple": "Eine Sache ist von einer bestimmten Person und nicht von anderen.",
+  "tl_standard": "Eigentum einer Person sein.",
+  "example": "Das Buch gehört mir.",
+  "glosses": {
+   "en": {
+    "simple": "belong to",
+    "standard": "belong to — to be owned by someone"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "gehörte",
+   "partizip2": "gehört",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false,
+   "government": "dative"
+  }
+ },
+ {
+  "lemma": "Gemeinde",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ɡə.ˈmaɪn.də/",
+  "tl_simple": "Das ist ein Ort oder Gebiet mit den Menschen, die dort leben, und mit eigener Verwaltung.",
+  "tl_standard": "Politische Einheit aus einem Ort oder Gebiet und seinen Einwohnern mit eigener Verwaltung.",
+  "example": "Die Gemeinde baut eine neue Schule.",
+  "glosses": {
+   "en": {
+    "simple": "municipality; local community",
+    "standard": "municipality; local community — a town or area with its own administration"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Gemeinden"
+  }
+ },
+ {
+  "lemma": "Herz",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/hɛʁts/",
+  "tl_simple": "Es schlägt in deiner Brust und bewegt das Blut durch deinen Körper.",
+  "tl_standard": "Organ in der Brust, das Blut durch den Körper pumpt.",
+  "example": "Sein Herz schlägt sehr schnell.",
+  "glosses": {
+   "en": {
+    "simple": "heart",
+    "standard": "heart — the organ that pumps blood around the body"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Herzen"
+  }
+ },
+ {
+  "lemma": "Januar",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈja.nu.aːɐ/",
+  "tl_simple": "Das ist ein Monat. Er kommt nach dem Dezember.",
+  "tl_standard": "Erster Monat des Jahres, zwischen Dezember und Februar.",
+  "example": "Im Januar beginnt ein neues Jahr.",
+  "glosses": {
+   "en": {
+    "simple": "January",
+    "standard": "January — the first month of the year"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der"
+  }
+ },
+ {
+  "lemma": "jeweils",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈjeː.vaɪls/",
+  "tl_simple": "Eine Angabe gilt für jede Person, Sache oder jeden Fall einzeln.",
+  "tl_standard": "Wort, das eine Angabe auf jeden einzelnen Fall einer Gruppe bezieht.",
+  "example": "Die Kinder bekommen jeweils ein Buch.",
+  "glosses": {
+   "en": {
+    "simple": "each; respectively",
+    "standard": "each; in each case — applying separately to every one"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "nutzen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈnʊt.sən/",
+  "tl_simple": "Du verwendest eine Sache für einen Zweck.",
+  "tl_standard": "Etwas für einen Zweck verwenden.",
+  "example": "Wir nutzen die Zeit gut.",
+  "glosses": {
+   "en": {
+    "simple": "use; make use of",
+    "standard": "use; make use of — to employ something for a purpose"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "nutzte",
+   "partizip2": "genutzt",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ }
+]

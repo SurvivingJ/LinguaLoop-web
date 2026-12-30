@@ -1,0 +1,372 @@
+{
+ "core": {
+  "definition": "Die Dauer, in der Ereignisse nacheinander geschehen und die in Stunden, Tagen oder Jahren gemessen wird.",
+  "forms": [
+   "Zeit",
+   "Zeiten"
+  ],
+  "pos": "noun",
+  "primary_collocate": null,
+  "pronunciation": "/tsaɪt/",
+  "register": "neutral",
+  "sentences": [
+   {
+    "target_word": "Zeit",
+    "text": "Heute habe ich keine Zeit zum Kochen."
+   },
+   {
+    "target_word": "Zeit",
+    "text": "Seit langer Zeit habe ich meinen Bruder nicht gesehen."
+   },
+   {
+    "target_word": "Zeiten",
+    "text": "Zu Zeiten meiner Großmutter schrieben die Leute Briefe."
+   },
+   {
+    "target_word": "Zeit",
+    "text": "Ich brauche mehr Zeit, um die Arbeit zu beenden."
+   },
+   {
+    "target_word": "Zeit",
+    "text": "Die Zeit vergeht sehr schnell, wenn ich mit Freunden zusammen bin."
+   },
+   {
+    "target_word": "Zeiten",
+    "text": "Das waren schwierige Zeiten für die ganze Familie."
+   },
+   {
+    "target_word": "Zeit",
+    "text": "Hast du jetzt Zeit, mit mir zu sprechen?"
+   },
+   {
+    "target_word": "Zeit",
+    "text": "Mit der Zeit wirst du viele neue Wörter lernen."
+   },
+   {
+    "target_word": "Zeiten",
+    "text": "In jenen Zeiten gab es keine Telefone zu Hause."
+   },
+   {
+    "target_word": "Zeit",
+    "text": "Er verbringt viel Zeit damit, Bücher auf Deutsch zu lesen."
+   }
+  ]
+ },
+ "lemma": "Zeit",
+ "pos": "noun",
+ "sense_hint": "Zeit: Dauer; die Stunden und Tage, die vergehen",
+ "variants": {
+  "A": {
+   "level_1": {
+    "options": [
+     {
+      "explanation": "Correct: this is the headword, /tsaɪt/, with the diphthong /aɪ/ after /ts/.",
+      "is_correct": true,
+      "text": "Zeit"
+     },
+     {
+      "explanation": "seit is /zaɪt/: it starts with a voiced /z/ where Zeit starts with /ts/; seit means since.",
+      "is_correct": false,
+      "text": "seit"
+     },
+     {
+      "explanation": "Leid is /laɪt/: it starts with /l/ where Zeit starts with /ts/; Leid means suffering.",
+      "is_correct": false,
+      "text": "Leid"
+     },
+     {
+      "explanation": "weit is /vaɪt/: it starts with /v/ where Zeit starts with /ts/; weit means far or wide.",
+      "is_correct": false,
+      "text": "weit"
+     }
+    ]
+   },
+   "level_3": {
+    "options": [
+     {
+      "explanation": "Correct: seit langer Zeit means for a long time, here a long time since I last saw my brother.",
+      "is_correct": true,
+      "text": "Zeit"
+     },
+     {
+      "explanation": "semantic: Musik means music; since long music cannot say how long ago something happened.",
+      "is_correct": false,
+      "text": "Musik"
+     },
+     {
+      "explanation": "semantic: Liebe means love; a length of time since seeing someone is measured with Zeit, not Liebe.",
+      "is_correct": false,
+      "text": "Liebe"
+     },
+     {
+      "explanation": "semantic: Farbe means colour; seit langer Farbe cannot mean for a long time.",
+      "is_correct": false,
+      "text": "Farbe"
+     }
+    ],
+    "sentence_index": 1
+   },
+   "level_4": {
+    "base_form": "Zeit",
+    "form_label": "Plural",
+    "options": [
+     {
+      "explanation": "Correct: plural Zeiten, matching waren and schwierige, for a difficult period in the past.",
+      "is_correct": true,
+      "text": "Zeiten"
+     },
+     {
+      "explanation": "This is the singular; waren and schwierige need the plural Zeiten here.",
+      "is_correct": false,
+      "text": "Zeit"
+     },
+     {
+      "explanation": "Zeite is not a form of Zeit; this feminine noun forms its plural with -en: Zeiten.",
+      "is_correct": false,
+      "text": "Zeite"
+     },
+     {
+      "explanation": "Zeits is not a German form; the plural of Zeit is Zeiten, not an -s plural.",
+      "is_correct": false,
+      "text": "Zeits"
+     }
+    ],
+    "sentence_index": 5
+   },
+   "level_6": {
+    "correct_sentence_index": 4,
+    "sentence_index": 4,
+    "wrong_sentences": [
+     {
+      "explanation": "Clock time is asked with Uhr: Wie viel Uhr ist es? or Wie spät ist es? Zeit names duration or a period and cannot ask what o'clock it is.",
+      "text": "Was ist die Zeit? Es ist drei Uhr."
+     },
+     {
+      "explanation": "An occasion is das erste Mal: das erste Mal, als ich nach Berlin fuhr. Zeit names duration, not one occasion.",
+      "text": "Das erste Zeit, als ich nach Berlin fuhr, besuchte ich viele Museen."
+     },
+     {
+      "explanation": "Rain is expressed with the verb alone: es regnet seit dem Morgen, and weather is das Wetter. Zeit cannot be the subject that rains.",
+      "text": "Die Zeit regnet seit dem Morgen und die Straßen sind nass."
+     }
+    ]
+   },
+   "level_7": {
+    "correct_sentence_indices": [
+     1,
+     7
+    ],
+    "corrected_sentence": "Seit langer Zeit habe ich meinen Bruder nicht gesehen.",
+    "error_description": "Seit governs the dative, so feminine Zeit takes langer in the dative, not lange.",
+    "incorrect_sentence": "Seit lange Zeit habe ich meinen Bruder nicht gesehen.",
+    "sentence_index": 1
+   },
+   "preposition_selection": {
+    "options": [
+     {
+      "explanation": "Correct: zu Zeiten meiner Großmutter means in my grandmother's day, with the genitive after Zeiten.",
+      "is_correct": true,
+      "text": "Zu"
+     },
+     {
+      "explanation": "In Zeiten meiner Großmutter is not used; the fixed phrase for a past era is zu Zeiten meiner Großmutter.",
+      "is_correct": false,
+      "text": "In"
+     },
+     {
+      "explanation": "Ohne Zeiten meiner Großmutter would mean without my grandmother's times; it does not locate the era.",
+      "is_correct": false,
+      "text": "Ohne"
+     },
+     {
+      "explanation": "Gegen Zeiten meiner Großmutter would mean against my grandmother's times; it cannot set the scene in that period.",
+      "is_correct": false,
+      "text": "Gegen"
+     }
+    ],
+    "sentence": "___ Zeiten meiner Großmutter schrieben die Leute Briefe.",
+    "sentence_index": 2
+   },
+   "synonym_antonym_match": {
+    "options": [
+     {
+      "explanation": "Correct: ein Zeitraum is a period or stretch of time, close in meaning to Zeit as duration.",
+      "is_correct": true,
+      "text": "Zeitraum"
+     },
+     {
+      "explanation": "Ort means place; it names where something is, not how long it lasts.",
+      "is_correct": false,
+      "text": "Ort"
+     },
+     {
+      "explanation": "Person means person; it is not a word for a stretch of time.",
+      "is_correct": false,
+      "text": "Person"
+     },
+     {
+      "explanation": "Essen means food or a meal; it has no time meaning.",
+      "is_correct": false,
+      "text": "Essen"
+     }
+    ]
+   }
+  },
+  "B": {
+   "level_1": {
+    "options": [
+     {
+      "explanation": "Correct: this is the headword, /tsaɪt/, one syllable with the diphthong /aɪ/.",
+      "is_correct": true,
+      "text": "Zeit"
+     },
+     {
+      "explanation": "Neid is /naɪt/: it starts with /n/ where Zeit starts with /ts/; Neid means envy.",
+      "is_correct": false,
+      "text": "Neid"
+     },
+     {
+      "explanation": "seid is /zaɪt/: it starts with a voiced /z/ where Zeit starts with /ts/; seid means you are, said to more than one person.",
+      "is_correct": false,
+      "text": "seid"
+     },
+     {
+      "explanation": "zeigt is /tsaɪkt/: it adds a /k/ before the final /t/ that Zeit does not have; zeigt means shows.",
+      "is_correct": false,
+      "text": "zeigt"
+     }
+    ]
+   },
+   "level_3": {
+    "options": [
+     {
+      "explanation": "Correct: Hast du Zeit, mit mir zu sprechen? asks whether you have time available to talk now.",
+      "is_correct": true,
+      "text": "Zeit"
+     },
+     {
+      "explanation": "semantic: Katze means cat; a cat is not the free time needed for a conversation.",
+      "is_correct": false,
+      "text": "Katze"
+     },
+     {
+      "explanation": "semantic: Tasche means bag; having a bag is not what mit mir zu sprechen asks about.",
+      "is_correct": false,
+      "text": "Tasche"
+     },
+     {
+      "explanation": "semantic: Blume means flower; a flower cannot be the time available to talk.",
+      "is_correct": false,
+      "text": "Blume"
+     }
+    ],
+    "sentence_index": 6
+   },
+   "level_4": {
+    "base_form": "Zeit",
+    "form_label": "Singular",
+    "options": [
+     {
+      "explanation": "Correct: singular Zeit, after mehr, for an amount of time to finish the work.",
+      "is_correct": true,
+      "text": "Zeit"
+     },
+     {
+      "explanation": "This is the plural, used for periods or eras; mehr Zeit here is an uncounted amount, singular.",
+      "is_correct": false,
+      "text": "Zeiten"
+     },
+     {
+      "explanation": "Zeites is not a form of Zeit; the feminine noun does not add -es, and the singular is Zeit.",
+      "is_correct": false,
+      "text": "Zeites"
+     },
+     {
+      "explanation": "Zeitin is not a German noun form; Zeit does not take the -in suffix, and the singular is Zeit.",
+      "is_correct": false,
+      "text": "Zeitin"
+     }
+    ],
+    "sentence_index": 3
+   },
+   "level_6": {
+    "correct_sentence_index": 9,
+    "sentence_index": 9,
+    "wrong_sentences": [
+     {
+      "explanation": "Frequency is expressed with jeden Samstagmorgen or jedes Mal, and from time to time is von Zeit zu Zeit; jede Zeit does not mean every time.",
+      "text": "Jede Zeit gehe ich am Samstagmorgen auf den Markt."
+     },
+     {
+      "explanation": "An occasion is das letzte Mal: das ist das letzte Mal, dass ich dir das sage. Zeit means duration, not one occasion.",
+      "text": "Das ist die letzte Zeit, dass ich dir das sage, hör mir gut zu."
+     },
+     {
+      "explanation": "Sunny weather is das Wetter ist sonnig; die Zeit cannot be sunny, because weather is das Wetter, not die Zeit.",
+      "text": "Die Zeit ist heute sonnig und wir gehen an den Strand."
+     }
+    ]
+   },
+   "level_7": {
+    "correct_sentence_indices": [
+     0,
+     3
+    ],
+    "corrected_sentence": "Heute habe ich keine Zeit zum Kochen.",
+    "error_description": "Zeit is feminine, die Zeit, so the accusative form is keine Zeit, not kein Zeit.",
+    "incorrect_sentence": "Heute habe ich kein Zeit zum Kochen.",
+    "sentence_index": 0
+   },
+   "preposition_selection": {
+    "options": [
+     {
+      "explanation": "Correct: in jenen Zeiten means in those days, locating events in a past period.",
+      "is_correct": true,
+      "text": "In"
+     },
+     {
+      "explanation": "Zu jenen Zeiten is not used; the phrase for in those days is in jenen Zeiten.",
+      "is_correct": false,
+      "text": "Zu"
+     },
+     {
+      "explanation": "Mit jenen Zeiten would mean with those times, which does not locate the era.",
+      "is_correct": false,
+      "text": "Mit"
+     },
+     {
+      "explanation": "Ohne jenen Zeiten would mean without those times, the opposite of setting the scene in that period.",
+      "is_correct": false,
+      "text": "Ohne"
+     }
+    ],
+    "sentence": "___ jenen Zeiten gab es keine Telefone zu Hause.",
+    "sentence_index": 8
+   },
+   "synonym_antonym_match": {
+    "options": [
+     {
+      "explanation": "Correct: Dauer is how long something lasts, the same idea as Zeit in this sense.",
+      "is_correct": true,
+      "text": "Dauer"
+     },
+     {
+      "explanation": "Entfernung means distance in space; it measures how far, not how long.",
+      "is_correct": false,
+      "text": "Entfernung"
+     },
+     {
+      "explanation": "Stille means silence; it says nothing about a stretch of time.",
+      "is_correct": false,
+      "text": "Stille"
+     },
+     {
+      "explanation": "Geschwindigkeit means speed; something can be fast or slow within a Zeit, but speed is not time itself.",
+      "is_correct": false,
+      "text": "Geschwindigkeit"
+     }
+    ]
+   }
+  }
+ }
+}

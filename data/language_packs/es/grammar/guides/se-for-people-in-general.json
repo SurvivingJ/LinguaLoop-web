@@ -1,0 +1,143 @@
+{
+ "topic": "se-for-people-in-general",
+ "summary": "Where English says you, one, people or uses a passive, Spanish very often uses se: aquí se come bien, se habla inglés. If a thing follows, the verb agrees with it: se vende casa, se venden casas. Before a que clause, or an infinitive with no plural thing, it stays singular: se puede fumar, se dice que.",
+ "subs": [
+  {
+   "key": "people",
+   "label": "se plus singular verb",
+   "focus": "se vive bien, se trabaja mucho; typical errors: aquí come bien, uno se come."
+  },
+  {
+   "key": "things",
+   "label": "agreement with the thing",
+   "focus": "se venden pisos, se alquila habitación; typical errors: se vende pisos."
+  },
+  {
+   "key": "infinitive",
+   "label": "se puede, se debe, se dice que",
+   "focus": "se puede entrar; typical errors: puede entrar, se pueden entrar."
+  },
+  {
+   "key": "rules",
+   "label": "recipes, signs, instructions",
+   "focus": "se corta la cebolla, no se toca; typical errors: es cortada la cebolla."
+  },
+  {
+   "key": "others",
+   "label": "la gente, uno, plural ellos",
+   "focus": "la gente dice, dicen que, llaman a la puerta; typical errors: la gente dicen."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "people",
+   "rule": "Se plus the él form says what people in general do.",
+   "examples": [
+    {
+     "tl": "Aquí se vive muy bien.",
+     "en": "Life is very good here."
+    },
+    {
+     "tl": "¿Cómo se llega al museo?",
+     "en": "How do you get to the museum?"
+    }
+   ]
+  },
+  {
+   "sub": "things",
+   "rule": "If a thing comes with it, the verb agrees with that thing.",
+   "examples": [
+    {
+     "tl": "Se vende coche.",
+     "en": "Car for sale."
+    },
+    {
+     "tl": "Se necesitan camareros.",
+     "en": "Waiters needed."
+    }
+   ]
+  },
+  {
+   "sub": "infinitive",
+   "rule": "Before an infinitive alone or before que the verb is singular.",
+   "examples": [
+    {
+     "tl": "No se puede entrar.",
+     "en": "You can't go in."
+    },
+    {
+     "tl": "Se dice que es rico.",
+     "en": "People say he's rich."
+    }
+   ]
+  },
+  {
+   "sub": "rules",
+   "rule": "Recipes, signs and instructions use se.",
+   "examples": [
+    {
+     "tl": "Se pelan las patatas.",
+     "en": "You peel the potatoes."
+    },
+    {
+     "tl": "Los móviles se dejan en la entrada.",
+     "en": "Phones are left at the entrance."
+    }
+   ]
+  },
+  {
+   "sub": "others",
+   "rule": "La gente takes a singular verb; the plural form with no subject means some person or people.",
+   "examples": [
+    {
+     "tl": "La gente habla demasiado.",
+     "en": "People talk too much."
+    },
+    {
+     "tl": "Me han robado la cartera.",
+     "en": "Somebody has stolen my wallet."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "En esta tienda se vende libros usados.",
+   "right": {
+    "tl": "En esta tienda se venden libros usados.",
+    "en": "This shop sells used books."
+   },
+   "why": "The verb agrees with libros."
+  },
+  {
+   "wrong": "En España la gente cenan tarde.",
+   "right": {
+    "tl": "En España la gente cena tarde.",
+    "en": "In Spain people have dinner late."
+   },
+   "why": "La gente is singular."
+  },
+  {
+   "wrong": "Aquí se pueden aparcar gratis los domingos.",
+   "right": {
+    "tl": "Aquí se puede aparcar gratis los domingos.",
+    "en": "You can park here for free on Sundays."
+   },
+   "why": "Before an infinitive with no plural thing, se puede is singular."
+  },
+  {
+   "wrong": "En este bar come muy bien.",
+   "right": {
+    "tl": "En este bar se come muy bien.",
+    "en": "You eat very well in this bar."
+   },
+   "why": "Without se it means he or she eats."
+  }
+ ],
+ "cheat": [
+  "You, one, people: se plus él form.",
+  "A thing comes with it: make the verb agree.",
+  "se puede fumar, se dice que: singular. But se pueden ver las montañas.",
+  "La gente: singular verb."
+ ]
+}

@@ -17,7 +17,7 @@
     const w = win || window;
     return Boolean(
       (w.matchMedia && w.matchMedia('(display-mode: standalone)').matches) ||
-        (w.navigator && w.navigator.standalone === true)
+      (w.navigator && w.navigator.standalone === true)
     );
   }
 
@@ -43,7 +43,8 @@
     // The steps for this device go first.
     const os = platform(w.navigator && w.navigator.userAgent);
     const mine = d.querySelector('.ld-install__how[data-install-os="' + os + '"]');
-    if (mine && mine.parentNode) mine.parentNode.insertBefore(mine, mine.parentNode.querySelector('.ld-install__how'));
+    if (mine && mine.parentNode)
+      mine.parentNode.insertBefore(mine, mine.parentNode.querySelector('.ld-install__how'));
 
     const btn = d.getElementById('ldInstallNow');
     if (btn) {

@@ -3,7 +3,7 @@ title: "RPC & Functions — Technical Specification"
 type: api-tech
 status: complete
 prose_page: ../api/rpcs.md
-last_updated: 2026-12-22
+last_updated: 2026-12-27
 dependencies:
   - "All tables in schema.tech.md"
   - "migrations/phase8_momentum_bands.sql — vocabulary ladder RPCs"
@@ -157,8 +157,8 @@ Sec: D/I as in the legend. "File" paths are in `migrations/`.
 | `knowledge_active_pairs(p_since timestamptz)` | jsonb | I* | (learner, language) pairs active since a time, for the nightly snapshot job | R calibration, knowledge | `knowledge_report_foundation` |
 | `knowledge_calibration_inputs(p_user_id uuid, p_language_id smallint, p_as_of timestamptz=d, p_window_days integer=d, p_definition_language_id smallint=d, p_session_id uuid=d)` | jsonb | I* | Estimator inputs from placement and calibration | R calibration, pool, blocklist, knowledge | `knowledge_calibration_inputs` |
 | `knowledge_frame_bands()` | jsonb | I* | Frame sizes per language and Zipf band | R pool, blocklist, senses | `knowledge_report_foundation` |
-| `knowledge_report_summary(p_user_id uuid, p_language_id smallint, p_as_of timestamptz=d, p_window_days integer=d, p_cal_since timestamptz[]=d)` | jsonb | I* | Knowledge Report summary aggregates | R calibration, vocab, attempts, knowledge, watchlist, word quiz | `knowledge_report_summary` |
-| `knowledge_report_words(p_user_id uuid, p_language_id smallint, p_definition_language_id smallint, p_filters jsonb=d, p_sort text=d, p_cursor jsonb=d, p_limit integer=d, p_as_of timestamptz=d)` | jsonb | I* | One keyset page of the report's word table | R vocab, senses, exercises, ladder, watchlist, flashcards, knowledge | `knowledge_report_words` |
+| `knowledge_report_summary(p_user_id uuid, p_language_id smallint, p_as_of timestamptz=d, p_window_days integer=d, p_cal_since timestamptz[]=d)` | jsonb | I* | Knowledge Report summary aggregates (`work_mem` 8 MB) | R calibration, vocab, attempts, knowledge, watchlist, word quiz | `knowledge_report_summary` |
+| `knowledge_report_words(p_user_id uuid, p_language_id smallint, p_definition_language_id smallint, p_filters jsonb=d, p_sort text=d, p_cursor jsonb=d, p_limit integer=d, p_as_of timestamptz=d)` | jsonb | I* | One keyset page of the report's word table (`work_mem` 8 MB) | R vocab, senses, exercises, ladder, watchlist, flashcards, knowledge | `knowledge_report_words` |
 | `knowledge_snapshots_prune(p_keep_daily_days integer=d)` | integer | I* | Deletes old snapshots (retention) | R/W `user_knowledge_snapshots` | `knowledge_report_foundation` |
 | `ladder_graduate(p_user_id uuid, p_sense_id integer, p_stress_test_score real, p_language_id smallint)` | jsonb | I | Graduates a word to review and creates its flashcard | W `user_flashcards`, `user_word_ladder` | `phase8_momentum_bands` |
 | `ladder_new_word_state(p_user_id uuid, p_language_id smallint, p_day_start timestamptz)` | jsonb | D | Unstarted / started-today words for the new-word quota | R vocab, senses, attempts, exercises, ladder | `new_word_drill` |

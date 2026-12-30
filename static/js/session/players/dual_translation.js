@@ -155,11 +155,18 @@ export function mount(container, ctx) {
       data = payload.data || payload;
       if (res.status === 404 && data && data.error_code === 'ALL_DONE') {
         renderUnavailable(
-          T(
-            'dual_translation.all_done_any',
-            null,
-            'You’ve translated every passage that has a reviewed translation in this language. You can translate an earlier one again, or come back when new passages are added.'
-          ),
+          reserve
+            ? // nothing could be re-served either: do not offer it
+              T(
+                'dual_translation.all_done_none_left',
+                null,
+                'You’ve translated every passage that has a reviewed translation in this language. Come back when new passages are added.'
+              )
+            : T(
+                'dual_translation.all_done_any',
+                null,
+                'You’ve translated every passage that has a reviewed translation in this language. You can translate an earlier one again, or come back when new passages are added.'
+              ),
           { reserve: !reserve }
         );
         return;

@@ -1,0 +1,143 @@
+{
+ "topic": "verb-phrases",
+ "summary": "Spanish builds many meanings from two verbs in a row. Some take a before the infinitive (volver a, empezar a, ponerse a), some take de (acabar de, dejar de, terminar de), soler takes nothing, and seguir and llevar take a gerund. The link word is fixed, so learn each phrase whole: vuelvo a llamar is I'm calling again.",
+ "subs": [
+  {
+   "key": "with-a",
+   "label": "empezar a, volver a, ponerse a, ir a",
+   "focus": "start, do again; typical errors: volver de llamar, empezar trabajar."
+  },
+  {
+   "key": "with-de",
+   "label": "acabar de, dejar de, terminar de, tratar de",
+   "focus": "have just, stop, finish; typical errors: dejar a fumar, acabo salir."
+  },
+  {
+   "key": "gerund",
+   "label": "seguir, continuar, llevar plus gerund",
+   "focus": "still, for so long; typical errors: seguir a hablar, sigue llover."
+  },
+  {
+   "key": "bare",
+   "label": "soler, poder, querer, saber plus infinitive",
+   "focus": "usually; typical errors: suelo de comer, solo comer."
+  },
+  {
+   "key": "point",
+   "label": "estar a punto de, estar por",
+   "focus": "about to; typical errors: estoy a punto a salir."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "with-a",
+   "rule": "Empezar a, ponerse a and echarse a mean start; volver a means do again.",
+   "examples": [
+    {
+     "tl": "Empezó a llover.",
+     "en": "It started to rain."
+    },
+    {
+     "tl": "No vuelvas a mentir.",
+     "en": "Don't lie again."
+    }
+   ]
+  },
+  {
+   "sub": "with-de",
+   "rule": "Acabar de is to have just done; dejar de is to stop; terminar de is to finish.",
+   "examples": [
+    {
+     "tl": "Acabo de llegar.",
+     "en": "I've just arrived."
+    },
+    {
+     "tl": "Dejó de fumar.",
+     "en": "He stopped smoking."
+    }
+   ]
+  },
+  {
+   "sub": "gerund",
+   "rule": "Seguir and continuar plus gerund mean still or keep on; llevar plus time plus gerund says how long.",
+   "examples": [
+    {
+     "tl": "Sigo buscando piso.",
+     "en": "I'm still looking for a flat."
+    },
+    {
+     "tl": "Llevo dos años viviendo aquí.",
+     "en": "I've been living here for two years."
+    }
+   ]
+  },
+  {
+   "sub": "bare",
+   "rule": "Soler plus infinitive is what somebody usually does or used to do.",
+   "examples": [
+    {
+     "tl": "Suelo cenar a las nueve.",
+     "en": "I usually have dinner at nine."
+    },
+    {
+     "tl": "Solíamos ir en tren.",
+     "en": "We used to go by train."
+    }
+   ]
+  },
+  {
+   "sub": "point",
+   "rule": "Estar a punto de plus infinitive is to be about to.",
+   "examples": [
+    {
+     "tl": "El tren está a punto de salir.",
+     "en": "The train is about to leave."
+    },
+    {
+     "tl": "Estuve a punto de caerme.",
+     "en": "I nearly fell."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Volví de leer la carta porque no la entendía.",
+   "right": {
+    "tl": "Volví a leer la carta porque no la entendía.",
+    "en": "I read the letter again because I didn't understand it."
+   },
+   "why": "To do again is volver a."
+  },
+  {
+   "wrong": "Mi padre dejó a fumar el año pasado.",
+   "right": {
+    "tl": "Mi padre dejó de fumar el año pasado.",
+    "en": "My father stopped smoking last year."
+   },
+   "why": "To stop doing is dejar de."
+  },
+  {
+   "wrong": "¿Sigues trabajar en el mismo banco?",
+   "right": {
+    "tl": "¿Sigues trabajando en el mismo banco?",
+    "en": "Are you still working in the same bank?"
+   },
+   "why": "Seguir takes a gerund."
+  },
+  {
+   "wrong": "Suelo de levantarme temprano.",
+   "right": {
+    "tl": "Suelo levantarme temprano.",
+    "en": "I usually get up early."
+   },
+   "why": "Soler goes straight to the infinitive."
+  }
+ ],
+ "cheat": [
+  "Start, again: a. Just, stop, finish: de.",
+  "Still, for so long: gerund.",
+  "Usually: soler plus infinitive, nothing in between.",
+  "About to: a punto de."
+ ]
+}

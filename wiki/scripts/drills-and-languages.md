@@ -155,6 +155,18 @@ Gives every simple form of an Italian verb by rule. The Italian pack's verb tabl
 python scripts/italian_conjugator.py --check
 ```
 
+## `korean_conjugator.py`
+
+Gives 29 forms of a Korean verb or adjective by rule. The Korean pack's verb table comes from it. `--check` recomputes the stored table and checks the conjugation sentences and the plan; exits 1 on a difference.
+
+- **Writes:** Nothing
+- **Cost:** None
+- **Options:** `[--check | word ... [--pos verb|adjective ...] [--form FORM]]`
+
+```bash
+python scripts/korean_conjugator.py --check
+```
+
 ## `language_pack.py`
 
 The checking half of the new-language-swarm skill: start, check, merge and build a language's content pack. `lexicon-candidates` needs `wordfreq`, and uses `simplemma` if it is installed.
@@ -201,4 +213,16 @@ Rewrites the browser's copy of the language list. Run after editing `services/la
 
 ```bash
 python scripts/build_language_registry_js.py --check
+```
+
+## `spanish_conjugator.py`
+
+Gives every simple form of a Spanish verb by rule, and joins pronouns to an order, gerund or infinitive with the right accent. The Spanish pack's verb table comes from it. `--check` recomputes the stored table and checks the shape of the conjugation sentences; exits 1 on a difference.
+
+- **Writes:** Nothing
+- **Cost:** None
+- **Options:** `[--check | verb ...]`
+
+```bash
+python scripts/spanish_conjugator.py --check
 ```

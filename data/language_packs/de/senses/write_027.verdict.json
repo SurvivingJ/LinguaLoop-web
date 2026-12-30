@@ -1,0 +1,107 @@
+{
+ "ok": 4,
+ "fixed": 21,
+ "skipped": 0,
+ "items": {
+  "früh": {
+   "v": "fix",
+   "note": "breadth: a little early counts"
+  },
+  "Gebäude": {
+   "v": "fix",
+   "note": "breadth: need not be large or occupied/used by people"
+  },
+  "Gesetz": {
+   "v": "fix",
+   "note": "breadth: law need not apply to everyone in a country"
+  },
+  "Hotel": {
+   "v": "fix",
+   "note": "breadth: guests need not be travellers away from home"
+  },
+  "jedenfalls": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "nahe": {
+   "v": "fix",
+   "note": "breadth: person as well as place"
+  },
+  "nennen": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "Zug": {
+   "v": "fix",
+   "note": "breadth: freight/local trains; no locomotive required"
+  },
+  "aktuell": {
+   "v": "fix",
+   "note": "breadth: current need not be important/topical"
+  },
+  "Bewegung": {
+   "v": "fix",
+   "note": "breadth: movement of things, not only body/limb"
+  },
+  "Ehe": {
+   "v": "fix",
+   "note": "breadth: married couple need not live together"
+  },
+  "ehrlich": {
+   "v": "fix",
+   "note": "breadth: dropped absolute immer"
+  },
+  "Erde": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "erfahren": {
+   "v": "fix",
+   "note": "breadth: can find out without being told"
+  },
+  "Gewalt": {
+   "v": "fix",
+   "note": "breadth: force against things; not only physical harm to people"
+  },
+  "Gold": {
+   "v": "fix",
+   "note": "breadth: jewellery use merely typical"
+  },
+  "gründen": {
+   "v": "fix",
+   "note": "breadth: founding not only firms/clubs"
+  },
+  "Nummer": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "Reise": {
+   "v": "fix",
+   "note": "breadth: walking counts; stay at destination not required"
+  },
+  "Sieg": {
+   "v": "fix",
+   "note": "breadth: victory not only in game/fight"
+  },
+  "sitzen": {
+   "v": "fix",
+   "note": "breadth: not only on a chair"
+  },
+  "Start": {
+   "v": "fix",
+   "note": "breadth: start not only of race/journey"
+  },
+  "Tür": {
+   "v": "fix",
+   "note": "breadth: door not only to room/house"
+  },
+  "Universität": {
+   "v": "fix",
+   "note": "breadth: degree/career outcome not required"
+  },
+  "Verhalten": {
+   "v": "fix",
+   "note": "breadth: speaking not required; animals too"
+  }
+ }
+}

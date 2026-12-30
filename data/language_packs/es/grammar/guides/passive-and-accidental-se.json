@@ -1,0 +1,143 @@
+{
+ "topic": "passive-and-accidental-se",
+ "summary": "Spanish has a passive with ser, el puente fue construido por los romanos, but it belongs mostly to written and formal style. In everyday speech use se, se construyó un puente, or the plural form, me robaron el bolso. And when something goes wrong without anybody meaning it, say se me cayó, se me olvidó: the thing is the subject and the person is me, te, le.",
+ "subs": [
+  {
+   "key": "ser-passive",
+   "label": "ser plus participle, agreement, por",
+   "focus": "la novela fue escrita por; typical errors: fue escrito la novela, escrita de."
+  },
+  {
+   "key": "estar-result",
+   "label": "estar plus participle",
+   "focus": "la puerta está cerrada; typical errors: la puerta es cerrada for a state."
+  },
+  {
+   "key": "se-passive",
+   "label": "se venden, se construyó",
+   "focus": "agreement with the thing; typical errors: se construyó dos puentes, se fue construido."
+  },
+  {
+   "key": "no-passive",
+   "label": "me dieron, a Ana le ofrecieron",
+   "focus": "no passive with the person who receives; typical errors: fui dado un premio, Ana fue ofrecida un trabajo."
+  },
+  {
+   "key": "accidental",
+   "label": "se me cayó, se nos olvidaron",
+   "focus": "verb agrees with the thing; typical errors: me caí el vaso, se me olvidó las llaves."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "ser-passive",
+   "rule": "Ser plus a participle that agrees gives the passive; by is por.",
+   "examples": [
+    {
+     "tl": "La ley fue aprobada ayer.",
+     "en": "The law was passed yesterday."
+    },
+    {
+     "tl": "El cuadro fue pintado por Goya.",
+     "en": "The painting was painted by Goya."
+    }
+   ]
+  },
+  {
+   "sub": "estar-result",
+   "rule": "For the state after an action use estar.",
+   "examples": [
+    {
+     "tl": "La carta está firmada.",
+     "en": "The letter is signed."
+    },
+    {
+     "tl": "El museo estaba cerrado.",
+     "en": "The museum was closed."
+    }
+   ]
+  },
+  {
+   "sub": "se-passive",
+   "rule": "Without a doer, prefer se, with the verb agreeing with the thing.",
+   "examples": [
+    {
+     "tl": "Se construyeron tres hoteles.",
+     "en": "Three hotels were built."
+    },
+    {
+     "tl": "Se canceló el vuelo.",
+     "en": "The flight was cancelled."
+    }
+   ]
+  },
+  {
+   "sub": "no-passive",
+   "rule": "Somebody who receives something cannot be a passive subject: use the plural form with me, te, le.",
+   "examples": [
+    {
+     "tl": "Me dieron un premio.",
+     "en": "I was given a prize."
+    },
+    {
+     "tl": "A Leo le ofrecieron un trabajo.",
+     "en": "Leo was offered a job."
+    }
+   ]
+  },
+  {
+   "sub": "accidental",
+   "rule": "For something not meant, use se plus me, te, le, nos, os, les, and make the verb agree with the thing.",
+   "examples": [
+    {
+     "tl": "Se me rompió el vaso.",
+     "en": "I broke the glass by accident."
+    },
+    {
+     "tl": "Se nos olvidaron las llaves.",
+     "en": "We forgot the keys."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "La catedral fue construido en el siglo trece.",
+   "right": {
+    "tl": "La catedral fue construida en el siglo trece.",
+    "en": "The cathedral was built in the thirteenth century."
+   },
+   "why": "The participle agrees with catedral."
+  },
+  {
+   "wrong": "Fui dado una segunda oportunidad.",
+   "right": {
+    "tl": "Me dieron una segunda oportunidad.",
+    "en": "I was given a second chance."
+   },
+   "why": "The person who receives cannot be a passive subject."
+  },
+  {
+   "wrong": "Me olvidé, y se me quedó las llaves en casa.",
+   "right": {
+    "tl": "Me olvidé, y se me quedaron las llaves en casa.",
+    "en": "I forgot, and I left the keys at home."
+   },
+   "why": "The verb agrees with the keys."
+  },
+  {
+   "wrong": "Se publicó muchos artículos sobre el accidente.",
+   "right": {
+    "tl": "Se publicaron muchos artículos sobre el accidente.",
+    "en": "Many articles about the accident were published."
+   },
+   "why": "The verb agrees with artículos."
+  }
+ ],
+ "cheat": [
+  "Written: fue construido por. Spoken: se construyó, construyeron.",
+  "State: está cerrado.",
+  "I was given: me dieron.",
+  "Oops: se me cayó, se te rompió, se le olvidaron."
+ ]
+}

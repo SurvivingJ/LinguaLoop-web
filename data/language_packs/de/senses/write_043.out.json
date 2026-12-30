@@ -1,0 +1,500 @@
+[
+ {
+  "lemma": "Mama",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈma.ma/",
+  "tl_simple": "Die Frau, die ein Kind geboren hat und sich um es kümmert.",
+  "tl_standard": "Vertraute Bezeichnung für die Mutter eines Kindes.",
+  "example": "Mama, kannst du mir bitte helfen?",
+  "glosses": {
+   "en": {
+    "simple": "mum",
+    "standard": "mum; mom — a child's word for mother"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Mamas"
+  }
+ },
+ {
+  "lemma": "Not",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/noːt/",
+  "tl_simple": "Etwas Schlimmes ist passiert, und ein Mensch braucht schnell Hilfe.",
+  "tl_standard": "Schwierige Lage mit Mangel oder Gefahr, in der Hilfe nötig ist.",
+  "example": "In der Not rief sie ihre Nachbarn an.",
+  "glosses": {
+   "en": {
+    "simple": "emergency",
+    "standard": "emergency; distress — a difficult situation needing help"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Nöte"
+  }
+ },
+ {
+  "lemma": "Presse",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈpʁɛ.sə/",
+  "tl_simple": "Zeitungen und die Menschen, die Nachrichten für alle schreiben.",
+  "tl_standard": "Gesamtheit der Zeitungen und anderen Nachrichtenmedien.",
+  "example": "Die Presse berichtet über den neuen Plan.",
+  "glosses": {
+   "en": {
+    "simple": "press",
+    "standard": "press; media — newspapers and news organisations"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die"
+  }
+ },
+ {
+  "lemma": "Produktion",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/pʁo.dʊk.ˈtsjoːn/",
+  "tl_simple": "In einer Fabrik machen Menschen oder Maschinen viele Sachen.",
+  "tl_standard": "Herstellung von Waren, oft in einer Fabrik oder einem Betrieb.",
+  "example": "Die Produktion der Autos beginnt im Herbst.",
+  "glosses": {
+   "en": {
+    "simple": "production",
+    "standard": "production — the making of goods, often in a factory"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die"
+  }
+ },
+ {
+  "lemma": "Radio",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈʁaː.di.oː/",
+  "tl_simple": "Ein Gerät, aus dem du Musik und Nachrichten hören kannst.",
+  "tl_standard": "Gerät zum Empfang von Hörfunksendungen mit Musik und Nachrichten.",
+  "example": "Im Auto läuft den ganzen Tag das Radio.",
+  "glosses": {
+   "en": {
+    "simple": "radio",
+    "standard": "radio — a device for receiving broadcasts"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Radios"
+  }
+ },
+ {
+  "lemma": "reisen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈʁaɪ.zən/",
+  "tl_simple": "Du fährst oder fliegst an andere Orte und siehst dir dort Sachen an.",
+  "tl_standard": "Sich an andere Orte begeben, um dort Zeit zu verbringen.",
+  "example": "Wir reisen im Sommer durch Italien.",
+  "glosses": {
+   "en": {
+    "simple": "travel",
+    "standard": "travel — go to other places and spend time there"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "reiste",
+   "partizip2": "gereist",
+   "auxiliary": "sein",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "selbstverständlich",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/zɛlpst.fɛɐ̯.ˈʃtɛnt.lɪç/",
+  "tl_simple": "Etwas ist so klar, dass man es gar nicht erklären muss.",
+  "tl_standard": "So einleuchtend, dass es keiner Erklärung oder Begründung bedarf.",
+  "example": "Es ist selbstverständlich, dass ich dir helfe.",
+  "glosses": {
+   "en": {
+    "simple": "self-evident",
+    "standard": "self-evident; obvious — so clear it needs no explanation"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Sendung",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈzɛn.dʊŋ/",
+  "tl_simple": "Ein Teil im Fernsehen oder im Hörfunk, den du zu einer festen Zeit sehen oder hören kannst.",
+  "tl_standard": "Einzelner Beitrag im Fernsehen oder Hörfunk zu einer bestimmten Sendezeit.",
+  "example": "Die Sendung über Tiere läuft am Abend.",
+  "glosses": {
+   "en": {
+    "simple": "programme",
+    "standard": "programme; broadcast — a single television or radio show"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Sendungen"
+  }
+ },
+ {
+  "lemma": "sicherlich",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈzɪ.çəɐ.lɪç/",
+  "tl_simple": "Du bist dir fast ganz sicher, dass etwas so ist.",
+  "tl_standard": "Mit großer Wahrscheinlichkeit; gewiss oder bestimmt.",
+  "example": "Sie kommt sicherlich morgen zu Besuch.",
+  "glosses": {
+   "en": {
+    "simple": "certainly",
+    "standard": "certainly; surely — with great probability, for sure"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Song",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/sɔŋ/",
+  "tl_simple": "Ein kurzes Musikstück mit Gesang, wie man es oft im Hörfunk hört.",
+  "tl_standard": "Kurzes, meist populäres Musikstück mit Gesang.",
+  "example": "Dieser Song läuft gerade überall.",
+  "glosses": {
+   "en": {
+    "simple": "song",
+    "standard": "song — a short popular piece of music with singing"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Songs"
+  }
+ },
+ {
+  "lemma": "sorry",
+  "pos": "interjection",
+  "confidence": 0.95,
+  "pronunciation": "/ˈsɔ.ʁi/",
+  "tl_simple": "Das sagst du, wenn dir etwas leidtut oder du einen Fehler gemacht hast.",
+  "tl_standard": "Umgangssprachlicher Ausdruck des Bedauerns oder einer Entschuldigung.",
+  "example": "Sorry, das war mein Fehler.",
+  "glosses": {
+   "en": {
+    "simple": "sorry",
+    "standard": "sorry — a casual word of apology"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "vollkommen",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈfɔl.kɔ.mən/",
+  "tl_simple": "Etwas ist ganz fertig und ohne jeden Fehler.",
+  "tl_standard": "Ganz und gar ausgebildet; ohne Fehler oder Mängel.",
+  "example": "Das war ein vollkommen ruhiger Tag.",
+  "glosses": {
+   "en": {
+    "simple": "complete",
+    "standard": "complete; perfect — whole and without faults"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Wand",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/vant/",
+  "tl_simple": "Die feste Seite eines Zimmers, an der Bilder hängen können.",
+  "tl_standard": "Feste, meist senkrechte Begrenzung eines Raumes oder Gebäudes im Inneren.",
+  "example": "An der Wand hängt ein großes Bild.",
+  "glosses": {
+   "en": {
+    "simple": "wall",
+    "standard": "wall — the inner side surface of a room"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Wände"
+  }
+ },
+ {
+  "lemma": "Wissenschaft",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈvɪ.sən.ʃaft/",
+  "tl_simple": "Menschen suchen nach Wissen und prüfen ihre Ideen sehr genau.",
+  "tl_standard": "Geordnetes Suchen und Prüfen von Erkenntnissen in einem Wissensgebiet.",
+  "example": "Die Wissenschaft hilft uns, Krankheiten zu heilen.",
+  "glosses": {
+   "en": {
+    "simple": "science",
+    "standard": "science; scholarship — systematic study and research"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Wissenschaften"
+  }
+ },
+ {
+  "lemma": "Wunder",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈvʊn.dɐ/",
+  "tl_simple": "Etwas Tolles passiert, das niemand erklären kann.",
+  "tl_standard": "Außergewöhnliches Ereignis, das sich nicht natürlich erklären lässt.",
+  "example": "Es war ein Wunder, dass niemand verletzt wurde.",
+  "glosses": {
+   "en": {
+    "simple": "miracle",
+    "standard": "miracle; wonder — an event beyond natural explanation"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Wunder"
+  }
+ },
+ {
+  "lemma": "Bahnhof",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈbaːn.hoːf/",
+  "tl_simple": "Dort halten Züge, und Menschen steigen ein und aus.",
+  "tl_standard": "Gebäude und Anlage, an der Züge halten und Reisende ein- und aussteigen.",
+  "example": "Der Zug kommt gleich am Bahnhof an.",
+  "glosses": {
+   "en": {
+    "simple": "train station",
+    "standard": "train station — where trains stop for passengers"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Bahnhöfe"
+  }
+ },
+ {
+  "lemma": "Bedarf",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/bə.ˈdaʁf/",
+  "tl_simple": "So viel von einer Sache wird gebraucht oder gewünscht.",
+  "tl_standard": "Menge einer Sache, die gebraucht oder verlangt wird.",
+  "example": "Der Bedarf an Wasser steigt im Sommer.",
+  "glosses": {
+   "en": {
+    "simple": "need",
+    "standard": "need; demand — the amount of something required"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der"
+  }
+ },
+ {
+  "lemma": "benutzen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/bə.ˈnʊ.tsən/",
+  "tl_simple": "Du nimmst eine Sache und machst damit, wofür sie da ist.",
+  "tl_standard": "Eine Sache für einen Zweck verwenden.",
+  "example": "Kann ich dein Telefon kurz benutzen?",
+  "glosses": {
+   "en": {
+    "simple": "use",
+    "standard": "use — employ something for a purpose"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "benutzte",
+   "partizip2": "benutzt",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "besuchen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/bə.ˈzuː.xən/",
+  "tl_simple": "Du gehst zu einem Menschen oder an einen Ort, um dort Zeit zu verbringen.",
+  "tl_standard": "Zu einer Person oder an einen Ort gehen, um dort zu sein.",
+  "example": "Wir besuchen am Sonntag unsere Großeltern.",
+  "glosses": {
+   "en": {
+    "simple": "visit",
+    "standard": "visit — go to see a person or place"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "besuchte",
+   "partizip2": "besucht",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Ecke",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈɛ.kə/",
+  "tl_simple": "Der Punkt, an dem zwei Seiten oder Straßen zusammenkommen.",
+  "tl_standard": "Stelle, an der zwei Seiten, Wände oder Straßen zusammentreffen.",
+  "example": "An der Ecke steht eine alte Laterne.",
+  "glosses": {
+   "en": {
+    "simple": "corner",
+    "standard": "corner — where two sides or streets meet"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Ecken"
+  }
+ },
+ {
+  "lemma": "Einführung",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈaɪn.fyː.ʁʊŋ/",
+  "tl_simple": "Am Anfang erklärt dir jemand ein neues Thema oder zeigt dir etwas Neues.",
+  "tl_standard": "Erste Vorstellung oder Erklärung eines Themas, Produkts oder Verfahrens.",
+  "example": "Die Einführung in das Thema war sehr klar.",
+  "glosses": {
+   "en": {
+    "simple": "introduction",
+    "standard": "introduction — a first presentation of a topic or product"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Einführungen"
+  }
+ },
+ {
+  "lemma": "empfehlen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ɛm.ˈpfeː.lən/",
+  "tl_simple": "Du sagst einem Menschen, dass etwas gut ist und er es nehmen soll.",
+  "tl_standard": "Etwas als gut oder geeignet vorschlagen.",
+  "example": "Ich empfehle dir dieses kleine Lokal.",
+  "glosses": {
+   "en": {
+    "simple": "recommend",
+    "standard": "recommend — suggest something as good or suitable"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "empfahl",
+   "partizip2": "empfohlen",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false,
+   "present_er": "empfiehlt",
+   "imperative_du": "empfiehl"
+  }
+ },
+ {
+  "lemma": "Generation",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ɡe.ne.ʁa.ˈtsjoːn/",
+  "tl_simple": "Alle Menschen, die ungefähr zur gleichen Zeit geboren sind.",
+  "tl_standard": "Gesamtheit der Menschen ähnlichen Alters, besonders innerhalb einer Familie oder Zeit.",
+  "example": "Die junge Generation nutzt neue Technik.",
+  "glosses": {
+   "en": {
+    "simple": "generation",
+    "standard": "generation — people born at about the same time"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Generationen"
+  }
+ },
+ {
+  "lemma": "hoffen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈhɔ.fən/",
+  "tl_simple": "Du wünschst dir sehr, dass etwas Gutes passiert.",
+  "tl_standard": "Sich wünschen und erwarten, dass etwas Gutes eintritt.",
+  "example": "Ich hoffe, dass du bald gesund wirst.",
+  "glosses": {
+   "en": {
+    "simple": "hope",
+    "standard": "hope — wish and expect that something good will happen"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "hoffte",
+   "partizip2": "gehofft",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Küche",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈkʏ.çə/",
+  "tl_simple": "Der Raum in einer Wohnung, in dem man Essen macht.",
+  "tl_standard": "Raum in einer Wohnung oder einem Haus, in dem Speisen zubereitet werden.",
+  "example": "In der Küche riecht es nach frischem Brot.",
+  "glosses": {
+   "en": {
+    "simple": "kitchen",
+    "standard": "kitchen — the room where food is prepared"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Küchen"
+  }
+ }
+]

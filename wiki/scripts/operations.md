@@ -59,6 +59,18 @@ Writes the theme colours into the stylesheet and checks contrast.
 python scripts/build_theme_tokens.py --check
 ```
 
+## `check_contrast.py`
+
+Measures every text/background and control/page colour pair the shared components use, in every theme. Run after changing a `.ld-*` colour; a test runs it.
+
+- **Writes:** Nothing
+- **Cost:** None
+- **Options:** `[--table]`
+
+```bash
+python scripts/check_contrast.py
+```
+
 ## `build_app_icons.py`
 
 Draws the install icons. Needs Pillow and a Shippori Mincho Bold font file; neither is in the repo.

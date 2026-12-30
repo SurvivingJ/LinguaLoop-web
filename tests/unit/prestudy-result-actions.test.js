@@ -52,23 +52,34 @@ describe('renderResultActions', () => {
     expect(el.textContent).toContain('half weight');
   });
 
-  it('uses the answer the prestudy page left, without a request', () => {
+  it('uses the value the submit response carried, without a request (TASK-992)', () => {
     window.authFetch = vi.fn();
-    L.setProduceAvailable('s', false);
-    L.renderResultActions(box(), { slug: 's', type: 'reading', wrong: 0, prestudied: true });
-    expect(links()).toEqual([]);
-    expect(window.authFetch).not.toHaveBeenCalled();
-    L.setProduceAvailable('s', true);
-    document.body.innerHTML = '<div id="c"></div>';
-    L.renderResultActions(box(), { slug: 's', type: 'reading', wrong: 0, prestudied: true });
+    L.renderResultActions(box(), {
+      slug: 's',
+      type: 'reading',
+      wrong: 0,
+      prestudied: true,
+      produceAvailable: true,
+    });
     expect(links()).toEqual([PRODUCE]);
+    expect(window.authFetch).not.toHaveBeenCalled();
   });
 
-  it('the hint survives the prestudied marker being cleared on submit', () => {
-    L.setProduceAvailable('s', true);
-    L.clearMarker('s');
-    expect(L.knownProduceAvailable('s')).toBe(true);
-    expect(L.knownProduceAvailable('other')).toBeNull();
+  it('ignores a flag an earlier page left, so a changed language cannot mislead (TASK-995)', async () => {
+    sessionStorage.setItem('prestudy_produce_ok:s', JSON.stringify({ ok: true, at: Date.now() }));
+    window.authFetch = vi.fn(async () => ({
+      ok: true,
+      json: async () => ({ produce_available: false }),
+    }));
+    const el = L.renderResultActions(box(), {
+      slug: 's',
+      type: 'reading',
+      wrong: 0,
+      prestudied: true,
+    });
+    await el.ready;
+    expect(window.authFetch).toHaveBeenCalledTimes(1);
+    expect(links()).toEqual([]);
   });
 
   it('asks the server once when nothing is known', async () => {

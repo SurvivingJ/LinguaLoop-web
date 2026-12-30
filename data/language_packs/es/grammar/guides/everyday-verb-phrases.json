@@ -1,0 +1,143 @@
+{
+ "topic": "everyday-verb-phrases",
+ "summary": "Spanish builds plans, duties and wishes with a verb plus an infinitive, and the link word belongs to the verb: voy a comer, tengo que comer, quiero comer, puedo comer. Only the first verb changes with the person. Hay que has no person at all: it is what one must do.",
+ "subs": [
+  {
+   "key": "plans",
+   "label": "ir a plus infinitive",
+   "focus": "voy a salir; typical errors: voy salir, voy a salgo."
+  },
+  {
+   "key": "duty",
+   "label": "tener que, deber",
+   "focus": "tengo que estudiar, debes descansar; typical errors: tengo estudiar, debo de que ir."
+  },
+  {
+   "key": "impersonal",
+   "label": "hay que",
+   "focus": "nobody named; typical errors: hay que tú estudias, tengo que for one must."
+  },
+  {
+   "key": "want-can",
+   "label": "querer, poder, preferir, necesitar",
+   "focus": "straight to the infinitive; typical errors: quiero a comer, puedo de ir."
+  },
+  {
+   "key": "know-how",
+   "label": "saber or poder",
+   "focus": "sé nadar for a skill; typical errors: puedo nadar for I know how to."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "plans",
+   "rule": "Ir a plus infinitive says what you are going to do.",
+   "examples": [
+    {
+     "tl": "Voy a llamar a Eva.",
+     "en": "I'm going to call Eva."
+    },
+    {
+     "tl": "Van a comprar una casa.",
+     "en": "They're going to buy a house."
+    }
+   ]
+  },
+  {
+   "sub": "duty",
+   "rule": "Tener que is a strong need; deber is what is right or advisable, with nothing in between.",
+   "examples": [
+    {
+     "tl": "Tengo que trabajar.",
+     "en": "I have to work."
+    },
+    {
+     "tl": "Debes comer más fruta.",
+     "en": "You should eat more fruit."
+    }
+   ]
+  },
+  {
+   "sub": "impersonal",
+   "rule": "Hay que plus infinitive says what people in general must do.",
+   "examples": [
+    {
+     "tl": "Hay que cerrar la puerta.",
+     "en": "The door must be closed."
+    },
+    {
+     "tl": "No hay que pagar.",
+     "en": "You don't have to pay."
+    }
+   ]
+  },
+  {
+   "sub": "want-can",
+   "rule": "Querer, poder, preferir, necesitar and gustar go straight to the infinitive.",
+   "examples": [
+    {
+     "tl": "Queremos ver el mar.",
+     "en": "We want to see the sea."
+    },
+    {
+     "tl": "¿Puedo entrar?",
+     "en": "Can I come in?"
+    }
+   ]
+  },
+  {
+   "sub": "know-how",
+   "rule": "Saber plus infinitive is a skill you have learned; poder is being able or allowed.",
+   "examples": [
+    {
+     "tl": "Sé tocar la guitarra.",
+     "en": "I can play the guitar."
+    },
+    {
+     "tl": "Hoy no puedo tocar, me duele la mano.",
+     "en": "I can't play today, my hand hurts."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Mañana voy visitar a mi tía.",
+   "right": {
+    "tl": "Mañana voy a visitar a mi tía.",
+    "en": "Tomorrow I'm going to visit my aunt."
+   },
+   "why": "Ir needs a before the infinitive."
+  },
+  {
+   "wrong": "Tengo hacer la compra.",
+   "right": {
+    "tl": "Tengo que hacer la compra.",
+    "en": "I have to do the shopping."
+   },
+   "why": "Tener needs que before the infinitive."
+  },
+  {
+   "wrong": "Quiero a dormir.",
+   "right": {
+    "tl": "Quiero dormir.",
+    "en": "I want to sleep."
+   },
+   "why": "Querer takes the infinitive directly."
+  },
+  {
+   "wrong": "No puedo cocinar porque nadie me enseña.",
+   "right": {
+    "tl": "No sé cocinar porque nadie me enseña.",
+    "en": "I can't cook because nobody teaches me."
+   },
+   "why": "A skill you have not learned is no sé."
+  }
+ ],
+ "cheat": [
+  "voy a, tengo que, hay que, debo, quiero, puedo: then the infinitive.",
+  "Only the first verb changes.",
+  "Hay que: nobody in particular.",
+  "Learned skill: saber."
+ ]
+}

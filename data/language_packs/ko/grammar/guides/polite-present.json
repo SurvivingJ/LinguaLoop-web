@@ -1,0 +1,143 @@
+{
+ "topic": "polite-present",
+ "summary": "Everyday politeness ends in 요. Take the stem: with ㅏ or ㅗ add -아요, otherwise -어요, and 하다 becomes 해요. Vowels then run together: 가요, 와요, 마셔요. In announcements, interviews and speeches the ending is -ㅂ니다 or -습니다.",
+ "subs": [
+  {
+   "key": "a-o",
+   "label": "-아요 after ㅏ and ㅗ",
+   "focus": "typical errors: 앉어요, 가아요."
+  },
+  {
+   "key": "eo",
+   "label": "-어요 after other vowels",
+   "focus": "typical errors: 먹아요, 읽아요."
+  },
+  {
+   "key": "contract",
+   "label": "마셔요, 배워요, 써요",
+   "focus": "vowels that join; typical errors: 마시어요 in speech, 배우어요, 쓰어요."
+  },
+  {
+   "key": "hada",
+   "label": "해요",
+   "focus": "하다 verbs; typical errors: 공부하요, 하아요."
+  },
+  {
+   "key": "formal",
+   "label": "-ㅂ니다, -습니다",
+   "focus": "typical errors: 먹읍니다, 가습니다."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "a-o",
+   "rule": "If the last vowel of the stem is ㅏ or ㅗ (also ㅑ, as in 얇아요), add 아요.",
+   "examples": [
+    {
+     "tl": "여기 앉아요.",
+     "en": "Sit here."
+    },
+    {
+     "tl": "친구가 와요.",
+     "en": "A friend is coming."
+    }
+   ]
+  },
+  {
+   "sub": "eo",
+   "rule": "With any other vowel, add 어요.",
+   "examples": [
+    {
+     "tl": "밥을 먹어요.",
+     "en": "I'm eating."
+    },
+    {
+     "tl": "책을 읽어요.",
+     "en": "I read books."
+    }
+   ]
+  },
+  {
+   "sub": "contract",
+   "rule": "A stem that ends in a vowel joins with the ending: ㅣ + 어 = ㅕ, ㅜ + 어 = ㅝ, ㅡ drops.",
+   "examples": [
+    {
+     "tl": "물을 마셔요.",
+     "en": "I drink water."
+    },
+    {
+     "tl": "한국어를 배워요.",
+     "en": "I'm learning Korean."
+    },
+    {
+     "tl": "편지를 써요.",
+     "en": "I'm writing a letter."
+    }
+   ]
+  },
+  {
+   "sub": "hada",
+   "rule": "하다 becomes 해요.",
+   "examples": [
+    {
+     "tl": "매일 운동해요.",
+     "en": "I exercise every day."
+    },
+    {
+     "tl": "무슨 일을 해요?",
+     "en": "What do you do?"
+    }
+   ]
+  },
+  {
+   "sub": "formal",
+   "rule": "Formally, add ㅂ니다 after a vowel and 습니다 after a consonant; a final ㄹ drops before ㅂ니다 (압니다); questions end in 까.",
+   "examples": [
+    {
+     "tl": "지금 갑니다.",
+     "en": "I'm going now."
+    },
+    {
+     "tl": "감사합니다.",
+     "en": "Thank you."
+    },
+    {
+     "tl": "무엇을 먹습니까?",
+     "en": "What are you eating?"
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "저는 커피를 마시요.",
+   "right": {
+    "tl": "저는 커피를 마셔요.",
+    "en": "I drink coffee."
+   },
+   "why": "마시 + 어요 joins to 마셔요."
+  },
+  {
+   "wrong": "저는 빵을 먹아요.",
+   "right": {
+    "tl": "저는 빵을 먹어요.",
+    "en": "I eat bread."
+   },
+   "why": "The vowel in 먹 is ㅓ, so 어요."
+  },
+  {
+   "wrong": "지금 밥을 먹읍니다.",
+   "right": {
+    "tl": "지금 밥을 먹습니다.",
+    "en": "I'm eating now."
+   },
+   "why": "After a consonant the ending is 습니다."
+  }
+ ],
+ "cheat": [
+  "ㅏ or ㅗ: 아요. The rest: 어요. 하다: 해요.",
+  "ㅣ + 어 = ㅕ. ㅜ + 어 = ㅝ.",
+  "Formal: vowel ㅂ니다, consonant 습니다.",
+  "Start with 요, stay with 요."
+ ]
+}
