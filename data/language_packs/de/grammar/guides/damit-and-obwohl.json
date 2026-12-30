@@ -1,0 +1,154 @@
+{
+ "topic": "damit-and-obwohl",
+ "summary": "Damit gives a purpose when the two halves have different people; with the same person um ... zu is shorter. Obwohl gives a fact that does not stop the result. Sodass and so ... dass give a result. Da means weil and often starts the sentence. All of them send the verb to the end.",
+ "subs": [
+  {
+   "key": "damit",
+   "label": "purpose with damit",
+   "focus": "Ich helfe dir, damit du fertig wirst; typical error: um du fertig wirst."
+  },
+  {
+   "key": "damit-um",
+   "label": "damit or um ... zu",
+   "focus": "same person or two people."
+  },
+  {
+   "key": "obwohl",
+   "label": "obwohl, a fact that doesn't stop it",
+   "focus": "typical error: obwohl es ist kalt."
+  },
+  {
+   "key": "obwohl-trotzdem",
+   "label": "obwohl against trotzdem and aber",
+   "focus": "clause or main sentence."
+  },
+  {
+   "key": "sodass",
+   "label": "sodass, so ... dass",
+   "focus": "the result; typical error: so dass for because."
+  },
+  {
+   "key": "da-weil",
+   "label": "da and weil",
+   "focus": "da for a known reason, often first."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "damit",
+   "rule": "Damit means so that. German often has just the plain verb where English adds can or will.",
+   "examples": [
+    {
+     "tl": "Ich schreibe es auf, damit ich es nicht vergesse.",
+     "en": "I'm writing it down so that I don't forget it."
+    },
+    {
+     "tl": "Sprich laut, damit alle dich hören.",
+     "en": "Speak loudly so that everybody hears you."
+    }
+   ]
+  },
+  {
+   "sub": "damit-um",
+   "rule": "One person in both halves: um ... zu or damit. Two different people: only damit.",
+   "examples": [
+    {
+     "tl": "Er spart, um zu reisen.",
+     "en": "He's saving in order to travel."
+    },
+    {
+     "tl": "Er spart, damit seine Kinder studieren können.",
+     "en": "He's saving so that his children can go to university."
+    }
+   ]
+  },
+  {
+   "sub": "obwohl",
+   "rule": "Obwohl means although; the verb goes to the end.",
+   "examples": [
+    {
+     "tl": "Obwohl es regnet, joggt er.",
+     "en": "Although it's raining, he's jogging."
+    },
+    {
+     "tl": "Sie kam, obwohl sie krank war.",
+     "en": "She came although she was ill."
+    }
+   ]
+  },
+  {
+   "sub": "obwohl-trotzdem",
+   "rule": "Obwohl stands with the fact, trotzdem with the surprising result. After trotzdem the verb comes next.",
+   "examples": [
+    {
+     "tl": "Obwohl er müde ist, arbeitet er.",
+     "en": "Although he's tired, he's working."
+    },
+    {
+     "tl": "Er ist müde, trotzdem arbeitet er.",
+     "en": "He's tired, but he's working anyway."
+    }
+   ]
+  },
+  {
+   "sub": "sodass",
+   "rule": "Sodass gives the result. With an adjective split it: so müde, dass.",
+   "examples": [
+    {
+     "tl": "Es war glatt, sodass viele fielen.",
+     "en": "It was slippery, so many people fell."
+    },
+    {
+     "tl": "Er war so müde, dass er einschlief.",
+     "en": "He was so tired that he fell asleep."
+    }
+   ]
+  },
+  {
+   "sub": "da-weil",
+   "rule": "Da and weil both mean because. Da is more written and often stands first; an answer to warum takes weil.",
+   "examples": [
+    {
+     "tl": "Da es schon spät war, gingen wir.",
+     "en": "Since it was already late, we left."
+    },
+    {
+     "tl": "Warum? Weil ich keine Lust habe.",
+     "en": "Why? Because I don't feel like it."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Ich lerne, damit die Prüfung bestehen.",
+   "right": {
+    "tl": "Ich lerne, um die Prüfung zu bestehen.",
+    "en": "I'm studying to pass the exam."
+   },
+   "why": "Without a subject use um ... zu."
+  },
+  {
+   "wrong": "Obwohl es war spät, blieb er.",
+   "right": {
+    "tl": "Obwohl es spät war, blieb er.",
+    "en": "Although it was late, he stayed."
+   },
+   "why": "After obwohl the verb stands last."
+  },
+  {
+   "wrong": "Es war kalt, obwohl ging er schwimmen.",
+   "right": {
+    "tl": "Es war kalt, trotzdem ging er schwimmen.",
+    "en": "It was cold, but he went swimming anyway."
+   },
+   "why": "The surprising result takes trotzdem."
+  }
+ ],
+ "cheat": [
+  "Same person: um ... zu. Other person: damit.",
+  "obwohl: the fact. trotzdem: the result.",
+  "so müde, dass.",
+  "damit, obwohl, sodass, da: verb last."
+ ]
+}

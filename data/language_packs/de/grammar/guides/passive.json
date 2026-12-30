@@ -1,0 +1,162 @@
+{
+ "topic": "passive",
+ "summary": "Use the passive when it does not matter who does something: Das Haus wird gebaut. Take werden and a participle. The past is wurde gebaut, the Perfekt ist gebaut worden. The person comes with von, a cause or means with durch. With a modal verb use the participle plus werden: muss gemacht werden.",
+ "subs": [
+  {
+   "key": "pres-pass",
+   "label": "wird plus participle",
+   "focus": "typical errors: ist gebaut for a process, wird bauen."
+  },
+  {
+   "key": "past-pass",
+   "label": "wurde plus participle",
+   "focus": "typical error: würde gebaut."
+  },
+  {
+   "key": "perf-pass",
+   "label": "ist ... worden",
+   "focus": "typical error: hat gebaut worden, ist gebaut geworden."
+  },
+  {
+   "key": "von-durch",
+   "label": "von or durch",
+   "focus": "von for people, durch for means and causes."
+  },
+  {
+   "key": "modal-pass",
+   "label": "muss gemacht werden",
+   "focus": "typical errors: muss machen werden, muss werden gemacht."
+  },
+  {
+   "key": "no-subject",
+   "label": "sentences without a subject",
+   "focus": "Hier wird getanzt; the dative stays: Mir wurde geholfen."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "pres-pass",
+   "rule": "The accusative object of the active sentence becomes the subject.",
+   "examples": [
+    {
+     "tl": "Der Arzt operiert den Mann. Der Mann wird operiert.",
+     "en": "The doctor is operating on the man. The man is being operated on."
+    },
+    {
+     "tl": "Die Briefe werden geschrieben.",
+     "en": "The letters are being written."
+    }
+   ]
+  },
+  {
+   "sub": "past-pass",
+   "rule": "In the past use wurde, wurden.",
+   "examples": [
+    {
+     "tl": "Das Haus wurde vor zehn Jahren gebaut.",
+     "en": "The house was built ten years ago."
+    },
+    {
+     "tl": "Wir wurden nicht gefragt.",
+     "en": "We weren't asked."
+    }
+   ]
+  },
+  {
+   "sub": "perf-pass",
+   "rule": "The Perfekt takes sein, the participle and worden.",
+   "examples": [
+    {
+     "tl": "Mein Auto ist repariert worden.",
+     "en": "My car has been repaired."
+    },
+    {
+     "tl": "Sie sind eingeladen worden.",
+     "en": "They have been invited."
+    }
+   ]
+  },
+  {
+   "sub": "von-durch",
+   "rule": "Von names who does it, durch the means or the cause; a force such as a storm can take either. Often you leave both out.",
+   "examples": [
+    {
+     "tl": "Er wurde von einem Hund gebissen.",
+     "en": "He was bitten by a dog."
+    },
+    {
+     "tl": "Das Dach wurde durch den Sturm zerstört.",
+     "en": "The roof was destroyed by the storm."
+    }
+   ]
+  },
+  {
+   "sub": "modal-pass",
+   "rule": "The modal verb takes the ending; the participle and werden stand last.",
+   "examples": [
+    {
+     "tl": "Das muss heute gemacht werden.",
+     "en": "That has to be done today."
+    },
+    {
+     "tl": "Der Tisch kann hier abgeholt werden.",
+     "en": "The table can be collected here."
+    }
+   ]
+  },
+  {
+   "sub": "no-subject",
+   "rule": "Many verbs without an accusative object can be passive too. The verb is then always singular.",
+   "examples": [
+    {
+     "tl": "Hier wird gearbeitet.",
+     "en": "People are working here."
+    },
+    {
+     "tl": "Mir wurde sofort geholfen.",
+     "en": "I was helped at once."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Das Haus wird bauen.",
+   "right": {
+    "tl": "Das Haus wird gebaut.",
+    "en": "The house is being built."
+   },
+   "why": "The passive needs the participle."
+  },
+  {
+   "wrong": "Das Auto ist gestohlen geworden.",
+   "right": {
+    "tl": "Das Auto ist gestohlen worden.",
+    "en": "The car has been stolen."
+   },
+   "why": "In the passive it is worden."
+  },
+  {
+   "wrong": "Das Brot muss schneiden werden.",
+   "right": {
+    "tl": "Das Brot muss geschnitten werden.",
+    "en": "The bread has to be cut."
+   },
+   "why": "Before werden comes the participle."
+  },
+  {
+   "wrong": "Ich wurde geholfen.",
+   "right": {
+    "tl": "Mir wurde geholfen.",
+    "en": "I was helped."
+   },
+   "why": "Helfen takes the dative, and it stays dative."
+  }
+ ],
+ "cheat": [
+  "wird gebaut, wurde gebaut, ist gebaut worden.",
+  "Person: von. Means or cause: durch.",
+  "Modal verb: participle plus werden.",
+  "Dative stays dative."
+ ]
+}

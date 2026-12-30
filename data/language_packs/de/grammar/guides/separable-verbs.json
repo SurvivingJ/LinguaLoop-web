@@ -1,0 +1,143 @@
+{
+ "topic": "separable-verbs",
+ "summary": "Many everyday verbs have two parts: aufstehen, anrufen, einkaufen. In a main clause the parts separate: the verb is second and the prefix goes to the very end. After a modal verb they stay together. Verbs with be-, er-, ver-, ge-, ent- and zer- never separate.",
+ "subs": [
+  {
+   "key": "split",
+   "label": "prefix at the end",
+   "focus": "Ich stehe um sechs auf; typical errors: Ich aufstehe, Ich stehe auf um sechs."
+  },
+  {
+   "key": "split-question",
+   "label": "questions and orders",
+   "focus": "Wann kommst du an? Ruf mich an! typical error: Wann ankommst du?"
+  },
+  {
+   "key": "modal-joined",
+   "label": "joined after a modal verb",
+   "focus": "Ich muss aufstehen; typical errors: Ich muss stehen auf, Ich muss auf stehen."
+  },
+  {
+   "key": "inseparable",
+   "label": "be-, er-, ver-, ge-, ent-, zer-",
+   "focus": "Ich verstehe das; typical error: Ich stehe das ver."
+  },
+  {
+   "key": "which-prefix",
+   "label": "the right prefix for the meaning",
+   "focus": "einsteigen, aussteigen, umsteigen; anmachen, ausmachen."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "split",
+   "rule": "In a main clause the verb stands second and the prefix closes the sentence.",
+   "examples": [
+    {
+     "tl": "Ich stehe um sechs Uhr auf.",
+     "en": "I get up at six."
+    },
+    {
+     "tl": "Wir kaufen am Freitag ein.",
+     "en": "We do the shopping on Friday."
+    }
+   ]
+  },
+  {
+   "sub": "split-question",
+   "rule": "Questions and orders split in the same way.",
+   "examples": [
+    {
+     "tl": "Wann kommt der Zug an?",
+     "en": "When does the train arrive?"
+    },
+    {
+     "tl": "Mach bitte das Fenster zu!",
+     "en": "Please close the window!"
+    }
+   ]
+  },
+  {
+   "sub": "modal-joined",
+   "rule": "After a modal verb the whole verb stands at the end as one word.",
+   "examples": [
+    {
+     "tl": "Ich muss früh aufstehen.",
+     "en": "I have to get up early."
+    },
+    {
+     "tl": "Kannst du mich abholen?",
+     "en": "Can you pick me up?"
+    }
+   ]
+  },
+  {
+   "sub": "inseparable",
+   "rule": "The unstressed prefixes be-, er-, ver-, ge-, ent- and zer- stay on the verb.",
+   "examples": [
+    {
+     "tl": "Ich verstehe dich nicht.",
+     "en": "I don't understand you."
+    },
+    {
+     "tl": "Er bezahlt die Rechnung.",
+     "en": "He pays the bill."
+    }
+   ]
+  },
+  {
+   "sub": "which-prefix",
+   "rule": "The prefix changes the meaning, so read the sentence to its end before you decide what the verb means.",
+   "examples": [
+    {
+     "tl": "Hier steigen wir ein.",
+     "en": "We get on here."
+    },
+    {
+     "tl": "Hier steigen wir aus.",
+     "en": "We get off here."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Ich aufstehe um sieben.",
+   "right": {
+    "tl": "Ich stehe um sieben auf.",
+    "en": "I get up at seven."
+   },
+   "why": "In a main clause the parts separate."
+  },
+  {
+   "wrong": "Ich rufe an dich morgen.",
+   "right": {
+    "tl": "Ich rufe dich morgen an.",
+    "en": "I'll call you tomorrow."
+   },
+   "why": "The prefix goes to the very end."
+  },
+  {
+   "wrong": "Ich muss heute stehen früh auf.",
+   "right": {
+    "tl": "Ich muss heute früh aufstehen.",
+    "en": "I have to get up early today."
+   },
+   "why": "After a modal verb the verb stays in one piece."
+  },
+  {
+   "wrong": "Ich kaufe das ver.",
+   "right": {
+    "tl": "Ich verkaufe das.",
+    "en": "I'm selling that."
+   },
+   "why": "Verbs with ver- never separate."
+  }
+ ],
+ "cheat": [
+  "Verb second, prefix last.",
+  "Modal verb: one word at the end.",
+  "be-, er-, ver-, ge-, ent-, zer-: never split.",
+  "Stress on the prefix means it splits."
+ ]
+}

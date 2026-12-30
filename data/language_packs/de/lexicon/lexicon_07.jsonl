@@ -1,550 +1,600 @@
-{"lemma": "gering", "pos": "adjective", "level": "B2", "zipf": 4.39, "hint": "slight, small (in amount)", "rank": 3301}
-{"lemma": "harte", "drop": true, "reason": "inflected form of hart, kept at rank 1097"}
-{"lemma": "heidelberg", "drop": true, "reason": "proper name (Heidelberg)"}
-{"lemma": "herrscht", "drop": true, "reason": "inflected form of herrschen"}
-{"lemma": "Hut", "pos": "noun", "level": "A2", "zipf": 4.39, "hint": "hat", "rank": 3305}
-{"lemma": "jener", "drop": true, "reason": "duplicate of jener, kept at rank 2291"}
-{"lemma": "jähriger", "drop": true, "reason": "inflected form of jährig"}
-{"lemma": "Kapitän", "pos": "noun", "level": "B1", "zipf": 4.39, "hint": "captain", "rank": 3308}
-{"lemma": "katzen", "drop": true, "reason": "plural of Katze, kept at rank 2644"}
-{"lemma": "klassen", "drop": true, "reason": "plural of Klasse, kept at rank 590"}
-{"lemma": "klassische", "drop": true, "reason": "inflected form of klassisch"}
-{"lemma": "klicken", "pos": "verb", "level": "B1", "zipf": 4.39, "hint": "to click (on a computer)", "rank": 3312}
-{"lemma": "Koalition", "pos": "noun", "level": "B2", "zipf": 4.39, "hint": "coalition", "rank": 3313}
-{"lemma": "kontakte", "drop": true, "reason": "plural of Kontakt, kept at rank 1218"}
-{"lemma": "Mode", "pos": "noun", "level": "B1", "zipf": 4.39, "hint": "fashion", "rank": 3315}
-{"lemma": "mr", "drop": true, "reason": "abbreviation / foreign word (Mr)"}
-{"lemma": "oliver", "drop": true, "reason": "proper name"}
-{"lemma": "Paket", "pos": "noun", "level": "A2", "zipf": 4.39, "hint": "parcel, package", "rank": 3318}
-{"lemma": "Perspektive", "pos": "noun", "level": "B2", "zipf": 4.39, "hint": "perspective, outlook", "rank": 3319}
-{"lemma": "putin", "drop": true, "reason": "proper name (Putin)"}
-{"lemma": "rauchen", "pos": "verb", "level": "A2", "zipf": 4.39, "hint": "to smoke", "rank": 3321}
-{"lemma": "Regelung", "pos": "noun", "level": "B2", "zipf": 4.39, "hint": "regulation, arrangement", "rank": 3322}
-{"lemma": "staatliche", "drop": true, "reason": "inflected form of staatlich, kept at rank 3139"}
-{"lemma": "systems", "drop": true, "reason": "genitive of System, kept at rank 667"}
-{"lemma": "Teufel", "pos": "noun", "level": "B1", "zipf": 4.39, "hint": "devil", "rank": 3325}
-{"lemma": "umgehen", "pos": "verb", "level": "B2", "zipf": 4.39, "hint": "to deal with, handle (mit); to bypass, circumvent", "rank": 3326}
-{"lemma": "umgesetzt", "drop": true, "reason": "inflected form of umsetzen"}
-{"lemma": "vermisst", "pos": "adjective", "level": "B2", "zipf": 4.39, "hint": "missing (person)", "rank": 3328}
-{"lemma": "vorgesehen", "pos": "adjective", "level": "B2", "zipf": 4.39, "hint": "intended, planned, provided for", "rank": 3329}
-{"lemma": "Vorsicht", "pos": "noun", "level": "B1", "zipf": 4.39, "hint": "caution, care (Vorsicht! = careful!)", "rank": 3330}
-{"lemma": "wiederholt", "pos": "adverb", "level": "B2", "zipf": 4.39, "hint": "repeatedly, again and again", "rank": 3331}
-{"lemma": "würzburg", "drop": true, "reason": "proper name (Würzburg)"}
-{"lemma": "übersetzt", "drop": true, "reason": "inflected form of übersetzen"}
-{"lemma": "abgelehnt", "drop": true, "reason": "inflected form of ablehnen"}
-{"lemma": "akzeptieren", "pos": "verb", "level": "B1", "zipf": 4.38, "hint": "to accept", "rank": 3335}
-{"lemma": "angebracht", "pos": "adjective", "level": "B2", "zipf": 4.38, "hint": "appropriate, fitting", "rank": 3336}
-{"lemma": "ard", "drop": true, "reason": "abbreviation (ARD)"}
-{"lemma": "Aufstieg", "pos": "noun", "level": "B2", "zipf": 4.38, "hint": "rise, promotion; ascent", "rank": 3338}
-{"lemma": "Aufwand", "pos": "noun", "level": "B2", "zipf": 4.38, "hint": "effort, expense, expenditure", "rank": 3339}
-{"lemma": "auseinander", "pos": "adverb", "level": "B2", "zipf": 4.38, "hint": "apart, asunder", "rank": 3340}
-{"lemma": "baut", "drop": true, "reason": "inflected form of bauen, kept at rank 1301"}
-{"lemma": "beenden", "drop": true, "reason": "duplicate of beenden, kept at rank 2177"}
-{"lemma": "bern", "drop": true, "reason": "proper name (Bern)"}
-{"lemma": "bestimmen", "pos": "verb", "level": "B1", "zipf": 4.38, "hint": "to determine, decide; to designate", "rank": 3344}
-{"lemma": "bio", "pos": "adjective", "level": "B1", "zipf": 4.38, "hint": "organic (food); bio-", "rank": 3345}
-{"lemma": "Blatt", "pos": "noun", "level": "B1", "zipf": 4.38, "hint": "leaf; sheet (of paper)", "rank": 3346}
-{"lemma": "Burg", "pos": "noun", "level": "B1", "zipf": 4.38, "hint": "castle, fortress", "rank": 3347}
-{"lemma": "bösen", "drop": true, "reason": "inflected form of böse, kept at rank 1529"}
-{"lemma": "darfst", "drop": true, "reason": "inflected form of dürfen, kept at rank 507"}
-{"lemma": "dpa", "drop": true, "reason": "abbreviation (dpa)"}
-{"lemma": "Edition", "pos": "noun", "level": "B2", "zipf": 4.38, "hint": "edition (of a book)", "rank": 3351}
-{"lemma": "einsetzen", "pos": "verb", "level": "B2", "zipf": 4.38, "hint": "to use, deploy; sich einsetzen für = to stand up for (separable)", "rank": 3352}
-{"lemma": "Entwurf", "pos": "noun", "level": "B2", "zipf": 4.38, "hint": "draft; design", "rank": 3353}
-{"lemma": "erfasst", "drop": true, "reason": "inflected form of erfassen"}
-{"lemma": "erwischt", "drop": true, "reason": "inflected form of erwischen"}
-{"lemma": "feste", "drop": true, "reason": "inflected form of fest, kept at rank 532"}
-{"lemma": "französisch", "pos": "adjective", "level": "A2", "zipf": 4.38, "hint": "French", "rank": 3357}
-{"lemma": "Freizeit", "pos": "noun", "level": "A2", "zipf": 4.38, "hint": "free time, leisure", "rank": 3358}
-{"lemma": "Front", "pos": "noun", "level": "B2", "zipf": 4.38, "hint": "front (of a building, in war)", "rank": 3359}
-{"lemma": "Gehalt", "pos": "noun", "level": "B1", "zipf": 4.38, "hint": "salary", "rank": 3360}
-{"lemma": "gelöst", "drop": true, "reason": "inflected form of lösen, kept at rank 1965"}
-{"lemma": "gespräche", "drop": true, "reason": "plural of Gespräch, kept at rank 1341"}
-{"lemma": "Gewinner", "pos": "noun", "level": "B1", "zipf": 4.38, "hint": "winner", "rank": 3363}
-{"lemma": "grundlagen", "drop": true, "reason": "plural of Grundlage, kept at rank 1683"}
-{"lemma": "Innenstadt", "pos": "noun", "level": "B1", "zipf": 4.38, "hint": "city centre, downtown", "rank": 3365}
-{"lemma": "jemandem", "drop": true, "reason": "inflected form of jemand, kept at rank 287"}
-{"lemma": "Jäger", "pos": "noun", "level": "B2", "zipf": 4.38, "hint": "hunter", "rank": 3367}
-{"lemma": "king", "drop": true, "reason": "foreign word / proper name (King)"}
-{"lemma": "kleineren", "drop": true, "reason": "comparative form of klein, kept at rank 331"}
-{"lemma": "konsequenzen", "drop": true, "reason": "plural of Konsequenz"}
-{"lemma": "les", "drop": true, "reason": "foreign word (French article) / fragment"}
-{"lemma": "löschen", "drop": true, "reason": "duplicate of löschen, kept at rank 3026"}
-{"lemma": "löst", "drop": true, "reason": "inflected form of lösen, kept at rank 1965"}
-{"lemma": "magst", "drop": true, "reason": "inflected form of mögen, kept at rank 1691"}
-{"lemma": "mehrmals", "pos": "adverb", "level": "B1", "zipf": 4.38, "hint": "several times", "rank": 3375}
-{"lemma": "modelle", "drop": true, "reason": "plural of Modell, kept at rank 1658"}
-{"lemma": "nordrhein", "drop": true, "reason": "proper name element (Nordrhein-Westfalen)"}
-{"lemma": "positionen", "drop": true, "reason": "plural of Position, kept at rank 1225"}
-{"lemma": "Rente", "pos": "noun", "level": "B1", "zipf": 4.38, "hint": "pension", "rank": 3379}
-{"lemma": "Ritter", "pos": "noun", "level": "B2", "zipf": 4.38, "hint": "knight", "rank": 3380}
-{"lemma": "schreibe", "drop": true, "reason": "inflected form of schreiben, kept at rank 471"}
-{"lemma": "Schwerpunkt", "pos": "noun", "level": "B2", "zipf": 4.38, "hint": "focus, main emphasis", "rank": 3382}
-{"lemma": "schwimmen", "pos": "verb", "level": "A2", "zipf": 4.38, "hint": "to swim", "rank": 3383}
-{"lemma": "spüren", "pos": "verb", "level": "B1", "zipf": 4.38, "hint": "to feel, sense", "rank": 3384}
-{"lemma": "street", "drop": true, "reason": "foreign word (English)"}
-{"lemma": "telekom", "drop": true, "reason": "proper name (Telekom)"}
-{"lemma": "tim", "drop": true, "reason": "proper name"}
-{"lemma": "tonnen", "drop": true, "reason": "plural of Tonne"}
-{"lemma": "Verbesserung", "pos": "noun", "level": "B1", "zipf": 4.38, "hint": "improvement", "rank": 3389}
-{"lemma": "verschiedener", "drop": true, "reason": "inflected form of verschieden"}
-{"lemma": "Versicherung", "pos": "noun", "level": "B1", "zipf": 4.38, "hint": "insurance", "rank": 3391}
-{"lemma": "Versorgung", "pos": "noun", "level": "B2", "zipf": 4.38, "hint": "supply, provision; care", "rank": 3392}
-{"lemma": "Veröffentlichung", "pos": "noun", "level": "B2", "zipf": 4.38, "hint": "publication", "rank": 3393}
-{"lemma": "westlichen", "drop": true, "reason": "inflected form of westlich"}
-{"lemma": "your", "drop": true, "reason": "foreign word (English)"}
-{"lemma": "zwecke", "drop": true, "reason": "plural of Zweck, kept at rank 1939"}
-{"lemma": "änderungen", "drop": true, "reason": "plural of Änderung, kept at rank 2617"}
-{"lemma": "österreichische", "drop": true, "reason": "inflected form of österreichisch, kept at rank 2363"}
-{"lemma": "övp", "drop": true, "reason": "abbreviation (ÖVP)"}
-{"lemma": "übergeben", "pos": "verb", "level": "B2", "zipf": 4.38, "hint": "to hand over, transfer; sich übergeben = to vomit", "rank": 3400}
-{"lemma": "überlassen", "pos": "verb", "level": "B2", "zipf": 4.38, "hint": "to leave to someone, entrust; to let someone have", "rank": 3401}
-{"lemma": "üblich", "pos": "adjective", "level": "B2", "zipf": 4.38, "hint": "usual, customary", "rank": 3402}
-{"lemma": "üblichen", "drop": true, "reason": "inflected form of üblich, kept at rank 3402"}
-{"lemma": "abgeordneten", "drop": true, "reason": "inflected form of Abgeordnete (member of parliament)"}
-{"lemma": "adam", "drop": true, "reason": "proper name"}
-{"lemma": "android", "drop": true, "reason": "proper name (Android)"}
-{"lemma": "angeht", "drop": true, "reason": "inflected form of angehen"}
-{"lemma": "arbeitete", "drop": true, "reason": "inflected form of arbeiten, kept at rank 339"}
-{"lemma": "Aussicht", "pos": "noun", "level": "B2", "zipf": 4.37, "hint": "view; prospect, chance", "rank": 3409}
-{"lemma": "Bauch", "pos": "noun", "level": "B1", "zipf": 4.37, "hint": "stomach, belly", "rank": 3410}
-{"lemma": "beziehungsweise", "pos": "adverb", "level": "B2", "zipf": 4.37, "hint": "or rather, respectively (bzw.)", "rank": 3411}
-{"lemma": "bleibe", "drop": true, "reason": "inflected form of bleiben, kept at rank 341"}
-{"lemma": "breiten", "drop": true, "reason": "inflected form of breit, kept at rank 2318"}
-{"lemma": "Cent", "pos": "noun", "level": "A1", "zipf": 4.37, "hint": "cent (euro cent)", "rank": 3414}
-{"lemma": "cup", "drop": true, "reason": "foreign word (English) / proper name element (Cup)"}
-{"lemma": "divers", "pos": "adjective", "level": "B2", "zipf": 4.37, "hint": "various, diverse", "rank": 3416}
-{"lemma": "einziger", "drop": true, "reason": "inflected form of einzig, kept at rank 2938"}
-{"lemma": "Entfernung", "pos": "noun", "level": "B1", "zipf": 4.37, "hint": "distance; removal", "rank": 3418}
-{"lemma": "entlassen", "pos": "verb", "level": "B2", "zipf": 4.37, "hint": "to dismiss, sack; to discharge, release", "rank": 3419}
-{"lemma": "erheblich", "pos": "adjective", "level": "B2", "zipf": 4.37, "hint": "considerable, substantial", "rank": 3420}
-{"lemma": "erinnere", "drop": true, "reason": "inflected form of erinnern, kept at rank 1495"}
-{"lemma": "ersetzen", "drop": true, "reason": "duplicate of ersetzen, kept at rank 2322"}
-{"lemma": "Eröffnung", "pos": "noun", "level": "B1", "zipf": 4.37, "hint": "opening (ceremony)", "rank": 3423}
-{"lemma": "Fach", "pos": "noun", "level": "B1", "zipf": 4.37, "hint": "subject (at school); compartment, pigeonhole", "rank": 3424}
-{"lemma": "Feier", "pos": "noun", "level": "B1", "zipf": 4.37, "hint": "celebration, party, ceremony", "rank": 3425}
-{"lemma": "filmen", "pos": "verb", "level": "B1", "zipf": 4.37, "hint": "to film", "rank": 3426}
-{"lemma": "freier", "drop": true, "reason": "comparative form of frei, kept at rank 534"}
-{"lemma": "fremde", "drop": true, "reason": "inflected form of fremd"}
-{"lemma": "Geheimnis", "pos": "noun", "level": "B1", "zipf": 4.37, "hint": "secret", "rank": 3429}
-{"lemma": "geholt", "drop": true, "reason": "inflected form of holen, kept at rank 1314"}
-{"lemma": "gelegen", "drop": true, "reason": "inflected form of liegen, kept at rank 255"}
-{"lemma": "gemeldet", "drop": true, "reason": "inflected form of melden, kept at rank 1802"}
-{"lemma": "gerecht", "pos": "adjective", "level": "B2", "zipf": 4.37, "hint": "just, fair", "rank": 3433}
-{"lemma": "gesammelt", "drop": true, "reason": "inflected form of sammeln, kept at rank 2769"}
-{"lemma": "guck", "drop": true, "reason": "inflected form of gucken (colloquial imperative)"}
-{"lemma": "göttingen", "drop": true, "reason": "proper name (Göttingen)"}
-{"lemma": "Hauptsache", "pos": "noun", "level": "B2", "zipf": 4.37, "hint": "main thing (Hauptsache = the main thing is)", "rank": 3437}
-{"lemma": "henry", "drop": true, "reason": "proper name"}
-{"lemma": "heutzutage", "pos": "adverb", "level": "B1", "zipf": 4.37, "hint": "nowadays, these days", "rank": 3439}
-{"lemma": "Hinsicht", "pos": "noun", "level": "B2", "zipf": 4.37, "hint": "respect, regard (in dieser Hinsicht = in this respect)", "rank": 3440}
-{"lemma": "hinweg", "pos": "adverb", "level": "B2", "zipf": 4.37, "hint": "over, across; hinweg über = over and above", "rank": 3441}
-{"lemma": "höchstens", "pos": "adverb", "level": "B1", "zipf": 4.37, "hint": "at most", "rank": 3442}
-{"lemma": "insofern", "pos": "adverb", "level": "B2", "zipf": 4.37, "hint": "insofar, in that respect", "rank": 3443}
-{"lemma": "jo", "pos": "interjection", "level": "B2", "zipf": 4.37, "hint": "yeah, yep (colloquial yes)", "rank": 3444}
-{"lemma": "julia", "drop": true, "reason": "proper name"}
-{"lemma": "kassel", "drop": true, "reason": "proper name (Kassel)"}
-{"lemma": "kiel", "drop": true, "reason": "proper name (Kiel)"}
-{"lemma": "Kohle", "pos": "noun", "level": "B1", "zipf": 4.37, "hint": "coal; (colloquial) money", "rank": 3448}
-{"lemma": "kritisch", "pos": "adjective", "level": "B2", "zipf": 4.37, "hint": "critical", "rank": 3449}
-{"lemma": "künftig", "pos": "adjective", "level": "B2", "zipf": 4.37, "hint": "future, in future", "rank": 3450}
-{"lemma": "linien", "drop": true, "reason": "plural of Linie, kept at rank 984"}
-{"lemma": "längere", "drop": true, "reason": "comparative form of lang, kept at rank 230"}
-{"lemma": "menschlichen", "drop": true, "reason": "inflected form of menschlich"}
-{"lemma": "müsst", "drop": true, "reason": "inflected form of müssen, kept at rank 82"}
-{"lemma": "Oberfläche", "pos": "noun", "level": "B2", "zipf": 4.37, "hint": "surface", "rank": 3455}
-{"lemma": "Opposition", "pos": "noun", "level": "B2", "zipf": 4.37, "hint": "opposition (political)", "rank": 3456}
-{"lemma": "Option", "pos": "noun", "level": "B2", "zipf": 4.37, "hint": "option", "rank": 3457}
-{"lemma": "pkw", "drop": true, "reason": "abbreviation (Pkw)"}
-{"lemma": "rainer", "drop": true, "reason": "proper name"}
-{"lemma": "rechtzeitig", "pos": "adjective", "level": "B1", "zipf": 4.37, "hint": "in time, timely, punctual", "rank": 3460}
-{"lemma": "rheinland", "drop": true, "reason": "proper name (Rheinland)"}
-{"lemma": "rosa", "pos": "adjective", "level": "B1", "zipf": 4.37, "hint": "pink", "rank": 3462}
-{"lemma": "Sand", "pos": "noun", "level": "B1", "zipf": 4.37, "hint": "sand", "rank": 3463}
-{"lemma": "Schatz", "pos": "noun", "level": "B1", "zipf": 4.37, "hint": "treasure; darling (term of endearment)", "rank": 3464}
-{"lemma": "schickt", "drop": true, "reason": "inflected form of schicken, kept at rank 1695"}
-{"lemma": "schmerz", "drop": true, "reason": "duplicate of Schmerz, kept at rank 2450"}
-{"lemma": "schäden", "drop": true, "reason": "plural of Schaden, kept at rank 1356"}
-{"lemma": "schätzen", "pos": "verb", "level": "B2", "zipf": 4.37, "hint": "to estimate; to appreciate, value", "rank": 3468}
-{"lemma": "schönsten", "drop": true, "reason": "superlative form of schön, kept at rank 275"}
-{"lemma": "stattfinden", "pos": "verb", "level": "B1", "zipf": 4.37, "hint": "to take place (separable)", "rank": 3470}
-{"lemma": "stärken", "pos": "verb", "level": "B2", "zipf": 4.37, "hint": "to strengthen", "rank": 3471}
-{"lemma": "Tanz", "pos": "noun", "level": "B1", "zipf": 4.37, "hint": "dance", "rank": 3472}
-{"lemma": "Tatort", "pos": "noun", "level": "B2", "zipf": 4.37, "hint": "scene of the crime", "rank": 3473}
-{"lemma": "temperaturen", "drop": true, "reason": "plural of Temperatur, kept at rank 2350"}
-{"lemma": "testen", "pos": "verb", "level": "B1", "zipf": 4.37, "hint": "to test", "rank": 3475}
-{"lemma": "time", "drop": true, "reason": "foreign word (English)"}
-{"lemma": "umgekehrt", "pos": "adverb", "level": "B2", "zipf": 4.37, "hint": "the other way round, vice versa", "rank": 3477}
-{"lemma": "Verdacht", "pos": "noun", "level": "B2", "zipf": 4.37, "hint": "suspicion", "rank": 3478}
-{"lemma": "verrückt", "pos": "adjective", "level": "B1", "zipf": 4.37, "hint": "crazy, mad", "rank": 3479}
-{"lemma": "Verteidigung", "pos": "noun", "level": "B2", "zipf": 4.37, "hint": "defence", "rank": 3480}
-{"lemma": "wisst", "drop": true, "reason": "inflected form of wissen, kept at rank 162"}
-{"lemma": "Ärger", "pos": "noun", "level": "B1", "zipf": 4.37, "hint": "anger, annoyance; trouble", "rank": 3482}
-{"lemma": "überraschend", "pos": "adjective", "level": "B1", "zipf": 4.37, "hint": "surprising", "rank": 3483}
-{"lemma": "aktive", "drop": true, "reason": "inflected form of aktiv, kept at rank 1086"}
-{"lemma": "altes", "drop": true, "reason": "inflected form of alt, kept at rank 406"}
-{"lemma": "angegriffen", "drop": true, "reason": "inflected form of angreifen"}
-{"lemma": "angelegt", "drop": true, "reason": "inflected form of anlegen"}
-{"lemma": "beliebt", "pos": "adjective", "level": "B1", "zipf": 4.36, "hint": "popular", "rank": 3488}
-{"lemma": "Beratung", "pos": "noun", "level": "B1", "zipf": 4.36, "hint": "advice, consultation, counselling", "rank": 3489}
-{"lemma": "bernhard", "drop": true, "reason": "proper name"}
-{"lemma": "berücksichtigt", "drop": true, "reason": "inflected form of berücksichtigen"}
-{"lemma": "Beteiligung", "pos": "noun", "level": "B2", "zipf": 4.36, "hint": "participation; share, stake", "rank": 3492}
-{"lemma": "braunschweig", "drop": true, "reason": "proper name (Braunschweig)"}
-{"lemma": "britischen", "drop": true, "reason": "inflected form of britisch"}
-{"lemma": "Center", "pos": "noun", "level": "B2", "zipf": 4.36, "hint": "centre (shopping centre)", "rank": 3495}
-{"lemma": "charles", "drop": true, "reason": "proper name"}
-{"lemma": "Decke", "pos": "noun", "level": "B1", "zipf": 4.36, "hint": "ceiling; blanket", "rank": 3497}
-{"lemma": "eigentliche", "drop": true, "reason": "inflected form of eigentlich, kept at rank 236"}
-{"lemma": "Einkommen", "pos": "noun", "level": "B2", "zipf": 4.36, "hint": "income", "rank": 3499}
-{"lemma": "entfernen", "pos": "verb", "level": "B1", "zipf": 4.36, "hint": "to remove; sich entfernen = to move away", "rank": 3500}
-{"lemma": "entwickelte", "drop": true, "reason": "inflected form of entwickeln, kept at rank 1951"}
-{"lemma": "erdogan", "drop": true, "reason": "proper name (Erdoğan)"}
-{"lemma": "erfolgte", "drop": true, "reason": "inflected form of erfolgen"}
-{"lemma": "erreichte", "drop": true, "reason": "inflected form of erreichen, kept at rank 814"}
-{"lemma": "Existenz", "pos": "noun", "level": "B2", "zipf": 4.36, "hint": "existence; livelihood", "rank": 3505}
-{"lemma": "feiert", "drop": true, "reason": "inflected form of feiern, kept at rank 1462"}
-{"lemma": "festen", "drop": true, "reason": "inflected form of fest, kept at rank 532"}
-{"lemma": "Fokus", "pos": "noun", "level": "B2", "zipf": 4.36, "hint": "focus", "rank": 3508}
-{"lemma": "Forscher", "pos": "noun", "level": "B2", "zipf": 4.36, "hint": "researcher", "rank": 3509}
-{"lemma": "games", "drop": true, "reason": "foreign word (English)"}
-{"lemma": "gefolgt", "drop": true, "reason": "inflected form of folgen, kept at rank 556"}
-{"lemma": "gelegentlich", "pos": "adverb", "level": "B2", "zipf": 4.36, "hint": "occasionally", "rank": 3512}
-{"lemma": "Geschäftsführer", "pos": "noun", "level": "B2", "zipf": 4.36, "hint": "managing director, manager", "rank": 3513}
-{"lemma": "gestartet", "drop": true, "reason": "inflected form of starten, kept at rank 1976"}
-{"lemma": "Glückwunsch", "pos": "noun", "level": "B1", "zipf": 4.36, "hint": "congratulations (herzlichen Glückwunsch = congratulations / happy birthday)", "rank": 3515}
-{"lemma": "Hafen", "pos": "noun", "level": "B1", "zipf": 4.36, "hint": "harbour, port", "rank": 3516}
-{"lemma": "haha", "pos": "interjection", "level": "B2", "zipf": 4.36, "hint": "haha (laughter)", "rank": 3517}
-{"lemma": "he", "drop": true, "reason": "foreign word (English) / fragment"}
-{"lemma": "inkl", "drop": true, "reason": "abbreviation (inkl.)"}
-{"lemma": "kauft", "drop": true, "reason": "inflected form of kaufen, kept at rank 625"}
-{"lemma": "lernt", "drop": true, "reason": "inflected form of lernen, kept at rank 626"}
-{"lemma": "magdeburg", "drop": true, "reason": "proper name (Magdeburg)"}
-{"lemma": "nationen", "drop": true, "reason": "plural of Nation, kept at rank 3741"}
-{"lemma": "preussen", "drop": true, "reason": "proper name (Preußen)"}
-{"lemma": "Rezept", "pos": "noun", "level": "B1", "zipf": 4.36, "hint": "recipe; prescription", "rank": 3525}
-{"lemma": "sa", "drop": true, "reason": "foreign word / fragment"}
-{"lemma": "schießen", "pos": "verb", "level": "B1", "zipf": 4.36, "hint": "to shoot; to score (a goal)", "rank": 3527}
-{"lemma": "Spannung", "pos": "noun", "level": "B2", "zipf": 4.36, "hint": "tension; suspense; voltage", "rank": 3528}
-{"lemma": "Trennung", "pos": "noun", "level": "B2", "zipf": 4.36, "hint": "separation, break-up", "rank": 3529}
-{"lemma": "träume", "drop": true, "reason": "plural of Traum, kept at rank 1630"}
-{"lemma": "typisch", "pos": "adjective", "level": "B1", "zipf": 4.36, "hint": "typical", "rank": 3531}
-{"lemma": "verbessert", "drop": true, "reason": "inflected form of verbessern, kept at rank 2732"}
-{"lemma": "Verbreitung", "pos": "noun", "level": "B2", "zipf": 4.36, "hint": "spread, distribution", "rank": 3533}
-{"lemma": "verliebt", "pos": "adjective", "level": "B1", "zipf": 4.36, "hint": "in love", "rank": 3534}
-{"lemma": "veränderung", "drop": true, "reason": "duplicate of Veränderung, kept at rank 2611"}
-{"lemma": "Wahnsinn", "pos": "noun", "level": "B2", "zipf": 4.36, "hint": "madness, insanity (Wahnsinn! = incredible!)", "rank": 3536}
-{"lemma": "weber", "drop": true, "reason": "proper name (surname)"}
-{"lemma": "wenden", "pos": "verb", "level": "B2", "zipf": 4.36, "hint": "to turn; sich wenden an = to turn to, contact", "rank": 3538}
-{"lemma": "wünscht", "drop": true, "reason": "inflected form of wünschen, kept at rank 1451"}
-{"lemma": "abgeben", "pos": "verb", "level": "B2", "zipf": 4.35, "hint": "to hand in, give up; to emit (separable)", "rank": 3540}
-{"lemma": "aktiven", "drop": true, "reason": "inflected form of aktiv, kept at rank 1086"}
-{"lemma": "Arschloch", "pos": "noun", "level": "B2", "zipf": 4.35, "hint": "arsehole (vulgar insult)", "rank": 3542}
-{"lemma": "australien", "drop": true, "reason": "proper name (Australien)"}
-{"lemma": "barbara", "drop": true, "reason": "proper name"}
-{"lemma": "bedroht", "pos": "adjective", "level": "B2", "zipf": 4.35, "hint": "threatened, endangered", "rank": 3545}
-{"lemma": "berge", "drop": true, "reason": "plural of Berg, kept at rank 2004"}
-{"lemma": "berufen", "pos": "verb", "level": "B2", "zipf": 4.35, "hint": "to appoint; sich berufen auf = to invoke, refer to", "rank": 3547}
-{"lemma": "betreiben", "drop": true, "reason": "duplicate of betreiben, kept at rank 2371"}
-{"lemma": "Bewertung", "pos": "noun", "level": "B2", "zipf": 4.35, "hint": "evaluation, assessment, rating", "rank": 3549}
-{"lemma": "bielefeld", "drop": true, "reason": "proper name (Bielefeld)"}
-{"lemma": "Bischof", "pos": "noun", "level": "B2", "zipf": 4.35, "hint": "bishop", "rank": 3551}
-{"lemma": "blauen", "drop": true, "reason": "inflected form of blau, kept at rank 1857"}
-{"lemma": "britische", "drop": true, "reason": "inflected form of britisch"}
-{"lemma": "Chaos", "pos": "noun", "level": "B2", "zipf": 4.35, "hint": "chaos", "rank": 3554}
-{"lemma": "definiert", "drop": true, "reason": "inflected form of definieren"}
-{"lemma": "deines", "drop": true, "reason": "inflected form of dein, kept at rank 249"}
-{"lemma": "Dichter", "pos": "noun", "level": "B2", "zipf": 4.35, "hint": "poet, writer", "rank": 3557}
-{"lemma": "ergänzt", "drop": true, "reason": "inflected form of ergänzen"}
-{"lemma": "erlauben", "pos": "verb", "level": "B1", "zipf": 4.35, "hint": "to allow, permit", "rank": 3559}
-{"lemma": "Ersatz", "pos": "noun", "level": "B2", "zipf": 4.35, "hint": "replacement, substitute", "rank": 3560}
-{"lemma": "Erweiterung", "pos": "noun", "level": "B2", "zipf": 4.35, "hint": "extension, expansion", "rank": 3561}
-{"lemma": "existieren", "drop": true, "reason": "duplicate of existieren, kept at rank 2804"}
-{"lemma": "Feind", "pos": "noun", "level": "B1", "zipf": 4.35, "hint": "enemy", "rank": 3563}
-{"lemma": "Flügel", "pos": "noun", "level": "B1", "zipf": 4.35, "hint": "wing; grand piano", "rank": 3564}
-{"lemma": "franzosen", "drop": true, "reason": "plural of Franzose"}
-{"lemma": "fur", "drop": true, "reason": "foreign word / fragment"}
-{"lemma": "Gebrauch", "pos": "noun", "level": "B2", "zipf": 4.35, "hint": "use (in Gebrauch = in use)", "rank": 3567}
-{"lemma": "gefordert", "drop": true, "reason": "inflected form of fordern"}
-{"lemma": "gehst", "drop": true, "reason": "inflected form of gehen, kept at rank 96"}
-{"lemma": "genaue", "drop": true, "reason": "inflected form of genau, kept at rank 206"}
-{"lemma": "geringer", "drop": true, "reason": "comparative form of gering, kept at rank 3301"}
-{"lemma": "Haufen", "pos": "noun", "level": "B1", "zipf": 4.35, "hint": "heap, pile; a lot (colloquial)", "rank": 3572}
-{"lemma": "Haushalt", "pos": "noun", "level": "B2", "zipf": 4.35, "hint": "household; budget", "rank": 3573}
-{"lemma": "Herrschaft", "pos": "noun", "level": "B2", "zipf": 4.35, "hint": "rule, reign, domination", "rank": 3574}
-{"lemma": "hierfür", "pos": "adverb", "level": "B2", "zipf": 4.35, "hint": "for this, for it", "rank": 3575}
-{"lemma": "hotels", "drop": true, "reason": "plural of Hotel, kept at rank 1047"}
-{"lemma": "jüdischen", "drop": true, "reason": "inflected form of jüdisch"}
-{"lemma": "kategorien", "drop": true, "reason": "plural of Kategorie, kept at rank 2146"}
-{"lemma": "Kindheit", "pos": "noun", "level": "B1", "zipf": 4.35, "hint": "childhood", "rank": 3579}
-{"lemma": "Knie", "pos": "noun", "level": "B1", "zipf": 4.35, "hint": "knee", "rank": 3580}
-{"lemma": "Kontext", "pos": "noun", "level": "B2", "zipf": 4.35, "hint": "context", "rank": 3581}
-{"lemma": "Krebs", "pos": "noun", "level": "B2", "zipf": 4.35, "hint": "cancer; crab", "rank": 3582}
-{"lemma": "lady", "drop": true, "reason": "foreign word (English)"}
-{"lemma": "Leidenschaft", "pos": "noun", "level": "B2", "zipf": 4.35, "hint": "passion", "rank": 3584}
-{"lemma": "lokalen", "drop": true, "reason": "inflected form of lokal"}
-{"lemma": "Master", "pos": "noun", "level": "B2", "zipf": 4.35, "hint": "master's degree", "rank": 3586}
-{"lemma": "Miete", "pos": "noun", "level": "B1", "zipf": 4.35, "hint": "rent", "rank": 3587}
-{"lemma": "Militär", "pos": "noun", "level": "B2", "zipf": 4.35, "hint": "military, armed forces", "rank": 3588}
-{"lemma": "mitarbeitern", "drop": true, "reason": "inflected form of Mitarbeiter, kept at rank 724"}
-{"lemma": "mobile", "drop": true, "reason": "foreign word (English)"}
-{"lemma": "Mond", "pos": "noun", "level": "A2", "zipf": 4.35, "hint": "moon", "rank": 3591}
-{"lemma": "nackt", "pos": "adjective", "level": "B2", "zipf": 4.35, "hint": "naked, nude", "rank": 3592}
-{"lemma": "nee", "pos": "interjection", "level": "B2", "zipf": 4.35, "hint": "no, nah (colloquial)", "rank": 3593}
-{"lemma": "Ohr", "pos": "noun", "level": "A2", "zipf": 4.35, "hint": "ear", "rank": 3594}
-{"lemma": "peinlich", "pos": "adjective", "level": "B1", "zipf": 4.35, "hint": "embarrassing", "rank": 3595}
-{"lemma": "planen", "pos": "verb", "level": "B1", "zipf": 4.35, "hint": "to plan", "rank": 3596}
-{"lemma": "politischer", "drop": true, "reason": "inflected form of politisch"}
-{"lemma": "potsdam", "drop": true, "reason": "proper name (Potsdam)"}
-{"lemma": "Rathaus", "pos": "noun", "level": "B1", "zipf": 4.35, "hint": "town hall, city hall", "rank": 3599}
-{"lemma": "richtet", "drop": true, "reason": "inflected form of richten, kept at rank 3259"}
-{"lemma": "Rose", "pos": "noun", "level": "B1", "zipf": 4.35, "hint": "rose", "rank": 3601}
-{"lemma": "Schriftsteller", "pos": "noun", "level": "B2", "zipf": 4.35, "hint": "writer, author", "rank": 3602}
-{"lemma": "Sprecher", "pos": "noun", "level": "B2", "zipf": 4.35, "hint": "speaker; spokesman", "rank": 3603}
-{"lemma": "Stahl", "pos": "noun", "level": "B2", "zipf": 4.35, "hint": "steel", "rank": 3604}
-{"lemma": "tiefer", "drop": true, "reason": "comparative form of tief, kept at rank 1294"}
-{"lemma": "tolles", "drop": true, "reason": "inflected form of toll, kept at rank 774"}
-{"lemma": "verbindet", "drop": true, "reason": "inflected form of verbinden, kept at rank 3840"}
-{"lemma": "verschwunden", "drop": true, "reason": "inflected form of verschwinden, kept at rank 2848"}
-{"lemma": "verteidigen", "pos": "verb", "level": "B2", "zipf": 4.35, "hint": "to defend", "rank": 3609}
-{"lemma": "vorkommen", "pos": "verb", "level": "B2", "zipf": 4.35, "hint": "to occur, happen; to seem (separable)", "rank": 3610}
-{"lemma": "vorschläge", "drop": true, "reason": "plural of Vorschlag, kept at rank 2259"}
-{"lemma": "wörter", "drop": true, "reason": "plural of Wort, kept at rank 517"}
-{"lemma": "Zitat", "pos": "noun", "level": "B2", "zipf": 4.35, "hint": "quotation, quote", "rank": 3613}
-{"lemma": "Zoll", "pos": "noun", "level": "B2", "zipf": 4.35, "hint": "customs; inch", "rank": 3614}
-{"lemma": "öffnet", "drop": true, "reason": "inflected form of öffnen, kept at rank 1993"}
-{"lemma": "überleben", "pos": "verb", "level": "B2", "zipf": 4.35, "hint": "to survive", "rank": 3616}
-{"lemma": "überlegt", "drop": true, "reason": "inflected form of überlegen, kept at rank 2406"}
-{"lemma": "überprüfen", "pos": "verb", "level": "B2", "zipf": 4.35, "hint": "to check, verify, review", "rank": 3618}
-{"lemma": "alex", "drop": true, "reason": "proper name"}
-{"lemma": "alternativen", "drop": true, "reason": "plural of Alternative"}
-{"lemma": "anhalt", "drop": true, "reason": "proper name element (Sachsen-Anhalt)"}
-{"lemma": "aufnahmen", "drop": true, "reason": "plural of Aufnahme, kept at rank 2034"}
-{"lemma": "ausgestattet", "pos": "adjective", "level": "B2", "zipf": 4.34, "hint": "equipped, fitted out", "rank": 3623}
-{"lemma": "befand", "drop": true, "reason": "inflected form of befinden, kept at rank 1608"}
-{"lemma": "bereiche", "drop": true, "reason": "plural of Bereich, kept at rank 518"}
-{"lemma": "Box", "pos": "noun", "level": "B1", "zipf": 4.34, "hint": "box; loudspeaker", "rank": 3626}
-{"lemma": "Branche", "pos": "noun", "level": "B2", "zipf": 4.34, "hint": "industry, sector, trade", "rank": 3627}
-{"lemma": "demnächst", "pos": "adverb", "level": "B2", "zipf": 4.34, "hint": "soon, shortly, in the near future", "rank": 3628}
-{"lemma": "don", "drop": true, "reason": "proper name / foreign title"}
-{"lemma": "durchs", "drop": true, "reason": "contraction of durch + das"}
-{"lemma": "dürften", "drop": true, "reason": "inflected form of dürfen, kept at rank 507"}
-{"lemma": "erfolgreiche", "drop": true, "reason": "inflected form of erfolgreich, kept at rank 1142"}
-{"lemma": "eva", "drop": true, "reason": "proper name"}
-{"lemma": "Event", "pos": "noun", "level": "B2", "zipf": 4.34, "hint": "event (organised event)", "rank": 3634}
-{"lemma": "fein", "pos": "adjective", "level": "B1", "zipf": 4.34, "hint": "fine, delicate, refined", "rank": 3635}
-{"lemma": "Fernseher", "pos": "noun", "level": "A2", "zipf": 4.34, "hint": "television set", "rank": 3636}
-{"lemma": "Fisch", "pos": "noun", "level": "A1", "zipf": 4.34, "hint": "fish", "rank": 3637}
-{"lemma": "fit", "pos": "adjective", "level": "B1", "zipf": 4.34, "hint": "fit, in shape", "rank": 3638}
-{"lemma": "Galerie", "pos": "noun", "level": "B2", "zipf": 4.34, "hint": "gallery", "rank": 3639}
-{"lemma": "gebiete", "drop": true, "reason": "plural of Gebiet, kept at rank 1279"}
-{"lemma": "gefördert", "drop": true, "reason": "inflected form of fördern, kept at rank 3234"}
-{"lemma": "grossem", "drop": true, "reason": "inflected form of groß, kept at rank 253"}
-{"lemma": "heftig", "pos": "adjective", "level": "B2", "zipf": 4.34, "hint": "fierce, violent, intense", "rank": 3643}
-{"lemma": "Herausforderung", "pos": "noun", "level": "B2", "zipf": 4.34, "hint": "challenge", "rank": 3644}
-{"lemma": "herzog", "drop": true, "reason": "proper name (surname)"}
-{"lemma": "joseph", "drop": true, "reason": "proper name"}
-{"lemma": "Justiz", "pos": "noun", "level": "B2", "zipf": 4.34, "hint": "judiciary, justice system", "rank": 3647}
-{"lemma": "Kampagne", "pos": "noun", "level": "B2", "zipf": 4.34, "hint": "campaign", "rank": 3648}
-{"lemma": "konkrete", "drop": true, "reason": "inflected form of konkret, kept at rank 3650"}
-{"lemma": "korrekt", "pos": "adjective", "level": "B2", "zipf": 4.34, "hint": "correct, proper", "rank": 3650}
-{"lemma": "Krone", "pos": "noun", "level": "B2", "zipf": 4.34, "hint": "crown; krone (currency)", "rank": 3651}
-{"lemma": "laufenden", "drop": true, "reason": "inflected form of laufend"}
-{"lemma": "Lebensmittel", "pos": "noun", "level": "B1", "zipf": 4.34, "hint": "foodstuff; groceries (usually plural: food)", "rank": 3653}
-{"lemma": "Level", "pos": "noun", "level": "B2", "zipf": 4.34, "hint": "level, standard", "rank": 3654}
-{"lemma": "lisa", "drop": true, "reason": "proper name"}
-{"lemma": "louis", "drop": true, "reason": "proper name"}
-{"lemma": "menschliche", "drop": true, "reason": "inflected form of menschlich"}
-{"lemma": "migranten", "drop": true, "reason": "plural of Migrant"}
-{"lemma": "oftmals", "pos": "adverb", "level": "B2", "zipf": 4.34, "hint": "often, frequently", "rank": 3659}
-{"lemma": "pr", "drop": true, "reason": "abbreviation (PR)"}
-{"lemma": "Priester", "pos": "noun", "level": "B2", "zipf": 4.34, "hint": "priest", "rank": 3661}
-{"lemma": "präsentieren", "drop": true, "reason": "duplicate of präsentieren, kept at rank 2247"}
-{"lemma": "regensburg", "drop": true, "reason": "proper name (Regensburg)"}
-{"lemma": "russen", "drop": true, "reason": "plural of Russe"}
-{"lemma": "schätze", "drop": true, "reason": "inflected form of schätzen, kept at rank 3468"}
-{"lemma": "siegen", "pos": "verb", "level": "B2", "zipf": 4.34, "hint": "to win, be victorious", "rank": 3666}
-{"lemma": "sozial", "pos": "adjective", "level": "B1", "zipf": 4.34, "hint": "social", "rank": 3667}
-{"lemma": "staates", "drop": true, "reason": "genitive of Staat, kept at rank 883"}
-{"lemma": "Stock", "pos": "noun", "level": "B1", "zipf": 4.34, "hint": "stick; floor, storey", "rank": 3669}
-{"lemma": "technisch", "pos": "adjective", "level": "B2", "zipf": 4.34, "hint": "technical", "rank": 3670}
-{"lemma": "tieren", "drop": true, "reason": "inflected form of Tier"}
-{"lemma": "Träger", "pos": "noun", "level": "B2", "zipf": 4.34, "hint": "carrier, bearer; beam, girder; provider (organisation)", "rank": 3672}
-{"lemma": "tränen", "drop": true, "reason": "plural of Träne"}
-{"lemma": "Unrecht", "pos": "noun", "level": "B2", "zipf": 4.34, "hint": "injustice, wrong (Unrecht haben = to be wrong)", "rank": 3674}
-{"lemma": "vierte", "drop": true, "reason": "inflected form of viert (fourth)"}
-{"lemma": "Villa", "pos": "noun", "level": "B2", "zipf": 4.34, "hint": "villa", "rank": 3676}
-{"lemma": "voran", "pos": "adverb", "level": "B2", "zipf": 4.34, "hint": "ahead, forward", "rank": 3677}
-{"lemma": "Wahlkampf", "pos": "noun", "level": "B2", "zipf": 4.34, "hint": "election campaign", "rank": 3678}
-{"lemma": "werdet", "drop": true, "reason": "inflected form of werden, kept at rank 43"}
-{"lemma": "wählt", "drop": true, "reason": "inflected form of wählen, kept at rank 972"}
-{"lemma": "üben", "pos": "verb", "level": "A2", "zipf": 4.34, "hint": "to practise", "rank": 3681}
-{"lemma": "aachen", "drop": true, "reason": "proper name (Aachen)"}
-{"lemma": "ad", "drop": true, "reason": "foreign word / abbreviation / fragment"}
-{"lemma": "angesprochen", "drop": true, "reason": "inflected form of ansprechen"}
-{"lemma": "angezeigt", "drop": true, "reason": "inflected form of anzeigen, kept at rank 3776"}
-{"lemma": "anne", "drop": true, "reason": "proper name"}
-{"lemma": "Arbeitnehmer", "pos": "noun", "level": "B2", "zipf": 4.33, "hint": "employee", "rank": 3687}
-{"lemma": "Architektur", "pos": "noun", "level": "B2", "zipf": 4.33, "hint": "architecture", "rank": 3688}
-{"lemma": "Auseinandersetzung", "pos": "noun", "level": "B2", "zipf": 4.33, "hint": "argument, dispute; critical examination (mit)", "rank": 3689}
-{"lemma": "ausgerechnet", "pos": "adverb", "level": "B2", "zipf": 4.33, "hint": "of all things/people, precisely (ausgerechnet jetzt = right now, of all times)", "rank": 3690}
-{"lemma": "ausgesetzt", "drop": true, "reason": "inflected form of aussetzen"}
-{"lemma": "bach", "drop": true, "reason": "proper name (surname)"}
-{"lemma": "Bachelor", "pos": "noun", "level": "B2", "zipf": 4.33, "hint": "bachelor's degree", "rank": 3693}
-{"lemma": "begründet", "pos": "adjective", "level": "B2", "zipf": 4.33, "hint": "well-founded, justified", "rank": 3694}
-{"lemma": "beschreiben", "drop": true, "reason": "duplicate of beschreiben, kept at rank 2180"}
-{"lemma": "bundes", "drop": true, "reason": "genitive of Bund, kept at rank 1858"}
-{"lemma": "Chor", "pos": "noun", "level": "B2", "zipf": 4.33, "hint": "choir, chorus", "rank": 3697}
-{"lemma": "chris", "drop": true, "reason": "proper name"}
-{"lemma": "darstellt", "drop": true, "reason": "inflected form of darstellen, kept at rank 2223"}
-{"lemma": "date", "drop": true, "reason": "foreign word (English)"}
-{"lemma": "day", "drop": true, "reason": "foreign word (English)"}
-{"lemma": "del", "drop": true, "reason": "foreign word / fragment"}
-{"lemma": "demokratischen", "drop": true, "reason": "inflected form of demokratisch"}
-{"lemma": "echter", "drop": true, "reason": "inflected form of echt, kept at rank 384"}
-{"lemma": "einkaufen", "pos": "verb", "level": "A1", "zipf": 4.33, "hint": "to shop, go shopping (separable)", "rank": 3705}
-{"lemma": "einstellen", "drop": true, "reason": "duplicate of einstellen, kept at rank 2090"}
-{"lemma": "enge", "drop": true, "reason": "inflected form of eng, kept at rank 2228"}
-{"lemma": "erwachsenen", "drop": true, "reason": "inflected form of erwachsen"}
-{"lemma": "erzeugt", "drop": true, "reason": "inflected form of erzeugen"}
-{"lemma": "erzielt", "drop": true, "reason": "inflected form of erzielen"}
-{"lemma": "faktoren", "drop": true, "reason": "plural of Faktor"}
-{"lemma": "feinde", "drop": true, "reason": "plural of Feind, kept at rank 3563"}
-{"lemma": "feststellen", "drop": true, "reason": "duplicate of feststellen, kept at rank 2577"}
-{"lemma": "flächen", "drop": true, "reason": "plural of Fläche, kept at rank 2278"}
-{"lemma": "frühere", "drop": true, "reason": "comparative form of früh, kept at rank 1043"}
-{"lemma": "führten", "drop": true, "reason": "inflected form of führen, kept at rank 624"}
-{"lemma": "gedreht", "drop": true, "reason": "inflected form of drehen, kept at rank 2423"}
-{"lemma": "gefeiert", "drop": true, "reason": "inflected form of feiern, kept at rank 1462"}
-{"lemma": "Gemüse", "pos": "noun", "level": "A2", "zipf": 4.33, "hint": "vegetables", "rank": 3719}
-{"lemma": "gerettet", "drop": true, "reason": "inflected form of retten, kept at rank 2108"}
-{"lemma": "gewinne", "drop": true, "reason": "plural of Gewinn, kept at rank 1953"}
-{"lemma": "gewusst", "drop": true, "reason": "inflected form of wissen, kept at rank 162"}
-{"lemma": "Golf", "pos": "noun", "level": "B2", "zipf": 4.33, "hint": "golf", "rank": 3723}
-{"lemma": "graz", "drop": true, "reason": "proper name (Graz)"}
-{"lemma": "Haft", "pos": "noun", "level": "B2", "zipf": 4.33, "hint": "custody, detention (in Haft = in custody)", "rank": 3725}
-{"lemma": "Heft", "pos": "noun", "level": "B1", "zipf": 4.33, "hint": "exercise book, notebook; issue (of a magazine)", "rank": 3726}
-{"lemma": "hinsichtlich", "pos": "preposition", "level": "C1", "zipf": 4.33, "hint": "with regard to, regarding (+ genitive)", "rank": 3727}
-{"lemma": "Hitze", "pos": "noun", "level": "B1", "zipf": 4.33, "hint": "heat", "rank": 3728}
-{"lemma": "home", "drop": true, "reason": "foreign word (English)"}
-{"lemma": "Händler", "pos": "noun", "level": "B2", "zipf": 4.33, "hint": "dealer, trader, retailer", "rank": 3730}
-{"lemma": "italienischen", "drop": true, "reason": "inflected form of italienisch"}
-{"lemma": "kanada", "drop": true, "reason": "proper name (Kanada)"}
-{"lemma": "kenn", "drop": true, "reason": "inflected form of kennen, kept at rank 722"}
-{"lemma": "krass", "pos": "adjective", "level": "B2", "zipf": 4.33, "hint": "crass; (colloquial) extreme", "rank": 3734}
-{"lemma": "krieges", "drop": true, "reason": "genitive of Krieg, kept at rank 573"}
-{"lemma": "kurt", "drop": true, "reason": "proper name"}
-{"lemma": "Käse", "pos": "noun", "level": "A1", "zipf": 4.33, "hint": "cheese", "rank": 3737}
-{"lemma": "landen", "pos": "verb", "level": "B1", "zipf": 4.33, "hint": "to land", "rank": 3738}
-{"lemma": "lebte", "drop": true, "reason": "inflected form of leben, kept at rank 129"}
-{"lemma": "Logo", "pos": "noun", "level": "B2", "zipf": 4.33, "hint": "logo", "rank": 3740}
-{"lemma": "Nation", "pos": "noun", "level": "B2", "zipf": 4.33, "hint": "nation", "rank": 3741}
-{"lemma": "nationale", "drop": true, "reason": "inflected form of national"}
-{"lemma": "nich", "drop": true, "reason": "colloquial form of nicht"}
-{"lemma": "Physik", "pos": "noun", "level": "B1", "zipf": 4.33, "hint": "physics", "rank": 3744}
-{"lemma": "planeten", "drop": true, "reason": "plural of Planet"}
-{"lemma": "Portal", "pos": "noun", "level": "B2", "zipf": 4.33, "hint": "portal, gateway", "rank": 3746}
-{"lemma": "profitieren", "pos": "verb", "level": "B2", "zipf": 4.33, "hint": "to profit, benefit (von)", "rank": 3747}
-{"lemma": "Reifen", "pos": "noun", "level": "B1", "zipf": 4.33, "hint": "tyre; hoop, ring", "rank": 3748}
-{"lemma": "riesen", "drop": true, "reason": "plural of Riese"}
-{"lemma": "rudolf", "drop": true, "reason": "proper name"}
-{"lemma": "Salz", "pos": "noun", "level": "A2", "zipf": 4.33, "hint": "salt", "rank": 3751}
-{"lemma": "sauer", "pos": "adjective", "level": "B1", "zipf": 4.33, "hint": "sour; (colloquial) annoyed, cross", "rank": 3752}
-{"lemma": "schiffe", "drop": true, "reason": "plural of Schiff, kept at rank 1805"}
-{"lemma": "schleswig", "drop": true, "reason": "proper name (Schleswig)"}
-{"lemma": "Shirt", "pos": "noun", "level": "B1", "zipf": 4.33, "hint": "shirt", "rank": 3755}
-{"lemma": "singles", "drop": true, "reason": "foreign word / plural of Single"}
-{"lemma": "situationen", "drop": true, "reason": "plural of Situation, kept at rank 833"}
-{"lemma": "spannende", "drop": true, "reason": "inflected form of spannend, kept at rank 3061"}
-{"lemma": "spö", "drop": true, "reason": "abbreviation (SPÖ)"}
-{"lemma": "streng", "pos": "adjective", "level": "B2", "zipf": 4.33, "hint": "strict, severe", "rank": 3760}
-{"lemma": "stört", "drop": true, "reason": "inflected form of stören"}
-{"lemma": "trennen", "drop": true, "reason": "duplicate of trennen, kept at rank 1415"}
-{"lemma": "umsonst", "pos": "adverb", "level": "B2", "zipf": 4.33, "hint": "free of charge; in vain", "rank": 3763}
-{"lemma": "vorgenommen", "drop": true, "reason": "inflected form of vornehmen"}
-{"lemma": "Wandel", "pos": "noun", "level": "B2", "zipf": 4.33, "hint": "change, transformation", "rank": 3765}
-{"lemma": "weite", "drop": true, "reason": "inflected form of weit, kept at rank 346"}
-{"lemma": "wieviel", "drop": true, "reason": "variant spelling of wie viel (how much)"}
-{"lemma": "wovon", "pos": "adverb", "level": "B2", "zipf": 4.33, "hint": "of/from what, about what", "rank": 3768}
-{"lemma": "würd", "drop": true, "reason": "colloquial form of würde (werden)"}
-{"lemma": "zentralen", "drop": true, "reason": "inflected form of zentral"}
-{"lemma": "ähnlichen", "drop": true, "reason": "inflected form of ähnlich, kept at rank 1036"}
-{"lemma": "Österreicher", "pos": "noun", "level": "B1", "zipf": 4.33, "hint": "Austrian (person)", "rank": 3772}
-{"lemma": "Übernahme", "pos": "noun", "level": "B2", "zipf": 4.33, "hint": "takeover, assumption", "rank": 3773}
-{"lemma": "anlässlich", "pos": "preposition", "level": "C1", "zipf": 4.32, "hint": "on the occasion of (+ genitive)", "rank": 3774}
-{"lemma": "Annahme", "pos": "noun", "level": "B2", "zipf": 4.32, "hint": "assumption; acceptance", "rank": 3775}
-{"lemma": "anzeigen", "pos": "verb", "level": "B2", "zipf": 4.32, "hint": "to report (to the police); to indicate, display (separable)", "rank": 3776}
-{"lemma": "aufgefallen", "drop": true, "reason": "inflected form of auffallen"}
-{"lemma": "aufgehoben", "drop": true, "reason": "inflected form of aufheben"}
-{"lemma": "Ausländer", "pos": "noun", "level": "B1", "zipf": 4.32, "hint": "foreigner", "rank": 3779}
-{"lemma": "Befehl", "pos": "noun", "level": "B2", "zipf": 4.32, "hint": "order, command", "rank": 3780}
-{"lemma": "behörde", "drop": true, "reason": "duplicate of Behörde, kept at rank 2037"}
-{"lemma": "bein", "drop": true, "reason": "duplicate of Bein, kept at rank 2178"}
-{"lemma": "Berater", "pos": "noun", "level": "B2", "zipf": 4.32, "hint": "adviser, consultant", "rank": 3783}
-{"lemma": "Betrag", "pos": "noun", "level": "B2", "zipf": 4.32, "hint": "amount, sum", "rank": 3784}
-{"lemma": "betriebe", "drop": true, "reason": "plural of Betrieb, kept at rank 1267"}
-{"lemma": "Bibel", "pos": "noun", "level": "B2", "zipf": 4.32, "hint": "Bible", "rank": 3786}
-{"lemma": "dumme", "drop": true, "reason": "inflected form of dumm, kept at rank 1458"}
-{"lemma": "Durchschnitt", "pos": "noun", "level": "B2", "zipf": 4.32, "hint": "average (im Durchschnitt = on average)", "rank": 3788}
-{"lemma": "Ehefrau", "pos": "noun", "level": "B1", "zipf": 4.32, "hint": "wife", "rank": 3789}
-{"lemma": "eigentlichen", "drop": true, "reason": "inflected form of eigentlich, kept at rank 236"}
-{"lemma": "einander", "pos": "pronoun", "level": "B2", "zipf": 4.32, "hint": "each other, one another", "rank": 3791}
-{"lemma": "einziges", "drop": true, "reason": "inflected form of einzig, kept at rank 2938"}
-{"lemma": "entdecken", "pos": "verb", "level": "B1", "zipf": 4.32, "hint": "to discover", "rank": 3793}
-{"lemma": "entscheidend", "pos": "adjective", "level": "B2", "zipf": 4.32, "hint": "decisive, crucial", "rank": 3794}
-{"lemma": "erfolgreichen", "drop": true, "reason": "inflected form of erfolgreich, kept at rank 1142"}
-{"lemma": "erstaunlich", "pos": "adjective", "level": "B2", "zipf": 4.32, "hint": "astonishing, amazing", "rank": 3796}
-{"lemma": "eurer", "drop": true, "reason": "inflected form of euer"}
-{"lemma": "finanzielle", "drop": true, "reason": "inflected form of finanziell"}
-{"lemma": "gerufen", "drop": true, "reason": "inflected form of rufen, kept at rank 2304"}
-{"lemma": "gesichert", "drop": true, "reason": "inflected form of sichern, kept at rank 2841"}
-{"lemma": "Gipfel", "pos": "noun", "level": "B2", "zipf": 4.32, "hint": "summit, peak", "rank": 3801}
-{"lemma": "gr", "drop": true, "reason": "abbreviation / fragment"}
-{"lemma": "grüsse", "drop": true, "reason": "plural of Gruß"}
-{"lemma": "harten", "drop": true, "reason": "inflected form of hart, kept at rank 1097"}
-{"lemma": "intensiv", "pos": "adjective", "level": "B2", "zipf": 4.32, "hint": "intensive, intense", "rank": 3805}
-{"lemma": "jack", "drop": true, "reason": "proper name"}
-{"lemma": "jüngeren", "drop": true, "reason": "comparative form of jung, kept at rank 1686"}
-{"lemma": "Klang", "pos": "noun", "level": "B2", "zipf": 4.32, "hint": "sound, tone", "rank": 3808}
-{"lemma": "königs", "drop": true, "reason": "genitive of König, kept at rank 804"}
-{"lemma": "lacht", "drop": true, "reason": "inflected form of lachen, kept at rank 1472"}
-{"lemma": "lecker", "pos": "adjective", "level": "B1", "zipf": 4.32, "hint": "delicious, tasty", "rank": 3811}
-{"lemma": "löwen", "drop": true, "reason": "plural of Löwe"}
-{"lemma": "manfred", "drop": true, "reason": "proper name"}
-{"lemma": "Mathematik", "pos": "noun", "level": "B1", "zipf": 4.32, "hint": "mathematics", "rank": 3814}
-{"lemma": "mercedes", "drop": true, "reason": "proper name (Mercedes)"}
-{"lemma": "mitnehmen", "pos": "verb", "level": "A2", "zipf": 4.32, "hint": "to take along (separable)", "rank": 3816}
-{"lemma": "Motivation", "pos": "noun", "level": "B2", "zipf": 4.32, "hint": "motivation", "rank": 3817}
-{"lemma": "natürliche", "drop": true, "reason": "inflected form of natürlich, kept at rank 217"}
-{"lemma": "net", "drop": true, "reason": "foreign word / fragment"}
-{"lemma": "Neubau", "pos": "noun", "level": "B2", "zipf": 4.32, "hint": "new building, new-build", "rank": 3820}
-{"lemma": "pfalz", "drop": true, "reason": "proper name (Pfalz)"}
-{"lemma": "Prinzessin", "pos": "noun", "level": "B2", "zipf": 4.32, "hint": "princess", "rank": 3822}
-{"lemma": "probieren", "pos": "verb", "level": "B1", "zipf": 4.32, "hint": "to try, try out; to taste", "rank": 3823}
-{"lemma": "Profi", "pos": "noun", "level": "B2", "zipf": 4.32, "hint": "professional, pro", "rank": 3824}
-{"lemma": "Quatsch", "pos": "noun", "level": "B2", "zipf": 4.32, "hint": "nonsense, rubbish (colloquial)", "rank": 3825}
-{"lemma": "reihen", "drop": true, "reason": "plural of Reihe, kept at rank 809"}
-{"lemma": "römischen", "drop": true, "reason": "inflected form of römisch"}
-{"lemma": "schrift", "drop": true, "reason": "duplicate of Schrift, kept at rank 2973"}
-{"lemma": "schwarzer", "drop": true, "reason": "inflected form of schwarz, kept at rank 830"}
-{"lemma": "seht", "drop": true, "reason": "inflected form of sehen, kept at rank 182"}
-{"lemma": "serien", "drop": true, "reason": "plural of Serie, kept at rank 1030"}
-{"lemma": "spezielle", "drop": true, "reason": "inflected form of speziell, kept at rank 2541"}
-{"lemma": "steine", "drop": true, "reason": "plural of Stein, kept at rank 1849"}
-{"lemma": "strecken", "drop": true, "reason": "plural of Strecke, kept at rank 1732"}
-{"lemma": "Technologie", "pos": "noun", "level": "B2", "zipf": 4.32, "hint": "technology", "rank": 3835}
-{"lemma": "teilnehmen", "pos": "verb", "level": "B1", "zipf": 4.32, "hint": "to take part, participate (an + dative, separable)", "rank": 3836}
-{"lemma": "tests", "drop": true, "reason": "plural of Test, kept at rank 1559"}
-{"lemma": "unterlagen", "drop": true, "reason": "plural of Unterlage"}
-{"lemma": "ursprünglichen", "drop": true, "reason": "inflected form of ursprünglich, kept at rank 1983"}
-{"lemma": "verbinden", "pos": "verb", "level": "B1", "zipf": 4.32, "hint": "to connect, link; to bandage", "rank": 3840}
-{"lemma": "Vereinigung", "pos": "noun", "level": "B2", "zipf": 4.32, "hint": "union, association, unification", "rank": 3841}
-{"lemma": "Verletzung", "pos": "noun", "level": "B2", "zipf": 4.32, "hint": "injury; violation", "rank": 3842}
-{"lemma": "verlässt", "drop": true, "reason": "inflected form of verlassen, kept at rank 969"}
-{"lemma": "wars", "drop": true, "reason": "contraction of war + es"}
-{"lemma": "weinen", "pos": "verb", "level": "B1", "zipf": 4.32, "hint": "to cry, weep", "rank": 3845}
-{"lemma": "zeitungen", "drop": true, "reason": "plural of Zeitung, kept at rank 907"}
-{"lemma": "zweier", "drop": true, "reason": "inflected form of zwei"}
-{"lemma": "zähne", "drop": true, "reason": "plural of Zahn"}
-{"lemma": "afghanistan", "drop": true, "reason": "proper name (Afghanistan)"}
-{"lemma": "aspekte", "drop": true, "reason": "plural of Aspekt"}
+{"lemma": "betragen", "pos": "verb", "level": "B1", "zipf": 4.04, "hint": "to amount to", "theme": "argument-communication", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "bremsen", "pos": "verb", "level": "B1", "zipf": 4.04, "hint": "to brake", "theme": "city-transport", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "demonstrieren", "pos": "verb", "level": "B1", "zipf": 4.04, "hint": "to demonstrate, to protest", "theme": "society-politics", "level_evidence": "both ratings"}
+{"lemma": "fließen", "pos": "verb", "level": "B1", "zipf": 4.04, "hint": "to flow", "theme": "verbs", "level_evidence": "both ratings"}
+{"lemma": "identisch", "pos": "adjective", "level": "B1", "zipf": 4.04, "hint": "identical", "theme": "describing", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "sinnlos", "pos": "adjective", "level": "B1", "zipf": 4.04, "hint": "pointless", "theme": "describing", "level_evidence": "both ratings"}
+{"lemma": "sorgfältig", "pos": "adjective", "level": "B1", "zipf": 4.04, "hint": "careful, thorough", "theme": "describing", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "vergehen", "pos": "verb", "level": "B1", "zipf": 4.04, "hint": "to pass (time)", "theme": "supplement", "level_evidence": "both ratings"}
+{"lemma": "werben", "pos": "verb", "level": "B1", "zipf": 4.04, "hint": "to advertise", "theme": "work-economy", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "Amateur", "pos": "noun", "level": "B1", "zipf": 4.03, "hint": "amateur", "gender": "m", "plural": "Amateure", "theme": "second-pack", "level_evidence": "second German pack B2, second rating B1: frequency decided"}
+{"lemma": "Anfänger", "pos": "noun", "level": "B1", "zipf": 4.03, "hint": "beginner", "gender": "m", "plural": "Anfänger", "theme": "identity-people", "level_evidence": "ratings B2 and A2: middle"}
+{"lemma": "Aufführung", "pos": "noun", "level": "B1", "zipf": 4.03, "hint": "performance", "gender": "f", "plural": "Aufführungen", "theme": "free-time-culture", "level_evidence": "both ratings"}
+{"lemma": "Idiot", "pos": "noun", "level": "B1", "zipf": 4.03, "hint": "idiot", "gender": "m", "plural": "Idioten", "theme": "supplement", "level_evidence": "both ratings"}
+{"lemma": "Institution", "pos": "noun", "level": "B1", "zipf": 4.03, "hint": "institution", "gender": "f", "plural": "Institutionen", "theme": "society-politics", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "Klimawandel", "pos": "noun", "level": "B1", "zipf": 4.03, "hint": "climate change", "gender": "m", "theme": "nature-environment", "level_evidence": "both ratings"}
+{"lemma": "Nikolaus", "pos": "noun", "level": "B1", "zipf": 4.03, "hint": "St Nicholas", "gender": "m", "theme": "free-time-culture", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "Planet", "pos": "noun", "level": "B1", "zipf": 4.03, "hint": "planet", "gender": "m", "plural": "Planeten", "theme": "nature-environment", "level_evidence": "both ratings"}
+{"lemma": "Tiger", "pos": "noun", "level": "B1", "zipf": 4.03, "hint": "tiger", "gender": "m", "plural": "Tiger", "theme": "nature-environment", "level_evidence": "both ratings"}
+{"lemma": "Vorgang", "pos": "noun", "level": "B1", "zipf": 4.03, "hint": "process", "gender": "m", "plural": "Vorgänge", "theme": "communication-argument", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "atmen", "pos": "verb", "level": "B1", "zipf": 4.03, "hint": "to breathe", "theme": "body-health", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "beherrschen", "pos": "verb", "level": "B1", "zipf": 4.03, "hint": "to master, to control", "theme": "education", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "durcheinander", "pos": "adverb", "level": "B1", "zipf": 4.03, "hint": "in a mess, confused", "theme": "grammar-words", "level_evidence": "both ratings"}
+{"lemma": "emotional", "pos": "adjective", "level": "B1", "zipf": 4.03, "hint": "emotional", "theme": "feelings", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "indirekt", "pos": "adjective", "level": "B1", "zipf": 4.03, "hint": "indirect", "theme": "describing", "level_evidence": "both ratings"}
+{"lemma": "kreativ", "pos": "adjective", "level": "B1", "zipf": 4.03, "hint": "creative", "theme": "identity-people", "level_evidence": "both ratings"}
+{"lemma": "kritisieren", "pos": "verb", "level": "B1", "zipf": 4.03, "hint": "to criticise", "theme": "communication-argument", "level_evidence": "both ratings"}
+{"lemma": "körperlich", "pos": "adjective", "level": "B1", "zipf": 4.03, "hint": "physical", "theme": "supplement", "level_evidence": "both ratings"}
+{"lemma": "professionell", "pos": "adjective", "level": "B1", "zipf": 4.03, "hint": "professional", "theme": "supplement", "level_evidence": "both ratings"}
+{"lemma": "qualifiziert", "pos": "adjective", "level": "B1", "zipf": 4.03, "hint": "qualified", "theme": "work", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "weitergehen", "pos": "verb", "level": "B1", "zipf": 4.03, "hint": "to go on", "separable_prefix": "weiter", "theme": "supplement", "level_evidence": "both ratings"}
+{"lemma": "Browser", "pos": "noun", "level": "B1", "zipf": 4.02, "hint": "browser", "gender": "m", "plural": "Browser", "theme": "media-tech", "level_evidence": "both ratings"}
+{"lemma": "Flüchtling", "pos": "noun", "level": "B1", "zipf": 4.02, "hint": "refugee", "gender": "m", "plural": "Flüchtlinge", "theme": "identity-people", "level_evidence": "both ratings"}
+{"lemma": "Gift", "pos": "noun", "level": "B1", "zipf": 4.02, "hint": "poison", "gender": "n", "plural": "Gifte", "theme": "nature-environment", "level_evidence": "both ratings"}
+{"lemma": "Kreativität", "pos": "noun", "level": "B1", "zipf": 4.02, "hint": "creativity", "gender": "f", "theme": "supplement", "level_evidence": "both ratings"}
+{"lemma": "Medaille", "pos": "noun", "level": "B1", "zipf": 4.02, "hint": "medal", "gender": "f", "plural": "Medaillen", "theme": "free-time-culture", "level_evidence": "both ratings"}
+{"lemma": "Palast", "pos": "noun", "level": "B1", "zipf": 4.02, "hint": "palace", "gender": "m", "plural": "Paläste", "theme": "travel-transport", "level_evidence": "both ratings"}
+{"lemma": "Scheidung", "pos": "noun", "level": "B1", "zipf": 4.02, "hint": "divorce", "gender": "f", "plural": "Scheidungen", "theme": "family-relationships", "level_evidence": "both ratings"}
+{"lemma": "Techniker", "pos": "noun", "level": "B1", "zipf": 4.02, "hint": "technician", "gender": "m", "plural": "Techniker", "theme": "work", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "auftauchen", "pos": "verb", "level": "B1", "zipf": 4.02, "hint": "to turn up", "separable_prefix": "auf", "theme": "supplement", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "beschweren", "pos": "verb", "level": "B1", "zipf": 4.02, "hint": "to complain (sich beschweren)", "reflexive": true, "theme": "communication", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "besprechen", "pos": "verb", "level": "B1", "zipf": 4.02, "hint": "to discuss", "theme": "supplement", "level_evidence": "both ratings"}
+{"lemma": "binden", "pos": "verb", "level": "B1", "zipf": 4.02, "hint": "to tie", "theme": "supplement", "level_evidence": "both ratings"}
+{"lemma": "brav", "pos": "adjective", "level": "B1", "zipf": 4.02, "hint": "well-behaved", "theme": "identity-people", "level_evidence": "both ratings"}
+{"lemma": "integrieren", "pos": "verb", "level": "B1", "zipf": 4.02, "hint": "to integrate", "theme": "society-politics", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "jagen", "pos": "verb", "level": "B1", "zipf": 4.02, "hint": "to hunt", "theme": "nature-environment", "level_evidence": "both ratings"}
+{"lemma": "lauten", "pos": "verb", "level": "B1", "zipf": 4.02, "hint": "to read, to be worded", "theme": "second-pack", "level_evidence": "second German pack B2, second rating B1: frequency decided"}
+{"lemma": "tödlich", "pos": "adjective", "level": "B1", "zipf": 4.02, "hint": "fatal", "theme": "body-health", "level_evidence": "both ratings"}
+{"lemma": "unheimlich", "pos": "adjective", "level": "B1", "zipf": 4.02, "hint": "eerie, incredibly", "theme": "feelings", "level_evidence": "both ratings"}
+{"lemma": "worum", "pos": "adverb", "level": "B1", "zipf": 4.02, "hint": "about what", "theme": "supplement", "level_evidence": "both ratings"}
+{"lemma": "Übersetzer", "pos": "noun", "level": "B1", "zipf": 4.02, "hint": "translator", "gender": "m", "plural": "Übersetzer", "theme": "education", "level_evidence": "both ratings"}
+{"lemma": "Bedingung", "pos": "noun", "level": "B1", "zipf": 4.01, "hint": "condition", "gender": "f", "plural": "Bedingungen", "theme": "society-politics", "level_evidence": "both ratings"}
+{"lemma": "Busch", "pos": "noun", "level": "B1", "zipf": 4.01, "hint": "bush", "gender": "m", "plural": "Büsche", "theme": "nature-environment", "level_evidence": "both ratings"}
+{"lemma": "Depression", "pos": "noun", "level": "B1", "zipf": 4.01, "hint": "depression", "gender": "f", "plural": "Depressionen", "theme": "body-health", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "Eigenschaft", "pos": "noun", "level": "B1", "zipf": 4.01, "hint": "quality, characteristic", "gender": "f", "plural": "Eigenschaften", "theme": "identity-people", "level_evidence": "both ratings"}
+{"lemma": "Moschee", "pos": "noun", "level": "B1", "zipf": 4.01, "hint": "mosque", "gender": "f", "plural": "Moscheen", "theme": "society-politics", "level_evidence": "both ratings"}
+{"lemma": "Standpunkt", "pos": "noun", "level": "B1", "zipf": 4.01, "hint": "point of view", "gender": "m", "plural": "Standpunkte", "theme": "communication-argument", "level_evidence": "both ratings"}
+{"lemma": "absichtlich", "pos": "adjective", "level": "B1", "zipf": 4.01, "hint": "deliberate", "theme": "describing", "level_evidence": "both ratings"}
+{"lemma": "einnehmen", "pos": "verb", "level": "B1", "zipf": 4.01, "hint": "to take (medicine), to occupy", "separable_prefix": "ein", "theme": "body-health", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "gründlich", "pos": "adjective", "level": "B1", "zipf": 4.01, "hint": "thorough", "theme": "describing", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "sanft", "pos": "adjective", "level": "B1", "zipf": 4.01, "hint": "gentle", "theme": "supplement", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "verhandeln", "pos": "verb", "level": "B1", "zipf": 4.01, "hint": "to negotiate", "theme": "work", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "widersprechen", "pos": "verb", "level": "B1", "zipf": 4.01, "hint": "to contradict", "theme": "communication-argument", "level_evidence": "both ratings"}
+{"lemma": "äußere", "pos": "adjective", "level": "B1", "zipf": 4.01, "hint": "outer", "theme": "describing", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "Bär", "pos": "noun", "level": "B1", "zipf": 4.0, "hint": "bear", "gender": "m", "plural": "Bären", "theme": "nature-environment", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "Christ", "pos": "noun", "level": "B1", "zipf": 4.0, "hint": "Christian", "gender": "m", "plural": "Christen", "theme": "society-politics", "level_evidence": "both ratings"}
+{"lemma": "Daumen drücken", "pos": "idiom", "level": "B1", "zipf": 4.0, "hint": "to keep one's fingers crossed", "theme": "grammar-words", "level_evidence": "both ratings"}
+{"lemma": "Gewerkschaft", "pos": "noun", "level": "B1", "zipf": 4.0, "hint": "trade union", "gender": "f", "plural": "Gewerkschaften", "theme": "work", "level_evidence": "both ratings"}
+{"lemma": "Gottesdienst", "pos": "noun", "level": "B1", "zipf": 4.0, "hint": "church service", "gender": "m", "plural": "Gottesdienste", "theme": "society-politics", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "Knopf", "pos": "noun", "level": "B1", "zipf": 4.0, "hint": "button", "gender": "m", "plural": "Knöpfe", "theme": "clothes-accessories", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "Lebenslauf", "pos": "noun", "level": "B1", "zipf": 4.0, "hint": "CV", "gender": "m", "plural": "Lebensläufe", "theme": "work", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "Sonnenschein", "pos": "noun", "level": "B1", "zipf": 4.0, "hint": "sunshine", "gender": "m", "theme": "nature-environment", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "aggressiv", "pos": "adjective", "level": "B1", "zipf": 4.0, "hint": "aggressive", "theme": "supplement", "level_evidence": "both ratings"}
+{"lemma": "ausfallen", "pos": "verb", "level": "B1", "zipf": 4.0, "hint": "to be cancelled, to fail", "separable_prefix": "aus", "theme": "media-tech", "level_evidence": "both ratings"}
+{"lemma": "beten", "pos": "verb", "level": "B1", "zipf": 4.0, "hint": "to pray", "theme": "society-politics", "level_evidence": "both ratings"}
+{"lemma": "brutal", "pos": "adjective", "level": "B1", "zipf": 4.0, "hint": "brutal", "theme": "supplement", "level_evidence": "both ratings"}
+{"lemma": "eignen", "pos": "verb", "level": "B1", "zipf": 4.0, "hint": "to be suitable (sich eignen)", "reflexive": true, "theme": "verbs", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "klauen", "pos": "verb", "level": "B1", "zipf": 4.0, "hint": "to pinch, to steal", "theme": "society-politics", "level_evidence": "both ratings"}
+{"lemma": "verdächtigen", "pos": "verb", "level": "B1", "zipf": 4.0, "hint": "to suspect", "theme": "society-politics", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "vornehmen", "pos": "verb", "level": "B1", "zipf": 4.0, "hint": "to carry out (sich vornehmen: to resolve)", "separable_prefix": "vor", "theme": "verbs", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "zukünftig", "pos": "adjective", "level": "B1", "zipf": 4.0, "hint": "future", "theme": "describing", "level_evidence": "both ratings"}
+{"lemma": "Applaus", "pos": "noun", "level": "B1", "zipf": 3.99, "hint": "applause", "gender": "m", "theme": "free-time-culture", "level_evidence": "both ratings"}
+{"lemma": "Futter", "pos": "noun", "level": "B1", "zipf": 3.99, "hint": "animal food", "gender": "n", "theme": "supplement", "level_evidence": "both ratings"}
+{"lemma": "Hubschrauber", "pos": "noun", "level": "B1", "zipf": 3.99, "hint": "helicopter", "gender": "m", "plural": "Hubschrauber", "theme": "travel-transport", "level_evidence": "both ratings"}
+{"lemma": "Melodie", "pos": "noun", "level": "B1", "zipf": 3.99, "hint": "melody", "gender": "f", "plural": "Melodien", "theme": "free-time-culture", "level_evidence": "both ratings"}
+{"lemma": "Rohr", "pos": "noun", "level": "B1", "zipf": 3.99, "hint": "pipe, tube", "gender": "n", "plural": "Rohre", "theme": "house-furniture", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "Vertretung", "pos": "noun", "level": "B1", "zipf": 3.99, "hint": "stand-in, representation", "gender": "f", "plural": "Vertretungen", "theme": "work", "level_evidence": "both ratings"}
+{"lemma": "Wiederholung", "pos": "noun", "level": "B1", "zipf": 3.99, "hint": "repetition, revision", "gender": "f", "plural": "Wiederholungen", "theme": "supplement", "level_evidence": "one rating only"}
+{"lemma": "Währung", "pos": "noun", "level": "B1", "zipf": 3.99, "hint": "currency", "gender": "f", "plural": "Währungen", "theme": "travel-transport", "level_evidence": "both ratings"}
+{"lemma": "Zeichnung", "pos": "noun", "level": "B1", "zipf": 3.99, "hint": "drawing", "gender": "f", "plural": "Zeichnungen", "theme": "free-time-culture", "level_evidence": "both ratings"}
+{"lemma": "anonym", "pos": "adjective", "level": "B1", "zipf": 3.99, "hint": "anonymous", "theme": "describing", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "ausführen", "pos": "verb", "level": "B1", "zipf": 3.99, "hint": "to carry out, to take out", "separable_prefix": "aus", "theme": "supplement", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "mutig", "pos": "adjective", "level": "B1", "zipf": 3.99, "hint": "brave", "theme": "feelings-people", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "nebenan", "pos": "adverb", "level": "B1", "zipf": 3.99, "hint": "next door", "theme": "grammar-words", "level_evidence": "both ratings"}
+{"lemma": "permanent", "pos": "adjective", "level": "B1", "zipf": 3.99, "hint": "permanent", "theme": "argument-communication", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "soziales Netzwerk", "pos": "idiom", "level": "B1", "zipf": 3.99, "hint": "social network", "theme": "media-tech", "level_evidence": "both ratings"}
+{"lemma": "tagsüber", "pos": "adverb", "level": "B1", "zipf": 3.99, "hint": "during the day", "theme": "grammar-words", "level_evidence": "both ratings"}
+{"lemma": "worüber", "pos": "adverb", "level": "B1", "zipf": 3.99, "hint": "what about", "theme": "grammar-words", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "Blitz", "pos": "noun", "level": "B1", "zipf": 3.98, "hint": "lightning, flash", "gender": "m", "plural": "Blitze", "theme": "nature-environment", "level_evidence": "both ratings"}
+{"lemma": "Ernte", "pos": "noun", "level": "B1", "zipf": 3.98, "hint": "harvest", "gender": "f", "plural": "Ernten", "theme": "nature-environment", "level_evidence": "both ratings"}
+{"lemma": "Kiste", "pos": "noun", "level": "B1", "zipf": 3.98, "hint": "box, crate", "gender": "f", "plural": "Kisten", "theme": "shopping-money", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "Kommissar", "pos": "noun", "level": "B1", "zipf": 3.98, "hint": "(police) inspector", "gender": "m", "plural": "Kommissare", "theme": "supplement", "level_evidence": "one rating only"}
+{"lemma": "Komödie", "pos": "noun", "level": "B1", "zipf": 3.98, "hint": "comedy", "gender": "f", "plural": "Komödien", "theme": "free-time", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "Reichtum", "pos": "noun", "level": "B1", "zipf": 3.98, "hint": "wealth", "gender": "m", "plural": "Reichtümer", "theme": "shopping-money-services", "level_evidence": "both ratings"}
+{"lemma": "Rückseite", "pos": "noun", "level": "B1", "zipf": 3.98, "hint": "back, reverse", "gender": "f", "plural": "Rückseiten", "theme": "supplement", "level_evidence": "both ratings"}
+{"lemma": "Verkehrsunfall", "pos": "noun", "level": "B1", "zipf": 3.98, "hint": "traffic accident", "gender": "m", "plural": "Verkehrsunfälle", "theme": "travel-transport", "level_evidence": "both ratings"}
+{"lemma": "Verlierer", "pos": "noun", "level": "B1", "zipf": 3.98, "hint": "loser", "gender": "m", "plural": "Verlierer", "theme": "free-time-culture", "level_evidence": "both ratings"}
+{"lemma": "benehmen", "pos": "verb", "level": "B1", "zipf": 3.98, "hint": "to behave (sich benehmen)", "reflexive": true, "theme": "identity-people", "level_evidence": "both ratings"}
+{"lemma": "betonen", "pos": "verb", "level": "B1", "zipf": 3.98, "hint": "to stress", "theme": "communication-argument", "level_evidence": "both ratings"}
+{"lemma": "betreffen", "pos": "verb", "level": "B1", "zipf": 3.98, "hint": "to concern", "theme": "verbs", "level_evidence": "both ratings"}
+{"lemma": "glücklicherweise", "pos": "adverb", "level": "B1", "zipf": 3.98, "hint": "fortunately", "theme": "grammar-words", "level_evidence": "both ratings"}
+{"lemma": "verleihen", "pos": "verb", "level": "B1", "zipf": 3.98, "hint": "to lend, to award", "theme": "shopping-money-services", "level_evidence": "both ratings"}
+{"lemma": "verwandt", "pos": "adjective", "level": "B1", "zipf": 3.98, "hint": "related", "theme": "family-relationships", "level_evidence": "both ratings"}
+{"lemma": "wöchentlich", "pos": "adjective", "level": "B1", "zipf": 3.98, "hint": "weekly", "theme": "time", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "Beleidigung", "pos": "noun", "level": "B1", "zipf": 3.97, "hint": "insult", "gender": "f", "plural": "Beleidigungen", "theme": "feelings", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "Erholung", "pos": "noun", "level": "B1", "zipf": 3.97, "hint": "rest, recovery", "gender": "f", "theme": "travel", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "Filiale", "pos": "noun", "level": "B1", "zipf": 3.97, "hint": "branch", "gender": "f", "plural": "Filialen", "theme": "work-economy", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "Fotograf", "pos": "noun", "level": "B1", "zipf": 3.97, "hint": "photographer", "gender": "m", "plural": "Fotografen", "theme": "supplement", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "Nagel", "pos": "noun", "level": "B1", "zipf": 3.97, "hint": "nail", "gender": "m", "plural": "Nägel", "theme": "house-furniture", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "Schach", "pos": "noun", "level": "B1", "zipf": 3.97, "hint": "chess", "gender": "n", "theme": "free-time", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "Zeile", "pos": "noun", "level": "B1", "zipf": 3.97, "hint": "line", "gender": "f", "plural": "Zeilen", "theme": "education", "level_evidence": "both ratings"}
+{"lemma": "einsam", "pos": "adjective", "level": "B1", "zipf": 3.97, "hint": "lonely", "theme": "feelings-people", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "eintreten", "pos": "verb", "level": "B1", "zipf": 3.97, "hint": "to enter, to join", "separable_prefix": "ein", "theme": "supplement", "level_evidence": "both ratings"}
+{"lemma": "erleichtern", "pos": "verb", "level": "B1", "zipf": 3.97, "hint": "to make easier", "theme": "verbs", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "feucht", "pos": "adjective", "level": "B1", "zipf": 3.97, "hint": "damp", "theme": "nature-environment", "level_evidence": "both ratings"}
+{"lemma": "gewaltig", "pos": "adjective", "level": "B1", "zipf": 3.97, "hint": "huge", "theme": "describing", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "orientieren", "pos": "verb", "level": "B1", "zipf": 3.97, "hint": "to orient oneself (sich orientieren)", "reflexive": true, "theme": "verbs", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "sperren", "pos": "verb", "level": "B1", "zipf": 3.97, "hint": "to block, to lock", "theme": "house-furniture", "level_evidence": "both ratings"}
+{"lemma": "staatlich", "pos": "adjective", "level": "B1", "zipf": 3.97, "hint": "state-run, government", "theme": "society-politics", "level_evidence": "both ratings"}
+{"lemma": "zusehen", "pos": "verb", "level": "B1", "zipf": 3.97, "hint": "to watch", "separable_prefix": "zu", "theme": "supplement", "level_evidence": "both ratings"}
+{"lemma": "Enttäuschung", "pos": "noun", "level": "B1", "zipf": 3.96, "hint": "disappointment", "gender": "f", "plural": "Enttäuschungen", "theme": "feelings", "level_evidence": "both ratings"}
+{"lemma": "Gebet", "pos": "noun", "level": "B1", "zipf": 3.96, "hint": "prayer", "gender": "n", "plural": "Gebete", "theme": "society-politics", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "Infektion", "pos": "noun", "level": "B1", "zipf": 3.96, "hint": "infection", "gender": "f", "plural": "Infektionen", "theme": "body-health", "level_evidence": "both ratings"}
+{"lemma": "Klimaschutz", "pos": "noun", "level": "B1", "zipf": 3.96, "hint": "climate protection", "gender": "m", "theme": "nature-environment", "level_evidence": "both ratings"}
+{"lemma": "Osteuropa", "pos": "noun", "level": "B1", "zipf": 3.96, "hint": "Eastern Europe", "gender": "n", "theme": "supplement", "level_evidence": "both ratings"}
+{"lemma": "Reinigung", "pos": "noun", "level": "B1", "zipf": 3.96, "hint": "cleaning, dry cleaner's", "gender": "f", "plural": "Reinigungen", "theme": "work", "level_evidence": "both ratings"}
+{"lemma": "Verbrauch", "pos": "noun", "level": "B1", "zipf": 3.96, "hint": "consumption", "gender": "m", "theme": "nature-environment", "level_evidence": "both ratings"}
+{"lemma": "bearbeiten", "pos": "verb", "level": "B1", "zipf": 3.96, "hint": "to edit, to process", "theme": "media-tech", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "gekocht", "pos": "adjective", "level": "B1", "zipf": 3.96, "hint": "boiled, cooked", "theme": "food-cooking", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "gepflegt", "pos": "adjective", "level": "B1", "zipf": 3.96, "hint": "well-groomed", "theme": "clothes-appearance", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "hintereinander", "pos": "adverb", "level": "B1", "zipf": 3.96, "hint": "one after the other", "theme": "grammar-words", "level_evidence": "both ratings"}
+{"lemma": "irren", "pos": "verb", "level": "B1", "zipf": 3.96, "hint": "to be mistaken (sich irren)", "reflexive": true, "theme": "argument-communication", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "realistisch", "pos": "adjective", "level": "B1", "zipf": 3.96, "hint": "realistic", "theme": "describing", "level_evidence": "both ratings"}
+{"lemma": "schämen", "pos": "verb", "level": "B1", "zipf": 3.96, "hint": "to be ashamed (sich schämen)", "reflexive": true, "theme": "feelings", "level_evidence": "both ratings"}
+{"lemma": "weitermachen", "pos": "verb", "level": "B1", "zipf": 3.96, "hint": "to carry on", "separable_prefix": "weiter", "theme": "time", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "wertvoll", "pos": "adjective", "level": "B1", "zipf": 3.96, "hint": "valuable", "theme": "shopping-money-services", "level_evidence": "both ratings"}
+{"lemma": "westlich", "pos": "adjective", "level": "B1", "zipf": 3.96, "hint": "western", "theme": "describing", "level_evidence": "both ratings"}
+{"lemma": "wirksam", "pos": "adjective", "level": "B1", "zipf": 3.96, "hint": "effective", "theme": "describing", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "überfallen", "pos": "verb", "level": "B1", "zipf": 3.96, "hint": "to attack, to rob", "theme": "society-politics", "level_evidence": "both ratings"}
+{"lemma": "Aufsatz", "pos": "noun", "level": "B1", "zipf": 3.95, "hint": "essay", "gender": "m", "plural": "Aufsätze", "theme": "education-science", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "Benutzer", "pos": "noun", "level": "B1", "zipf": 3.95, "hint": "user", "gender": "m", "plural": "Benutzer", "theme": "media-tech", "level_evidence": "both ratings"}
+{"lemma": "Jude", "pos": "noun", "level": "B1", "zipf": 3.95, "hint": "Jew", "gender": "m", "plural": "Juden", "theme": "society-politics", "level_evidence": "both ratings"}
+{"lemma": "Leber", "pos": "noun", "level": "B1", "zipf": 3.95, "hint": "liver", "gender": "f", "plural": "Lebern", "theme": "body-health", "level_evidence": "both ratings"}
+{"lemma": "Pension", "pos": "noun", "level": "B1", "zipf": 3.95, "hint": "guest house, retirement pension", "gender": "f", "plural": "Pensionen", "theme": "travel", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "Porto", "pos": "noun", "level": "B1", "zipf": 3.95, "hint": "postage", "gender": "n", "plural": "Portos", "theme": "shopping-money-services", "level_evidence": "both ratings"}
+{"lemma": "Sauna", "pos": "noun", "level": "B1", "zipf": 3.95, "hint": "sauna", "gender": "f", "plural": "Saunen", "theme": "free-time-culture", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "Schiedsrichter", "pos": "noun", "level": "B1", "zipf": 3.95, "hint": "referee", "gender": "m", "plural": "Schiedsrichter", "theme": "free-time-culture", "level_evidence": "both ratings"}
+{"lemma": "Tageszeitung", "pos": "noun", "level": "B1", "zipf": 3.95, "hint": "daily newspaper", "gender": "f", "plural": "Tageszeitungen", "theme": "media-tech", "level_evidence": "both ratings"}
+{"lemma": "Tastatur", "pos": "noun", "level": "B1", "zipf": 3.95, "hint": "keyboard", "gender": "f", "plural": "Tastaturen", "theme": "media-tech", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "Wunde", "pos": "noun", "level": "B1", "zipf": 3.95, "hint": "wound", "gender": "f", "plural": "Wunden", "theme": "body-health", "level_evidence": "both ratings"}
+{"lemma": "anstellen", "pos": "verb", "level": "B1", "zipf": 3.95, "hint": "to queue (sich anstellen), to employ", "separable_prefix": "an", "theme": "shopping-money-services", "level_evidence": "both ratings"}
+{"lemma": "besetzen", "pos": "verb", "level": "B1", "zipf": 3.95, "hint": "to occupy", "theme": "supplement", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "engagieren", "pos": "verb", "level": "B1", "zipf": 3.95, "hint": "to be committed (sich engagieren)", "reflexive": true, "theme": "society-politics", "level_evidence": "both ratings"}
+{"lemma": "rückwärts", "pos": "adverb", "level": "B1", "zipf": 3.95, "hint": "backwards", "theme": "city-transport", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "wahrnehmen", "pos": "verb", "level": "B1", "zipf": 3.95, "hint": "to perceive", "separable_prefix": "wahr", "theme": "verbs", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "Entlassung", "pos": "noun", "level": "B1", "zipf": 3.94, "hint": "dismissal", "gender": "f", "plural": "Entlassungen", "theme": "work", "level_evidence": "both ratings"}
+{"lemma": "Fleck", "pos": "noun", "level": "B1", "zipf": 3.94, "hint": "stain", "gender": "m", "plural": "Flecken", "theme": "clothes-appearance", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "Gebirge", "pos": "noun", "level": "B1", "zipf": 3.94, "hint": "mountain range", "gender": "n", "plural": "Gebirge", "theme": "nature-environment", "level_evidence": "both ratings"}
+{"lemma": "Kaninchen", "pos": "noun", "level": "B1", "zipf": 3.94, "hint": "rabbit", "gender": "n", "plural": "Kaninchen", "theme": "nature-environment", "level_evidence": "both ratings"}
+{"lemma": "Kompromiss", "pos": "noun", "level": "B1", "zipf": 3.94, "hint": "compromise", "gender": "m", "plural": "Kompromisse", "theme": "communication-argument", "level_evidence": "both ratings"}
+{"lemma": "ablehnen", "pos": "verb", "level": "B1", "zipf": 3.94, "hint": "to refuse, to reject", "separable_prefix": "ab", "theme": "shopping-money-services", "level_evidence": "both ratings"}
+{"lemma": "abstimmen", "pos": "verb", "level": "B1", "zipf": 3.94, "hint": "to vote", "separable_prefix": "ab", "theme": "supplement", "level_evidence": "both ratings"}
+{"lemma": "begründen", "pos": "verb", "level": "B1", "zipf": 3.94, "hint": "to give reasons for", "theme": "communication-argument", "level_evidence": "both ratings"}
+{"lemma": "berechnen", "pos": "verb", "level": "B1", "zipf": 3.94, "hint": "to calculate", "theme": "education-science", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "beruhigen", "pos": "verb", "level": "B1", "zipf": 3.94, "hint": "to calm (sich beruhigen)", "theme": "feelings", "level_evidence": "both ratings"}
+{"lemma": "drüben", "pos": "adverb", "level": "B1", "zipf": 3.94, "hint": "over there", "theme": "grammar-words", "level_evidence": "both ratings"}
+{"lemma": "ernähren", "pos": "verb", "level": "B1", "zipf": 3.94, "hint": "to eat, to feed oneself (sich ernähren)", "reflexive": true, "theme": "body-health", "level_evidence": "both ratings"}
+{"lemma": "heilen", "pos": "verb", "level": "B1", "zipf": 3.94, "hint": "to heal, to cure", "theme": "body-health", "level_evidence": "both ratings"}
+{"lemma": "menschlich", "pos": "adjective", "level": "B1", "zipf": 3.94, "hint": "human", "theme": "describing", "level_evidence": "both ratings"}
+{"lemma": "psychisch", "pos": "adjective", "level": "B1", "zipf": 3.94, "hint": "mental, psychological", "theme": "body-health", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "reif", "pos": "adjective", "level": "B1", "zipf": 3.94, "hint": "ripe", "theme": "food-cooking", "level_evidence": "both ratings"}
+{"lemma": "vergangen", "pos": "adjective", "level": "B1", "zipf": 3.94, "hint": "past, last", "theme": "supplement", "level_evidence": "both ratings"}
+{"lemma": "Überfall", "pos": "noun", "level": "B1", "zipf": 3.94, "hint": "hold-up, raid", "gender": "m", "plural": "Überfälle", "theme": "society-politics", "level_evidence": "both ratings"}
+{"lemma": "Chip", "pos": "noun", "level": "B1", "zipf": 3.93, "hint": "chip (electronic)", "gender": "m", "plural": "Chips", "theme": "media-tech", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "Geräusch", "pos": "noun", "level": "B1", "zipf": 3.93, "hint": "sound, noise", "gender": "n", "plural": "Geräusche", "theme": "supplement", "level_evidence": "both ratings"}
+{"lemma": "Treffpunkt", "pos": "noun", "level": "B1", "zipf": 3.93, "hint": "meeting place", "gender": "m", "plural": "Treffpunkte", "theme": "supplement", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "Umweltschutz", "pos": "noun", "level": "B1", "zipf": 3.93, "hint": "environmental protection", "gender": "m", "theme": "nature-environment", "level_evidence": "both ratings"}
+{"lemma": "Uniform", "pos": "noun", "level": "B1", "zipf": 3.93, "hint": "uniform", "gender": "f", "plural": "Uniformen", "theme": "clothes-accessories", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "ausschließen", "pos": "verb", "level": "B1", "zipf": 3.93, "hint": "to rule out, to exclude", "separable_prefix": "aus", "theme": "verbs", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "begeistern", "pos": "verb", "level": "B1", "zipf": 3.93, "hint": "to fill with enthusiasm", "theme": "feelings", "level_evidence": "both ratings"}
+{"lemma": "gegenwärtig", "pos": "adjective", "level": "B1", "zipf": 3.93, "hint": "present", "theme": "describing", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "heilig", "pos": "adjective", "level": "B1", "zipf": 3.93, "hint": "holy", "theme": "society-politics", "level_evidence": "both ratings"}
+{"lemma": "installieren", "pos": "verb", "level": "B1", "zipf": 3.93, "hint": "to install", "theme": "media-tech", "level_evidence": "both ratings"}
+{"lemma": "klassisch", "pos": "adjective", "level": "B1", "zipf": 3.93, "hint": "classical", "theme": "free-time-culture", "level_evidence": "both ratings"}
+{"lemma": "lenken", "pos": "verb", "level": "B1", "zipf": 3.93, "hint": "to steer", "theme": "travel-transport", "level_evidence": "both ratings"}
+{"lemma": "regieren", "pos": "verb", "level": "B1", "zipf": 3.93, "hint": "to govern", "theme": "society-politics", "level_evidence": "both ratings"}
+{"lemma": "unerwartet", "pos": "adjective", "level": "B1", "zipf": 3.93, "hint": "unexpected", "theme": "describing", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "Bundeskanzler", "pos": "noun", "level": "B1", "zipf": 3.92, "hint": "chancellor", "gender": "m", "plural": "Bundeskanzler", "theme": "society-politics", "level_evidence": "both ratings"}
+{"lemma": "Deckel", "pos": "noun", "level": "B1", "zipf": 3.92, "hint": "lid", "gender": "m", "plural": "Deckel", "theme": "supplement", "level_evidence": "both ratings"}
+{"lemma": "Diabetes", "pos": "noun", "level": "B1", "zipf": 3.92, "hint": "diabetes", "gender": "m", "theme": "body-health", "level_evidence": "both ratings"}
+{"lemma": "Export", "pos": "noun", "level": "B1", "zipf": 3.92, "hint": "export", "gender": "m", "plural": "Exporte", "theme": "society-politics", "level_evidence": "both ratings"}
+{"lemma": "Naturschutz", "pos": "noun", "level": "B1", "zipf": 3.92, "hint": "nature conservation", "gender": "m", "theme": "nature-environment", "level_evidence": "both ratings"}
+{"lemma": "Plakat", "pos": "noun", "level": "B1", "zipf": 3.92, "hint": "poster", "gender": "n", "plural": "Plakate", "theme": "supplement", "level_evidence": "both ratings"}
+{"lemma": "Senior", "pos": "noun", "level": "B1", "zipf": 3.92, "hint": "senior citizen", "gender": "m", "plural": "Senioren", "theme": "identity", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "aushalten", "pos": "verb", "level": "B1", "zipf": 3.92, "hint": "to stand, to bear", "separable_prefix": "aus", "theme": "feelings", "level_evidence": "both ratings"}
+{"lemma": "ausnahmsweise", "pos": "adverb", "level": "B1", "zipf": 3.92, "hint": "for once", "theme": "supplement", "level_evidence": "both ratings"}
+{"lemma": "erschöpft", "pos": "adjective", "level": "B1", "zipf": 3.92, "hint": "exhausted", "theme": "body-health", "level_evidence": "both ratings"}
+{"lemma": "herausfinden", "pos": "verb", "level": "B1", "zipf": 3.92, "hint": "to find out", "separable_prefix": "heraus", "theme": "communication-argument", "level_evidence": "both ratings"}
+{"lemma": "kommentieren", "pos": "verb", "level": "B1", "zipf": 3.92, "hint": "to comment on", "theme": "media-tech", "level_evidence": "both ratings"}
+{"lemma": "leuchten", "pos": "verb", "level": "B1", "zipf": 3.92, "hint": "to shine, to glow", "theme": "verbs", "level_evidence": "both ratings"}
+{"lemma": "naiv", "pos": "adjective", "level": "B1", "zipf": 3.92, "hint": "naive", "theme": "supplement", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "netto", "pos": "adverb", "level": "B1", "zipf": 3.92, "hint": "net (after tax)", "theme": "work", "level_evidence": "both ratings"}
+{"lemma": "sexuell", "pos": "adjective", "level": "B1", "zipf": 3.92, "hint": "sexual", "theme": "supplement", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "ungern", "pos": "adverb", "level": "B1", "zipf": 3.92, "hint": "reluctantly", "theme": "supplement", "level_evidence": "both ratings"}
+{"lemma": "unschuldig", "pos": "adjective", "level": "B1", "zipf": 3.92, "hint": "innocent", "theme": "society-politics", "level_evidence": "both ratings"}
+{"lemma": "zuverlässig", "pos": "adjective", "level": "B1", "zipf": 3.92, "hint": "reliable", "theme": "identity-people", "level_evidence": "both ratings"}
+{"lemma": "Diät", "pos": "noun", "level": "B1", "zipf": 3.91, "hint": "diet", "gender": "f", "plural": "Diäten", "theme": "body-health", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "Entspannung", "pos": "noun", "level": "B1", "zipf": 3.91, "hint": "relaxation", "gender": "f", "plural": "Entspannungen", "theme": "body-health", "level_evidence": "both ratings"}
+{"lemma": "Esel", "pos": "noun", "level": "B1", "zipf": 3.91, "hint": "donkey", "gender": "m", "plural": "Esel", "theme": "nature-environment", "level_evidence": "both ratings"}
+{"lemma": "Großstadt", "pos": "noun", "level": "B1", "zipf": 3.91, "hint": "big city", "gender": "f", "plural": "Großstädte", "theme": "home-city", "level_evidence": "ratings B2 and A2: middle"}
+{"lemma": "Lautsprecher", "pos": "noun", "level": "B1", "zipf": 3.91, "hint": "loudspeaker", "gender": "m", "plural": "Lautsprecher", "theme": "media-tech", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "Millimeter", "pos": "noun", "level": "B1", "zipf": 3.91, "hint": "millimetre", "gender": "m", "plural": "Millimeter", "theme": "supplement", "level_evidence": "both ratings"}
+{"lemma": "Nest", "pos": "noun", "level": "B1", "zipf": 3.91, "hint": "nest", "gender": "n", "plural": "Nester", "theme": "supplement", "level_evidence": "both ratings"}
+{"lemma": "Ozean", "pos": "noun", "level": "B1", "zipf": 3.91, "hint": "ocean", "gender": "m", "plural": "Ozeane", "theme": "nature-environment", "level_evidence": "both ratings"}
+{"lemma": "ahnen", "pos": "verb", "level": "B1", "zipf": 3.91, "hint": "to suspect, to guess", "theme": "verbs", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "angreifen", "pos": "verb", "level": "B1", "zipf": 3.91, "hint": "to attack", "separable_prefix": "an", "theme": "supplement", "level_evidence": "both ratings"}
+{"lemma": "befreundet", "pos": "adjective", "level": "B1", "zipf": 3.91, "hint": "friends (with)", "theme": "feelings-people", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "geheim", "pos": "adjective", "level": "B1", "zipf": 3.91, "hint": "secret", "theme": "describing", "level_evidence": "both ratings"}
+{"lemma": "golden", "pos": "adjective", "level": "B1", "zipf": 3.91, "hint": "golden", "theme": "clothes-appearance", "level_evidence": "both ratings"}
+{"lemma": "großzügig", "pos": "adjective", "level": "B1", "zipf": 3.91, "hint": "generous", "theme": "identity-people", "level_evidence": "both ratings"}
+{"lemma": "harmlos", "pos": "adjective", "level": "B1", "zipf": 3.91, "hint": "harmless", "theme": "argument-communication", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "hinunter", "pos": "adverb", "level": "B1", "zipf": 3.91, "hint": "down", "theme": "supplement", "level_evidence": "both ratings"}
+{"lemma": "loswerden", "pos": "verb", "level": "B1", "zipf": 3.91, "hint": "to get rid of", "separable_prefix": "los", "theme": "supplement", "level_evidence": "both ratings"}
+{"lemma": "verstärken", "pos": "verb", "level": "B1", "zipf": 3.91, "hint": "to strengthen", "theme": "supplement", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "östlich", "pos": "adjective", "level": "B1", "zipf": 3.91, "hint": "eastern", "theme": "describing", "level_evidence": "both ratings"}
+{"lemma": "Abfall", "pos": "noun", "level": "B1", "zipf": 3.9, "hint": "waste", "gender": "m", "plural": "Abfälle", "theme": "house-furniture", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "Akte", "pos": "noun", "level": "B1", "zipf": 3.9, "hint": "file", "gender": "f", "plural": "Akten", "theme": "work", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "Container", "pos": "noun", "level": "B1", "zipf": 3.9, "hint": "container", "gender": "m", "plural": "Container", "theme": "supplement", "level_evidence": "one rating only"}
+{"lemma": "Reisende", "pos": "noun", "level": "B1", "zipf": 3.9, "hint": "traveller", "gender": "m/f", "plural": "Reisenden", "theme": "travel-transport", "level_evidence": "both ratings"}
+{"lemma": "Wettkampf", "pos": "noun", "level": "B1", "zipf": 3.9, "hint": "competition", "gender": "m", "plural": "Wettkämpfe", "theme": "free-time-culture", "level_evidence": "both ratings"}
+{"lemma": "aufregen", "pos": "verb", "level": "B1", "zipf": 3.9, "hint": "to excite, to get upset (sich aufregen)", "separable_prefix": "auf", "theme": "feelings", "level_evidence": "both ratings"}
+{"lemma": "beleidigen", "pos": "verb", "level": "B1", "zipf": 3.9, "hint": "to insult", "theme": "feelings", "level_evidence": "both ratings"}
+{"lemma": "beschränken", "pos": "verb", "level": "B1", "zipf": 3.9, "hint": "to limit", "theme": "supplement", "level_evidence": "both ratings"}
+{"lemma": "blockieren", "pos": "verb", "level": "B1", "zipf": 3.9, "hint": "to block", "theme": "travel-transport", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "hinzufügen", "pos": "verb", "level": "B1", "zipf": 3.9, "hint": "to add", "separable_prefix": "hinzu", "theme": "food-cooking", "level_evidence": "both ratings"}
+{"lemma": "umbringen", "pos": "verb", "level": "B1", "zipf": 3.9, "hint": "to kill", "separable_prefix": "um", "theme": "supplement", "level_evidence": "both ratings"}
+{"lemma": "umfassen", "pos": "verb", "level": "B1", "zipf": 3.9, "hint": "to comprise", "theme": "verbs", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "Überschrift", "pos": "noun", "level": "B1", "zipf": 3.9, "hint": "heading", "gender": "f", "plural": "Überschriften", "theme": "education", "level_evidence": "both ratings"}
+{"lemma": "Akzent", "pos": "noun", "level": "B1", "zipf": 3.89, "hint": "accent", "gender": "m", "plural": "Akzente", "theme": "education", "level_evidence": "both ratings"}
+{"lemma": "Dialekt", "pos": "noun", "level": "B1", "zipf": 3.89, "hint": "dialect", "gender": "m", "plural": "Dialekte", "theme": "education", "level_evidence": "both ratings"}
+{"lemma": "Fell", "pos": "noun", "level": "B1", "zipf": 3.89, "hint": "fur, coat", "gender": "n", "plural": "Felle", "theme": "nature-environment", "level_evidence": "both ratings"}
+{"lemma": "Frost", "pos": "noun", "level": "B1", "zipf": 3.89, "hint": "frost", "gender": "m", "plural": "Fröste", "theme": "nature-environment", "level_evidence": "both ratings"}
+{"lemma": "Gärtner", "pos": "noun", "level": "B1", "zipf": 3.89, "hint": "gardener", "gender": "m", "plural": "Gärtner", "theme": "work", "level_evidence": "both ratings"}
+{"lemma": "Kostüm", "pos": "noun", "level": "B1", "zipf": 3.89, "hint": "costume, suit", "gender": "n", "plural": "Kostüme", "theme": "clothes-appearance", "level_evidence": "both ratings"}
+{"lemma": "Löwe", "pos": "noun", "level": "B1", "zipf": 3.89, "hint": "lion", "gender": "m", "plural": "Löwen", "theme": "nature-environment", "level_evidence": "both ratings"}
+{"lemma": "Rakete", "pos": "noun", "level": "B1", "zipf": 3.89, "hint": "rocket", "gender": "f", "plural": "Raketen", "theme": "nature-environment", "level_evidence": "both ratings"}
+{"lemma": "Streik", "pos": "noun", "level": "B1", "zipf": 3.89, "hint": "strike", "gender": "m", "plural": "Streiks", "theme": "work", "level_evidence": "both ratings"}
+{"lemma": "austauschen", "pos": "verb", "level": "B1", "zipf": 3.89, "hint": "to exchange", "separable_prefix": "aus", "theme": "communication-argument", "level_evidence": "both ratings"}
+{"lemma": "dramatisch", "pos": "adjective", "level": "B1", "zipf": 3.89, "hint": "dramatic", "theme": "culture-leisure", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "einführen", "pos": "verb", "level": "B1", "zipf": 3.89, "hint": "to introduce", "separable_prefix": "ein", "theme": "verbs", "level_evidence": "both ratings"}
+{"lemma": "neutral", "pos": "adjective", "level": "B1", "zipf": 3.89, "hint": "neutral", "theme": "society-politics", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "scheiden", "pos": "verb", "level": "B1", "zipf": 3.89, "hint": "to divorce (sich scheiden lassen)", "theme": "family-relationships", "level_evidence": "both ratings"}
+{"lemma": "speichern", "pos": "verb", "level": "B1", "zipf": 3.89, "hint": "to save (data), to store", "theme": "media-tech", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "Aussprache", "pos": "noun", "level": "B1", "zipf": 3.88, "hint": "pronunciation", "gender": "f", "theme": "school-study", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "Besonderheit", "pos": "noun", "level": "B1", "zipf": 3.88, "hint": "special feature", "gender": "f", "plural": "Besonderheiten", "theme": "supplement", "level_evidence": "both ratings"}
+{"lemma": "Bundeskanzlerin", "pos": "noun", "level": "B1", "zipf": 3.88, "hint": "chancellor (female)", "gender": "f", "plural": "Bundeskanzlerinnen", "theme": "society-politics", "level_evidence": "both ratings"}
+{"lemma": "Duft", "pos": "noun", "level": "B1", "zipf": 3.88, "hint": "scent", "gender": "m", "plural": "Düfte", "theme": "food-cooking", "level_evidence": "both ratings"}
+{"lemma": "Feuerwerk", "pos": "noun", "level": "B1", "zipf": 3.88, "hint": "fireworks", "gender": "n", "plural": "Feuerwerke", "theme": "free-time-culture", "level_evidence": "both ratings"}
+{"lemma": "Jahrzehnt", "pos": "noun", "level": "B1", "zipf": 3.88, "hint": "decade", "gender": "n", "plural": "Jahrzehnte", "theme": "society-politics", "level_evidence": "both ratings"}
+{"lemma": "Schublade", "pos": "noun", "level": "B1", "zipf": 3.88, "hint": "drawer", "gender": "f", "plural": "Schubladen", "theme": "house-furniture", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "abschneiden", "pos": "verb", "level": "B1", "zipf": 3.88, "hint": "to cut off", "separable_prefix": "ab", "theme": "supplement", "level_evidence": "both ratings"}
+{"lemma": "christlich", "pos": "adjective", "level": "B1", "zipf": 3.88, "hint": "Christian", "theme": "society-politics", "level_evidence": "both ratings"}
+{"lemma": "defekt", "pos": "adjective", "level": "B1", "zipf": 3.88, "hint": "defective", "theme": "media-tech", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "einzigartig", "pos": "adjective", "level": "B1", "zipf": 3.88, "hint": "unique", "theme": "describing", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "garantieren", "pos": "verb", "level": "B1", "zipf": 3.88, "hint": "to guarantee", "theme": "supplement", "level_evidence": "both ratings"}
+{"lemma": "musikalisch", "pos": "adjective", "level": "B1", "zipf": 3.88, "hint": "musical", "theme": "free-time-culture", "level_evidence": "both ratings"}
+{"lemma": "unzufrieden", "pos": "adjective", "level": "B1", "zipf": 3.88, "hint": "dissatisfied", "theme": "feelings-people", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "verwechseln", "pos": "verb", "level": "B1", "zipf": 3.88, "hint": "to mix up", "theme": "communication-argument", "level_evidence": "both ratings"}
+{"lemma": "vorläufig", "pos": "adjective", "level": "B1", "zipf": 3.88, "hint": "provisional", "theme": "describing", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "Ehepaar", "pos": "noun", "level": "B1", "zipf": 3.87, "hint": "married couple", "gender": "n", "plural": "Ehepaare", "theme": "family", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "Gerücht", "pos": "noun", "level": "B1", "zipf": 3.87, "hint": "rumour", "gender": "n", "plural": "Gerüchte", "theme": "supplement", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "Sonnenuntergang", "pos": "noun", "level": "B1", "zipf": 3.87, "hint": "sunset", "gender": "m", "plural": "Sonnenuntergänge", "theme": "nature-environment", "level_evidence": "both ratings"}
+{"lemma": "Taufe", "pos": "noun", "level": "B1", "zipf": 3.87, "hint": "christening", "gender": "f", "plural": "Taufen", "theme": "free-time-culture", "level_evidence": "both ratings"}
+{"lemma": "Vitamin", "pos": "noun", "level": "B1", "zipf": 3.87, "hint": "vitamin", "gender": "n", "plural": "Vitamine", "theme": "body-health", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "abschalten", "pos": "verb", "level": "B1", "zipf": 3.87, "hint": "to switch off", "separable_prefix": "ab", "theme": "media-tech", "level_evidence": "both ratings"}
+{"lemma": "basteln", "pos": "verb", "level": "B1", "zipf": 3.87, "hint": "to make things by hand", "theme": "free-time", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "klettern", "pos": "verb", "level": "B1", "zipf": 3.87, "hint": "to climb", "theme": "free-time", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "radikal", "pos": "adjective", "level": "B1", "zipf": 3.87, "hint": "radical", "theme": "describing", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "versichern", "pos": "verb", "level": "B1", "zipf": 3.87, "hint": "to insure, to assure", "theme": "shopping-money-services", "level_evidence": "both ratings"}
+{"lemma": "zusammenarbeiten", "pos": "verb", "level": "B1", "zipf": 3.87, "hint": "to work together", "separable_prefix": "zusammen", "theme": "work", "level_evidence": "both ratings"}
+{"lemma": "Einheimische", "pos": "noun", "level": "B1", "zipf": 3.86, "hint": "local (person)", "gender": "m/f", "plural": "Einheimischen", "theme": "supplement", "level_evidence": "one rating only"}
+{"lemma": "Klassik", "pos": "noun", "level": "B1", "zipf": 3.86, "hint": "classical music, classical period", "gender": "f", "theme": "free-time-culture", "level_evidence": "both ratings"}
+{"lemma": "Kontinent", "pos": "noun", "level": "B1", "zipf": 3.86, "hint": "continent", "gender": "m", "plural": "Kontinente", "theme": "nature-environment", "level_evidence": "both ratings"}
+{"lemma": "Wirt", "pos": "noun", "level": "B1", "zipf": 3.86, "hint": "landlord (pub)", "gender": "m", "plural": "Wirte", "theme": "food-cooking", "level_evidence": "both ratings"}
+{"lemma": "Zirkus", "pos": "noun", "level": "B1", "zipf": 3.86, "hint": "circus", "gender": "m", "plural": "Zirkusse", "theme": "free-time-culture", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "anhalten", "pos": "verb", "level": "B1", "zipf": 3.86, "hint": "to stop", "separable_prefix": "an", "theme": "city-transport", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "flüchten", "pos": "verb", "level": "B1", "zipf": 3.86, "hint": "to flee", "theme": "society-politics", "level_evidence": "both ratings"}
+{"lemma": "verringern", "pos": "verb", "level": "B1", "zipf": 3.86, "hint": "to reduce", "theme": "verbs", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "zweifeln", "pos": "verb", "level": "B1", "zipf": 3.86, "hint": "to doubt", "theme": "feelings", "level_evidence": "both ratings"}
+{"lemma": "Anweisung", "pos": "noun", "level": "B1", "zipf": 3.85, "hint": "instruction", "gender": "f", "plural": "Anweisungen", "theme": "communication-argument", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "Eimer", "pos": "noun", "level": "B1", "zipf": 3.85, "hint": "bucket", "gender": "m", "plural": "Eimer", "theme": "house-furniture", "level_evidence": "both ratings"}
+{"lemma": "Einnahme", "pos": "noun", "level": "B1", "zipf": 3.85, "hint": "income, takings", "gender": "f", "plural": "Einnahmen", "theme": "shopping-money-services", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "Einsamkeit", "pos": "noun", "level": "B1", "zipf": 3.85, "hint": "loneliness", "gender": "f", "theme": "feelings", "level_evidence": "both ratings"}
+{"lemma": "Langeweile", "pos": "noun", "level": "B1", "zipf": 3.85, "hint": "boredom", "gender": "f", "theme": "free-time-culture", "level_evidence": "both ratings"}
+{"lemma": "Mitarbeiterin", "pos": "noun", "level": "B1", "zipf": 3.85, "hint": "member of staff (female)", "gender": "f", "plural": "Mitarbeiterinnen", "theme": "work", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "Realschule", "pos": "noun", "level": "B1", "zipf": 3.85, "hint": "intermediate secondary school", "gender": "f", "plural": "Realschulen", "theme": "school-study", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "Tonne", "pos": "noun", "level": "B1", "zipf": 3.85, "hint": "ton, bin", "gender": "f", "plural": "Tonnen", "theme": "supplement", "level_evidence": "both ratings"}
+{"lemma": "Untertitel", "pos": "noun", "level": "B1", "zipf": 3.85, "hint": "subtitle", "gender": "m", "plural": "Untertitel", "theme": "media-tech", "level_evidence": "both ratings"}
+{"lemma": "Zufriedenheit", "pos": "noun", "level": "B1", "zipf": 3.85, "hint": "satisfaction", "gender": "f", "theme": "feelings", "level_evidence": "both ratings"}
+{"lemma": "gleichfalls", "pos": "adverb", "level": "B1", "zipf": 3.85, "hint": "likewise, you too", "theme": "grammar-words", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "lehnen", "pos": "verb", "level": "B1", "zipf": 3.85, "hint": "to lean", "theme": "verbs", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "ärgerlich", "pos": "adjective", "level": "B1", "zipf": 3.85, "hint": "annoying, annoyed", "theme": "feelings", "level_evidence": "both ratings"}
+{"lemma": "Fahrbahn", "pos": "noun", "level": "B1", "zipf": 3.84, "hint": "carriageway", "gender": "f", "plural": "Fahrbahnen", "theme": "travel-transport", "level_evidence": "both ratings"}
+{"lemma": "Frisur", "pos": "noun", "level": "B1", "zipf": 3.84, "hint": "hairstyle", "gender": "f", "plural": "Frisuren", "theme": "body-health", "level_evidence": "both ratings"}
+{"lemma": "Getreide", "pos": "noun", "level": "B1", "zipf": 3.84, "hint": "grain", "gender": "n", "plural": "Getreide", "theme": "nature-environment", "level_evidence": "both ratings"}
+{"lemma": "Immobilie", "pos": "noun", "level": "B1", "zipf": 3.84, "hint": "property, real estate", "gender": "f", "plural": "Immobilien", "theme": "house-furniture", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "Kompliment", "pos": "noun", "level": "B1", "zipf": 3.84, "hint": "compliment", "gender": "n", "plural": "Komplimente", "theme": "communication-argument", "level_evidence": "both ratings"}
+{"lemma": "Kunstwerk", "pos": "noun", "level": "B1", "zipf": 3.84, "hint": "work of art", "gender": "n", "plural": "Kunstwerke", "theme": "free-time-culture", "level_evidence": "both ratings"}
+{"lemma": "Mädel", "pos": "noun", "level": "B1", "zipf": 3.84, "hint": "girl (spoken)", "gender": "n", "plural": "Mädel", "theme": "supplement", "level_evidence": "both ratings"}
+{"lemma": "Neid", "pos": "noun", "level": "B1", "zipf": 3.84, "hint": "envy", "gender": "m", "theme": "feelings", "level_evidence": "both ratings"}
+{"lemma": "ablegen", "pos": "verb", "level": "B1", "zipf": 3.84, "hint": "to put down, to take off", "separable_prefix": "ab", "theme": "verbs", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "fortsetzen", "pos": "verb", "level": "B1", "zipf": 3.84, "hint": "to continue", "separable_prefix": "fort", "theme": "education", "level_evidence": "both ratings"}
+{"lemma": "frech", "pos": "adjective", "level": "B1", "zipf": 3.84, "hint": "cheeky", "theme": "identity-people", "level_evidence": "both ratings"}
+{"lemma": "steil", "pos": "adjective", "level": "B1", "zipf": 3.84, "hint": "steep", "theme": "nature-environment", "level_evidence": "both ratings"}
+{"lemma": "veranstalten", "pos": "verb", "level": "B1", "zipf": 3.84, "hint": "to organise, to put on", "theme": "free-time-culture", "level_evidence": "both ratings"}
+{"lemma": "Arbeitsbedingungen", "pos": "noun", "level": "B1", "zipf": 3.83, "hint": "working conditions", "plural_only": true, "theme": "work", "level_evidence": "both ratings"}
+{"lemma": "Dieb", "pos": "noun", "level": "B1", "zipf": 3.83, "hint": "thief", "gender": "m", "plural": "Diebe", "theme": "society-basics", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "Hygiene", "pos": "noun", "level": "B1", "zipf": 3.83, "hint": "hygiene", "gender": "f", "theme": "body-health", "level_evidence": "both ratings"}
+{"lemma": "Lunge", "pos": "noun", "level": "B1", "zipf": 3.83, "hint": "lung", "gender": "f", "plural": "Lungen", "theme": "body-health", "level_evidence": "both ratings"}
+{"lemma": "Ordner", "pos": "noun", "level": "B1", "zipf": 3.83, "hint": "folder", "gender": "m", "plural": "Ordner", "theme": "school-study", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "Teich", "pos": "noun", "level": "B1", "zipf": 3.83, "hint": "pond", "gender": "m", "plural": "Teiche", "theme": "nature-environment", "level_evidence": "both ratings"}
+{"lemma": "arabisch", "pos": "adjective", "level": "B1", "zipf": 3.83, "hint": "Arabic, Arab", "theme": "supplement", "level_evidence": "both ratings"}
+{"lemma": "bescheiden", "pos": "adjective", "level": "B1", "zipf": 3.83, "hint": "modest", "theme": "identity-people", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "demokratisch", "pos": "adjective", "level": "B1", "zipf": 3.83, "hint": "democratic", "theme": "society-politics", "level_evidence": "both ratings"}
+{"lemma": "einschalten", "pos": "verb", "level": "B1", "zipf": 3.83, "hint": "to switch on", "separable_prefix": "ein", "theme": "media-tech", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "schlucken", "pos": "verb", "level": "B1", "zipf": 3.83, "hint": "to swallow", "theme": "body-health", "level_evidence": "both ratings"}
+{"lemma": "schockiert", "pos": "adjective", "level": "B1", "zipf": 3.83, "hint": "shocked", "theme": "feelings", "level_evidence": "both ratings"}
+{"lemma": "Blüte", "pos": "noun", "level": "B1", "zipf": 3.82, "hint": "blossom", "gender": "f", "plural": "Blüten", "theme": "nature-environment", "level_evidence": "both ratings"}
+{"lemma": "Einbrecher", "pos": "noun", "level": "B1", "zipf": 3.82, "hint": "burglar", "gender": "m", "plural": "Einbrecher", "theme": "house-furniture", "level_evidence": "both ratings"}
+{"lemma": "Einwanderer", "pos": "noun", "level": "B1", "zipf": 3.82, "hint": "immigrant", "gender": "m", "plural": "Einwanderer", "theme": "identity-people", "level_evidence": "both ratings"}
+{"lemma": "Erfinder", "pos": "noun", "level": "B1", "zipf": 3.82, "hint": "inventor", "gender": "m", "plural": "Erfinder", "theme": "media-tech", "level_evidence": "both ratings"}
+{"lemma": "Vorhang", "pos": "noun", "level": "B1", "zipf": 3.82, "hint": "curtain", "gender": "m", "plural": "Vorhänge", "theme": "house-furniture", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "auflösen", "pos": "verb", "level": "B1", "zipf": 3.82, "hint": "to dissolve", "separable_prefix": "auf", "theme": "supplement", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "bestrafen", "pos": "verb", "level": "B1", "zipf": 3.82, "hint": "to punish", "theme": "society-politics", "level_evidence": "both ratings"}
+{"lemma": "offline", "pos": "adverb", "level": "B1", "zipf": 3.82, "hint": "offline", "theme": "media-tech", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "segeln", "pos": "verb", "level": "B1", "zipf": 3.82, "hint": "to sail", "theme": "free-time", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "stechen", "pos": "verb", "level": "B1", "zipf": 3.82, "hint": "to sting, to prick", "theme": "nature-environment", "level_evidence": "both ratings"}
+{"lemma": "Betriebssystem", "pos": "noun", "level": "B1", "zipf": 3.81, "hint": "operating system", "gender": "n", "plural": "Betriebssysteme", "theme": "media-tech", "level_evidence": "both ratings"}
+{"lemma": "Maurer", "pos": "noun", "level": "B1", "zipf": 3.81, "hint": "bricklayer", "gender": "m", "plural": "Maurer", "theme": "work", "level_evidence": "both ratings"}
+{"lemma": "Rollstuhl", "pos": "noun", "level": "B1", "zipf": 3.81, "hint": "wheelchair", "gender": "m", "plural": "Rollstühle", "theme": "identity-people", "level_evidence": "both ratings"}
+{"lemma": "Verpackung", "pos": "noun", "level": "B1", "zipf": 3.81, "hint": "packaging", "gender": "f", "plural": "Verpackungen", "theme": "shopping-money-services", "level_evidence": "both ratings"}
+{"lemma": "Wiedervereinigung", "pos": "noun", "level": "B1", "zipf": 3.81, "hint": "reunification", "gender": "f", "theme": "society-politics", "level_evidence": "both ratings"}
+{"lemma": "abhängen", "pos": "verb", "level": "B1", "zipf": 3.81, "hint": "to depend (on)", "separable_prefix": "ab", "theme": "verbs", "level_evidence": "both ratings"}
+{"lemma": "abschaffen", "pos": "verb", "level": "B1", "zipf": 3.81, "hint": "to abolish", "separable_prefix": "ab", "theme": "verbs", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "anfassen", "pos": "verb", "level": "B1", "zipf": 3.81, "hint": "to touch", "separable_prefix": "an", "theme": "verbs", "level_evidence": "both ratings"}
+{"lemma": "außergewöhnlich", "pos": "adjective", "level": "B1", "zipf": 3.81, "hint": "extraordinary", "theme": "describing", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "formulieren", "pos": "verb", "level": "B1", "zipf": 3.81, "hint": "to phrase", "theme": "education-science", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "nähern", "pos": "verb", "level": "B1", "zipf": 3.81, "hint": "to approach (sich nähern)", "reflexive": true, "theme": "verbs", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "schütteln", "pos": "verb", "level": "B1", "zipf": 3.81, "hint": "to shake", "theme": "verbs", "level_evidence": "both ratings"}
+{"lemma": "vergrößern", "pos": "verb", "level": "B1", "zipf": 3.81, "hint": "to enlarge", "theme": "verbs", "level_evidence": "both ratings"}
+{"lemma": "Ähnlichkeit", "pos": "noun", "level": "B1", "zipf": 3.81, "hint": "similarity", "gender": "f", "plural": "Ähnlichkeiten", "theme": "communication-argument", "level_evidence": "both ratings"}
+{"lemma": "Hase", "pos": "noun", "level": "B1", "zipf": 3.8, "hint": "hare, rabbit", "gender": "m", "plural": "Hasen", "theme": "family", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "Käfer", "pos": "noun", "level": "B1", "zipf": 3.8, "hint": "beetle", "gender": "m", "plural": "Käfer", "theme": "nature-environment", "level_evidence": "both ratings"}
+{"lemma": "Schiene", "pos": "noun", "level": "B1", "zipf": 3.8, "hint": "rail", "gender": "f", "plural": "Schienen", "theme": "travel-transport", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "Schnaps", "pos": "noun", "level": "B1", "zipf": 3.8, "hint": "schnapps", "gender": "m", "plural": "Schnäpse", "theme": "food-cooking", "level_evidence": "both ratings"}
+{"lemma": "ausreichen", "pos": "verb", "level": "B1", "zipf": 3.8, "hint": "to be enough", "separable_prefix": "aus", "theme": "verbs", "level_evidence": "both ratings"}
+{"lemma": "bedauern", "pos": "verb", "level": "B1", "zipf": 3.8, "hint": "to regret", "theme": "feelings", "level_evidence": "both ratings"}
+{"lemma": "bevorzugen", "pos": "verb", "level": "B1", "zipf": 3.8, "hint": "to prefer", "theme": "verbs", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "kleben", "pos": "verb", "level": "B1", "zipf": 3.8, "hint": "to stick, to glue", "theme": "house-furniture", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "riskieren", "pos": "verb", "level": "B1", "zipf": 3.8, "hint": "to risk", "theme": "verbs", "level_evidence": "both ratings"}
+{"lemma": "schmerzhaft", "pos": "adjective", "level": "B1", "zipf": 3.8, "hint": "painful", "theme": "body-health", "level_evidence": "both ratings"}
+{"lemma": "schüchtern", "pos": "adjective", "level": "B1", "zipf": 3.8, "hint": "shy", "theme": "feelings-people", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "ungerecht", "pos": "adjective", "level": "B1", "zipf": 3.8, "hint": "unfair", "theme": "society-politics", "level_evidence": "both ratings"}
+{"lemma": "vereinbaren", "pos": "verb", "level": "B1", "zipf": 3.8, "hint": "to arrange, to agree", "theme": "work", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "verpflichten", "pos": "verb", "level": "B1", "zipf": 3.8, "hint": "to oblige", "theme": "verbs", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "zittern", "pos": "verb", "level": "B1", "zipf": 3.8, "hint": "to tremble", "theme": "body-health", "level_evidence": "both ratings"}
+{"lemma": "Festplatte", "pos": "noun", "level": "B1", "zipf": 3.79, "hint": "hard drive", "gender": "f", "plural": "Festplatten", "theme": "media-tech", "level_evidence": "both ratings"}
+{"lemma": "Komponist", "pos": "noun", "level": "B1", "zipf": 3.79, "hint": "composer", "gender": "m", "plural": "Komponisten", "theme": "free-time-culture", "level_evidence": "both ratings"}
+{"lemma": "Kunststoff", "pos": "noun", "level": "B1", "zipf": 3.79, "hint": "plastic", "gender": "m", "plural": "Kunststoffe", "theme": "nature-environment", "level_evidence": "both ratings"}
+{"lemma": "Nahrungsmittel", "pos": "noun", "level": "B1", "zipf": 3.79, "hint": "foodstuff", "gender": "n", "plural": "Nahrungsmittel", "theme": "food-cooking", "level_evidence": "both ratings"}
+{"lemma": "Privatleben", "pos": "noun", "level": "B1", "zipf": 3.79, "hint": "private life", "gender": "n", "theme": "supplement", "level_evidence": "one rating only"}
+{"lemma": "Stempel", "pos": "noun", "level": "B1", "zipf": 3.79, "hint": "stamp", "gender": "m", "plural": "Stempel", "theme": "society-politics", "level_evidence": "both ratings"}
+{"lemma": "Zuhörer", "pos": "noun", "level": "B1", "zipf": 3.79, "hint": "listener", "gender": "m", "plural": "Zuhörer", "theme": "identity-people", "level_evidence": "both ratings"}
+{"lemma": "abbrechen", "pos": "verb", "level": "B1", "zipf": 3.79, "hint": "to break off, to drop out", "separable_prefix": "ab", "theme": "education", "level_evidence": "both ratings"}
+{"lemma": "beschließen", "pos": "verb", "level": "B1", "zipf": 3.79, "hint": "to decide", "theme": "communication-argument", "level_evidence": "both ratings"}
+{"lemma": "besiegen", "pos": "verb", "level": "B1", "zipf": 3.79, "hint": "to defeat", "theme": "free-time-culture", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "genügen", "pos": "verb", "level": "B1", "zipf": 3.79, "hint": "to be enough", "theme": "verbs", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "kippen", "pos": "verb", "level": "B1", "zipf": 3.79, "hint": "to tip", "theme": "verbs", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "lohnen", "pos": "verb", "level": "B1", "zipf": 3.79, "hint": "to be worth it (sich lohnen)", "reflexive": true, "theme": "shopping-money-services", "level_evidence": "both ratings"}
+{"lemma": "nutzlos", "pos": "adjective", "level": "B1", "zipf": 3.79, "hint": "useless", "theme": "describing", "level_evidence": "both ratings"}
+{"lemma": "optimistisch", "pos": "adjective", "level": "B1", "zipf": 3.79, "hint": "optimistic", "theme": "identity-people", "level_evidence": "both ratings"}
+{"lemma": "romantisch", "pos": "adjective", "level": "B1", "zipf": 3.79, "hint": "romantic", "theme": "free-time-culture", "level_evidence": "both ratings"}
+{"lemma": "rühren", "pos": "verb", "level": "B1", "zipf": 3.79, "hint": "to stir", "theme": "food-cooking", "level_evidence": "both ratings"}
+{"lemma": "Bedienung", "pos": "noun", "level": "B1", "zipf": 3.78, "hint": "service, waiter", "gender": "f", "plural": "Bedienungen", "theme": "food-cooking", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "Ente", "pos": "noun", "level": "B1", "zipf": 3.78, "hint": "duck", "gender": "f", "plural": "Enten", "theme": "nature-environment", "level_evidence": "both ratings"}
+{"lemma": "Erwartung", "pos": "noun", "level": "B1", "zipf": 3.78, "hint": "expectation", "gender": "f", "plural": "Erwartungen", "theme": "verbs", "level_evidence": "both ratings"}
+{"lemma": "Fähre", "pos": "noun", "level": "B1", "zipf": 3.78, "hint": "ferry", "gender": "f", "plural": "Fähren", "theme": "city-transport", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "Milliarde", "pos": "noun", "level": "B1", "zipf": 3.78, "hint": "billion", "gender": "f", "plural": "Milliarden", "theme": "supplement", "level_evidence": "both ratings"}
+{"lemma": "Tattoo", "pos": "noun", "level": "B1", "zipf": 3.78, "hint": "tattoo", "gender": "n", "plural": "Tattoos", "theme": "body-health", "level_evidence": "both ratings"}
+{"lemma": "Vorlesung", "pos": "noun", "level": "B1", "zipf": 3.78, "hint": "lecture", "gender": "f", "plural": "Vorlesungen", "theme": "education", "level_evidence": "both ratings"}
+{"lemma": "auswendig lernen", "pos": "idiom", "level": "B1", "zipf": 3.78, "hint": "to learn by heart", "theme": "education", "level_evidence": "both ratings"}
+{"lemma": "einmalig", "pos": "adjective", "level": "B1", "zipf": 3.78, "hint": "unique, one-off", "theme": "argument-communication", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "empfindlich", "pos": "adjective", "level": "B1", "zipf": 3.78, "hint": "sensitive, touchy", "theme": "identity-people", "level_evidence": "both ratings"}
+{"lemma": "flexibel", "pos": "adjective", "level": "B1", "zipf": 3.78, "hint": "flexible", "theme": "work", "level_evidence": "both ratings"}
+{"lemma": "loben", "pos": "verb", "level": "B1", "zipf": 3.78, "hint": "to praise", "theme": "communication-argument", "level_evidence": "both ratings"}
+{"lemma": "protestieren", "pos": "verb", "level": "B1", "zipf": 3.78, "hint": "to protest", "theme": "society-politics", "level_evidence": "both ratings"}
+{"lemma": "Blutdruck", "pos": "noun", "level": "B1", "zipf": 3.77, "hint": "blood pressure", "gender": "m", "theme": "body-health", "level_evidence": "both ratings"}
+{"lemma": "Dienstleistung", "pos": "noun", "level": "B1", "zipf": 3.77, "hint": "service", "gender": "f", "plural": "Dienstleistungen", "theme": "work", "level_evidence": "both ratings"}
+{"lemma": "Hauptrolle", "pos": "noun", "level": "B1", "zipf": 3.77, "hint": "leading role", "gender": "f", "plural": "Hauptrollen", "theme": "free-time-culture", "level_evidence": "both ratings"}
+{"lemma": "Leichtathletik", "pos": "noun", "level": "B1", "zipf": 3.77, "hint": "athletics", "gender": "f", "theme": "free-time-culture", "level_evidence": "both ratings"}
+{"lemma": "Nadel", "pos": "noun", "level": "B1", "zipf": 3.77, "hint": "needle", "gender": "f", "plural": "Nadeln", "theme": "clothes-appearance", "level_evidence": "both ratings"}
+{"lemma": "Schwangere", "pos": "noun", "level": "B1", "zipf": 3.77, "hint": "pregnant woman", "gender": "f", "plural": "Schwangeren", "theme": "supplement", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "bedeutend", "pos": "adjective", "level": "B1", "zipf": 3.77, "hint": "significant", "theme": "describing", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "bewundern", "pos": "verb", "level": "B1", "zipf": 3.77, "hint": "to admire", "theme": "culture-leisure", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "erschießen", "pos": "verb", "level": "B1", "zipf": 3.77, "hint": "to shoot dead", "theme": "supplement", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "neidisch", "pos": "adjective", "level": "B1", "zipf": 3.77, "hint": "envious", "theme": "identity-people", "level_evidence": "both ratings"}
+{"lemma": "rassistisch", "pos": "adjective", "level": "B1", "zipf": 3.77, "hint": "racist", "theme": "society-politics", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "schwitzen", "pos": "verb", "level": "B1", "zipf": 3.77, "hint": "to sweat", "theme": "body-health", "level_evidence": "both ratings"}
+{"lemma": "zusammenleben", "pos": "verb", "level": "B1", "zipf": 3.77, "hint": "to live together", "separable_prefix": "zusammen", "theme": "family-relationships", "level_evidence": "both ratings"}
+{"lemma": "Frosch", "pos": "noun", "level": "B1", "zipf": 3.76, "hint": "frog", "gender": "m", "plural": "Frösche", "theme": "nature-environment", "level_evidence": "both ratings"}
+{"lemma": "Impfung", "pos": "noun", "level": "B1", "zipf": 3.76, "hint": "vaccination", "gender": "f", "plural": "Impfungen", "theme": "body-health", "level_evidence": "both ratings"}
+{"lemma": "Wurzel", "pos": "noun", "level": "B1", "zipf": 3.76, "hint": "root", "gender": "f", "plural": "Wurzeln", "theme": "nature-environment", "level_evidence": "both ratings"}
+{"lemma": "aufheben", "pos": "verb", "level": "B1", "zipf": 3.76, "hint": "to pick up, to keep", "separable_prefix": "auf", "theme": "verbs", "level_evidence": "both ratings"}
+{"lemma": "einhalten", "pos": "verb", "level": "B1", "zipf": 3.76, "hint": "to keep to, to observe", "separable_prefix": "ein", "theme": "verbs", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "passiv", "pos": "adjective", "level": "B1", "zipf": 3.76, "hint": "passive", "theme": "describing", "level_evidence": "both ratings"}
+{"lemma": "trocknen", "pos": "verb", "level": "B1", "zipf": 3.76, "hint": "to dry", "theme": "house-furniture", "level_evidence": "both ratings"}
+{"lemma": "unsichtbar", "pos": "adjective", "level": "B1", "zipf": 3.76, "hint": "invisible", "theme": "describing", "level_evidence": "both ratings"}
+{"lemma": "unterhaltsam", "pos": "adjective", "level": "B1", "zipf": 3.76, "hint": "entertaining", "theme": "free-time-culture", "level_evidence": "both ratings"}
+{"lemma": "zurückgehen", "pos": "verb", "level": "B1", "zipf": 3.76, "hint": "to go back, to decrease", "separable_prefix": "zurück", "theme": "verbs", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "Besprechung", "pos": "noun", "level": "B1", "zipf": 3.75, "hint": "meeting", "gender": "f", "plural": "Besprechungen", "theme": "work", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "Dreieck", "pos": "noun", "level": "B1", "zipf": 3.75, "hint": "triangle", "gender": "n", "plural": "Dreiecke", "theme": "communication-argument", "level_evidence": "both ratings"}
+{"lemma": "Droge", "pos": "noun", "level": "B1", "zipf": 3.75, "hint": "drug", "gender": "f", "plural": "Drogen", "theme": "body-health", "level_evidence": "both ratings"}
+{"lemma": "Hexe", "pos": "noun", "level": "B1", "zipf": 3.75, "hint": "witch", "gender": "f", "plural": "Hexen", "theme": "supplement", "level_evidence": "both ratings"}
+{"lemma": "Hörer", "pos": "noun", "level": "B1", "zipf": 3.75, "hint": "listener, receiver", "gender": "m", "plural": "Hörer", "theme": "identity-people", "level_evidence": "both ratings"}
+{"lemma": "Lotto", "pos": "noun", "level": "B1", "zipf": 3.75, "hint": "lottery", "gender": "n", "theme": "free-time-culture", "level_evidence": "both ratings"}
+{"lemma": "Vorschrift", "pos": "noun", "level": "B1", "zipf": 3.75, "hint": "regulation", "gender": "f", "plural": "Vorschriften", "theme": "society-politics", "level_evidence": "both ratings"}
+{"lemma": "beeindrucken", "pos": "verb", "level": "B1", "zipf": 3.75, "hint": "to impress", "theme": "supplement", "level_evidence": "both ratings"}
+{"lemma": "beibringen", "pos": "verb", "level": "B1", "zipf": 3.75, "hint": "to teach (something to someone)", "separable_prefix": "bei", "theme": "school-study", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "eintragen", "pos": "verb", "level": "B1", "zipf": 3.75, "hint": "to enter (in a form)", "separable_prefix": "ein", "theme": "education", "level_evidence": "both ratings"}
+{"lemma": "füttern", "pos": "verb", "level": "B1", "zipf": 3.75, "hint": "to feed", "theme": "family", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "hindern", "pos": "verb", "level": "B1", "zipf": 3.75, "hint": "to hinder", "theme": "verbs", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "pfeifen", "pos": "verb", "level": "B1", "zipf": 3.75, "hint": "to whistle", "theme": "free-time-culture", "level_evidence": "both ratings"}
+{"lemma": "platzen", "pos": "verb", "level": "B1", "zipf": 3.75, "hint": "to burst", "theme": "verbs", "level_evidence": "both ratings"}
+{"lemma": "religiös", "pos": "adjective", "level": "B1", "zipf": 3.75, "hint": "religious", "theme": "society-politics", "level_evidence": "both ratings"}
+{"lemma": "verurteilen", "pos": "verb", "level": "B1", "zipf": 3.75, "hint": "to condemn, to sentence", "theme": "society-politics", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "Arbeitslose", "pos": "noun", "level": "B1", "zipf": 3.74, "hint": "unemployed person", "gender": "m/f", "plural": "Arbeitslosen", "theme": "work", "level_evidence": "both ratings"}
+{"lemma": "Landwirt", "pos": "noun", "level": "B1", "zipf": 3.74, "hint": "farmer", "gender": "m", "plural": "Landwirte", "theme": "work", "level_evidence": "both ratings"}
+{"lemma": "Nahverkehr", "pos": "noun", "level": "B1", "zipf": 3.74, "hint": "local transport", "gender": "m", "theme": "travel-transport", "level_evidence": "both ratings"}
+{"lemma": "Pflaster", "pos": "noun", "level": "B1", "zipf": 3.74, "hint": "plaster", "gender": "n", "plural": "Pflaster", "theme": "body-health", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "Referat", "pos": "noun", "level": "B1", "zipf": 3.74, "hint": "presentation, paper", "gender": "n", "plural": "Referate", "theme": "education", "level_evidence": "both ratings"}
+{"lemma": "Schnäppchen", "pos": "noun", "level": "B1", "zipf": 3.74, "hint": "bargain", "gender": "n", "plural": "Schnäppchen", "theme": "shopping-money-services", "level_evidence": "both ratings"}
+{"lemma": "Stammtisch", "pos": "noun", "level": "B1", "zipf": 3.74, "hint": "regulars' table", "gender": "m", "plural": "Stammtische", "theme": "food-cooking", "level_evidence": "both ratings"}
+{"lemma": "Synagoge", "pos": "noun", "level": "B1", "zipf": 3.74, "hint": "synagogue", "gender": "f", "plural": "Synagogen", "theme": "society-politics", "level_evidence": "both ratings"}
+{"lemma": "ehrenamtlich", "pos": "adjective", "level": "B1", "zipf": 3.74, "hint": "voluntary (unpaid)", "theme": "society-politics", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "medizinisch", "pos": "adjective", "level": "B1", "zipf": 3.74, "hint": "medical", "theme": "supplement", "level_evidence": "both ratings"}
+{"lemma": "Ast", "pos": "noun", "level": "B1", "zipf": 3.73, "hint": "branch", "gender": "m", "plural": "Äste", "theme": "nature-environment", "level_evidence": "both ratings"}
+{"lemma": "Beerdigung", "pos": "noun", "level": "B1", "zipf": 3.73, "hint": "funeral", "gender": "f", "plural": "Beerdigungen", "theme": "family-relationships", "level_evidence": "both ratings"}
+{"lemma": "Clown", "pos": "noun", "level": "B1", "zipf": 3.73, "hint": "clown", "gender": "m", "plural": "Clowns", "theme": "free-time-culture", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "Missverständnis", "pos": "noun", "level": "B1", "zipf": 3.73, "hint": "misunderstanding", "gender": "n", "plural": "Missverständnisse", "theme": "communication-argument", "level_evidence": "both ratings"}
+{"lemma": "Päckchen", "pos": "noun", "level": "B1", "zipf": 3.73, "hint": "small parcel", "gender": "n", "plural": "Päckchen", "theme": "shopping-money-services", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "Schläger", "pos": "noun", "level": "B1", "zipf": 3.73, "hint": "bat, racket", "gender": "m", "plural": "Schläger", "theme": "free-time-culture", "level_evidence": "both ratings"}
+{"lemma": "Selbstständige", "pos": "noun", "level": "B1", "zipf": 3.73, "hint": "self-employed person", "gender": "m/f", "plural": "Selbstständigen", "theme": "work", "level_evidence": "both ratings"}
+{"lemma": "Speck", "pos": "noun", "level": "B1", "zipf": 3.73, "hint": "bacon", "gender": "m", "theme": "food-cooking", "level_evidence": "both ratings"}
+{"lemma": "Torwart", "pos": "noun", "level": "B1", "zipf": 3.73, "hint": "goalkeeper", "gender": "m", "plural": "Torwarte", "theme": "free-time-culture", "level_evidence": "both ratings"}
+{"lemma": "Transporter", "pos": "noun", "level": "B1", "zipf": 3.73, "hint": "van", "gender": "m", "plural": "Transporter", "theme": "travel-transport", "level_evidence": "both ratings"}
+{"lemma": "Wurm", "pos": "noun", "level": "B1", "zipf": 3.73, "hint": "worm", "gender": "m", "plural": "Würmer", "theme": "nature-environment", "level_evidence": "both ratings"}
+{"lemma": "beißen", "pos": "verb", "level": "B1", "zipf": 3.73, "hint": "to bite", "theme": "food-cooking", "level_evidence": "both ratings"}
+{"lemma": "geduldig", "pos": "adjective", "level": "B1", "zipf": 3.73, "hint": "patient", "theme": "identity-people", "level_evidence": "both ratings"}
+{"lemma": "gesellschaftlich", "pos": "adjective", "level": "B1", "zipf": 3.73, "hint": "social", "theme": "society-politics", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "liberal", "pos": "adjective", "level": "B1", "zipf": 3.73, "hint": "liberal", "theme": "society-politics", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "renoviert", "pos": "adjective", "level": "B1", "zipf": 3.73, "hint": "renovated", "theme": "house-furniture", "level_evidence": "both ratings"}
+{"lemma": "Braten", "pos": "noun", "level": "B1", "zipf": 3.72, "hint": "roast", "gender": "m", "plural": "Braten", "theme": "food-cooking", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "Fels", "pos": "noun", "level": "B1", "zipf": 3.72, "hint": "rock", "gender": "m", "plural": "Felsen", "theme": "nature-environment", "level_evidence": "both ratings"}
+{"lemma": "Fortbildung", "pos": "noun", "level": "B1", "zipf": 3.72, "hint": "further training", "gender": "f", "plural": "Fortbildungen", "theme": "education", "level_evidence": "both ratings"}
+{"lemma": "Freibad", "pos": "noun", "level": "B1", "zipf": 3.72, "hint": "outdoor pool", "gender": "n", "plural": "Freibäder", "theme": "free-time-culture", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "Gasthaus", "pos": "noun", "level": "B1", "zipf": 3.72, "hint": "inn", "gender": "n", "plural": "Gasthäuser", "theme": "food-cooking", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "Geschäftsmann", "pos": "noun", "level": "B1", "zipf": 3.72, "hint": "businessman", "gender": "m", "plural": "Geschäftsleute", "theme": "work", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "Karton", "pos": "noun", "level": "B1", "zipf": 3.72, "hint": "cardboard box", "gender": "m", "plural": "Kartons", "theme": "shopping-money", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "Olympische Spiele", "pos": "idiom", "level": "B1", "zipf": 3.72, "hint": "Olympic Games", "theme": "free-time-culture", "level_evidence": "both ratings"}
+{"lemma": "Würfel", "pos": "noun", "level": "B1", "zipf": 3.72, "hint": "dice, cube", "gender": "m", "plural": "Würfel", "theme": "free-time-culture", "level_evidence": "both ratings"}
+{"lemma": "braten", "pos": "verb", "level": "B1", "zipf": 3.72, "hint": "to fry, to roast", "theme": "food-cooking", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "Affe", "pos": "noun", "level": "B1", "zipf": 3.71, "hint": "monkey, ape", "gender": "m", "plural": "Affen", "theme": "nature-environment", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "Creme", "pos": "noun", "level": "B1", "zipf": 3.71, "hint": "cream", "gender": "f", "plural": "Cremes", "theme": "body-health", "level_evidence": "both ratings"}
+{"lemma": "Nerv", "pos": "noun", "level": "B1", "zipf": 3.71, "hint": "nerve", "gender": "m", "plural": "Nerven", "theme": "body-health", "level_evidence": "both ratings"}
+{"lemma": "Schmutz", "pos": "noun", "level": "B1", "zipf": 3.71, "hint": "dirt", "gender": "m", "theme": "house-furniture", "level_evidence": "both ratings"}
+{"lemma": "Schwager", "pos": "noun", "level": "B1", "zipf": 3.71, "hint": "brother-in-law", "gender": "m", "plural": "Schwäger", "theme": "family-relationships", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "Sekt", "pos": "noun", "level": "B1", "zipf": 3.71, "hint": "sparkling wine", "gender": "m", "plural": "Sekte", "theme": "food-cooking", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "Zauberer", "pos": "noun", "level": "B1", "zipf": 3.71, "hint": "magician", "gender": "m", "plural": "Zauberer", "theme": "free-time-culture", "level_evidence": "both ratings"}
+{"lemma": "ernten", "pos": "verb", "level": "B1", "zipf": 3.71, "hint": "to harvest", "theme": "nature-environment", "level_evidence": "both ratings"}
+{"lemma": "motivieren", "pos": "verb", "level": "B1", "zipf": 3.71, "hint": "to motivate", "theme": "supplement", "level_evidence": "both ratings"}
+{"lemma": "schädlich", "pos": "adjective", "level": "B1", "zipf": 3.71, "hint": "harmful", "theme": "body-health", "level_evidence": "both ratings"}
+{"lemma": "verzeihen", "pos": "verb", "level": "B1", "zipf": 3.71, "hint": "to forgive", "theme": "communication-argument", "level_evidence": "both ratings"}
+{"lemma": "wiegen", "pos": "verb", "level": "B1", "zipf": 3.71, "hint": "to weigh", "theme": "verbs", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "Auswirkung", "pos": "noun", "level": "B1", "zipf": 3.7, "hint": "effect", "gender": "f", "plural": "Auswirkungen", "theme": "communication-argument", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "Biografie", "pos": "noun", "level": "B1", "zipf": 3.7, "hint": "biography", "gender": "f", "plural": "Biografien", "theme": "free-time-culture", "level_evidence": "both ratings"}
+{"lemma": "Ehrlichkeit", "pos": "noun", "level": "B1", "zipf": 3.7, "hint": "honesty", "gender": "f", "theme": "identity-people", "level_evidence": "both ratings"}
+{"lemma": "Eifersucht", "pos": "noun", "level": "B1", "zipf": 3.7, "hint": "jealousy", "gender": "f", "theme": "feelings", "level_evidence": "both ratings"}
+{"lemma": "Hochwasser", "pos": "noun", "level": "B1", "zipf": 3.7, "hint": "high water, flood", "gender": "n", "plural": "Hochwasser", "theme": "nature-environment", "level_evidence": "both ratings"}
+{"lemma": "Import", "pos": "noun", "level": "B1", "zipf": 3.7, "hint": "import", "gender": "m", "plural": "Importe", "theme": "society-politics", "level_evidence": "both ratings"}
+{"lemma": "Taste", "pos": "noun", "level": "B1", "zipf": 3.7, "hint": "key, button", "gender": "f", "plural": "Tasten", "theme": "media-tech", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "Tierheim", "pos": "noun", "level": "B1", "zipf": 3.7, "hint": "animal shelter", "gender": "n", "plural": "Tierheime", "theme": "nature-environment", "level_evidence": "both ratings"}
+{"lemma": "abstellen", "pos": "verb", "level": "B1", "zipf": 3.7, "hint": "to turn off, to park", "separable_prefix": "ab", "theme": "verbs", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "brutto", "pos": "adverb", "level": "B1", "zipf": 3.7, "hint": "gross (before tax)", "theme": "work", "level_evidence": "both ratings"}
+{"lemma": "dreckig", "pos": "adjective", "level": "B1", "zipf": 3.7, "hint": "dirty", "theme": "describing", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "einbauen", "pos": "verb", "level": "B1", "zipf": 3.7, "hint": "to install, to fit", "separable_prefix": "ein", "theme": "supplement", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "folgend", "pos": "adjective", "level": "B1", "zipf": 3.7, "hint": "following", "theme": "second-pack", "level_evidence": "second German pack B2, second rating B1: frequency decided"}
+{"lemma": "vorlesen", "pos": "verb", "level": "B1", "zipf": 3.7, "hint": "to read aloud", "separable_prefix": "vor", "theme": "school-study", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "Übergewicht", "pos": "noun", "level": "B1", "zipf": 3.7, "hint": "excess weight", "gender": "n", "theme": "body-health", "level_evidence": "both ratings"}
+{"lemma": "überqueren", "pos": "verb", "level": "B1", "zipf": 3.7, "hint": "to cross", "theme": "city-transport", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "Besichtigung", "pos": "noun", "level": "B1", "zipf": 3.69, "hint": "viewing, visit", "gender": "f", "plural": "Besichtigungen", "theme": "house-furniture", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "Bremse", "pos": "noun", "level": "B1", "zipf": 3.69, "hint": "brake", "gender": "f", "plural": "Bremsen", "theme": "travel-transport", "level_evidence": "both ratings"}
+{"lemma": "Hüfte", "pos": "noun", "level": "B1", "zipf": 3.69, "hint": "hip", "gender": "f", "plural": "Hüften", "theme": "body-health", "level_evidence": "both ratings"}
+{"lemma": "Makler", "pos": "noun", "level": "B1", "zipf": 3.69, "hint": "estate agent", "gender": "m", "plural": "Makler", "theme": "house-furniture", "level_evidence": "both ratings"}
+{"lemma": "Rechtschreibung", "pos": "noun", "level": "B1", "zipf": 3.69, "hint": "spelling", "gender": "f", "theme": "education", "level_evidence": "both ratings"}
+{"lemma": "Sonnenaufgang", "pos": "noun", "level": "B1", "zipf": 3.69, "hint": "sunrise", "gender": "m", "plural": "Sonnenaufgänge", "theme": "nature-environment", "level_evidence": "both ratings"}
+{"lemma": "Taube", "pos": "noun", "level": "B1", "zipf": 3.69, "hint": "pigeon, dove", "gender": "f", "plural": "Tauben", "theme": "nature-environment", "level_evidence": "both ratings"}
+{"lemma": "Vulkan", "pos": "noun", "level": "B1", "zipf": 3.69, "hint": "volcano", "gender": "m", "plural": "Vulkane", "theme": "nature-environment", "level_evidence": "both ratings"}
+{"lemma": "angeln", "pos": "verb", "level": "B1", "zipf": 3.69, "hint": "to fish", "theme": "free-time", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "befragen", "pos": "verb", "level": "B1", "zipf": 3.69, "hint": "to question, to survey", "theme": "supplement", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "konservativ", "pos": "adjective", "level": "B1", "zipf": 3.69, "hint": "conservative", "theme": "society-politics", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "künstlerisch", "pos": "adjective", "level": "B1", "zipf": 3.69, "hint": "artistic", "theme": "free-time-culture", "level_evidence": "both ratings"}
+{"lemma": "tragisch", "pos": "adjective", "level": "B1", "zipf": 3.69, "hint": "tragic", "theme": "free-time-culture", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "verfassen", "pos": "verb", "level": "B1", "zipf": 3.69, "hint": "to write", "theme": "media-tech", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "verschicken", "pos": "verb", "level": "B1", "zipf": 3.69, "hint": "to send out", "theme": "media-tech", "level_evidence": "both ratings"}
+{"lemma": "überholen", "pos": "verb", "level": "B1", "zipf": 3.69, "hint": "to overtake", "theme": "travel-transport", "level_evidence": "both ratings"}
+{"lemma": "Lügner", "pos": "noun", "level": "B1", "zipf": 3.68, "hint": "liar", "gender": "m", "plural": "Lügner", "theme": "communication-argument", "level_evidence": "both ratings"}
+{"lemma": "Schlagzeug", "pos": "noun", "level": "B1", "zipf": 3.68, "hint": "drums", "gender": "n", "plural": "Schlagzeuge", "theme": "free-time-culture", "level_evidence": "both ratings"}
+{"lemma": "Schreck", "pos": "noun", "level": "B1", "zipf": 3.68, "hint": "fright", "gender": "m", "theme": "feelings", "level_evidence": "both ratings"}
+{"lemma": "Teig", "pos": "noun", "level": "B1", "zipf": 3.68, "hint": "dough", "gender": "m", "plural": "Teige", "theme": "food-cooking", "level_evidence": "both ratings"}
+{"lemma": "Umschlag", "pos": "noun", "level": "B1", "zipf": 3.68, "hint": "envelope", "gender": "m", "plural": "Umschläge", "theme": "media-tech", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "Urlauber", "pos": "noun", "level": "B1", "zipf": 3.68, "hint": "holidaymaker", "gender": "m", "plural": "Urlauber", "theme": "travel-transport", "level_evidence": "both ratings"}
+{"lemma": "auffallen", "pos": "verb", "level": "B1", "zipf": 3.68, "hint": "to stand out", "separable_prefix": "auf", "theme": "verbs", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "betreuen", "pos": "verb", "level": "B1", "zipf": 3.68, "hint": "to look after", "theme": "family-relationships", "level_evidence": "both ratings"}
+{"lemma": "klatschen", "pos": "verb", "level": "B1", "zipf": 3.68, "hint": "to clap", "theme": "free-time-culture", "level_evidence": "both ratings"}
+{"lemma": "klopfen", "pos": "verb", "level": "B1", "zipf": 3.68, "hint": "to knock", "theme": "house-furniture", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "köstlich", "pos": "adjective", "level": "B1", "zipf": 3.68, "hint": "delicious", "theme": "food-cooking", "level_evidence": "both ratings"}
+{"lemma": "programmieren", "pos": "verb", "level": "B1", "zipf": 3.68, "hint": "to program", "theme": "media-tech", "level_evidence": "both ratings"}
+{"lemma": "saugen", "pos": "verb", "level": "B1", "zipf": 3.68, "hint": "to vacuum, to suck", "theme": "house-furniture", "level_evidence": "both ratings"}
+{"lemma": "unwichtig", "pos": "adjective", "level": "B1", "zipf": 3.68, "hint": "unimportant", "theme": "describing", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "verschwenden", "pos": "verb", "level": "B1", "zipf": 3.68, "hint": "to waste", "theme": "nature-environment", "level_evidence": "both ratings"}
+{"lemma": "wessen", "pos": "pronoun", "level": "B1", "zipf": 3.68, "hint": "whose", "theme": "grammar-words", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "zahlreich", "pos": "adjective", "level": "B1", "zipf": 3.68, "hint": "numerous", "theme": "describing", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "Anschreiben", "pos": "noun", "level": "B1", "zipf": 3.67, "hint": "cover letter", "gender": "n", "plural": "Anschreiben", "theme": "work", "level_evidence": "both ratings"}
+{"lemma": "Ausfahrt", "pos": "noun", "level": "B1", "zipf": 3.67, "hint": "exit (motorway)", "gender": "f", "plural": "Ausfahrten", "theme": "travel-transport", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "Kofferraum", "pos": "noun", "level": "B1", "zipf": 3.67, "hint": "boot (car)", "gender": "m", "plural": "Kofferräume", "theme": "travel-transport", "level_evidence": "both ratings"}
+{"lemma": "Muslim", "pos": "noun", "level": "B1", "zipf": 3.67, "hint": "Muslim", "gender": "m", "plural": "Muslime", "theme": "society-politics", "level_evidence": "both ratings"}
+{"lemma": "Pfleger", "pos": "noun", "level": "B1", "zipf": 3.67, "hint": "nurse, carer", "gender": "m", "plural": "Pfleger", "theme": "supplement", "level_evidence": "one rating only"}
+{"lemma": "Rückweg", "pos": "noun", "level": "B1", "zipf": 3.67, "hint": "way back", "gender": "m", "plural": "Rückwege", "theme": "travel-transport", "level_evidence": "both ratings"}
+{"lemma": "Schmetterling", "pos": "noun", "level": "B1", "zipf": 3.67, "hint": "butterfly", "gender": "m", "plural": "Schmetterlinge", "theme": "nature-environment", "level_evidence": "both ratings"}
+{"lemma": "abheben", "pos": "verb", "level": "B1", "zipf": 3.67, "hint": "to withdraw (money), to take off", "separable_prefix": "ab", "theme": "shopping-money", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "ausnutzen", "pos": "verb", "level": "B1", "zipf": 3.67, "hint": "to take advantage of", "separable_prefix": "aus", "theme": "verbs", "level_evidence": "both ratings"}
+{"lemma": "biologisch", "pos": "adjective", "level": "B1", "zipf": 3.67, "hint": "organic, biological", "theme": "food-cooking", "level_evidence": "both ratings"}
+{"lemma": "erziehen", "pos": "verb", "level": "B1", "zipf": 3.67, "hint": "to bring up (a child)", "theme": "family", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "nützen", "pos": "verb", "level": "B1", "zipf": 3.67, "hint": "to be of use", "theme": "verbs", "level_evidence": "ratings B2 and B1: frequency decided"}
+{"lemma": "ungültig", "pos": "adjective", "level": "B1", "zipf": 3.67, "hint": "invalid", "theme": "travel", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "wehen", "pos": "verb", "level": "B1", "zipf": 3.67, "hint": "to blow", "theme": "nature-environment", "level_evidence": "both ratings"}
+{"lemma": "Kakao", "pos": "noun", "level": "B1", "zipf": 3.66, "hint": "cocoa", "gender": "m", "plural": "Kakaos", "theme": "food-cooking", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "Kinderwagen", "pos": "noun", "level": "B1", "zipf": 3.66, "hint": "pram", "gender": "m", "plural": "Kinderwagen", "theme": "family-relationships", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "Muskel", "pos": "noun", "level": "B1", "zipf": 3.66, "hint": "muscle", "gender": "m", "plural": "Muskeln", "theme": "body-health", "level_evidence": "both ratings"}
+{"lemma": "Tierarzt", "pos": "noun", "level": "B1", "zipf": 3.66, "hint": "vet", "gender": "m", "plural": "Tierärzte", "theme": "nature-environment", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "aufrufen", "pos": "verb", "level": "B1", "zipf": 3.66, "hint": "to call (someone's name)", "separable_prefix": "auf", "theme": "supplement", "level_evidence": "both ratings"}
+{"lemma": "ausbilden", "pos": "verb", "level": "B1", "zipf": 3.66, "hint": "to train", "separable_prefix": "aus", "theme": "education", "level_evidence": "both ratings"}
+{"lemma": "aussetzen", "pos": "verb", "level": "B1", "zipf": 3.66, "hint": "to expose, to pause", "separable_prefix": "aus", "theme": "supplement", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "kulturell", "pos": "adjective", "level": "B1", "zipf": 3.66, "hint": "cultural", "theme": "free-time-culture", "level_evidence": "both ratings"}
+{"lemma": "zart", "pos": "adjective", "level": "B1", "zipf": 3.66, "hint": "tender", "theme": "food-cooking", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "übertreiben", "pos": "verb", "level": "B1", "zipf": 3.66, "hint": "to exaggerate", "theme": "supplement", "level_evidence": "both ratings"}
+{"lemma": "Baumwolle", "pos": "noun", "level": "B1", "zipf": 3.65, "hint": "cotton", "gender": "f", "theme": "clothes-accessories", "level_evidence": "ratings A2 and B1: frequency decided"}
+{"lemma": "Einfahrt", "pos": "noun", "level": "B1", "zipf": 3.65, "hint": "entrance, driveway", "gender": "f", "plural": "Einfahrten", "theme": "travel-transport", "level_evidence": "both ratings"}
+{"lemma": "Gewohnheit", "pos": "noun", "level": "B1", "zipf": 3.65, "hint": "habit", "gender": "f", "plural": "Gewohnheiten", "theme": "free-time-culture", "level_evidence": "both ratings"}
+{"lemma": "Hai", "pos": "noun", "level": "B1", "zipf": 3.65, "hint": "shark", "gender": "m", "plural": "Haie", "theme": "nature-environment", "level_evidence": "both ratings"}
+{"lemma": "Hauptschule", "pos": "noun", "level": "B1", "zipf": 3.65, "hint": "lower secondary school", "gender": "f", "plural": "Hauptschulen", "theme": "education", "level_evidence": "both ratings"}
+{"lemma": "Hausarbeit", "pos": "noun", "level": "B1", "zipf": 3.65, "hint": "term paper, housework", "gender": "f", "plural": "Hausarbeiten", "theme": "education", "level_evidence": "both ratings"}
+{"lemma": "Matratze", "pos": "noun", "level": "B1", "zipf": 3.65, "hint": "mattress", "gender": "f", "plural": "Matratzen", "theme": "house-furniture", "level_evidence": "both ratings"}
+{"lemma": "Umweg", "pos": "noun", "level": "B1", "zipf": 3.65, "hint": "detour", "gender": "m", "plural": "Umwege", "theme": "travel-transport", "level_evidence": "both ratings"}
+{"lemma": "ablaufen", "pos": "verb", "level": "B1", "zipf": 3.65, "hint": "to expire, to run off", "separable_prefix": "ab", "theme": "verbs", "level_evidence": "both ratings"}
+{"lemma": "begrenzen", "pos": "verb", "level": "B1", "zipf": 3.65, "hint": "to limit", "theme": "supplement", "level_evidence": "both ratings"}
+{"lemma": "blass", "pos": "adjective", "level": "B1", "zipf": 3.65, "hint": "pale", "theme": "body-health", "level_evidence": "both ratings"}
+{"lemma": "katholisch", "pos": "adjective", "level": "B1", "zipf": 3.65, "hint": "Catholic", "theme": "society-politics", "level_evidence": "both ratings"}
+{"lemma": "Berufsschule", "pos": "noun", "level": "B1", "zipf": 3.64, "hint": "vocational school", "gender": "f", "plural": "Berufsschulen", "theme": "education", "level_evidence": "both ratings"}
+{"lemma": "Lastwagen", "pos": "noun", "level": "B1", "zipf": 3.64, "hint": "lorry", "gender": "m", "plural": "Lastwagen", "theme": "travel-transport", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "Tierschutz", "pos": "noun", "level": "B1", "zipf": 3.64, "hint": "animal protection", "gender": "m", "theme": "nature-environment", "level_evidence": "both ratings"}
+{"lemma": "erwischen", "pos": "verb", "level": "B1", "zipf": 3.64, "hint": "to catch", "theme": "supplement", "level_evidence": "both ratings"}
+{"lemma": "knien", "pos": "verb", "level": "B1", "zipf": 3.64, "hint": "to kneel", "theme": "verbs", "level_evidence": "ratings B1 and B2: frequency decided"}
+{"lemma": "unterbrechen", "pos": "verb", "level": "B1", "zipf": 3.64, "hint": "to interrupt", "theme": "communication-argument", "level_evidence": "both ratings"}
+{"lemma": "vordere", "pos": "adjective", "level": "B1", "zipf": 3.64, "hint": "front", "theme": "describing", "level_evidence": "both ratings"}
+{"lemma": "Ärmel", "pos": "noun", "level": "B1", "zipf": 3.64, "hint": "sleeve", "gender": "m", "plural": "Ärmel", "theme": "clothes-appearance", "level_evidence": "both ratings"}
+{"lemma": "Müdigkeit", "pos": "noun", "level": "B1", "zipf": 3.63, "hint": "tiredness", "gender": "f", "theme": "body-health", "level_evidence": "both ratings"}
+{"lemma": "Raucher", "pos": "noun", "level": "B1", "zipf": 3.63, "hint": "smoker", "gender": "m", "plural": "Raucher", "theme": "identity-people", "level_evidence": "ratings B1 and A2: frequency decided"}
+{"lemma": "Spinne", "pos": "noun", "level": "B1", "zipf": 3.63, "hint": "spider", "gender": "f", "plural": "Spinnen", "theme": "nature-environment", "level_evidence": "both ratings"}
+{"lemma": "Vorderseite", "pos": "noun", "level": "B1", "zipf": 3.63, "hint": "front", "gender": "f", "plural": "Vorderseiten", "theme": "supplement", "level_evidence": "both ratings"}
+{"lemma": "ertrinken", "pos": "verb", "level": "B1", "zipf": 3.63, "hint": "to drown", "theme": "verbs", "level_evidence": "both ratings"}
+{"lemma": "explodieren", "pos": "verb", "level": "B1", "zipf": 3.63, "hint": "to explode", "theme": "verbs", "level_evidence": "both ratings"}
+{"lemma": "hintere", "pos": "adjective", "level": "B1", "zipf": 3.63, "hint": "back", "theme": "describing", "level_evidence": "both ratings"}
+{"lemma": "loslassen", "pos": "verb", "level": "B1", "zipf": 3.63, "hint": "to let go", "separable_prefix": "los", "theme": "verbs", "level_evidence": "both ratings"}
+{"lemma": "rutschen", "pos": "verb", "level": "B1", "zipf": 3.63, "hint": "to slip, to slide", "theme": "verbs", "level_evidence": "both ratings"}
+{"lemma": "süchtig", "pos": "adjective", "level": "B1", "zipf": 3.63, "hint": "addicted", "theme": "body-health", "level_evidence": "both ratings"}
+{"lemma": "Durchfall", "pos": "noun", "level": "B1", "zipf": 3.62, "hint": "diarrhoea", "gender": "m", "plural": "Durchfälle", "theme": "body-health", "level_evidence": "both ratings"}
+{"lemma": "Fußgängerzone", "pos": "noun", "level": "B1", "zipf": 3.62, "hint": "pedestrian zone", "gender": "f", "plural": "Fußgängerzonen", "theme": "travel-transport", "level_evidence": "both ratings"}
+{"lemma": "Lamm", "pos": "noun", "level": "B1", "zipf": 3.62, "hint": "lamb", "gender": "n", "plural": "Lämmer", "theme": "food-cooking", "level_evidence": "both ratings"}
+{"lemma": "aufsetzen", "pos": "verb", "level": "B1", "zipf": 3.62, "hint": "to put on (hat, glasses)", "separable_prefix": "auf", "theme": "clothes-appearance", "level_evidence": "both ratings"}
+{"lemma": "behindern", "pos": "verb", "level": "B1", "zipf": 3.62, "hint": "to obstruct", "theme": "verbs", "level_evidence": "ratings B1 and B2: frequency decided"}

@@ -1,0 +1,53 @@
+{
+ "flagged": 0,
+ "fixed": 10,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "konjunktiv-polite-01-001": {
+   "v": "fix",
+   "note": "option was not a real German word group"
+  },
+  "konjunktiv-polite-01-005": {
+   "v": "fix",
+   "note": "hättest was also grammatical, and würdest ... können contradicts the guide (modals have their own form)"
+  },
+  "konjunktiv-polite-01-016": {
+   "v": "fix",
+   "note": "option was not a real German word group"
+  },
+  "konjunktiv-polite-01-019": {
+   "v": "fix",
+   "note": "option was not a real German word group"
+  },
+  "konjunktiv-polite-01-029": {
+   "v": "fix",
+   "note": "added natural orders"
+  },
+  "konjunktiv-polite-01-031": {
+   "v": "fix",
+   "note": "added natural orders"
+  },
+  "konjunktiv-polite-01-032": {
+   "v": "fix",
+   "note": "added natural orders"
+  },
+  "konjunktiv-polite-01-034": {
+   "v": "fix",
+   "note": "mixed wäre/gibst is disputed and clashes with the wenn-conditions rule"
+  },
+  "konjunktiv-polite-01-037": {
+   "v": "fix",
+   "note": "English was a question without a question mark"
+  },
+  "konjunktiv-polite-01-038": {
+   "v": "fix",
+   "note": "the correction should have the Konjunktiv II in both halves"
+  }
+ },
+ "guide_notes": [
+  "Take the simple past and add an umlaut where there is one: -> Take the simple past and add an umlaut:",
+  "An deiner Stelle takes würde. -> An deiner Stelle goes with würde, wäre or hätte.",
+  "Question at the door: könnten Sie, dürfte ich. -> Polite question: könnten Sie, dürfte ich."
+ ]
+}

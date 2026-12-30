@@ -1,0 +1,65 @@
+{
+ "flagged": 0,
+ "fixed": 13,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "word-order-middle-01-011": {
+   "v": "fix",
+   "note": "'ins nicht Büro' is no German word group"
+  },
+  "word-order-middle-01-012": {
+   "v": "fix",
+   "note": "'meine nicht Schwester' is no German word group"
+  },
+  "word-order-middle-01-016": {
+   "v": "fix",
+   "note": "'ihr gestern Haus' is no German word group"
+  },
+  "word-order-middle-01-019": {
+   "v": "fix",
+   "note": "missing natural order"
+  },
+  "word-order-middle-01-020": {
+   "v": "fix",
+   "note": "missing order"
+  },
+  "word-order-middle-01-021": {
+   "v": "fix",
+   "note": "missing natural orders"
+  },
+  "word-order-middle-01-022": {
+   "v": "fix",
+   "note": "missing natural order"
+  },
+  "word-order-middle-01-023": {
+   "v": "fix",
+   "note": "missing order"
+  },
+  "word-order-middle-01-024": {
+   "v": "fix",
+   "note": "decoy 'sind' is correct in the south; missing order"
+  },
+  "word-order-middle-01-028": {
+   "v": "fix",
+   "note": "missing natural orders; why too absolute"
+  },
+  "word-order-middle-01-029": {
+   "v": "fix",
+   "note": "missing order"
+  },
+  "word-order-middle-01-032": {
+   "v": "fix",
+   "note": "missing natural order"
+  },
+  "word-order-middle-01-036": {
+   "v": "fix",
+   "note": "the old sentence was only marked, not clearly wrong"
+  }
+ },
+ "guide_notes": [
+  "A pronoun object goes straight after the verb, or after the subject if that follows the verb. -> A pronoun object goes straight after the verb. A subject pronoun stands before it; a noun subject after the verb can stand before or after it.",
+  "When, then how, then where. -> Usually when, then how, then where.",
+  "Nicht follows a known object and a time word, and stands -> Nicht follows a known object and a time word like heute, and stands"
+ ]
+}

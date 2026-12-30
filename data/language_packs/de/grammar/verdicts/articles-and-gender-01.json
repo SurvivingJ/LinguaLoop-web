@@ -1,0 +1,27 @@
+{
+ "flagged": 1,
+ "fixed": 4,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "articles-and-gender-01-007": {
+   "v": "fix",
+   "note": "'der eine Apfel' is not a plausible option"
+  },
+  "articles-and-gender-01-011": {
+   "v": "fix",
+   "note": "'Das ist nicht Kaffee' is acceptable in a contrast"
+  },
+  "articles-and-gender-01-018": {
+   "v": "fix",
+   "note": "'always' is false for der Sprung"
+  },
+  "articles-and-gender-01-030": {
+   "v": "fix",
+   "note": "another natural order added"
+  }
+ },
+ "guide_notes": [
+  "Words in -chen are always das. -> Words with the diminutive ending -chen are das."
+ ]
+}

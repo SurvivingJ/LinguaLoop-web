@@ -1,0 +1,162 @@
+{
+ "topic": "accusative",
+ "summary": "The direct object is in the accusative. Only the masculine article changes: der becomes den, ein becomes einen, kein becomes keinen. Feminine, neuter and plural stay the same. Because the article shows the object, the object can also stand first: Den Film kenne ich.",
+ "subs": [
+  {
+   "key": "masculine",
+   "label": "den, einen, keinen",
+   "focus": "der to den with haben, brauchen, sehen, kaufen; typical errors: Ich habe ein Hund, Ich sehe der Mann."
+  },
+  {
+   "key": "no-change",
+   "label": "die, das and the plural",
+   "focus": "eine, das, die stay the same; typical error: einen Lampe."
+  },
+  {
+   "key": "es-gibt",
+   "label": "es gibt with the accusative",
+   "focus": "Es gibt einen Park; typical errors: Es gibt ein Park, Es ist einen Park."
+  },
+  {
+   "key": "sein",
+   "label": "no accusative after sein",
+   "focus": "Das ist ein Hund; typical error: Das ist einen Hund."
+  },
+  {
+   "key": "object-first",
+   "label": "the object in front",
+   "focus": "Den Mann kenne ich; typical error: taking the first noun for the subject."
+  },
+  {
+   "key": "wen-was",
+   "label": "asking for the object",
+   "focus": "wen for people, was for things."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "masculine",
+   "rule": "A masculine direct object takes den, einen, keinen, meinen.",
+   "examples": [
+    {
+     "tl": "Ich habe einen Bruder.",
+     "en": "I have a brother."
+    },
+    {
+     "tl": "Siehst du den Bus?",
+     "en": "Can you see the bus?"
+    }
+   ]
+  },
+  {
+   "sub": "no-change",
+   "rule": "Feminine, neuter and plural articles are the same as in the nominative.",
+   "examples": [
+    {
+     "tl": "Ich kaufe eine Lampe.",
+     "en": "I'm buying a lamp."
+    },
+    {
+     "tl": "Er liest das Buch.",
+     "en": "He is reading the book."
+    }
+   ]
+  },
+  {
+   "sub": "es-gibt",
+   "rule": "Es gibt, there is, always takes the accusative.",
+   "examples": [
+    {
+     "tl": "Es gibt einen Supermarkt.",
+     "en": "There is a supermarket."
+    },
+    {
+     "tl": "Hier gibt es keinen Bahnhof.",
+     "en": "There is no station here."
+    }
+   ]
+  },
+  {
+   "sub": "sein",
+   "rule": "After sein, werden and heißen both parts are nominative.",
+   "examples": [
+    {
+     "tl": "Das ist ein guter Film.",
+     "en": "That is a good film."
+    },
+    {
+     "tl": "Er ist mein Chef.",
+     "en": "He is my boss."
+    }
+   ]
+  },
+  {
+   "sub": "object-first",
+   "rule": "The object may come first. Den shows that it is the object and that the subject comes after the verb.",
+   "examples": [
+    {
+     "tl": "Den Kaffee trinke ich schwarz.",
+     "en": "I drink my coffee black."
+    },
+    {
+     "tl": "Den Lehrer kennt sie nicht.",
+     "en": "She doesn't know the teacher."
+    }
+   ]
+  },
+  {
+   "sub": "wen-was",
+   "rule": "Ask with wen for a person and with was for a thing.",
+   "examples": [
+    {
+     "tl": "Wen suchen Sie? Den Hausmeister.",
+     "en": "Who are you looking for? The caretaker."
+    },
+    {
+     "tl": "Was brauchst du? Einen Stift.",
+     "en": "What do you need? A pen."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Ich habe ein Hund.",
+   "right": {
+    "tl": "Ich habe einen Hund.",
+    "en": "I have a dog."
+   },
+   "why": "Hund is masculine and the object, so einen."
+  },
+  {
+   "wrong": "Das ist einen Tisch.",
+   "right": {
+    "tl": "Das ist ein Tisch.",
+    "en": "That is a table."
+   },
+   "why": "There is no object after sein."
+  },
+  {
+   "wrong": "Es gibt ein Park.",
+   "right": {
+    "tl": "Es gibt einen Park.",
+    "en": "There is a park."
+   },
+   "why": "Es gibt takes the accusative."
+  },
+  {
+   "wrong": "Wir brauchen kein Zucker.",
+   "right": {
+    "tl": "Wir brauchen keinen Zucker.",
+    "en": "We don't need any sugar."
+   },
+   "why": "Der Zucker, so keinen as an object."
+  }
+ ],
+ "cheat": [
+  "Only the masculine changes: den, einen, keinen.",
+  "Es gibt: accusative.",
+  "After sein: no accusative.",
+  "Den at the front: the subject comes later."
+ ]
+}

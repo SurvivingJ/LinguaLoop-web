@@ -1,0 +1,162 @@
+{
+ "topic": "da-and-wo-words",
+ "summary": "For things a preposition joins with da: damit, davon, dafür. Before a vowel an r comes in: darauf, darüber. Questions use wo: womit, worauf. For people keep the preposition and the pronoun: mit ihm, auf wen. Da words can also point forward to a clause: Ich freue mich darauf, dass du kommst.",
+ "subs": [
+  {
+   "key": "da-things",
+   "label": "damit, davon, dafür for things",
+   "focus": "typical errors: mit es, für es."
+  },
+  {
+   "key": "people",
+   "label": "mit ihm, für sie, auf wen for people",
+   "focus": "typical error: Ich denke daran for a person."
+  },
+  {
+   "key": "wo-questions",
+   "label": "womit, worauf, worüber",
+   "focus": "typical errors: auf was, mit was in writing."
+  },
+  {
+   "key": "with-r",
+   "label": "darauf, darin, worüber",
+   "focus": "an r before a vowel; typical error: daauf."
+  },
+  {
+   "key": "point-forward",
+   "label": "darauf, dass; davon, zu",
+   "focus": "typical error: Ich freue mich auf, dass du kommst."
+  },
+  {
+   "key": "reference",
+   "label": "what does the word point to",
+   "focus": "a thing, a whole sentence or a person."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "da-things",
+   "rule": "For things, normally say da plus the preposition, not a preposition with es or another pronoun. Ohne has no da word: ohne ihn.",
+   "examples": [
+    {
+     "tl": "Das ist mein Stift. Ich schreibe gern damit.",
+     "en": "That's my pen. I like writing with it."
+    },
+    {
+     "tl": "Ich weiß nichts davon.",
+     "en": "I know nothing about it."
+    }
+   ]
+  },
+  {
+   "sub": "people",
+   "rule": "For people and animals with a name use the preposition and a pronoun.",
+   "examples": [
+    {
+     "tl": "Das ist Eva. Ich habe mit ihr gesprochen.",
+     "en": "That's Eva. I spoke to her."
+    },
+    {
+     "tl": "Auf wen wartest du?",
+     "en": "Who are you waiting for?"
+    }
+   ]
+  },
+  {
+   "sub": "wo-questions",
+   "rule": "Ask about things with wo plus the preposition, about people with the preposition plus wen or wem.",
+   "examples": [
+    {
+     "tl": "Worüber sprecht ihr?",
+     "en": "What are you talking about?"
+    },
+    {
+     "tl": "Über wen sprecht ihr?",
+     "en": "Who are you talking about?"
+    }
+   ]
+  },
+  {
+   "sub": "with-r",
+   "rule": "If the preposition starts with a vowel, add r.",
+   "examples": [
+    {
+     "tl": "darauf, darüber, daran, darum, darin",
+     "en": "on it, about it, at it, around it, in it"
+    },
+    {
+     "tl": "worauf, worüber, woran",
+     "en": "on what, about what, at what"
+    }
+   ]
+  },
+  {
+   "sub": "point-forward",
+   "rule": "If a clause follows instead of a noun, the da word holds the place of the preposition.",
+   "examples": [
+    {
+     "tl": "Ich freue mich darauf, dich zu sehen.",
+     "en": "I'm looking forward to seeing you."
+    },
+    {
+     "tl": "Er denkt nicht daran, dass wir warten.",
+     "en": "He isn't thinking of the fact that we're waiting."
+    }
+   ]
+  },
+  {
+   "sub": "reference",
+   "rule": "Dafür, damit and davon can point back to a whole sentence.",
+   "examples": [
+    {
+     "tl": "Er hat gelogen. Dafür schämt er sich.",
+     "en": "He lied. He's ashamed of it."
+    },
+    {
+     "tl": "Es regnet. Damit habe ich gerechnet.",
+     "en": "It's raining. I expected that."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Das ist ein gutes Messer. Ich schneide alles mit es.",
+   "right": {
+    "tl": "Das ist ein gutes Messer. Ich schneide alles damit.",
+    "en": "That's a good knife. I cut everything with it."
+   },
+   "why": "A thing takes damit."
+  },
+  {
+   "wrong": "Das ist mein Onkel. Ich denke oft daran.",
+   "right": {
+    "tl": "Das ist mein Onkel. Ich denke oft an ihn.",
+    "en": "That's my uncle. I often think of him."
+   },
+   "why": "A person takes an ihn."
+  },
+  {
+   "wrong": "Auf was wartest du? Der Bus ist weg.",
+   "right": {
+    "tl": "Worauf wartest du? Der Bus ist weg.",
+    "en": "What are you waiting for? The bus has gone."
+   },
+   "why": "Good written German asks worauf."
+  },
+  {
+   "wrong": "Ich freue mich auf, dass du kommst.",
+   "right": {
+    "tl": "Ich freue mich darauf, dass du kommst.",
+    "en": "I'm looking forward to you coming."
+   },
+   "why": "Before a clause the preposition needs da."
+  }
+ ],
+ "cheat": [
+  "Thing: damit, darauf, dafür.",
+  "Person: mit ihm, auf sie, für ihn.",
+  "Ask: womit, worauf, but mit wem, auf wen.",
+  "Before a clause: darauf, dass."
+ ]
+}

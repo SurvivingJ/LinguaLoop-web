@@ -1,0 +1,154 @@
+{
+ "topic": "legen-or-liegen",
+ "summary": "German uses one verb for putting something somewhere and another for where it is. Legen, stellen, setzen, hängen and stecken take an object and the accusative of the place. Liegen, stehen, sitzen, hängen and stecken describe the position and take the dative.",
+ "subs": [
+  {
+   "key": "put",
+   "label": "legen, stellen, setzen",
+   "focus": "putting: haben, -t, accusative; typical error: Ich liege das Buch auf den Tisch."
+  },
+  {
+   "key": "be-there",
+   "label": "liegen, stehen, sitzen",
+   "focus": "position with the dative; typical error: Das Buch legt auf dem Tisch."
+  },
+  {
+   "key": "which-verb",
+   "label": "flat, upright or seated",
+   "focus": "a bottle stands, a letter lies; typical error: Das Glas liegt for a glass that stands."
+  },
+  {
+   "key": "past-put",
+   "label": "hat gelegt, hat gestellt, hat gesetzt",
+   "focus": "regular participles."
+  },
+  {
+   "key": "past-be",
+   "label": "hat gelegen, hat gestanden, hat gesessen",
+   "focus": "strong participles; typical errors: hat geliegt, hat gestellt for position."
+  },
+  {
+   "key": "hang-stick",
+   "label": "hängen and stecken",
+   "focus": "the same verb for both; hat gehängt, hat gehangen."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "put",
+   "rule": "Someone puts something somewhere: legen flat, stellen upright, setzen seated. The place is accusative.",
+   "examples": [
+    {
+     "tl": "Ich lege das Buch auf den Tisch.",
+     "en": "I put the book on the table."
+    },
+    {
+     "tl": "Sie stellt die Vase ins Regal.",
+     "en": "She puts the vase on the shelf."
+    }
+   ]
+  },
+  {
+   "sub": "be-there",
+   "rule": "Something is there: liegen, stehen, sitzen. The place is dative.",
+   "examples": [
+    {
+     "tl": "Das Buch liegt auf dem Tisch.",
+     "en": "The book is on the table."
+    },
+    {
+     "tl": "Die Vase steht im Regal.",
+     "en": "The vase is on the shelf."
+    }
+   ]
+  },
+  {
+   "sub": "which-verb",
+   "rule": "Things on a base or legs stand: glasses, bottles, plates, cars, furniture. Flat or fallen things lie: letters, keys, clothes, phones.",
+   "examples": [
+    {
+     "tl": "Die Flasche steht im Kühlschrank.",
+     "en": "The bottle is in the fridge."
+    },
+    {
+     "tl": "Der Brief liegt auf dem Boden.",
+     "en": "The letter is on the floor."
+    }
+   ]
+  },
+  {
+   "sub": "past-put",
+   "rule": "The verbs of putting are regular.",
+   "examples": [
+    {
+     "tl": "Ich habe den Schlüssel auf den Tisch gelegt.",
+     "en": "I put the key on the table."
+    },
+    {
+     "tl": "Wo hast du die Tasche hingestellt?",
+     "en": "Where did you put the bag?"
+    }
+   ]
+  },
+  {
+   "sub": "past-be",
+   "rule": "Liegen, stehen and sitzen are strong. In Germany they normally take haben; in the south, Austria and Switzerland people say ist gelegen, ist gestanden, ist gesessen.",
+   "examples": [
+    {
+     "tl": "Der Schlüssel hat hier gelegen.",
+     "en": "The key was lying here."
+    },
+    {
+     "tl": "Wir haben hinten gesessen.",
+     "en": "We sat at the back."
+    }
+   ]
+  },
+  {
+   "sub": "hang-stick",
+   "rule": "Hängen and stecken do both jobs. For putting, the participle of hängen is gehängt; for position it is gehangen. Stecken has gesteckt for both.",
+   "examples": [
+    {
+     "tl": "Ich hänge das Bild an die Wand.",
+     "en": "I hang the picture on the wall."
+    },
+    {
+     "tl": "Das Bild hängt an der Wand.",
+     "en": "The picture is hanging on the wall."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Ich liege die Zeitung auf den Tisch.",
+   "right": {
+    "tl": "Ich lege die Zeitung auf den Tisch.",
+    "en": "I put the newspaper on the table."
+   },
+   "why": "Putting something down flat is legen."
+  },
+  {
+   "wrong": "Die Teller liegen auf dem Tisch.",
+   "right": {
+    "tl": "Die Teller stehen auf dem Tisch.",
+    "en": "The plates are on the table."
+   },
+   "why": "Plates on their base normally stand."
+  },
+  {
+   "wrong": "Das Heft hat hier gelegt.",
+   "right": {
+    "tl": "Das Heft hat hier gelegen.",
+    "en": "The exercise book was here."
+   },
+   "why": "Position: liegen, gelegen."
+  }
+ ],
+ "cheat": [
+  "With an object: legen, stellen, setzen plus accusative.",
+  "Without an object: liegen, stehen, sitzen plus dative.",
+  "gelegt, gestellt, gesetzt: you did it.",
+  "gelegen, gestanden, gesessen: it was there."
+ ]
+}

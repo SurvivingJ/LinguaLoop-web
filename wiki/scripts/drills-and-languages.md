@@ -143,6 +143,18 @@ Writes and reviews idiom lists and cards.
 python scripts/idiom_trainer_swarm.py plan
 ```
 
+## `german_conjugator.py`
+
+Gives every simple form of a German verb by rule, with its participle, haben or sein, and the place of a separable prefix (write `an+rufen`, `"sich freuen"`). The German pack's verb table comes from it. `--check` recomputes the stored table and checks the shape of the conjugation sentences; exits 1 on a difference.
+
+- **Writes:** Nothing
+- **Cost:** None
+- **Options:** `[--check | verb ...]`
+
+```bash
+python scripts/german_conjugator.py --check
+```
+
 ## `italian_conjugator.py`
 
 Gives every simple form of an Italian verb by rule. The Italian pack's verb table comes from it. `--check` recomputes the stored table and checks the shape of the conjugation sentences; exits 1 on a difference.

@@ -1,0 +1,154 @@
+{
+ "topic": "passive-alternatives",
+ "summary": "The process passive with werden says that something is being done; the state passive with sein says that it is finished: Die Tür wird geschlossen, die Tür ist geschlossen. German also has other ways to leave out the person: man, sich lassen, sein ... zu, adjectives in -bar and -lich, and bekommen plus participle.",
+ "subs": [
+  {
+   "key": "state",
+   "label": "sein plus participle for a state",
+   "focus": "Der Tisch ist gedeckt; typical error: using it for the process."
+  },
+  {
+   "key": "modal-past-pass",
+   "label": "modal passive in the past and in clauses",
+   "focus": "musste repariert werden; weil es repariert werden muss."
+  },
+  {
+   "key": "lassen",
+   "label": "sich lassen plus infinitive",
+   "focus": "Das lässt sich ändern: it can be changed."
+  },
+  {
+   "key": "sein-zu",
+   "label": "sein plus zu plus infinitive",
+   "focus": "Das ist zu tun: it must or can be done."
+  },
+  {
+   "key": "bar-lich",
+   "label": "-bar, -lich",
+   "focus": "lösbar, unverkäuflich: can or cannot be done."
+  },
+  {
+   "key": "bekommen-pass",
+   "label": "bekommen plus participle",
+   "focus": "Ich bekomme das Paket geliefert: the person who receives is the subject."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "state",
+   "rule": "Ask whether you see the action or its result. The result takes sein.",
+   "examples": [
+    {
+     "tl": "Das Geschäft wird um acht geöffnet.",
+     "en": "The shop is opened at eight."
+    },
+    {
+     "tl": "Das Geschäft ist bis acht geöffnet.",
+     "en": "The shop is open until eight."
+    }
+   ]
+  },
+  {
+   "sub": "modal-past-pass",
+   "rule": "In the Präteritum only the modal changes. In a clause the modal stands last.",
+   "examples": [
+    {
+     "tl": "Der Wagen musste repariert werden.",
+     "en": "The car had to be repaired."
+    },
+    {
+     "tl": "Ich weiß, dass er repariert werden muss.",
+     "en": "I know that it has to be repaired."
+    }
+   ]
+  },
+  {
+   "sub": "lassen",
+   "rule": "Sich lassen plus infinitive means can be done.",
+   "examples": [
+    {
+     "tl": "Das Fenster lässt sich nicht öffnen.",
+     "en": "The window can't be opened."
+    },
+    {
+     "tl": "Das ließ sich nicht vermeiden.",
+     "en": "That couldn't be avoided."
+    }
+   ]
+  },
+  {
+   "sub": "sein-zu",
+   "rule": "Sein ... zu means can or must be done. The rest of the sentence shows which.",
+   "examples": [
+    {
+     "tl": "Die Schrift ist kaum zu lesen.",
+     "en": "The writing can hardly be read."
+    },
+    {
+     "tl": "Die Regeln sind zu beachten.",
+     "en": "The rules must be observed."
+    }
+   ]
+  },
+  {
+   "sub": "bar-lich",
+   "rule": "Many verb stems take -bar for can be done; un- turns it round.",
+   "examples": [
+    {
+     "tl": "Das Wasser ist trinkbar.",
+     "en": "The water is drinkable."
+    },
+    {
+     "tl": "Seine Schrift ist unleserlich.",
+     "en": "His writing is illegible."
+    }
+   ]
+  },
+  {
+   "sub": "bekommen-pass",
+   "rule": "Bekommen or kriegen plus participle makes the dative person the subject.",
+   "examples": [
+    {
+     "tl": "Sie bekam Blumen geschenkt.",
+     "en": "She was given flowers."
+    },
+    {
+     "tl": "Er bekommt alles erklärt.",
+     "en": "He gets everything explained to him."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Das Problem lässt sich gelöst.",
+   "right": {
+    "tl": "Das Problem lässt sich lösen.",
+    "en": "The problem can be solved."
+   },
+   "why": "Sich lassen takes a plain infinitive."
+  },
+  {
+   "wrong": "Das Formular ist ausgefüllt zu werden.",
+   "right": {
+    "tl": "Das Formular ist auszufüllen.",
+    "en": "The form must be filled in."
+   },
+   "why": "Sein ... zu takes the active infinitive."
+  },
+  {
+   "wrong": "Ich weiß, dass das Auto muss repariert werden.",
+   "right": {
+    "tl": "Ich weiß, dass das Auto repariert werden muss.",
+    "en": "I know that the car has to be repaired."
+   },
+   "why": "In a clause the modal verb stands last."
+  }
+ ],
+ "cheat": [
+  "Action: werden. Result: sein.",
+  "lässt sich machen: can be done.",
+  "ist zu machen: can or must be done.",
+  "-bar: can be done."
+ ]
+}

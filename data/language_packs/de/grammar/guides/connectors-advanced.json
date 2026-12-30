@@ -1,0 +1,173 @@
+{
+ "topic": "connectors-advanced",
+ "summary": "At B2 you need finer links. Indem and dadurch, dass say how something is done. Je ... desto shows two things changing together. Falls, sofern and es sei denn set conditions. Während and wohingegen contrast. Folglich and dennoch are adverbs, so the verb comes next. Conjunctions such as indem, sofern and zumal send it to the end.",
+ "subs": [
+  {
+   "key": "means",
+   "label": "indem, dadurch dass",
+   "focus": "how something is done; typical error: bei machen."
+  },
+  {
+   "key": "je-desto",
+   "label": "je ... desto or umso",
+   "focus": "je plus clause, desto plus verb; typical error: je mehr ich lerne, ich werde besser."
+  },
+  {
+   "key": "cond-adv",
+   "label": "falls, sofern, es sei denn",
+   "focus": "es sei denn keeps normal order."
+  },
+  {
+   "key": "contrast-adv",
+   "label": "während, wohingegen, hingegen, dennoch",
+   "focus": "contrast between two people or facts."
+  },
+  {
+   "key": "result-adv",
+   "label": "folglich, demnach, somit, infolgedessen",
+   "focus": "adverbs with the verb next."
+  },
+  {
+   "key": "ohne-dass",
+   "label": "ohne dass, statt dass, als dass",
+   "focus": "without something happening; too ... to."
+  },
+  {
+   "key": "reason-adv",
+   "label": "zumal, nämlich, schließlich",
+   "focus": "an extra or known reason."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "means",
+   "rule": "Indem usually has one subject in both halves and the verb last. Dadurch, dass also fits when the subjects differ.",
+   "examples": [
+    {
+     "tl": "Er lernt, indem er Filme schaut.",
+     "en": "He learns by watching films."
+    },
+    {
+     "tl": "Dadurch, dass es regnete, kamen weniger Gäste.",
+     "en": "Fewer guests came because it was raining."
+    }
+   ]
+  },
+  {
+   "sub": "je-desto",
+   "rule": "Je takes the -er form and a clause, desto or umso the -er form and then the verb.",
+   "examples": [
+    {
+     "tl": "Je älter er wird, desto ruhiger ist er.",
+     "en": "The older he gets, the calmer he is."
+    },
+    {
+     "tl": "Je mehr, umso besser.",
+     "en": "The more the better."
+    }
+   ]
+  },
+  {
+   "sub": "cond-adv",
+   "rule": "Sofern means provided that. Es sei denn means unless and keeps the normal order.",
+   "examples": [
+    {
+     "tl": "Ich komme, sofern ich Zeit habe.",
+     "en": "I'll come provided that I have time."
+    },
+    {
+     "tl": "Wir gehen, es sei denn, es regnet.",
+     "en": "We'll go unless it rains."
+    }
+   ]
+  },
+  {
+   "sub": "contrast-adv",
+   "rule": "Während and wohingegen start a clause with the verb last. Hingegen and dennoch are adverbs.",
+   "examples": [
+    {
+     "tl": "Er kocht gern, während sie lieber backt.",
+     "en": "He likes cooking while she prefers baking."
+    },
+    {
+     "tl": "Sie war müde. Dennoch blieb sie.",
+     "en": "She was tired. She stayed all the same."
+    }
+   ]
+  },
+  {
+   "sub": "result-adv",
+   "rule": "Folglich, demnach, somit and infolgedessen mean so or as a result. When they stand first, the verb follows.",
+   "examples": [
+    {
+     "tl": "Er war krank, folglich fehlte er.",
+     "en": "He was ill, so he was absent."
+    },
+    {
+     "tl": "Der Zug fiel aus, somit kam ich zu spät.",
+     "en": "The train was cancelled, so I came late."
+    }
+   ]
+  },
+  {
+   "sub": "ohne-dass",
+   "rule": "If the subject changes, ohne ... zu becomes ohne dass. Zu ... als dass usually goes with the Konjunktiv II.",
+   "examples": [
+    {
+     "tl": "Er ging, ohne dass ich es merkte.",
+     "en": "He left without my noticing."
+    },
+    {
+     "tl": "Es ist zu kalt, als dass man baden könnte.",
+     "en": "It's too cold for swimming."
+    }
+   ]
+  },
+  {
+   "sub": "reason-adv",
+   "rule": "Zumal adds a strong reason in a clause. Nämlich stands after the verb and explains.",
+   "examples": [
+    {
+     "tl": "Ich bleibe hier, zumal es regnet.",
+     "en": "I'm staying here, especially as it's raining."
+    },
+    {
+     "tl": "Ich gehe, ich bin nämlich müde.",
+     "en": "I'm going, you see I'm tired."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Je mehr ich übe, ich werde desto besser.",
+   "right": {
+    "tl": "Je mehr ich übe, desto besser werde ich.",
+    "en": "The more I practise, the better I get."
+   },
+   "why": "After desto comes the -er form and then the verb."
+  },
+  {
+   "wrong": "Er ist krank, folglich er bleibt zu Hause.",
+   "right": {
+    "tl": "Er ist krank, folglich bleibt er zu Hause.",
+    "en": "He's ill, so he's staying at home."
+   },
+   "why": "Folglich is an adverb, so the verb comes next."
+  },
+  {
+   "wrong": "Er ging, ohne dass er etwas zu sagen.",
+   "right": {
+    "tl": "Er ging, ohne etwas zu sagen.",
+    "en": "He left without saying anything."
+   },
+   "why": "The same person: ohne ... zu."
+  }
+ ],
+ "cheat": [
+  "indem: how. je ... desto: together.",
+  "sofern: provided that. es sei denn: unless.",
+  "folglich, dennoch, somit: verb next.",
+  "Other subject: ohne dass."
+ ]
+}

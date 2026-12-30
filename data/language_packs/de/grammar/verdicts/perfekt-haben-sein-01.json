@@ -1,0 +1,32 @@
+{
+ "flagged": 0,
+ "fixed": 5,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "perfekt-haben-sein-01-003": {
+   "v": "fix",
+   "note": "too absolute (wir sind uns begegnet)"
+  },
+  "perfekt-haben-sein-01-015": {
+   "v": "fix",
+   "note": "Warst ... gewesen is a possible Plusquamperfekt"
+  },
+  "perfekt-haben-sein-01-020": {
+   "v": "fix",
+   "note": "war ... geflogen is a possible Plusquamperfekt"
+  },
+  "perfekt-haben-sein-01-024": {
+   "v": "fix",
+   "note": "children wake when the light goes on, not off"
+  },
+  "perfekt-haben-sein-01-030": {
+   "v": "fix",
+   "note": "natural order missing from alts"
+  }
+ },
+ "guide_notes": [
+  "Every verb with an accusative object takes haben, and so do all reflexive verbs and most others. -> Verbs with an accusative object nearly always take haben, and so do reflexive verbs and most others.",
+  "Fahren and fliegen take haben when they have an object. -> Fahren and fliegen take haben when the vehicle is their object."
+ ]
+}

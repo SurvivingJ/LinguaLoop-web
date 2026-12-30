@@ -1,0 +1,200 @@
+{
+ "topic": "confused-verbs",
+ "summary": "Some English verbs split into two or three in German: know is kennen for people and places, wissen for facts, können for skills. Others look like English but differ: bekommen means get, not become. Learn these pairs with a short sentence each.",
+ "subs": [
+  {
+   "key": "know",
+   "label": "kennen, wissen, können",
+   "focus": "typical errors: Ich weiß ihn, Ich kenne, dass; Ich weiß schwimmen."
+  },
+  {
+   "key": "learn-study",
+   "label": "lernen, studieren, unterrichten, lehren",
+   "focus": "studieren only at a university."
+  },
+  {
+   "key": "get-become",
+   "label": "bekommen, werden",
+   "focus": "typical error: Ich bekomme Arzt."
+  },
+  {
+   "key": "ask",
+   "label": "fragen, bitten, stellen",
+   "focus": "fragen for information, bitten um for a thing; eine Frage stellen."
+  },
+  {
+   "key": "bring-take",
+   "label": "bringen, holen, nehmen, mitnehmen, dauern",
+   "focus": "towards, away, fetch; how long it takes is dauern."
+  },
+  {
+   "key": "lend",
+   "label": "leihen, ausleihen, mieten, vermieten",
+   "focus": "who gives and who gets."
+  },
+  {
+   "key": "meet",
+   "label": "treffen, kennenlernen, besuchen",
+   "focus": "meet for the first time is kennenlernen."
+  },
+  {
+   "key": "remember",
+   "label": "erinnern, sich erinnern, vergessen, sich merken",
+   "focus": "remind or remember."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "know",
+   "rule": "Kennen takes a person, place or thing. Wissen usually takes a clause or a word like das, es, nichts or die Antwort. Können is a skill or language.",
+   "examples": [
+    {
+     "tl": "Ich kenne den Weg.",
+     "en": "I know the way."
+    },
+    {
+     "tl": "Ich weiß, wo er wohnt.",
+     "en": "I know where he lives."
+    }
+   ]
+  },
+  {
+   "sub": "learn-study",
+   "rule": "Lernen is learning or revising, studieren is being at university.",
+   "examples": [
+    {
+     "tl": "Ich lerne für den Test.",
+     "en": "I'm studying for the test."
+    },
+    {
+     "tl": "Sie studiert Biologie.",
+     "en": "She studies biology at university."
+    }
+   ]
+  },
+  {
+   "sub": "get-become",
+   "rule": "Bekommen and kriegen mean get or receive. Become is werden.",
+   "examples": [
+    {
+     "tl": "Er bekommt einen Brief.",
+     "en": "He gets a letter."
+    },
+    {
+     "tl": "Er wird Lehrer.",
+     "en": "He's becoming a teacher."
+    }
+   ]
+  },
+  {
+   "sub": "ask",
+   "rule": "Fragen asks for an answer. Bitten asks somebody for something or to do something. A question is gestellt.",
+   "examples": [
+    {
+     "tl": "Darf ich dich etwas fragen?",
+     "en": "May I ask you something?"
+    },
+    {
+     "tl": "Ich bitte dich um Hilfe.",
+     "en": "I'm asking you for help."
+    }
+   ]
+  },
+  {
+   "sub": "bring-take",
+   "rule": "Holen is go and get, bringen is take or bring to somebody, mitnehmen is take along, dauern is take time.",
+   "examples": [
+    {
+     "tl": "Ich hole Brot.",
+     "en": "I'll go and get bread."
+    },
+    {
+     "tl": "Die Fahrt dauert zwei Stunden.",
+     "en": "The journey takes two hours."
+    }
+   ]
+  },
+  {
+   "sub": "lend",
+   "rule": "Leihen with a dative person is lend; sich etwas leihen or ausleihen is borrow. Mieten is what the tenant does, vermieten what the owner does.",
+   "examples": [
+    {
+     "tl": "Leihst du mir dein Rad?",
+     "en": "Will you lend me your bike?"
+    },
+    {
+     "tl": "Wir mieten ein Auto.",
+     "en": "We're renting a car."
+    }
+   ]
+  },
+  {
+   "sub": "meet",
+   "rule": "Treffen is meet somebody, kennenlernen is get to know for the first time.",
+   "examples": [
+    {
+     "tl": "Ich treffe heute Paul.",
+     "en": "I'm meeting Paul today."
+    },
+    {
+     "tl": "Wo habt ihr euch kennengelernt?",
+     "en": "Where did you first meet?"
+    }
+   ]
+  },
+  {
+   "sub": "remember",
+   "rule": "Jemanden erinnern an is remind. Sich erinnern an is remember. Sich merken is keep in mind.",
+   "examples": [
+    {
+     "tl": "Erinnere mich bitte an den Termin!",
+     "en": "Please remind me of the appointment!"
+    },
+    {
+     "tl": "Ich erinnere mich an ihn.",
+     "en": "I remember him."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Ich weiß deinen Bruder nicht.",
+   "right": {
+    "tl": "Ich kenne deinen Bruder nicht.",
+    "en": "I don't know your brother."
+   },
+   "why": "People take kennen."
+  },
+  {
+   "wrong": "Meine Schwester bekommt Ärztin.",
+   "right": {
+    "tl": "Meine Schwester wird Ärztin.",
+    "en": "My sister is becoming a doctor."
+   },
+   "why": "Become is werden."
+  },
+  {
+   "wrong": "Der Film nimmt zwei Stunden.",
+   "right": {
+    "tl": "Der Film dauert zwei Stunden.",
+    "en": "The film takes two hours."
+   },
+   "why": "Time taken is dauern."
+  },
+  {
+   "wrong": "Ich habe meinen Mann im Urlaub getroffen, vorher kannte ich ihn nicht.",
+   "right": {
+    "tl": "Ich habe meinen Mann im Urlaub kennengelernt, vorher kannte ich ihn nicht.",
+    "en": "I met my husband on holiday, I didn't know him before."
+   },
+   "why": "Meeting for the first time is kennenlernen."
+  }
+ ],
+ "cheat": [
+  "kennen: people and places. wissen: facts. können: skills.",
+  "bekommen: get. werden: become.",
+  "fragen: answer. bitten: favour.",
+  "mieten: tenant. vermieten: owner."
+ ]
+}

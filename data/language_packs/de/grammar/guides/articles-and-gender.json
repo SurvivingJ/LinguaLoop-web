@@ -1,0 +1,167 @@
+{
+ "topic": "articles-and-gender",
+ "summary": "Every German noun is masculine, feminine or neuter: der Tisch, die Lampe, das Buch. The article shows it, so learn the noun and its article together. The ending of the noun often helps, and the gender of a thing has nothing to do with being male or female.",
+ "subs": [
+  {
+   "key": "definite",
+   "label": "der, die, das",
+   "focus": "Choosing der, die or das for common nouns; typical error: das for every thing."
+  },
+  {
+   "key": "indefinite",
+   "label": "ein, eine",
+   "focus": "ein for der and das, eine for die; typical errors: ein Lampe, eine Tisch."
+  },
+  {
+   "key": "kein",
+   "label": "kein, keine",
+   "focus": "Same endings as ein; typical error: kein Zeit."
+  },
+  {
+   "key": "people",
+   "label": "people and jobs",
+   "focus": "der Lehrer, die Lehrerin, das Kind, das Mädchen; typical error: die Mädchen for one girl."
+  },
+  {
+   "key": "endings",
+   "label": "endings that show the gender",
+   "focus": "-ung, -heit, -keit, -ion are die, -chen is das, most words in -er for people and tools are der."
+  },
+  {
+   "key": "pronoun",
+   "label": "er, sie, es for things",
+   "focus": "The pronoun follows the gender of the noun; typical error: es for every thing."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "definite",
+   "rule": "Learn each noun with der, die or das. For most things nothing in the meaning tells you which one it is.",
+   "examples": [
+    {
+     "tl": "Der Tisch ist neu.",
+     "en": "The table is new."
+    },
+    {
+     "tl": "Die Lampe ist neu.",
+     "en": "The lamp is new."
+    },
+    {
+     "tl": "Das Buch ist neu.",
+     "en": "The book is new."
+    }
+   ]
+  },
+  {
+   "sub": "indefinite",
+   "rule": "Ein goes with der and das nouns, eine goes with die nouns.",
+   "examples": [
+    {
+     "tl": "Das ist ein Tisch.",
+     "en": "That is a table."
+    },
+    {
+     "tl": "Das ist eine Lampe.",
+     "en": "That is a lamp."
+    }
+   ]
+  },
+  {
+   "sub": "kein",
+   "rule": "Kein takes the same endings as ein and means not a or no.",
+   "examples": [
+    {
+     "tl": "Das ist kein Problem.",
+     "en": "That is no problem."
+    },
+    {
+     "tl": "Das ist keine Suppe.",
+     "en": "That isn't soup."
+    }
+   ]
+  },
+  {
+   "sub": "people",
+   "rule": "Men and male jobs are usually der, women and female jobs die, often with -in. Words in -chen are das, even das Mädchen.",
+   "examples": [
+    {
+     "tl": "Die Lehrerin ist nett.",
+     "en": "The teacher is nice."
+    },
+    {
+     "tl": "Das Mädchen ist sieben.",
+     "en": "The girl is seven."
+    }
+   ]
+  },
+  {
+   "sub": "endings",
+   "rule": "Nouns in -ung, -heit, -keit, -schaft and -ion are die, nouns in -chen are das, nouns in -ling and most people in -er are der.",
+   "examples": [
+    {
+     "tl": "Die Wohnung ist klein.",
+     "en": "The flat is small."
+    },
+    {
+     "tl": "Das Brötchen ist frisch.",
+     "en": "The roll is fresh."
+    }
+   ]
+  },
+  {
+   "sub": "pronoun",
+   "rule": "Use er for a der noun, sie for a die noun and es for a das noun, also for things.",
+   "examples": [
+    {
+     "tl": "Der Kaffee ist gut. Er ist heiß.",
+     "en": "The coffee is good. It is hot."
+    },
+    {
+     "tl": "Die Jacke ist alt. Sie ist blau.",
+     "en": "The jacket is old. It is blue."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Das Tisch ist groß.",
+   "right": {
+    "tl": "Der Tisch ist groß.",
+    "en": "The table is big."
+   },
+   "why": "Tisch is masculine: der Tisch."
+  },
+  {
+   "wrong": "Ich bin müde, die Tag war lang.",
+   "right": {
+    "tl": "Ich bin müde, der Tag war lang.",
+    "en": "I'm tired, the day was long."
+   },
+   "why": "Days, months and seasons are masculine: der Tag."
+  },
+  {
+   "wrong": "Das ist ein Wohnung.",
+   "right": {
+    "tl": "Das ist eine Wohnung.",
+    "en": "That is a flat."
+   },
+   "why": "Words in -ung are feminine, so eine."
+  },
+  {
+   "wrong": "Der Mädchen heißt Lena.",
+   "right": {
+    "tl": "Das Mädchen heißt Lena.",
+    "en": "The girl is called Lena."
+   },
+   "why": "Words with the diminutive ending -chen are das."
+  }
+ ],
+ "cheat": [
+  "Learn the noun with its article.",
+  "-ung, -heit, -keit, -ion: die.",
+  "-chen: das.",
+  "ein for der and das, eine for die.",
+  "Things are er, sie or es, by gender."
+ ]
+}

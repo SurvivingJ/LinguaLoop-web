@@ -1,0 +1,153 @@
+{
+ "topic": "prefix-verbs",
+ "summary": "A prefix changes what a verb means. Be- gives the verb an object: antworten auf, beantworten. Ver- often means wrongly or away, zer- into pieces, ent- away or off, er- reaching a result, miss- badly. Durch, über, um, unter and wieder can go both ways: with stress on the prefix the verb splits, otherwise it does not.",
+ "subs": [
+  {
+   "key": "be-ver",
+   "label": "be- and ver-",
+   "focus": "beantworten with an object; sich verlaufen: go wrong."
+  },
+  {
+   "key": "zer-ent-er-miss",
+   "label": "zer-, ent-, er-, miss-",
+   "focus": "zerreißen, entdecken, erreichen, missverstehen."
+  },
+  {
+   "key": "split-or-not",
+   "label": "stress decides",
+   "focus": "er fährt den Pfosten um, er umfährt den Pfosten."
+  },
+  {
+   "key": "forms-prefix",
+   "label": "present, participle and zu infinitive",
+   "focus": "übersetzt, zu übersetzen; umgezogen, umzuziehen."
+  },
+  {
+   "key": "family-nehmen",
+   "label": "the nehmen and stellen families",
+   "focus": "annehmen, aufnehmen, zunehmen, vornehmen; bestellen, herstellen, vorstellen."
+  },
+  {
+   "key": "choose-prefix",
+   "label": "choosing by meaning",
+   "focus": "sich versprechen, besprechen, ansprechen, aussprechen."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "be-ver",
+   "rule": "Be- usually makes a verb take an accusative object without a preposition. Ver- with sich often means doing it wrongly.",
+   "examples": [
+    {
+     "tl": "Beantworte die Frage!",
+     "en": "Answer the question!"
+    },
+    {
+     "tl": "Wir haben uns verlaufen.",
+     "en": "We've got lost."
+    }
+   ]
+  },
+  {
+   "sub": "zer-ent-er-miss",
+   "rule": "Zer- means breaking up, ent- often taking away, er- often reaching a goal, miss- going badly.",
+   "examples": [
+    {
+     "tl": "Der Hund hat den Schuh zerrissen.",
+     "en": "The dog tore the shoe to pieces."
+    },
+    {
+     "tl": "Sie hat ihr Ziel erreicht.",
+     "en": "She reached her goal."
+    }
+   ]
+  },
+  {
+   "sub": "split-or-not",
+   "rule": "With stress on the prefix the verb splits and often has its literal meaning. With stress on the stem it stays whole.",
+   "examples": [
+    {
+     "tl": "Er übersetzt den Text.",
+     "en": "He's translating the text."
+    },
+    {
+     "tl": "Die Fähre setzt uns über.",
+     "en": "The ferry takes us across."
+    }
+   ]
+  },
+  {
+   "sub": "forms-prefix",
+   "rule": "Verbs that split normally have ge and zu in the middle. The others have no ge, and zu stands before them.",
+   "examples": [
+    {
+     "tl": "Ich habe den Satz wiederholt.",
+     "en": "I repeated the sentence."
+    },
+    {
+     "tl": "Es ist schwer, umzuziehen.",
+     "en": "It's hard to move house."
+    }
+   ]
+  },
+  {
+   "sub": "family-nehmen",
+   "rule": "Learn verbs in families, with one sentence each.",
+   "examples": [
+    {
+     "tl": "Ich nehme das Angebot an.",
+     "en": "I accept the offer."
+    },
+    {
+     "tl": "Er hat zugenommen.",
+     "en": "He has put on weight."
+    }
+   ]
+  },
+  {
+   "sub": "choose-prefix",
+   "rule": "Read the whole sentence: often only the prefix tells you what the verb means.",
+   "examples": [
+    {
+     "tl": "Wir besprechen den Plan.",
+     "en": "We're discussing the plan."
+    },
+    {
+     "tl": "Wie spricht man das aus?",
+     "en": "How do you pronounce that?"
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Ich habe den Text ins Englische übergesetzt.",
+   "right": {
+    "tl": "Ich habe den Text ins Englische übersetzt.",
+    "en": "I translated the text into English."
+   },
+   "why": "Übersetzen for language doesn't split, so there is no ge."
+  },
+  {
+   "wrong": "Bitte beantworten Sie auf meine Frage.",
+   "right": {
+    "tl": "Bitte beantworten Sie meine Frage.",
+    "en": "Please answer my question."
+   },
+   "why": "Beantworten takes an object without a preposition."
+  },
+  {
+   "wrong": "Wir haben uns im Wald gelaufen und den Weg nicht gefunden.",
+   "right": {
+    "tl": "Wir haben uns im Wald verlaufen und den Weg nicht gefunden.",
+    "en": "We got lost in the forest and couldn't find the way."
+   },
+   "why": "Going the wrong way on foot is sich verlaufen."
+  }
+ ],
+ "cheat": [
+  "be-: with an object. ver-: wrong or away. zer-: to pieces.",
+  "Stress on the prefix: it splits.",
+  "übersetzen, wiederholen, unterschreiben: no ge."
+ ]
+}

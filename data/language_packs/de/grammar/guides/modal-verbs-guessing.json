@@ -1,0 +1,173 @@
+{
+ "topic": "modal-verbs-guessing",
+ "summary": "Modal verbs can also show how sure you are. Muss is almost certain, dürfte probable, könnte possible, kann nicht impossible. Soll passes on what people say: Er soll reich sein. Will is what somebody claims about himself or herself: Sie will nichts gewusst haben. For the past use the participle plus haben or sein.",
+ "subs": [
+  {
+   "key": "sure",
+   "label": "muss, kann nicht",
+   "focus": "almost certain; typical error: soll for must."
+  },
+  {
+   "key": "likely",
+   "label": "dürfte, könnte, mag",
+   "focus": "probable and possible."
+  },
+  {
+   "key": "hearsay",
+   "label": "soll: people say",
+   "focus": "Er soll krank sein."
+  },
+  {
+   "key": "claim",
+   "label": "will: somebody claims",
+   "focus": "Er will das nicht gesagt haben."
+  },
+  {
+   "key": "past-inf",
+   "label": "muss gegangen sein, soll gesagt haben",
+   "focus": "guesses about the past; typical error: musste gegangen."
+  },
+  {
+   "key": "basic",
+   "label": "guess or basic meaning",
+   "focus": "Er muss arbeiten against Er muss krank sein."
+  },
+  {
+   "key": "scheinen",
+   "label": "scheinen zu, brauchen nicht zu",
+   "focus": "Er scheint zu schlafen."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "sure",
+   "rule": "Muss says that you conclude it, kann nicht that it is impossible.",
+   "examples": [
+    {
+     "tl": "Das Licht ist an, sie muss zu Hause sein.",
+     "en": "The light is on, she must be at home."
+    },
+    {
+     "tl": "Das kann nicht stimmen.",
+     "en": "That can't be right."
+    }
+   ]
+  },
+  {
+   "sub": "likely",
+   "rule": "Dürfte is probably, könnte is perhaps, mag admits a point.",
+   "examples": [
+    {
+     "tl": "Er dürfte jetzt im Zug sitzen.",
+     "en": "He's probably on the train now."
+    },
+    {
+     "tl": "Das könnte klappen.",
+     "en": "That might work."
+    }
+   ]
+  },
+  {
+   "sub": "hearsay",
+   "rule": "Soll reports what you have heard or read, without saying that it is true.",
+   "examples": [
+    {
+     "tl": "Der Film soll toll sein.",
+     "en": "The film is said to be great."
+    },
+    {
+     "tl": "Sie soll geheiratet haben.",
+     "en": "They say she got married."
+    }
+   ]
+  },
+  {
+   "sub": "claim",
+   "rule": "Will reports what somebody says about himself or herself, and you may doubt it.",
+   "examples": [
+    {
+     "tl": "Er will Arzt sein.",
+     "en": "He claims to be a doctor."
+    },
+    {
+     "tl": "Sie will uns nicht gesehen haben.",
+     "en": "She claims not to have seen us."
+    }
+   ]
+  },
+  {
+   "sub": "past-inf",
+   "rule": "For the past put participle plus haben or sein after the modal verb in the present.",
+   "examples": [
+    {
+     "tl": "Er muss den Bus verpasst haben.",
+     "en": "He must have missed the bus."
+    },
+    {
+     "tl": "Sie muss schon gegangen sein.",
+     "en": "She must have left already."
+    }
+   ]
+  },
+  {
+   "sub": "basic",
+   "rule": "In the basic meaning the modal itself goes into the past: musste gehen. In a guess only the infinitive does.",
+   "examples": [
+    {
+     "tl": "Er musste gehen.",
+     "en": "He had to go."
+    },
+    {
+     "tl": "Er muss gegangen sein.",
+     "en": "He must have gone."
+    }
+   ]
+  },
+  {
+   "sub": "scheinen",
+   "rule": "Scheinen takes zu: it seems. Nicht brauchen zu is don't have to.",
+   "examples": [
+    {
+     "tl": "Das Kind scheint zu schlafen.",
+     "en": "The child seems to be asleep."
+    },
+    {
+     "tl": "Er scheint nichts gehört zu haben.",
+     "en": "He seems to have heard nothing."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Sie musste schon gegangen sein, ihr Mantel ist weg.",
+   "right": {
+    "tl": "Sie muss schon gegangen sein, ihr Mantel ist weg.",
+    "en": "She must have left already, her coat is gone."
+   },
+   "why": "A guess you make now takes muss."
+  },
+  {
+   "wrong": "Er muss gestern krank war.",
+   "right": {
+    "tl": "Er muss gestern krank gewesen sein.",
+    "en": "He must have been ill yesterday."
+   },
+   "why": "A guess about the past takes the participle plus sein."
+  },
+  {
+   "wrong": "Das Baby scheint schlafen.",
+   "right": {
+    "tl": "Das Baby scheint zu schlafen.",
+    "en": "The baby seems to be asleep."
+   },
+   "why": "Scheinen takes zu."
+  }
+ ],
+ "cheat": [
+  "muss: almost certain. dürfte: probable. könnte: possible.",
+  "soll: people say. will: the person claims.",
+  "Past guess: muss ... gemacht haben, muss ... gegangen sein.",
+  "scheinen: zu."
+ ]
+}

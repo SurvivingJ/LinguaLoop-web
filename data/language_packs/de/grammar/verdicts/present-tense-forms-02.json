@@ -1,0 +1,27 @@
+{
+ "flagged": 1,
+ "fixed": 4,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "present-tense-forms-02-035": {
+   "v": "fix",
+   "note": "Missing alt 'Mein Bruder fährt nach Berlin morgen', which is also correct German; added to alts."
+  },
+  "present-tense-forms-02-039": {
+   "v": "fix",
+   "note": "Other natural orders ('Wir fahren mit dem Zug morgen nach Hamburg', '...morgen nach Hamburg mit dem Zug') were not accepted; tiles recut ('morgen mit dem Zug' merged) so only the canonical order is natural."
+  },
+  "present-tense-forms-02-040": {
+   "v": "fix",
+   "note": "Other natural orders ('Er spricht heute über den Kurs mit dem Lehrer', '...mit dem Lehrer über den Kurs heute') were not accepted; tiles recut ('heute mit dem Lehrer' merged) so only the canonical order is natural."
+  },
+  "present-tense-forms-02-043": {
+   "v": "fix",
+   "note": "Ambiguous judge item: 'Gehe heute nach Hause und lerne Deutsch.' is a correct du-imperative, so marking it wrong was unfair. Sentence replaced with 'Sehe heute Abend einen Film und lerne Deutsch.' (imperative would be sieh), which can only be a dropped ich."
+  }
+ },
+ "guide_notes": [
+  "The guide contrast 'Gehe heute nach Hause und lerne Deutsch.' as a dropped-pronoun error is itself a correct du-imperative (gehe/lerne). A dropped-pronoun example needs a verb whose imperative differs from the ich form (sehe vs sieh, fahre is also imperative) or an explicit ich context, otherwise learners can rightly read it as a command."
+ ]
+}

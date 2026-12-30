@@ -1,0 +1,44 @@
+{
+ "flagged": 2,
+ "fixed": 7,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "possessives-01-016": {
+   "v": "fix",
+   "note": "euere is an accepted variant (Duden)"
+  },
+  "possessives-01-018": {
+   "v": "fix",
+   "note": "eueren is an accepted variant (Duden)"
+  },
+  "possessives-01-022": {
+   "v": "fix",
+   "note": "impossible form Lisas's replaced"
+  },
+  "possessives-01-023": {
+   "v": "fix",
+   "note": "impossible form Peterers replaced"
+  },
+  "possessives-01-024": {
+   "v": "fix",
+   "note": "impossible form 'Marias ihr' replaced"
+  },
+  "possessives-01-029": {
+   "v": "fix",
+   "note": "name tile needs a capital; another order added"
+  },
+  "possessives-01-036": {
+   "v": "fix",
+   "note": "seine Mutter could be another person's mother, so the sentence was not wrong in itself"
+  }
+ },
+ "guide_notes": [
+  "typical error: euere. -> typical error: euer Wohnung.",
+  "Euer drops the second e when it takes an ending: eure, euren. -> Euer normally drops the second e when it takes an ending: eure, euren.",
+  "Ist das euere Wohnung? -> Ist das euer Wohnung?",
+  "Euer loses an e before the ending. -> Wohnung is feminine, so euer takes -e and becomes eure.",
+  "Before a die noun and before every plural add -e. -> For a subject or direct object, add -e before a die noun and before every plural.",
+  "With a name add -s and put it before the noun. -> With a name add -s and put it before the noun. After -s, -ß, -x or -z write only an apostrophe: Hans' Auto."
+ ]
+}

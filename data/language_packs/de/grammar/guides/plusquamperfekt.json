@@ -1,0 +1,154 @@
+{
+ "topic": "plusquamperfekt",
+ "summary": "When you tell a story in the past and go back to something even earlier, use hatte or war plus the participle: Als ich ankam, war der Zug schon abgefahren. Nachdem takes a tense one step earlier than the main clause: Nachdem wir gegessen hatten, gingen wir spazieren. The choice of hatte or war follows the Perfekt.",
+ "subs": [
+  {
+   "key": "form-pqp",
+   "label": "hatte or war plus participle",
+   "focus": "typical errors: hatte gegangen, war gegessen."
+  },
+  {
+   "key": "nachdem",
+   "label": "nachdem with the earlier tense",
+   "focus": "Nachdem er gegessen hatte, ging er; typical error: Nachdem er aß."
+  },
+  {
+   "key": "nachdem-now",
+   "label": "Perfekt after nachdem with a present main clause",
+   "focus": "Nachdem ich gegessen habe, gehe ich."
+  },
+  {
+   "key": "schon",
+   "label": "schon, noch nie, vorher",
+   "focus": "what was already over."
+  },
+  {
+   "key": "bevor-als",
+   "label": "bevor, als, sobald",
+   "focus": "which action came first."
+  },
+  {
+   "key": "which-tense",
+   "label": "earlier past or simple past",
+   "focus": "use it only for what came first."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "form-pqp",
+   "rule": "Take the past of haben or sein and add the participle at the end.",
+   "examples": [
+    {
+     "tl": "Ich hatte den Film schon gesehen.",
+     "en": "I had already seen the film."
+    },
+    {
+     "tl": "Sie war nach Hause gegangen.",
+     "en": "She had gone home."
+    }
+   ]
+  },
+  {
+   "sub": "nachdem",
+   "rule": "After nachdem comes the earlier action, in the earlier tense.",
+   "examples": [
+    {
+     "tl": "Nachdem er bezahlt hatte, ging er.",
+     "en": "After he had paid, he left."
+    },
+    {
+     "tl": "Nachdem sie angekommen war, rief sie an.",
+     "en": "After she had arrived, she called."
+    }
+   ]
+  },
+  {
+   "sub": "nachdem-now",
+   "rule": "If the main clause is in the present, nachdem takes the Perfekt.",
+   "examples": [
+    {
+     "tl": "Nachdem ich geduscht habe, frühstücke ich.",
+     "en": "After I've showered, I have breakfast."
+    },
+    {
+     "tl": "Wir gehen, nachdem er bezahlt hat.",
+     "en": "We'll go after he has paid."
+    }
+   ]
+  },
+  {
+   "sub": "schon",
+   "rule": "Schon, noch nicht, noch nie and vorher often go with this tense.",
+   "examples": [
+    {
+     "tl": "Der Laden hatte schon geschlossen.",
+     "en": "The shop had already closed."
+    },
+    {
+     "tl": "Ich war noch nie geflogen.",
+     "en": "I had never flown before."
+    }
+   ]
+  },
+  {
+   "sub": "bevor-als",
+   "rule": "Bevor introduces the later action. With als the earlier action can stand in the main clause.",
+   "examples": [
+    {
+     "tl": "Bevor er kam, hatte ich gekocht.",
+     "en": "Before he came, I had cooked."
+    },
+    {
+     "tl": "Als wir kamen, war sie schon gegangen.",
+     "en": "When we came, she had already gone."
+    }
+   ]
+  },
+  {
+   "sub": "which-tense",
+   "rule": "Events in their normal order take the simple past (or the Perfekt in speech); only a step back takes this tense.",
+   "examples": [
+    {
+     "tl": "Er stand auf und ging.",
+     "en": "He got up and left."
+    },
+    {
+     "tl": "Er war müde, denn er hatte schlecht geschlafen.",
+     "en": "He was tired because he had slept badly."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Als ich kam, hatte er schon gegangen.",
+   "right": {
+    "tl": "Als ich kam, war er schon gegangen.",
+    "en": "When I came, he had already gone."
+   },
+   "why": "Gehen takes sein, so war gegangen."
+  },
+  {
+   "wrong": "Nachdem ich aß, ging ich schlafen.",
+   "right": {
+    "tl": "Nachdem ich gegessen hatte, ging ich schlafen.",
+    "en": "After I had eaten, I went to sleep."
+   },
+   "why": "Nachdem needs the earlier tense."
+  },
+  {
+   "wrong": "Nachdem ich esse, gehe ich raus.",
+   "right": {
+    "tl": "Nachdem ich gegessen habe, gehe ich raus.",
+    "en": "After I've eaten, I'll go out."
+   },
+   "why": "The main clause is in the present, so nachdem takes the Perfekt."
+  }
+ ],
+ "cheat": [
+  "hatte or war plus participle.",
+  "nachdem: one step earlier than the main clause.",
+  "Main clause in the present: nachdem plus Perfekt.",
+  "Normal order of events: simple past."
+ ]
+}

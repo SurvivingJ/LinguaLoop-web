@@ -1,0 +1,153 @@
+{
+ "topic": "verb-noun-phrases",
+ "summary": "Formal German often uses a noun with a plain verb instead of one verb: eine Entscheidung treffen for entscheiden, eine Frage stellen for fragen. The verb is fixed, and so are the article and the preposition: in Frage kommen, zur Verfügung stehen. Learn each phrase as one word, with a sentence.",
+ "subs": [
+  {
+   "key": "which-verb",
+   "label": "the verb that goes with the noun",
+   "focus": "treffen, stellen, geben, nehmen, führen, leisten, üben; typical error: eine Entscheidung machen."
+  },
+  {
+   "key": "prep-phrases",
+   "label": "phrases with a preposition",
+   "focus": "in Kauf nehmen, zu Ende bringen, unter Druck stehen."
+  },
+  {
+   "key": "article-n",
+   "label": "with or without an article",
+   "focus": "Abschied nehmen, eine Rolle spielen, zur Verfügung stehen."
+  },
+  {
+   "key": "noun-prep-n",
+   "label": "the preposition after the phrase",
+   "focus": "Rücksicht nehmen auf, Einfluss haben auf, Kritik üben an."
+  },
+  {
+   "key": "plain-verb",
+   "label": "the plain verb with the same meaning",
+   "focus": "Hilfe leisten, helfen."
+  },
+  {
+   "key": "act-pass",
+   "label": "active and passive pairs",
+   "focus": "zum Ausdruck bringen, zum Ausdruck kommen."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "which-verb",
+   "rule": "The verb has almost no meaning of its own, so you cannot guess it.",
+   "examples": [
+    {
+     "tl": "Wir müssen eine Entscheidung treffen.",
+     "en": "We have to make a decision."
+    },
+    {
+     "tl": "Sie führt ein Gespräch.",
+     "en": "She's having a conversation."
+    }
+   ]
+  },
+  {
+   "sub": "prep-phrases",
+   "rule": "Many phrases have a fixed preposition and often no article.",
+   "examples": [
+    {
+     "tl": "Das kommt nicht in Frage.",
+     "en": "That's out of the question."
+    },
+    {
+     "tl": "Er steht unter Druck.",
+     "en": "He's under pressure."
+    }
+   ]
+  },
+  {
+   "sub": "article-n",
+   "rule": "The article is part of the phrase.",
+   "examples": [
+    {
+     "tl": "Das spielt keine Rolle.",
+     "en": "That doesn't matter."
+    },
+    {
+     "tl": "Wir nehmen Abschied.",
+     "en": "We're saying goodbye."
+    }
+   ]
+  },
+  {
+   "sub": "noun-prep-n",
+   "rule": "What follows is fixed too, with its case.",
+   "examples": [
+    {
+     "tl": "Nimm Rücksicht auf die Kinder!",
+     "en": "Be considerate of the children!"
+    },
+    {
+     "tl": "Er übte Kritik an dem Plan.",
+     "en": "He criticised the plan."
+    }
+   ]
+  },
+  {
+   "sub": "plain-verb",
+   "rule": "In conversation the plain verb is usually better.",
+   "examples": [
+    {
+     "tl": "Er stellte einen Antrag. Er beantragte etwas.",
+     "en": "He made an application. He applied for something."
+    },
+    {
+     "tl": "Sie gab eine Antwort. Sie antwortete.",
+     "en": "She gave an answer. She answered."
+    }
+   ]
+  },
+  {
+   "sub": "act-pass",
+   "rule": "With bringen, stellen or setzen somebody does it; with kommen or stehen it happens or is so.",
+   "examples": [
+    {
+     "tl": "Er brachte seine Freude zum Ausdruck.",
+     "en": "He expressed his joy."
+    },
+    {
+     "tl": "Seine Freude kam zum Ausdruck.",
+     "en": "His joy was expressed."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Wir müssen eine Entscheidung machen.",
+   "right": {
+    "tl": "Wir müssen eine Entscheidung treffen.",
+    "en": "We have to make a decision."
+   },
+   "why": "Entscheidung goes with treffen, not with machen."
+  },
+  {
+   "wrong": "Das kommt nicht in die Frage.",
+   "right": {
+    "tl": "Das kommt nicht in Frage.",
+    "en": "That's out of the question."
+   },
+   "why": "This phrase has no article."
+  },
+  {
+   "wrong": "Nimm bitte Rücksicht für die Nachbarn.",
+   "right": {
+    "tl": "Nimm bitte Rücksicht auf die Nachbarn.",
+    "en": "Please be considerate of the neighbours."
+   },
+   "why": "Rücksicht nehmen goes with auf plus the accusative."
+  }
+ ],
+ "cheat": [
+  "eine Entscheidung treffen, eine Frage stellen, ein Gespräch führen.",
+  "in Frage kommen, zur Verfügung stehen, in Kauf nehmen.",
+  "bringen: somebody does it. kommen: it happens."
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "flagged": 0,
+ "fixed": 8,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "genitive-01-005": {
+   "v": "fix",
+   "note": "not all masculine nouns (weak nouns)"
+  },
+  "genitive-01-006": {
+   "v": "fix",
+   "note": "too absolute (des Films, des Chefs)"
+  },
+  "genitive-01-011": {
+   "v": "fix",
+   "note": "Omaes is not a plausible mistake"
+  },
+  "genitive-01-014": {
+   "v": "fix",
+   "note": "der Tina is regional but possible; Tinas after the noun is possible too"
+  },
+  "genitive-01-027": {
+   "v": "fix",
+   "note": "other correct order(s) added"
+  },
+  "genitive-01-028": {
+   "v": "fix",
+   "note": "decoy einem Unfall is common in speech after wegen"
+  },
+  "genitive-01-030": {
+   "v": "fix",
+   "note": "other correct order(s) added"
+  },
+  "genitive-01-032": {
+   "v": "fix",
+   "note": "other correct order(s) added"
+  }
+ },
+ "guide_notes": [
+  "masculine and neuter nouns add -s or -es: das Auto des Mannes -> most masculine and neuter nouns add -s or -es: das Auto des Mannes",
+  "Masculine and neuter nouns add -s; short ones and those in -s, -ß, -z add -es. -> Most masculine and neuter nouns add -s; those in -s, -ß, -z add -es, and short ones often do.",
+  "Masculine nouns add -s or -es. -> Most masculine nouns add -s or -es.",
+  "A name before the noun takes -s without an apostrophe, for men and women. -> A name before the noun takes -s without an apostrophe, for men and women. Only names in -s, -ß, -x, -z take a bare apostrophe: Hans' Auto."
+ ]
+}

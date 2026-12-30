@@ -1,0 +1,135 @@
+{
+ "topic": "two-part-connectors",
+ "summary": "These connectors come in two halves: nicht nur ... sondern auch, sowohl ... als auch, weder ... noch, entweder ... oder, zwar ... aber, einerseits ... andererseits. The two halves join words of the same kind. When they join sentences, noch, einerseits and andererseits take the verb straight after them.",
+ "subs": [
+  {
+   "key": "add-both",
+   "label": "nicht nur ... sondern auch, sowohl ... als auch",
+   "focus": "both; typical errors: nicht nur ... aber auch, sowohl ... und."
+  },
+  {
+   "key": "none",
+   "label": "weder ... noch",
+   "focus": "neither ... nor; already negative; typical error: weder nicht ... noch."
+  },
+  {
+   "key": "choice",
+   "label": "entweder ... oder",
+   "focus": "one of two."
+  },
+  {
+   "key": "but",
+   "label": "zwar ... aber, einerseits ... andererseits",
+   "focus": "a point and its other side."
+  },
+  {
+   "key": "verb-place",
+   "label": "position of the verb",
+   "focus": "noch habe ich; einerseits ist er."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "add-both",
+   "rule": "Both pairs mean that the two things are true. Sondern auch and als auch carry the second one.",
+   "examples": [
+    {
+     "tl": "Sie spricht nicht nur Deutsch, sondern auch Polnisch.",
+     "en": "She speaks not only German but also Polish."
+    },
+    {
+     "tl": "Er ist sowohl Arzt als auch Musiker.",
+     "en": "He is both a doctor and a musician."
+    }
+   ]
+  },
+  {
+   "sub": "none",
+   "rule": "Weder ... noch says no to both, so there is no nicht or kein.",
+   "examples": [
+    {
+     "tl": "Ich habe weder Zeit noch Geld.",
+     "en": "I have neither time nor money."
+    },
+    {
+     "tl": "Er raucht weder, noch trinkt er.",
+     "en": "He neither smokes nor drinks."
+    }
+   ]
+  },
+  {
+   "sub": "choice",
+   "rule": "Entweder ... oder leaves two possibilities.",
+   "examples": [
+    {
+     "tl": "Wir fahren entweder ans Meer oder in die Berge.",
+     "en": "We're going either to the seaside or to the mountains."
+    },
+    {
+     "tl": "Entweder du kommst jetzt, oder ich gehe allein.",
+     "en": "Either you come now or I'll go alone."
+    }
+   ]
+  },
+  {
+   "sub": "but",
+   "rule": "Zwar admits a point, aber gives the important one. Einerseits and andererseits weigh two sides.",
+   "examples": [
+    {
+     "tl": "Das Zimmer ist zwar klein, aber hell.",
+     "en": "The room is small, it's true, but bright."
+    },
+    {
+     "tl": "Einerseits will ich reisen, andererseits fehlt mir das Geld.",
+     "en": "On the one hand I want to travel, on the other I lack the money."
+    }
+   ]
+  },
+  {
+   "sub": "verb-place",
+   "rule": "Noch, einerseits and andererseits fill the first place, so the verb follows. Sondern, oder and aber do not count.",
+   "examples": [
+    {
+     "tl": "Er kam weder, noch rief er an.",
+     "en": "He neither came nor called."
+    },
+    {
+     "tl": "Andererseits ist es teuer.",
+     "en": "On the other hand it's expensive."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Er ist nicht nur klug, aber auch nett.",
+   "right": {
+    "tl": "Er ist nicht nur klug, sondern auch nett.",
+    "en": "He's not only clever but also nice."
+   },
+   "why": "Nicht nur goes with sondern auch."
+  },
+  {
+   "wrong": "Ich mag weder keinen Fisch noch Fleisch.",
+   "right": {
+    "tl": "Ich mag weder Fisch noch Fleisch.",
+    "en": "I like neither fish nor meat."
+   },
+   "why": "Weder is already negative."
+  },
+  {
+   "wrong": "Sie kann sowohl singen und tanzen.",
+   "right": {
+    "tl": "Sie kann sowohl singen als auch tanzen.",
+    "en": "She can both sing and dance."
+   },
+   "why": "Sowohl goes with als auch."
+  }
+ ],
+ "cheat": [
+  "nicht nur: sondern auch. sowohl: als auch.",
+  "weder ... noch: no nicht, no kein.",
+  "zwar ... aber.",
+  "noch, einerseits, andererseits: verb next."
+ ]
+}

@@ -1,0 +1,173 @@
+{
+ "topic": "nominal-style",
+ "summary": "Official German often packs a clause into a preposition plus a noun: weil es regnet becomes wegen des Regens. Learn the pairs: weil and wegen, obwohl and trotz, wenn and bei, nachdem and nach, bevor and vor, um zu and zu or für. The subject or object of the clause then usually becomes a genitive.",
+ "subs": [
+  {
+   "key": "cause",
+   "label": "weil and wegen, aufgrund, aus, vor",
+   "focus": "wegen des Regens; aus Angst, vor Freude."
+  },
+  {
+   "key": "contrast",
+   "label": "obwohl and trotz",
+   "focus": "trotz der Kälte; typical error: trotz es kalt ist."
+  },
+  {
+   "key": "time-n",
+   "label": "nachdem, bevor, während, seit, bis with nouns",
+   "focus": "nach dem Essen, vor der Abfahrt, bis zum Ende."
+  },
+  {
+   "key": "condition",
+   "label": "wenn and bei",
+   "focus": "bei Regen, bei schönem Wetter; ohne for wenn nicht."
+  },
+  {
+   "key": "purpose",
+   "label": "um zu and zu, für, zwecks",
+   "focus": "zur Verbesserung; the verb becomes a noun."
+  },
+  {
+   "key": "formal-preps",
+   "label": "laut, mithilfe, infolge, angesichts, anhand",
+   "focus": "prepositions of formal German."
+  },
+  {
+   "key": "noun-from-verb",
+   "label": "the noun that fits the verb",
+   "focus": "ankommen, die Ankunft; steigen, der Anstieg."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "cause",
+   "rule": "Wegen and aufgrund take the genitive. Aus names a feeling as a motive, vor a feeling you cannot control.",
+   "examples": [
+    {
+     "tl": "Wegen des Streiks fährt kein Zug.",
+     "en": "No trains are running because of the strike."
+    },
+    {
+     "tl": "Sie weinte vor Freude.",
+     "en": "She cried for joy."
+    }
+   ]
+  },
+  {
+   "sub": "contrast",
+   "rule": "Obwohl plus clause becomes trotz plus noun.",
+   "examples": [
+    {
+     "tl": "Trotz der Kälte ging er schwimmen.",
+     "en": "In spite of the cold he went swimming."
+    },
+    {
+     "tl": "Obwohl es kalt war, ging er schwimmen.",
+     "en": "Although it was cold, he went swimming."
+    }
+   ]
+  },
+  {
+   "sub": "time-n",
+   "rule": "Nachdem becomes nach, bevor vor, während stays the same, seit and bis zu take a noun in the dative.",
+   "examples": [
+    {
+     "tl": "Nach der Ankunft riefen wir an.",
+     "en": "After arriving we called."
+    },
+    {
+     "tl": "Bis zum Ende des Films schlief er.",
+     "en": "He slept until the end of the film."
+    }
+   ]
+  },
+  {
+   "sub": "condition",
+   "rule": "Wenn becomes bei plus the dative, often without an article.",
+   "examples": [
+    {
+     "tl": "Bei Regen bleiben wir hier.",
+     "en": "If it rains, we'll stay here."
+    },
+    {
+     "tl": "Bei einem Unfall rufen Sie uns an.",
+     "en": "In case of an accident call us."
+    }
+   ]
+  },
+  {
+   "sub": "purpose",
+   "rule": "Um ... zu becomes zu plus the dative or für.",
+   "examples": [
+    {
+     "tl": "Zur Verbesserung der Luft fahren weniger Autos.",
+     "en": "To improve the air fewer cars are on the road."
+    },
+    {
+     "tl": "Um die Luft zu verbessern, fahren weniger Autos.",
+     "en": "To improve the air, fewer cars are on the road."
+    }
+   ]
+  },
+  {
+   "sub": "formal-preps",
+   "rule": "Mithilfe, infolge, angesichts and anhand take the genitive. Laut takes the genitive or the dative.",
+   "examples": [
+    {
+     "tl": "Laut Polizei gab es keine Verletzten.",
+     "en": "According to the police nobody was hurt."
+    },
+    {
+     "tl": "Angesichts der Lage warten wir ab.",
+     "en": "In view of the situation we're waiting."
+    }
+   ]
+  },
+  {
+   "sub": "noun-from-verb",
+   "rule": "Many verbs have a noun of their own, which you have to learn: abfahren, die Abfahrt; entscheiden, die Entscheidung; wachsen, das Wachstum.",
+   "examples": [
+    {
+     "tl": "die Ankunft des Zuges",
+     "en": "the arrival of the train"
+    },
+    {
+     "tl": "der Anstieg der Preise",
+     "en": "the rise in prices"
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Trotz es regnete, gingen wir raus.",
+   "right": {
+    "tl": "Trotz des Regens gingen wir raus.",
+    "en": "We went out in spite of the rain."
+   },
+   "why": "Trotz takes a noun; a clause needs obwohl."
+  },
+  {
+   "wrong": "Nachdem dem Essen schlief er ein.",
+   "right": {
+    "tl": "Nach dem Essen schlief er ein.",
+    "en": "After the meal he fell asleep."
+   },
+   "why": "Before a noun it is nach; nachdem needs a verb."
+  },
+  {
+   "wrong": "Er zitterte aus Kälte.",
+   "right": {
+    "tl": "Er zitterte vor Kälte.",
+    "en": "He was shivering with cold."
+   },
+   "why": "You can't control it, so vor."
+  }
+ ],
+ "cheat": [
+  "weil, wegen. obwohl, trotz. wenn, bei.",
+  "nachdem, nach. bevor, vor. um zu, zu.",
+  "Object of the verb: genitive after the noun.",
+  "Verb: clause. Noun: preposition."
+ ]
+}

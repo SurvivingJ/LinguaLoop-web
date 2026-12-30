@@ -1,0 +1,40 @@
+{"id": "reported-speech-01-001", "type": "cloze", "q": "Der Sprecher sagte, die Lage ___ ernst.", "opts": ["seie", "seien", "sei"], "en": "The spokesman said the situation was serious."}
+{"id": "reported-speech-01-002", "type": "cloze", "q": "Die Ministerin erklärte, sie ___ keine Angst vor der Wahl.", "opts": ["habt", "habe", "habest"], "en": "The minister declared that she was not afraid of the election."}
+{"id": "reported-speech-01-003", "type": "cloze", "q": "Die Polizei teilte mit, es ___ noch keine Hinweise auf den Täter.", "opts": ["gebe", "gebt", "geben"], "en": "The police announced that there were no clues to the culprit yet."}
+{"id": "reported-speech-01-004", "type": "cloze", "q": "Der Zeuge behauptet, er ___ den Mann nicht.", "opts": ["kenne", "kennst", "kennen"], "en": "The witness claims he doesn't know the man."}
+{"id": "reported-speech-01-005", "type": "cloze", "q": "Der Forscher betonte, man ___ noch zu wenig über das Virus.", "opts": ["wisst", "wissen", "wisse"], "en": "The researcher stressed that too little was known about the virus."}
+{"id": "reported-speech-01-006", "type": "cloze", "q": "Die Nachbarn sagen, sie ___ nichts gehört.", "opts": ["habe", "hätten", "hätte"], "en": "The neighbours say they heard nothing."}
+{"id": "reported-speech-01-007", "type": "cloze", "q": "Er sagte, viele Menschen ___ gegen das Gesetz.", "opts": ["sei", "seiet", "seien"], "en": "He said many people were against the law."}
+{"id": "reported-speech-01-008", "type": "cloze", "q": "In dem Artikel steht, die Mieten ___ weiter steigen.", "opts": ["werde", "würden", "würde"], "en": "The article says rents will go on rising."}
+{"id": "reported-speech-01-009", "type": "cloze", "q": "Sie sagt, sie ___ gestern lange gearbeitet.", "opts": ["habe", "sei", "werde"], "en": "She says she worked for a long time yesterday."}
+{"id": "reported-speech-01-010", "type": "cloze", "q": "Er behauptet, er ___ an dem Abend zu Hause gewesen.", "opts": ["sei", "habe", "werde"], "en": "He claims he was at home that evening."}
+{"id": "reported-speech-01-011", "type": "cloze", "q": "Der Fahrer gab an, er ___ das Kind nicht gesehen.", "opts": ["sei", "habe", "werde"], "en": "The driver stated that he hadn't seen the child."}
+{"id": "reported-speech-01-012", "type": "cloze", "q": "Die Firma erklärte, alle Mitarbeiter ___ rechtzeitig informiert worden.", "opts": ["hätten", "sei", "seien"], "en": "The company declared that all the staff had been informed in time."}
+{"id": "reported-speech-01-013", "type": "cloze", "q": "Mein Vater fragt immer, ___ ich genug Geld habe.", "opts": ["dass", "wenn", "ob"], "en": "My father always asks whether I have enough money."}
+{"id": "reported-speech-01-014", "type": "cloze", "q": "Die Reporterin wollte wissen, wann das Stadion fertig ___.", "opts": ["sei", "seien", "seie"], "en": "The reporter wanted to know when the stadium would be ready."}
+{"id": "reported-speech-01-015", "type": "cloze", "q": "Man fragte ihn, ___ er sich zu dem Vorwurf äußern wolle.", "opts": ["dass", "ob", "was"], "en": "He was asked whether he wanted to comment on the accusation."}
+{"id": "reported-speech-01-016", "type": "cloze", "q": "Der Arzt hat gesagt, ich ___ viel trinken.", "opts": ["sollt", "möge ich", "solle"], "en": "The doctor said I should drink a lot."}
+{"id": "reported-speech-01-017", "type": "cloze", "q": "Mama hat gesagt, dass du dein Zimmer aufräumen ___.", "opts": ["sollst", "möchtest", "darfst"], "en": "Mum said that you are to tidy your room."}
+{"id": "reported-speech-01-018", "type": "cloze", "q": "Sie bat ihn, er ___ doch noch einen Moment bleiben.", "opts": ["müsse", "möge", "dürfe"], "en": "She asked him to stay another moment."}
+{"id": "reported-speech-01-019", "type": "cloze", "q": "Tina ruft an und sagt: Ich habe keine Lust. Tina sagt also, ___ habe keine Lust.", "opts": ["ich", "er", "sie"], "en": "Tina calls and says she doesn't feel like it."}
+{"id": "reported-speech-01-020", "type": "cloze", "q": "Am ersten Mai sagte er: Ich reise morgen ab. Er sagte damals, er reise ___ ab.", "opts": ["am nächsten Tag", "gestern", "am Tag davor"], "en": "On the first of May he said he was leaving the next day."}
+{"id": "reported-speech-01-021", "type": "cloze", "q": "Der Künstler erzählte, ___ eigenen Bilder hätten ___ selbst überrascht.", "opts": ["meine|mich", "seine|ihn", "seine|mich"], "en": "The artist said that his own pictures had surprised even him."}
+{"id": "reported-speech-01-022", "type": "cloze", "q": "Es heißt, der neue Trainer ___ sehr streng sein.", "opts": ["könnt", "können", "könne"], "en": "They say the new coach can be very strict."}
+{"id": "reported-speech-01-023", "type": "order", "tiles": ["die Stadt", "kein Geld", "habe", "habt", "sagte", "der Bürgermeister"], "en": "The mayor said the town had no money."}
+{"id": "reported-speech-01-024", "type": "order", "tiles": ["fragte", "sie", "ob", "der Richter", "dass", "den Mann", "erkenne"], "en": "The judge asked whether she recognised the man."}
+{"id": "reported-speech-01-025", "type": "rewrite", "tiles": ["seie", "sagt", "krank", "er", "er", "sei"], "en": "He says he is ill.", "src": "Jan: Ich bin krank.", "task": "Report it without dass. Start with Er sagt."}
+{"id": "reported-speech-01-026", "type": "rewrite", "tiles": ["habe", "sagt", "die Tür", "abgeschlossen", "sei", "sie", "sie"], "en": "She says she locked the door.", "src": "Eva: Ich habe die Tür abgeschlossen.", "task": "Report it without dass. Start with Sie sagt."}
+{"id": "reported-speech-01-027", "type": "rewrite", "tiles": ["er", "fragt", "dass", "ich", "ob", "Hunger", "habe", "mich"], "en": "He asks me whether I'm hungry.", "src": "Paul: Hast du Hunger?", "task": "Report the question. Start with Er fragt mich."}
+{"id": "reported-speech-01-028", "type": "rewrite", "tiles": ["wissen", "warum", "ob", "Tim", "wollte", "sie", "komme", "zu spät"], "en": "She wanted to know why Tim was late.", "src": "Die Lehrerin: Warum kommt Tim zu spät?", "task": "Report the question. Start with Sie wollte wissen."}
+{"id": "reported-speech-01-029", "type": "rewrite", "tiles": ["solle", "sei", "der Polizist", "stehen bleiben", "sagte", "sie"], "en": "The policeman said she should stop.", "src": "Der Polizist zu ihr: Bleiben Sie stehen!", "task": "Report the order without dass. Start with Der Polizist sagte."}
+{"id": "reported-speech-01-030", "type": "rewrite", "tiles": ["sei", "er", "nie", "gewesen", "habe", "der Mann", "behauptet", "in diesem Haus"], "en": "The man claims he was never in this house.", "src": "Der Mann: Ich war nie in diesem Haus.", "task": "Report it without dass. Start with Der Mann behauptet."}
+{"id": "reported-speech-01-031", "type": "rewrite", "tiles": ["sie", "sie", "hätten", "habe", "sagten", "keine Zeit"], "en": "They said they had no time.", "src": "Die Eltern: Wir haben keine Zeit.", "task": "Report it without dass. Start with Sie sagten."}
+{"id": "reported-speech-01-032", "type": "rewrite", "tiles": ["bin", "sagte", "sei", "müde", "Mia", "Ich"], "en": "Mia said: I am tired.", "src": "Mia sagte, sie sei müde.", "task": "Say what she said, word for word. Start with Mia sagte."}
+{"id": "reported-speech-01-033", "type": "judge", "s": "Die Kanzlerin sagte, sie seie optimistisch."}
+{"id": "reported-speech-01-034", "type": "judge", "s": "Er meint, das könne jeder lernen."}
+{"id": "reported-speech-01-035", "type": "judge", "s": "Der Verkäufer sagte, der Tisch habe schon verkauft worden."}
+{"id": "reported-speech-01-036", "type": "judge", "s": "Sie fragt, dass ich mitkommen möchte oder nicht."}
+{"id": "reported-speech-01-037", "type": "judge", "s": "Die Lehrerin sagte, wir sollten die Bücher aufschlagen."}
+{"id": "reported-speech-01-038", "type": "judge", "s": "Die Demonstranten erklärten, sie hätten das Recht auf ihrer Seite."}
+{"id": "reported-speech-01-039", "type": "judge", "s": "Leo rief genervt an und sagte, ich stehe seit einer Stunde im Stau und könne nicht pünktlich sein."}
+{"id": "reported-speech-01-040", "type": "judge", "s": "Es heißt, der Schauspieler lebe seit Jahren in Portugal."}

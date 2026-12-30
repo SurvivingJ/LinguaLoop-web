@@ -1,0 +1,163 @@
+{
+ "topic": "perfekt-haben-sein",
+ "summary": "To talk about the past, German speakers use the Perfekt: a form of haben or sein in second place and the participle at the end. Most verbs take haben. Verbs of moving from one place to another and of changing state take sein, and so do sein, bleiben and passieren.",
+ "subs": [
+  {
+   "key": "haben",
+   "label": "haben with most verbs",
+   "focus": "verbs with an object, reflexive verbs; typical error: Ich bin gegessen."
+  },
+  {
+   "key": "movement",
+   "label": "sein for movement to a place",
+   "focus": "gehen, fahren, kommen, fliegen; typical error: Ich habe gegangen."
+  },
+  {
+   "key": "change",
+   "label": "sein for a change of state",
+   "focus": "aufstehen, einschlafen, werden, sterben; typical error: Ich habe aufgestanden."
+  },
+  {
+   "key": "sein-bleiben",
+   "label": "sein, bleiben, passieren",
+   "focus": "typical errors: Ich habe gewesen, Was hat passiert?"
+  },
+  {
+   "key": "order-perf",
+   "label": "participle at the end",
+   "focus": "Ich habe gestern Pizza gegessen; typical error: Ich habe gegessen Pizza."
+  },
+  {
+   "key": "both",
+   "label": "same verb, haben or sein",
+   "focus": "er hat das Auto gefahren, er ist nach Köln gefahren."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "haben",
+   "rule": "Verbs with an accusative object nearly always take haben, and so do reflexive verbs and most others.",
+   "examples": [
+    {
+     "tl": "Ich habe Pizza gegessen.",
+     "en": "I ate pizza."
+    },
+    {
+     "tl": "Er hat sich gefreut.",
+     "en": "He was pleased."
+    }
+   ]
+  },
+  {
+   "sub": "movement",
+   "rule": "Verbs that take you from A to B use sein.",
+   "examples": [
+    {
+     "tl": "Wir sind nach Wien gefahren.",
+     "en": "We went to Vienna."
+    },
+    {
+     "tl": "Sie ist nach Hause gegangen.",
+     "en": "She went home."
+    }
+   ]
+  },
+  {
+   "sub": "change",
+   "rule": "Verbs that show a new state use sein.",
+   "examples": [
+    {
+     "tl": "Ich bin um sechs aufgestanden.",
+     "en": "I got up at six."
+    },
+    {
+     "tl": "Das Kind ist eingeschlafen.",
+     "en": "The child fell asleep."
+    }
+   ]
+  },
+  {
+   "sub": "sein-bleiben",
+   "rule": "Sein, bleiben, passieren and werden take sein.",
+   "examples": [
+    {
+     "tl": "Ich bin zu Hause geblieben.",
+     "en": "I stayed at home."
+    },
+    {
+     "tl": "Was ist passiert?",
+     "en": "What happened?"
+    }
+   ]
+  },
+  {
+   "sub": "order-perf",
+   "rule": "Haben or sein is second, the participle closes the sentence.",
+   "examples": [
+    {
+     "tl": "Gestern habe ich lange gearbeitet.",
+     "en": "I worked for a long time yesterday."
+    },
+    {
+     "tl": "Hast du gut geschlafen?",
+     "en": "Did you sleep well?"
+    }
+   ]
+  },
+  {
+   "sub": "both",
+   "rule": "Fahren and fliegen take haben when the vehicle is their object.",
+   "examples": [
+    {
+     "tl": "Er ist nach Rom geflogen.",
+     "en": "He flew to Rome."
+    },
+    {
+     "tl": "Der Pilot hat das Flugzeug geflogen.",
+     "en": "The pilot flew the plane."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Ich habe nach Hause gegangen.",
+   "right": {
+    "tl": "Ich bin nach Hause gegangen.",
+    "en": "I went home."
+   },
+   "why": "Going somewhere takes sein."
+  },
+  {
+   "wrong": "Was hat passiert?",
+   "right": {
+    "tl": "Was ist passiert?",
+    "en": "What happened?"
+   },
+   "why": "Passieren takes sein."
+  },
+  {
+   "wrong": "Ich bin gut geschlafen.",
+   "right": {
+    "tl": "Ich habe gut geschlafen.",
+    "en": "I slept well."
+   },
+   "why": "Sleeping is not a change or a movement; einschlafen is."
+  },
+  {
+   "wrong": "Ich habe gegessen einen Apfel.",
+   "right": {
+    "tl": "Ich habe einen Apfel gegessen.",
+    "en": "I ate an apple."
+   },
+   "why": "The participle comes last."
+  }
+ ],
+ "cheat": [
+  "Object or sich: haben.",
+  "From A to B: sein.",
+  "New state: sein.",
+  "sein, bleiben, passieren, werden: sein.",
+  "Participle last."
+ ]
+}

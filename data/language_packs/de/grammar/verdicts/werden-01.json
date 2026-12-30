@@ -1,0 +1,63 @@
+{
+ "flagged": 0,
+ "fixed": 13,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "werden-01-004": {
+   "v": "fix",
+   "note": "option was not a real German word group"
+  },
+  "werden-01-010": {
+   "v": "fix",
+   "note": "option was not a real German word group"
+  },
+  "werden-01-011": {
+   "v": "fix",
+   "note": "option was not a real German word group"
+  },
+  "werden-01-013": {
+   "v": "fix",
+   "note": "er will wohl noch arbeiten is natural German"
+  },
+  "werden-01-015": {
+   "v": "fix",
+   "note": "option was not a real German word group"
+  },
+  "werden-01-016": {
+   "v": "fix",
+   "note": "option was not a real German word group"
+  },
+  "werden-01-020": {
+   "v": "fix",
+   "note": "option was not a real German word group"
+  },
+  "werden-01-025": {
+   "v": "fix",
+   "note": "too absolute: er wird is also used"
+  },
+  "werden-01-026": {
+   "v": "fix",
+   "note": "option was not a real German word group"
+  },
+  "werden-01-028": {
+   "v": "fix",
+   "note": "added natural orders"
+  },
+  "werden-01-029": {
+   "v": "fix",
+   "note": "'Wohl wird sie im Stau stehen' is not natural; replaced by the im Stau order"
+  },
+  "werden-01-030": {
+   "v": "fix",
+   "note": "added natural orders"
+  },
+  "werden-01-031": {
+   "v": "fix",
+   "note": "added natural orders"
+  }
+ },
+ "guide_notes": [
+  "wrong: Ich will dir morgen das Geld bringen, versprochen. / right: Ich werde dir morgen das Geld bringen, versprochen. / I'll bring you the money tomorrow, I promise. / Will means want to; a promise takes werde. -> wrong: Es will morgen regnen. / right: Es wird morgen regnen. / It's going to rain tomorrow. / Will means want to; the future takes wird. (the old 'wrong' sentence is correct German)"
+ ]
+}

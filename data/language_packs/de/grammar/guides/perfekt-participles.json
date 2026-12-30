@@ -1,0 +1,163 @@
+{
+ "topic": "perfekt-participles",
+ "summary": "Regular verbs make the participle with ge- and -t: machen, gemacht. Strong verbs take ge- and -en, often with a new vowel: trinken, getrunken. Verbs in -ieren and verbs with be-, er-, ver- have no ge-. In separable verbs ge stands in the middle: eingekauft.",
+ "subs": [
+  {
+   "key": "weak",
+   "label": "ge- ... -t",
+   "focus": "gemacht, gearbeitet; typical errors: gemachen, gearbeit."
+  },
+  {
+   "key": "strong",
+   "label": "ge- ... -en",
+   "focus": "gegessen, getrunken, geschrieben; typical errors: getrinkt, geschreibt."
+  },
+  {
+   "key": "ieren",
+   "label": "no ge- in verbs in -ieren",
+   "focus": "telefoniert, studiert; typical error: getelefoniert."
+  },
+  {
+   "key": "insep",
+   "label": "no ge- after be-, er-, ver-, ge-, ent-",
+   "focus": "besucht, verstanden; typical error: gebesucht."
+  },
+  {
+   "key": "sep",
+   "label": "ge in the middle",
+   "focus": "eingekauft, aufgestanden; typical errors: geeinkauft, geaufstanden."
+  },
+  {
+   "key": "mixed",
+   "label": "new vowel but -t",
+   "focus": "gebracht, gedacht, gewusst, gekannt; typical errors: gebringt, gewissen."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "weak",
+   "rule": "Put ge- before the stem and -t after it. Stems in -t and -d add -et.",
+   "examples": [
+    {
+     "tl": "Ich habe gelernt.",
+     "en": "I have studied."
+    },
+    {
+     "tl": "Sie hat lange gewartet.",
+     "en": "She waited a long time."
+    }
+   ]
+  },
+  {
+   "sub": "strong",
+   "rule": "Strong verbs end in -en, and many change their vowel. Learn the participle with the verb.",
+   "examples": [
+    {
+     "tl": "Er hat Tee getrunken.",
+     "en": "He drank tea."
+    },
+    {
+     "tl": "Ich habe einen Brief geschrieben.",
+     "en": "I wrote a letter."
+    }
+   ]
+  },
+  {
+   "sub": "ieren",
+   "rule": "Verbs in -ieren only add -t.",
+   "examples": [
+    {
+     "tl": "Wir haben telefoniert.",
+     "en": "We talked on the phone."
+    },
+    {
+     "tl": "Was hast du studiert?",
+     "en": "What did you study at university?"
+    }
+   ]
+  },
+  {
+   "sub": "insep",
+   "rule": "Verbs with be-, er-, ver-, ge-, ent- and zer- take no ge-.",
+   "examples": [
+    {
+     "tl": "Ich habe Oma besucht.",
+     "en": "I visited Grandma."
+    },
+    {
+     "tl": "Hast du das verstanden?",
+     "en": "Did you understand that?"
+    }
+   ]
+  },
+  {
+   "sub": "sep",
+   "rule": "Separable verbs put ge between the prefix and the stem.",
+   "examples": [
+    {
+     "tl": "Ich habe eingekauft.",
+     "en": "I did the shopping."
+    },
+    {
+     "tl": "Er ist früh aufgestanden.",
+     "en": "He got up early."
+    }
+   ]
+  },
+  {
+   "sub": "mixed",
+   "rule": "Bringen, denken, kennen, nennen, wissen and rennen change the vowel and still end in -t.",
+   "examples": [
+    {
+     "tl": "Sie hat Blumen gebracht.",
+     "en": "She brought flowers."
+    },
+    {
+     "tl": "Das habe ich nicht gewusst.",
+     "en": "I didn't know that."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Ich habe viel getrinkt.",
+   "right": {
+    "tl": "Ich habe viel getrunken.",
+    "en": "I drank a lot."
+   },
+   "why": "Trinken is strong: getrunken."
+  },
+  {
+   "wrong": "Wir haben lange getelefoniert.",
+   "right": {
+    "tl": "Wir haben lange telefoniert.",
+    "en": "We talked on the phone for a long time."
+   },
+   "why": "Verbs in -ieren take no ge-."
+  },
+  {
+   "wrong": "Ich habe meine Tante gebesucht.",
+   "right": {
+    "tl": "Ich habe meine Tante besucht.",
+    "en": "I visited my aunt."
+   },
+   "why": "No ge- after be-."
+  },
+  {
+   "wrong": "Hast du geeinkauft?",
+   "right": {
+    "tl": "Hast du eingekauft?",
+    "en": "Did you do the shopping?"
+   },
+   "why": "Ge goes between ein and kauft."
+  }
+ ],
+ "cheat": [
+  "Regular: ge- and -t. Strong: ge- and -en.",
+  "-ieren: no ge-.",
+  "be-, er-, ver-, ge-, ent-, zer-: no ge-.",
+  "Separable: ge in the middle.",
+  "gebracht, gedacht, gewusst, gekannt."
+ ]
+}

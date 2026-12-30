@@ -1,0 +1,48 @@
+{
+ "flagged": 1,
+ "fixed": 9,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "praeteritum-basics-01-001": {
+   "v": "fix",
+   "note": "explanation was vague"
+  },
+  "praeteritum-basics-01-012": {
+   "v": "fix",
+   "note": "unidiomatic English"
+  },
+  "praeteritum-basics-01-022": {
+   "v": "fix",
+   "note": "'habe hatte' was nonsense"
+  },
+  "praeteritum-basics-01-023": {
+   "v": "fix",
+   "note": "too absolute"
+  },
+  "praeteritum-basics-01-024": {
+   "v": "fix",
+   "note": "after weder ... noch the singular war is also accepted"
+  },
+  "praeteritum-basics-01-027": {
+   "v": "fix",
+   "note": "more natural orders"
+  },
+  "praeteritum-basics-01-029": {
+   "v": "fix",
+   "note": "more natural orders"
+  },
+  "praeteritum-basics-01-031": {
+   "v": "fix",
+   "note": "sehr was a tile but not in the prompt"
+  },
+  "praeteritum-basics-01-032": {
+   "v": "fix",
+   "note": "leider was a tile but not in the prompt"
+  }
+ },
+ "guide_notes": [
+  "and other verbs in the Perfekt. -> and most other verbs in the Perfekt.",
+  "war, hatte, musste in speech; the rest in the Perfekt. -> war, hatte, musste in speech; most other verbs in the Perfekt."
+ ]
+}

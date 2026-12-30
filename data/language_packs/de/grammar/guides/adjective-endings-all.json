@@ -1,0 +1,162 @@
+{
+ "topic": "adjective-endings-all",
+ "summary": "In the dative and genitive every adjective after an article ends in -en: mit dem alten Auto. Without an article the adjective takes over the article's job and its ending: kalter Kaffee, mit frischem Brot, trotz schlechten Wetters. After viele and einige use -e, after alle and diese -en. After etwas and nichts write a capital: etwas Schönes.",
+ "subs": [
+  {
+   "key": "dative-en",
+   "label": "-en in the dative",
+   "focus": "mit einem neuen Freund; typical error: mit einem neuem Freund."
+  },
+  {
+   "key": "genitive-en",
+   "label": "-en in the genitive",
+   "focus": "wegen des starken Regens, der jungen Frau."
+  },
+  {
+   "key": "no-article",
+   "label": "no article: the adjective shows the case",
+   "focus": "kalter Kaffee, mit heißem Wasser, frische Milch."
+  },
+  {
+   "key": "quantity",
+   "label": "viele, einige, alle, diese",
+   "focus": "viele neue Ideen, alle neuen Ideen."
+  },
+  {
+   "key": "adj-noun",
+   "label": "etwas Schönes, nichts Neues",
+   "focus": "typical error: etwas schön."
+  },
+  {
+   "key": "town-er",
+   "label": "Berliner, Kölner",
+   "focus": "adjectives from towns end in -er and never change."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "dative-en",
+   "rule": "After any article or possessive the dative ending is -en, in all genders and in the plural.",
+   "examples": [
+    {
+     "tl": "Ich fahre mit dem neuen Rad.",
+     "en": "I'm riding the new bike."
+    },
+    {
+     "tl": "Sie wohnt in einer kleinen Stadt.",
+     "en": "She lives in a small town."
+    }
+   ]
+  },
+  {
+   "sub": "genitive-en",
+   "rule": "The genitive after an article is -en as well.",
+   "examples": [
+    {
+     "tl": "Das Auto meines alten Chefs ist rot.",
+     "en": "My old boss's car is red."
+    },
+    {
+     "tl": "Trotz der langen Reise sind wir fit.",
+     "en": "In spite of the long journey we're fine."
+    }
+   ]
+  },
+  {
+   "sub": "no-article",
+   "rule": "With no article the adjective takes the ending of der, die, das, dem. Only the genitive masculine and neuter has -en.",
+   "examples": [
+    {
+     "tl": "Ich mag kalten Tee.",
+     "en": "I like cold tea."
+    },
+    {
+     "tl": "Bei gutem Wetter essen wir draußen.",
+     "en": "In good weather we eat outside."
+    }
+   ]
+  },
+  {
+   "sub": "quantity",
+   "rule": "After viele, einige, wenige, mehrere and numbers the plural is -e (dative -en); after alle, beide, diese and keine it is always -en.",
+   "examples": [
+    {
+     "tl": "Viele junge Leute ziehen weg.",
+     "en": "Many young people move away."
+    },
+    {
+     "tl": "Alle jungen Leute ziehen weg.",
+     "en": "All young people move away."
+    }
+   ]
+  },
+  {
+   "sub": "adj-noun",
+   "rule": "After etwas, nichts, viel and wenig the adjective is a noun in -es with a capital; after alles it ends in -e.",
+   "examples": [
+    {
+     "tl": "Ich habe etwas Tolles gehört.",
+     "en": "I heard something great."
+    },
+    {
+     "tl": "Alles Gute!",
+     "en": "All the best!"
+    }
+   ]
+  },
+  {
+   "sub": "town-er",
+   "rule": "Town names take -er, a capital and no other ending.",
+   "examples": [
+    {
+     "tl": "Wir besuchen den Kölner Dom.",
+     "en": "We're visiting Cologne Cathedral."
+    },
+    {
+     "tl": "Er liest eine Berliner Zeitung.",
+     "en": "He reads a Berlin newspaper."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Ich komme mit meinem neuem Auto.",
+   "right": {
+    "tl": "Ich komme mit meinem neuen Auto.",
+    "en": "I'm coming in my new car."
+   },
+   "why": "Meinem already shows the dative, so -en."
+  },
+  {
+   "wrong": "Ich trinke gern kalte Kaffee.",
+   "right": {
+    "tl": "Ich trinke gern kalten Kaffee.",
+    "en": "I like drinking cold coffee."
+   },
+   "why": "Without an article the adjective shows den: kalten."
+  },
+  {
+   "wrong": "Alle neue Schüler sind hier.",
+   "right": {
+    "tl": "Alle neuen Schüler sind hier.",
+    "en": "All the new pupils are here."
+   },
+   "why": "After alle the ending is -en."
+  },
+  {
+   "wrong": "Ich möchte etwas süß essen.",
+   "right": {
+    "tl": "Ich möchte etwas Süßes essen.",
+    "en": "I'd like to eat something sweet."
+   },
+   "why": "After etwas: capital and -es."
+  }
+ ],
+ "cheat": [
+  "Dative and genitive after an article: always -en.",
+  "No article: the ending of der, die, das, den, dem.",
+  "viele, einige: -e. alle, diese, keine: -en.",
+  "etwas Neues, alles Gute."
+ ]
+}

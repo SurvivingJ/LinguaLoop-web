@@ -1,0 +1,154 @@
+{
+ "topic": "participles-as-adjectives",
+ "summary": "A participle can stand before a noun like an adjective, with the usual endings. Partizip I, the infinitive plus -d, is active and still going on: das schlafende Kind. Partizip II is finished or passive: das gekochte Ei. Written German puts whole groups before the noun: der von allen gelobte Film.",
+ "subs": [
+  {
+   "key": "part-one",
+   "label": "infinitive plus -d",
+   "focus": "der lachende Junge; typical error: der lachen Junge."
+  },
+  {
+   "key": "part-two",
+   "label": "the participle for finished or passive",
+   "focus": "das geschriebene Buch; typical error: das schreibende Buch."
+  },
+  {
+   "key": "one-or-two",
+   "label": "active and going on, or done",
+   "focus": "kochendes Wasser, gekochtes Wasser."
+  },
+  {
+   "key": "endings-part",
+   "label": "endings as with any adjective",
+   "focus": "ein bellender Hund, den bellenden Hund."
+  },
+  {
+   "key": "long-group",
+   "label": "groups before the noun",
+   "focus": "die gestern gekaufte Lampe; the participle stands just before the noun."
+  },
+  {
+   "key": "zu-part",
+   "label": "zu plus Partizip I",
+   "focus": "die zu lösende Aufgabe: that must or can be solved."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "part-one",
+   "rule": "Add -d to the infinitive, then the ending.",
+   "examples": [
+    {
+     "tl": "Weck das schlafende Kind nicht.",
+     "en": "Don't wake the sleeping child."
+    },
+    {
+     "tl": "Ich hörte einen bellenden Hund.",
+     "en": "I heard a barking dog."
+    }
+   ]
+  },
+  {
+   "sub": "part-two",
+   "rule": "Use the Partizip II for something done to the noun or for a finished change.",
+   "examples": [
+    {
+     "tl": "Das gestohlene Auto ist wieder da.",
+     "en": "The stolen car is back."
+    },
+    {
+     "tl": "Der angekommene Zug ist leer.",
+     "en": "The train that has arrived is empty."
+    }
+   ]
+  },
+  {
+   "sub": "one-or-two",
+   "rule": "Ask whether the noun does it now or whether it is done.",
+   "examples": [
+    {
+     "tl": "Fallende Blätter sind noch in der Luft.",
+     "en": "Falling leaves are still in the air."
+    },
+    {
+     "tl": "Gefallene Blätter liegen am Boden.",
+     "en": "Fallen leaves are lying on the ground."
+    }
+   ]
+  },
+  {
+   "sub": "endings-part",
+   "rule": "The endings are those of any adjective.",
+   "examples": [
+    {
+     "tl": "Ein verletzter Mann saß dort.",
+     "en": "An injured man was sitting there."
+    },
+    {
+     "tl": "Wir halfen dem verletzten Mann.",
+     "en": "We helped the injured man."
+    }
+   ]
+  },
+  {
+   "sub": "long-group",
+   "rule": "Everything that belongs to the participle stands between the article and the participle.",
+   "examples": [
+    {
+     "tl": "Der vor der Tür wartende Mann ist mein Onkel.",
+     "en": "The man waiting outside the door is my uncle."
+    },
+    {
+     "tl": "Das ist der Mann, der vor der Tür wartet.",
+     "en": "That's the man who is waiting outside the door."
+    }
+   ]
+  },
+  {
+   "sub": "zu-part",
+   "rule": "Zu plus Partizip I says what must or can be done.",
+   "examples": [
+    {
+     "tl": "die zu bezahlende Rechnung",
+     "en": "the bill to be paid"
+    },
+    {
+     "tl": "ein nicht zu unterschätzendes Problem",
+     "en": "a problem not to be underestimated"
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Der weinen Junge heißt Tim.",
+   "right": {
+    "tl": "Der weinende Junge heißt Tim.",
+    "en": "The crying boy is called Tim."
+   },
+   "why": "The Partizip I is the infinitive plus -d and an ending."
+  },
+  {
+   "wrong": "Ich mag gekochten Eier.",
+   "right": {
+    "tl": "Ich mag gekochte Eier.",
+    "en": "I like boiled eggs."
+   },
+   "why": "Without an article the nominative and accusative plural ending is -e."
+  },
+  {
+   "wrong": "Das von meiner Oma backende Brot schmeckt gut.",
+   "right": {
+    "tl": "Das von meiner Oma gebackene Brot schmeckt gut.",
+    "en": "The bread baked by my grandma tastes good."
+   },
+   "why": "The bread is baked, so Partizip II."
+  }
+ ],
+ "cheat": [
+  "Infinitive plus -d: doing it now.",
+  "Partizip II: done.",
+  "Endings like any adjective.",
+  "The participle stands right before the noun."
+ ]
+}

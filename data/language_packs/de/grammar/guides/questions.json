@@ -1,0 +1,170 @@
+{
+ "topic": "questions",
+ "summary": "A question with a question word has the verb straight after it: Wo wohnst du? Choose the word by what you ask about: wo for a place, wohin for a direction, wer for the subject, wen for the object, wie viel for an amount. After a negative question, say doch for yes.",
+ "subs": [
+  {
+   "key": "wer-wen-was",
+   "label": "wer, wen, wem, was",
+   "focus": "wer for the subject, wen for the direct object, wem for the person who receives; typical error: wer for wen."
+  },
+  {
+   "key": "wo-wohin-woher",
+   "label": "wo, wohin, woher",
+   "focus": "place, direction to, direction from; typical error: wo gehst du without hin."
+  },
+  {
+   "key": "wann-warum-wie",
+   "label": "wann, warum, wie, wie lange",
+   "focus": "time, reason, way; typical error: Was heißt du? for Wie heißt du?"
+  },
+  {
+   "key": "wie-viel",
+   "label": "wie viel, wie viele",
+   "focus": "wie viel for an amount, wie viele for things you count."
+  },
+  {
+   "key": "welch",
+   "label": "welcher, welche, welches, was für ein",
+   "focus": "welch- picks one from a group, was für ein asks about the kind."
+  },
+  {
+   "key": "ja-doch",
+   "label": "ja, nein, doch",
+   "focus": "doch answers a negative question with yes."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "wer-wen-was",
+   "rule": "Wer asks for the subject, wen for the direct object, wem for the person something goes to, was for things.",
+   "examples": [
+    {
+     "tl": "Wer kommt heute?",
+     "en": "Who is coming today?"
+    },
+    {
+     "tl": "Wen besuchst du?",
+     "en": "Who are you visiting?"
+    },
+    {
+     "tl": "Was isst du?",
+     "en": "What are you eating?"
+    }
+   ]
+  },
+  {
+   "sub": "wo-wohin-woher",
+   "rule": "Wo asks where something is, wohin where it is going, woher where it comes from.",
+   "examples": [
+    {
+     "tl": "Wo wohnst du?",
+     "en": "Where do you live?"
+    },
+    {
+     "tl": "Wohin fährst du?",
+     "en": "Where are you going?"
+    },
+    {
+     "tl": "Woher kommst du?",
+     "en": "Where do you come from?"
+    }
+   ]
+  },
+  {
+   "sub": "wann-warum-wie",
+   "rule": "Wann asks for the time, warum for the reason, wie for the way, wie lange for how long. The name is asked with wie.",
+   "examples": [
+    {
+     "tl": "Wann beginnt der Film?",
+     "en": "When does the film start?"
+    },
+    {
+     "tl": "Wie heißen Sie?",
+     "en": "What's your name?"
+    }
+   ]
+  },
+  {
+   "sub": "wie-viel",
+   "rule": "Use wie viel with things you do not count and with prices, wie viele with things you count.",
+   "examples": [
+    {
+     "tl": "Wie viel Geld hast du?",
+     "en": "How much money do you have?"
+    },
+    {
+     "tl": "Wie viele Kinder haben Sie?",
+     "en": "How many children do you have?"
+    }
+   ]
+  },
+  {
+   "sub": "welch",
+   "rule": "Welcher, welche, welches take the endings of der, die, das and ask which one. Was für ein asks what kind.",
+   "examples": [
+    {
+     "tl": "Welcher Tag ist heute?",
+     "en": "What day is it today?"
+    },
+    {
+     "tl": "Was für ein Auto hast du?",
+     "en": "What kind of car do you have?"
+    }
+   ]
+  },
+  {
+   "sub": "ja-doch",
+   "rule": "Answer a negative question with doch if the positive is true, with nein if it is not.",
+   "examples": [
+    {
+     "tl": "Kommst du nicht mit? Doch, ich komme mit.",
+     "en": "Aren't you coming? Yes, I am."
+    },
+    {
+     "tl": "Hast du keinen Hunger? Nein, ich bin satt.",
+     "en": "Aren't you hungry? No, I'm full."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Wo du wohnst?",
+   "right": {
+    "tl": "Wo wohnst du?",
+    "en": "Where do you live?"
+   },
+   "why": "The verb comes straight after the question word."
+  },
+  {
+   "wrong": "Wer heißt du?",
+   "right": {
+    "tl": "Wie heißt du?",
+    "en": "What's your name?"
+   },
+   "why": "German asks for a name with wie."
+  },
+  {
+   "wrong": "Wo gehst du heute Abend?",
+   "right": {
+    "tl": "Wohin gehst du heute Abend?",
+    "en": "Where are you going tonight?"
+   },
+   "why": "Going somewhere needs wohin."
+  },
+  {
+   "wrong": "Wie viele Zeit hast du?",
+   "right": {
+    "tl": "Wie viel Zeit hast du?",
+    "en": "How much time do you have?"
+   },
+   "why": "Time is an amount here, so wie viel."
+  }
+ ],
+ "cheat": [
+  "Question word, then the verb.",
+  "wo: place. wohin: to. woher: from.",
+  "wer does it, wen gets hit, wem gets the present.",
+  "Negative question, positive answer: doch."
+ ]
+}

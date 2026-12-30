@@ -1,0 +1,154 @@
+{
+ "topic": "wenn-conditions",
+ "summary": "Real conditions use the present: Wenn es regnet, bleiben wir hier. For something that is not so, or not likely, both halves take the Konjunktiv II: Wenn ich reich wäre, würde ich reisen. You can leave out wenn and start with the verb: Hätte ich Zeit, käme ich mit. Falls means if, for something that may happen.",
+ "subs": [
+  {
+   "key": "real",
+   "label": "real conditions with the present",
+   "focus": "typical error: Wenn ich Zeit habe, würde ich kommen for a plan."
+  },
+  {
+   "key": "unreal",
+   "label": "unreal conditions with the Konjunktiv II",
+   "focus": "both halves; typical error: Wenn ich bin reich."
+  },
+  {
+   "key": "both-halves",
+   "label": "hätte, wäre, würde in the two halves",
+   "focus": "typical error: Wenn ich würde Zeit haben."
+  },
+  {
+   "key": "order-cond",
+   "label": "verb last, then verb first",
+   "focus": "Wenn ich Zeit hätte, würde ich ..."
+  },
+  {
+   "key": "no-wenn",
+   "label": "leaving out wenn",
+   "focus": "Hätte ich Zeit, ...; the verb comes first."
+  },
+  {
+   "key": "wish-doch",
+   "label": "wishes with doch or nur",
+   "focus": "Wenn er doch hier wäre!"
+  }
+ ],
+ "rules": [
+  {
+   "sub": "real",
+   "rule": "If it may well happen, use the present in both halves, or a request in the main half.",
+   "examples": [
+    {
+     "tl": "Wenn du willst, helfe ich dir.",
+     "en": "If you want, I'll help you."
+    },
+    {
+     "tl": "Falls es regnet, gehen wir ins Museum.",
+     "en": "If it rains, we'll go to the museum."
+    }
+   ]
+  },
+  {
+   "sub": "unreal",
+   "rule": "If it is not the case, use the Konjunktiv II in both halves.",
+   "examples": [
+    {
+     "tl": "Wenn ich Flügel hätte, würde ich fliegen.",
+     "en": "If I had wings, I would fly."
+    },
+    {
+     "tl": "Wenn sie hier wäre, wäre alles einfacher.",
+     "en": "If she were here, everything would be easier."
+    }
+   ]
+  },
+  {
+   "sub": "both-halves",
+   "rule": "Haben, sein and the modal verbs use hätte, wäre, könnte. Other verbs mostly take würde plus infinitive, but käme, ginge and a few more are common.",
+   "examples": [
+    {
+     "tl": "Wenn er mehr üben würde, könnte er gewinnen.",
+     "en": "If he practised more, he could win."
+    },
+    {
+     "tl": "Was würdest du tun, wenn du frei hättest?",
+     "en": "What would you do if you had the day off?"
+    }
+   ]
+  },
+  {
+   "sub": "order-cond",
+   "rule": "In the wenn half the verb stands last. If it comes first, the main half starts with its verb.",
+   "examples": [
+    {
+     "tl": "Wenn ich du wäre, würde ich gehen.",
+     "en": "If I were you, I would go."
+    },
+    {
+     "tl": "Ich würde gehen, wenn ich du wäre.",
+     "en": "I would go if I were you."
+    }
+   ]
+  },
+  {
+   "sub": "no-wenn",
+   "rule": "Without wenn the verb moves to the front. Dann or so can follow.",
+   "examples": [
+    {
+     "tl": "Wäre ich reich, dann würde ich ein Boot kaufen.",
+     "en": "If I were rich, I'd buy a boat."
+    },
+    {
+     "tl": "Hast du Hunger, dann iss etwas.",
+     "en": "If you're hungry, eat something."
+    }
+   ]
+  },
+  {
+   "sub": "wish-doch",
+   "rule": "A wenn half alone with doch, nur or bloß is a wish.",
+   "examples": [
+    {
+     "tl": "Wenn ich nur mehr Zeit hätte!",
+     "en": "If only I had more time!"
+    },
+    {
+     "tl": "Wäre doch schon Freitag!",
+     "en": "If only it were Friday already!"
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Wenn ich würde reich sein, kaufte ich ein Haus.",
+   "right": {
+    "tl": "Wenn ich reich wäre, würde ich ein Haus kaufen.",
+    "en": "If I were rich, I'd buy a house."
+   },
+   "why": "Sein takes wäre at the end; kaufen takes würde."
+  },
+  {
+   "wrong": "Wenn ich Zeit hatte, würde ich kommen.",
+   "right": {
+    "tl": "Wenn ich Zeit hätte, würde ich kommen.",
+    "en": "If I had time, I would come."
+   },
+   "why": "The unreal form has the umlaut."
+  },
+  {
+   "wrong": "Wenn ich du wäre, ich würde nichts sagen.",
+   "right": {
+    "tl": "Wenn ich du wäre, würde ich nichts sagen.",
+    "en": "If I were you, I wouldn't say anything."
+   },
+   "why": "After the wenn half the verb comes first."
+  }
+ ],
+ "cheat": [
+  "Possible: present. Not so: Konjunktiv II twice.",
+  "wenn ... hätte, würde ich ...",
+  "No wenn: verb first.",
+  "doch, nur, bloß: a wish."
+ ]
+}

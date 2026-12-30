@@ -1,0 +1,161 @@
+{
+ "topic": "du-ihr-sie",
+ "summary": "German has three words for you. Du is for one friend, relative or child, ihr for several of them, Sie for anyone you would call Herr or Frau, one or many. Verb, pronoun, possessive and request must all match the choice, and Sie, Ihnen and Ihr always have a capital.",
+ "subs": [
+  {
+   "key": "choose",
+   "label": "which word for whom",
+   "focus": "du, ihr or Sie by situation; typical error: du to a stranger in an office."
+  },
+  {
+   "key": "verb-match",
+   "label": "the matching verb form",
+   "focus": "du hast, ihr habt, Sie haben; typical error: Sie hast."
+  },
+  {
+   "key": "pron-match",
+   "label": "dich, euch, Sie; dir, euch, Ihnen",
+   "focus": "typical error: mixing Sie with dir."
+  },
+  {
+   "key": "poss-match",
+   "label": "dein, euer, Ihr",
+   "focus": "typical error: Sie and deine Tasche."
+  },
+  {
+   "key": "order-match",
+   "label": "komm, kommt, kommen Sie",
+   "focus": "requests in the three forms."
+  },
+  {
+   "key": "capital",
+   "label": "Sie, Ihnen, Ihr against sie, ihnen, ihr",
+   "focus": "a capital only for formal you."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "choose",
+   "rule": "Say du to friends, family, children and other students. Say Sie to adults you do not know, at work and in shops until someone offers du.",
+   "examples": [
+    {
+     "tl": "Woher kommst du, Tim?",
+     "en": "Where are you from, Tim?"
+    },
+    {
+     "tl": "Woher kommen Sie, Frau Lang?",
+     "en": "Where are you from, Mrs Lang?"
+    }
+   ]
+  },
+  {
+   "sub": "verb-match",
+   "rule": "Du takes -st, ihr takes -t, Sie takes the same form as they.",
+   "examples": [
+    {
+     "tl": "Habt ihr Zeit?",
+     "en": "Do you have time?"
+    },
+    {
+     "tl": "Haben Sie Zeit?",
+     "en": "Do you have time?"
+    }
+   ]
+  },
+  {
+   "sub": "pron-match",
+   "rule": "Object forms: dich, euch, Sie. Dative forms: dir, euch, Ihnen.",
+   "examples": [
+    {
+     "tl": "Ich rufe Sie an.",
+     "en": "I'll call you."
+    },
+    {
+     "tl": "Ich helfe euch.",
+     "en": "I'll help you."
+    }
+   ]
+  },
+  {
+   "sub": "poss-match",
+   "rule": "Your is dein, euer or Ihr.",
+   "examples": [
+    {
+     "tl": "Ist das dein Platz?",
+     "en": "Is that your seat?"
+    },
+    {
+     "tl": "Ist das Ihr Platz?",
+     "en": "Is that your seat?"
+    }
+   ]
+  },
+  {
+   "sub": "order-match",
+   "rule": "Say komm to one friend, kommt to several, kommen Sie to anyone formal.",
+   "examples": [
+    {
+     "tl": "Kommt bitte rein!",
+     "en": "Come in, please!"
+    },
+    {
+     "tl": "Kommen Sie bitte rein!",
+     "en": "Come in, please!"
+    }
+   ]
+  },
+  {
+   "sub": "capital",
+   "rule": "Sie, Ihnen and Ihr for you have a capital in the middle of a sentence too. The words sie, ihnen and ihr for she, they, them and her do not.",
+   "examples": [
+    {
+     "tl": "Kann ich Ihnen helfen?",
+     "en": "Can I help you?"
+    },
+    {
+     "tl": "Kann ich ihnen helfen?",
+     "en": "Can I help them?"
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Frau Weber, hast du Zeit?",
+   "right": {
+    "tl": "Frau Weber, haben Sie Zeit?",
+    "en": "Mrs Weber, do you have time?"
+   },
+   "why": "Someone you call Frau Weber gets Sie."
+  },
+  {
+   "wrong": "Kinder, wo hast du die Schuhe?",
+   "right": {
+    "tl": "Kinder, wo habt ihr die Schuhe?",
+    "en": "Children, where are your shoes?"
+   },
+   "why": "Several children: ihr habt."
+  },
+  {
+   "wrong": "Herr Doktor, ich danke dir.",
+   "right": {
+    "tl": "Herr Doktor, ich danke Ihnen.",
+    "en": "Doctor, I thank you."
+   },
+   "why": "The formal dative is Ihnen."
+  },
+  {
+   "wrong": "Möchten sie Kaffee, Herr Klein?",
+   "right": {
+    "tl": "Möchten Sie Kaffee, Herr Klein?",
+    "en": "Would you like coffee, Mr Klein?"
+   },
+   "why": "The formal you has a capital."
+  }
+ ],
+ "cheat": [
+  "One friend: du. Several: ihr. Herr or Frau: Sie.",
+  "Choose once, then match everything.",
+  "Formal you: always a capital."
+ ]
+}

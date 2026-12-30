@@ -1,0 +1,931 @@
+word	part_of_speech	gender	plural	prefix_or_reflexive	english	theme	zipf_frequency	level_evidence
+Hand	noun	f	Hände		hand	body-health	5.3	both ratings
+Kopf	noun	m	Köpfe		head	body-health	5.3	both ratings
+Arzt	noun	m	Ärzte		doctor	body-health	4.86	both ratings
+Auge	noun	n	Augen		eye	body-health	4.82	both ratings
+Fuß	noun	m	Füße		foot	body-health	4.81	both ratings
+Rücken	noun	m	Rücken		back	body-health	4.79	ratings A1 and A2: kept with its A1 theme
+Praxis	noun	f	Praxen		doctor's surgery	body-health	4.76	ratings A1 and A2: kept with its A1 theme
+Krankenhaus	noun	n	Krankenhäuser		hospital	body-health	4.75	both ratings
+Mund	noun	m	Münder		mouth	body-health	4.75	both ratings
+Arm	noun	m	Arme		arm	body-health	4.74	both ratings
+krank	adjective				ill	body-health	4.69	both ratings
+Gesundheit	noun	f			health	body-health	4.68	both ratings
+Nase	noun	f	Nasen		nose	body-health	4.63	both ratings
+Termin	noun	m	Termine		appointment	body-health	4.6	both ratings
+gesund	adjective				healthy	body-health	4.56	ratings A1 and A2: kept with its A1 theme
+Hals	noun	m	Hälse		throat, neck	body-health	4.46	ratings A1 and A2: kept with its A1 theme
+Haar	noun	n	Haare		hair	body-health	4.4	both ratings
+Bauch	noun	m	Bäuche		stomach, belly	body-health	4.37	both ratings
+Schmerz	noun	m	Schmerzen		pain	body-health	4.37	ratings A1 and A2: kept with its A1 theme
+Ohr	noun	n	Ohren		ear	body-health	4.35	both ratings
+Bein	noun	n	Beine		leg	body-health	4.32	both ratings
+Fieber	noun	n			fever	body-health	4.1	both ratings
+Apotheke	noun	f	Apotheken		pharmacy	body-health	4.05	both ratings
+Kopfschmerzen	noun		plural only		headache	body-health	4.02	ratings A1 and A2: kept with its A1 theme
+Zahn	noun	m	Zähne		tooth	body-health	3.98	ratings A1 and A2: kept with its A1 theme
+Ärztin	noun	f	Ärztinnen		doctor (female)	body-health	3.88	both ratings
+Medikament	noun	n	Medikamente		medicine	body-health	3.77	ratings A1 and A2: kept with its A1 theme
+Erkältung	noun	f	Erkältungen		cold (illness)	body-health	3.68	ratings A1 and A2: kept with its A1 theme
+Tablette	noun	f	Tabletten		tablet	body-health	3.26	both ratings
+wehtun	verb			weh|	to hurt	body-health	3.22	ratings A1 and A2: kept with its A1 theme
+kommen	verb				to come	city-transport	5.71	both ratings
+Weg	noun	m	Wege		way, path	city-transport	5.67	ratings A1 and A2: kept with its A1 theme
+gehen	verb				to go, to walk	city-transport	5.65	both ratings
+Platz	noun	m	Plätze		square, seat, space	city-transport	5.46	both ratings
+Polizei	noun	f			police	city-transport	5.39	ratings A1 and A2: kept with its A1 theme
+Auto	noun	n	Autos		car	city-transport	5.3	both ratings
+fahren	verb				to go (by vehicle), to drive	city-transport	5.2	both ratings
+Kirche	noun	f	Kirchen		church	city-transport	5.15	ratings A1 and A2: kept with its A1 theme
+links	adverb				on the left	city-transport	5.1	both ratings
+rechts	adverb				on the right	city-transport	5.09	both ratings
+Bahn	noun	f	Bahnen		railway, train	city-transport	5.04	both ratings
+S-Bahn	noun	f	S-Bahnen		suburban train	city-transport	4.96	both ratings
+Bank	noun	f	Banken		bank (money)	city-transport	4.91	both ratings
+Hotel	noun	n	Hotels		hotel	city-transport	4.91	both ratings
+U-Bahn	noun	f	U-Bahnen		underground	city-transport	4.91	both ratings
+Zug	noun	m	Züge		train	city-transport	4.91	both ratings
+Reise	noun	f	Reisen		journey, trip	city-transport	4.9	both ratings
+Post	noun	f			post, post office	city-transport	4.89	both ratings
+Plan	noun	m	Pläne		plan	city-transport	4.87	ratings A1 and A2: kept with its A1 theme
+Karte	noun	f	Karten		card, map, ticket	city-transport	4.85	both ratings
+zu Fuß	adverb				on foot	city-transport	4.81	ratings A2 and A1: frequency decided
+Flughafen	noun	m	Flughäfen		airport	city-transport	4.75	both ratings
+Bus	noun	m	Busse		bus	city-transport	4.72	both ratings
+Park	noun	m	Parks		park	city-transport	4.72	both ratings
+Theater	noun	n	Theater		theatre	city-transport	4.72	ratings A1 and A2: kept with its A1 theme
+Museum	noun	n	Museen		museum	city-transport	4.71	both ratings
+Zentrum	noun	n	Zentren		centre	city-transport	4.69	ratings A1 and A2: kept with its A1 theme
+reisen	verb				to travel	city-transport	4.68	both ratings
+Bahnhof	noun	m	Bahnhöfe		railway station	city-transport	4.67	both ratings
+Schiff	noun	n	Schiffe		ship	city-transport	4.67	both ratings
+fliegen	verb				to fly	city-transport	4.66	both ratings
+Kino	noun	n	Kinos		cinema	city-transport	4.63	both ratings
+Brücke	noun	f	Brücken		bridge	city-transport	4.61	ratings A1 and A2: kept with its A1 theme
+Tasche	noun	f	Taschen		bag, pocket	city-transport	4.52	both ratings
+Fahrrad	noun	n	Fahrräder		bicycle	city-transport	4.48	both ratings
+Flugzeug	noun	n	Flugzeuge		plane	city-transport	4.46	both ratings
+Bibliothek	noun	f	Bibliotheken		library	city-transport	4.4	ratings A1 and A2: kept with its A1 theme
+Eingang	noun	m	Eingänge		entrance	city-transport	4.4	both ratings
+Rathaus	noun	n	Rathäuser		town hall	city-transport	4.35	ratings A1 and A2: kept with its A1 theme
+Ticket	noun	n	Tickets		ticket	city-transport	4.27	both ratings
+Ankunft	noun	f	Ankünfte		arrival	city-transport	4.23	both ratings
+Auskunft	noun	f	Auskünfte		information	city-transport	4.21	ratings A1 and A2: kept with its A1 theme
+Ausgang	noun	m	Ausgänge		exit	city-transport	4.2	both ratings
+Koffer	noun	m	Koffer		suitcase	city-transport	4.19	both ratings
+Taxi	noun	n	Taxis		taxi	city-transport	4.15	both ratings
+ankommen	verb			an|	to arrive	city-transport	4.09	both ratings
+Abfahrt	noun	f	Abfahrten		departure	city-transport	4.07	both ratings
+Gepäck	noun	n			luggage	city-transport	4.07	both ratings
+einsteigen	verb			ein|	to get on	city-transport	4.0	both ratings
+Haltestelle	noun	f	Haltestellen		stop (bus, tram)	city-transport	3.99	both ratings
+Verspätung	noun	f	Verspätungen		delay	city-transport	3.98	ratings A1 and A2: kept with its A1 theme
+Ampel	noun	f	Ampeln		traffic lights	city-transport	3.97	ratings A1 and A2: kept with its A1 theme
+Straßenbahn	noun	f	Straßenbahnen		tram	city-transport	3.92	both ratings
+aussteigen	verb			aus|	to get off	city-transport	3.89	both ratings
+Gleis	noun	n	Gleise		platform, track	city-transport	3.85	both ratings
+Schwimmbad	noun	n	Schwimmbäder		swimming pool	city-transport	3.83	both ratings
+übernachten	verb				to stay overnight	city-transport	3.74	ratings A1 and A2: kept with its A1 theme
+besichtigen	verb				to visit, to look round	city-transport	3.66	ratings A1 and A2: kept with its A1 theme
+Fahrplan	noun	m	Fahrpläne		timetable	city-transport	3.61	ratings A1 and A2: kept with its A1 theme
+umsteigen	verb			um|	to change (trains)	city-transport	3.6	both ratings
+geradeaus	adverb				straight on	city-transport	3.57	both ratings
+Fahrkarte	noun	f	Fahrkarten		ticket	city-transport	3.38	both ratings
+abfahren	verb			ab|	to depart	city-transport	3.28	both ratings
+weiß	adjective				white	clothes-accessories	5.75	both ratings
+tragen	verb				to wear, to carry	clothes-accessories	5.04	ratings A1 and A2: kept with its A1 theme
+schwarz	adjective				black	clothes-accessories	5.01	both ratings
+rot	adjective				red	clothes-accessories	4.93	both ratings
+grün	adjective				green	clothes-accessories	4.75	both ratings
+Farbe	noun	f	Farben		colour	clothes-accessories	4.73	both ratings
+blau	adjective				blue	clothes-accessories	4.65	both ratings
+Rock	noun	m	Röcke		skirt	clothes-accessories	4.58	ratings A1 and A2: kept with its A1 theme
+braun	adjective				brown	clothes-accessories	4.51	both ratings
+Kleidung	noun	f			clothes, clothing	clothes-accessories	4.46	ratings A1 and A2: kept with its A1 theme
+gelb	adjective				yellow	clothes-accessories	4.46	both ratings
+Hose	noun	f	Hosen		trousers	clothes-accessories	4.44	both ratings
+Kleid	noun	n	Kleider		dress	clothes-accessories	4.3	both ratings
+T-Shirt	noun	n	T-Shirts		T-shirt	clothes-accessories	4.27	both ratings
+Jacke	noun	f	Jacken		jacket	clothes-accessories	4.24	both ratings
+Brille	noun	f	Brillen		glasses	clothes-accessories	4.23	ratings A1 and A2: kept with its A1 theme
+grau	adjective				grey	clothes-accessories	4.23	both ratings
+orange	adjective				orange	clothes-accessories	4.15	ratings A2 and A1: frequency decided
+Jeans	noun	f	Jeans		jeans	clothes-accessories	4.1	ratings A2 and A1: frequency decided
+Schuh	noun	m	Schuhe		shoe	clothes-accessories	4.06	both ratings
+Mantel	noun	m	Mäntel		coat	clothes-accessories	4.04	both ratings
+Hemd	noun	n	Hemden		shirt	clothes-accessories	4.03	both ratings
+Mütze	noun	f	Mützen		cap, woolly hat	clothes-accessories	3.86	ratings A1 and A2: kept with its A1 theme
+Pullover	noun	m	Pullover		jumper	clothes-accessories	3.73	both ratings
+Bluse	noun	f	Blusen		blouse	clothes-accessories	3.53	ratings A1 and A2: kept with its A1 theme
+Problem	noun	n	Probleme		problem	communication	5.37	ratings A2 and A1: frequency decided
+bedeuten	verb				to mean	communication	4.52	ratings A2 and A1: frequency decided
+Tag	noun	m	Tage		day	daily-routine	5.69	both ratings
+schnell	adjective				fast, quick	daily-routine	5.51	both ratings
+langsam	adjective				slow	daily-routine	5.06	both ratings
+fertig	adjective				ready, finished	daily-routine	5.02	both ratings
+früh	adjective				early	daily-routine	4.91	both ratings
+schlafen	verb				to sleep	daily-routine	4.82	both ratings
+spät	adjective				late	daily-routine	4.81	both ratings
+fernsehen	verb			fern|	to watch TV	daily-routine	4.72	both ratings
+müde	adjective				tired	daily-routine	4.5	both ratings
+wach	adjective				awake	daily-routine	4.46	ratings A1 and A2: kept with its A1 theme
+Müll	noun	m			rubbish	daily-routine	4.41	ratings A1 and A2: kept with its A1 theme
+Fernseher	noun	m	Fernseher		television set	daily-routine	4.34	ratings A1 and A2: kept with its A1 theme
+einkaufen	verb			ein|	to shop	daily-routine	4.33	both ratings
+pünktlich	adjective				punctual	daily-routine	4.24	ratings A1 and A2: kept with its A1 theme
+aufstehen	verb			auf|	to get up	daily-routine	4.23	both ratings
+waschen	verb				to wash	daily-routine	4.2	both ratings
+anziehen	verb			an|	to put on (clothes), to get dressed	daily-routine	4.16	both ratings
+Wäsche	noun	f			laundry	daily-routine	4.04	ratings A1 and A2: kept with its A1 theme
+Einkauf	noun	m	Einkäufe		shopping	daily-routine	4.0	ratings A1 and A2: kept with its A1 theme
+putzen	verb				to clean	daily-routine	3.99	ratings A1 and A2: kept with its A1 theme
+aufwachen	verb			auf|	to wake up	daily-routine	3.92	ratings A1 and A2: kept with its A1 theme
+ausziehen	verb			aus|	to undress, to move out	daily-routine	3.85	ratings A1 and A2: kept with its A1 theme
+einschlafen	verb			ein|	to fall asleep	daily-routine	3.77	ratings A1 and A2: kept with its A1 theme
+aufräumen	verb			auf|	to tidy up	daily-routine	3.75	both ratings
+gut	adjective				good	describing	6.09	both ratings
+viel	determiner				much, a lot of	describing	6.0	both ratings
+einfach	adjective				simple, easy	describing	5.95	both ratings
+besser	adjective				better	describing	5.66	both ratings
+zusammen	adverb				together	describing	5.55	both ratings
+schön	adjective				beautiful, nice	describing	5.52	both ratings
+wenig	determiner				little, few	describing	5.49	both ratings
+kurz	adjective				short	describing	5.43	both ratings
+möglich	adjective				possible	describing	5.4	both ratings
+weit	adjective				far	describing	5.4	both ratings
+neu	adjective				new	describing	5.36	both ratings
+allein	adverb				alone	describing	5.34	both ratings
+lang	adjective				long	describing	5.33	both ratings
+schwer	adjective				heavy, difficult	describing	5.29	both ratings
+wichtig	adjective				important	describing	5.29	both ratings
+hoch	adjective				high	describing	5.28	both ratings
+stark	adjective				strong	describing	5.28	ratings A1 and A2: kept with its A1 theme
+rund	adjective				round	describing	5.27	ratings A1 and A2: kept with its A1 theme
+bekannt	adjective				well-known	describing	5.26	ratings A1 and A2: kept with its A1 theme
+leicht	adjective				light, easy	describing	5.24	both ratings
+laut	adjective				loud, noisy	describing	5.23	both ratings
+groß	adjective				big, tall	describing	5.21	both ratings
+frei	adjective				free	describing	5.2	both ratings
+super	adjective				great	describing	5.19	both ratings
+voll	adjective				full	describing	5.17	ratings A1 and A2: kept with its A1 theme
+alt	adjective				old	describing	5.16	both ratings
+schlecht	adjective				bad	describing	5.13	both ratings
+toll	adjective				great	describing	5.04	both ratings
+stimmen	verb				to be right, to be true	describing	4.96	ratings A1 and A2: kept with its A1 theme
+klein	adjective				small	describing	4.94	both ratings
+reich	adjective				rich	describing	4.93	ratings A1 and A2: kept with its A1 theme
+glücklich	adjective				happy	describing	4.89	ratings A1 and A2: kept with its A1 theme
+lustig	adjective				funny	describing	4.84	ratings A1 and A2: kept with its A1 theme
+interessant	adjective				interesting	describing	4.8	both ratings
+froh	adjective				glad	describing	4.79	ratings A1 and A2: kept with its A1 theme
+normal	adjective				normal	describing	4.77	ratings A1 and A2: kept with its A1 theme
+ruhig	adjective				quiet, calm	describing	4.76	ratings A1 and A2: kept with its A1 theme
+arm	adjective				poor	describing	4.74	ratings A1 and A2: kept with its A1 theme
+jung	adjective				young	describing	4.7	both ratings
+nett	adjective				nice	describing	4.7	both ratings
+schwierig	adjective				difficult	describing	4.69	ratings A1 and A2: kept with its A1 theme
+traurig	adjective				sad	describing	4.64	both ratings
+leer	adjective				empty	describing	4.6	ratings A1 and A2: kept with its A1 theme
+verboten	adjective				forbidden	describing	4.6	ratings A1 and A2: kept with its A1 theme
+frisch	adjective				fresh	describing	4.58	ratings A1 and A2: kept with its A1 theme
+kaputt	adjective				broken	describing	4.57	both ratings
+breit	adjective				wide	describing	4.55	ratings A1 and A2: kept with its A1 theme
+nah	adjective				near	describing	4.55	ratings A1 and A2: kept with its A1 theme
+sauber	adjective				clean	describing	4.46	ratings A1 and A2: kept with its A1 theme
+wunderbar	adjective				wonderful	describing	4.46	ratings A1 and A2: kept with its A1 theme
+besetzt	adjective				occupied, engaged	describing	4.45	ratings A1 and A2: kept with its A1 theme
+leise	adjective				quiet	describing	4.45	ratings A1 and A2: kept with its A1 theme
+freundlich	adjective				friendly	describing	4.44	both ratings
+dunkel	adjective				dark	describing	4.43	ratings A1 and A2: kept with its A1 theme
+langweilig	adjective				boring	describing	4.42	ratings A1 and A2: kept with its A1 theme
+dick	adjective				thick, fat	describing	4.41	ratings A1 and A2: kept with its A1 theme
+hell	adjective				bright, light	describing	4.3	ratings A1 and A2: kept with its A1 theme
+niedrig	adjective				low	describing	4.15	ratings A1 and A2: kept with its A1 theme
+dünn	adjective				thin	describing	4.09	ratings A1 and A2: kept with its A1 theme
+hässlich	adjective				ugly	describing	4.02	ratings A1 and A2: kept with its A1 theme
+fremd	adjective				foreign, strange	describing	4.01	ratings A1 and A2: kept with its A1 theme
+schmutzig	adjective				dirty	describing	3.7	ratings A1 and A2: kept with its A1 theme
+Familie	noun	f	Familien		family	family	5.41	both ratings
+Eltern	noun		plural only		parents	family	5.26	both ratings
+Mutter	noun	f	Mütter		mother	family	5.26	both ratings
+Sohn	noun	m	Söhne		son	family	5.22	both ratings
+Vater	noun	m	Väter		father	family	5.21	both ratings
+Tochter	noun	f	Töchter		daughter	family	5.08	both ratings
+Bruder	noun	m	Brüder		brother	family	5.01	both ratings
+Hund	noun	m	Hunde		dog	family	4.86	both ratings
+Schwester	noun	f	Schwestern		sister	family	4.77	both ratings
+Mama	noun	f	Mamas		mum	family	4.68	both ratings
+Tier	noun	n	Tiere		animal	family	4.61	both ratings
+Katze	noun	f	Katzen		cat	family	4.49	both ratings
+Oma	noun	f	Omas		grandma	family	4.49	both ratings
+Papa	noun	m	Papas		dad	family	4.46	both ratings
+Onkel	noun	m	Onkel		uncle	family	4.28	both ratings
+heiraten	verb				to marry	family	4.26	ratings A2 and A1: frequency decided
+Opa	noun	m	Opas		grandad	family	4.21	both ratings
+Tante	noun	f	Tanten		aunt	family	4.18	both ratings
+Geschwister	noun		plural only		brothers and sisters	family	4.07	both ratings
+Großvater	noun	m	Großväter		grandfather	family	4.07	both ratings
+Großmutter	noun	f	Großmütter		grandmother	family	3.98	both ratings
+Großeltern	noun		plural only		grandparents	family	3.93	both ratings
+Hilfe	noun	f	Hilfen		help	feelings-people	5.24	ratings A2 and A1: frequency decided
+möchten	verb				would like	food-cooking	5.49	both ratings
+Essen	noun	n	Essen		food, meal	food-cooking	5.33	both ratings
+essen	verb				to eat	food-cooking	5.33	both ratings
+Wasser	noun	n			water	food-cooking	5.32	both ratings
+Kaffee	noun	m	Kaffees		coffee	food-cooking	4.84	both ratings
+Bier	noun	n	Biere		beer	food-cooking	4.82	both ratings
+trinken	verb				to drink	food-cooking	4.76	both ratings
+mögen	verb				to like	food-cooking	4.7	both ratings
+Fleisch	noun	n			meat	food-cooking	4.66	both ratings
+Wein	noun	m	Weine		wine	food-cooking	4.64	both ratings
+Glas	noun	n	Gläser		glass	food-cooking	4.61	both ratings
+Rechnung	noun	f	Rechnungen		bill, invoice	food-cooking	4.61	both ratings
+Eis	noun	n			ice cream, ice	food-cooking	4.59	both ratings
+Gast	noun	m	Gäste		guest	food-cooking	4.59	ratings A2 and A1: frequency decided
+Restaurant	noun	n	Restaurants		restaurant	food-cooking	4.53	both ratings
+kochen	verb				to cook, to boil	food-cooking	4.52	both ratings
+Milch	noun	f			milk	food-cooking	4.51	both ratings
+Brot	noun	n	Brote		bread	food-cooking	4.5	both ratings
+Frühstück	noun	n	Frühstücke		breakfast	food-cooking	4.5	both ratings
+Messer	noun	n	Messer		knife	food-cooking	4.49	ratings A1 and A2: kept with its A1 theme
+Kuchen	noun	m	Kuchen		cake	food-cooking	4.48	both ratings
+süß	adjective				sweet, cute	food-cooking	4.48	both ratings
+Hunger	noun	m			hunger	food-cooking	4.46	both ratings
+Tee	noun	m	Tees		tea	food-cooking	4.45	both ratings
+Zucker	noun	m			sugar	food-cooking	4.43	both ratings
+bestellen	verb				to order	food-cooking	4.43	both ratings
+Ei	noun	n	Eier		egg	food-cooking	4.42	both ratings
+Flasche	noun	f	Flaschen		bottle	food-cooking	4.41	both ratings
+Fisch	noun	m	Fische		fish	food-cooking	4.34	both ratings
+Gemüse	noun	n			vegetables	food-cooking	4.33	both ratings
+Käse	noun	m			cheese	food-cooking	4.33	both ratings
+Salz	noun	n			salt	food-cooking	4.33	both ratings
+lecker	adjective				tasty	food-cooking	4.32	both ratings
+Pizza	noun	f	Pizzas		pizza	food-cooking	4.3	both ratings
+Café	noun	n	Cafés		café	food-cooking	4.23	both ratings
+Obst	noun	n			fruit	food-cooking	4.23	both ratings
+Schokolade	noun	f	Schokoladen		chocolate	food-cooking	4.2	both ratings
+Butter	noun	f			butter	food-cooking	4.18	both ratings
+schmecken	verb				to taste, to taste good	food-cooking	4.17	both ratings
+Orange	noun	f	Orangen		orange	food-cooking	4.15	both ratings
+Abendessen	noun	n	Abendessen		dinner	food-cooking	4.14	both ratings
+Mittagessen	noun	n	Mittagessen		lunch	food-cooking	4.14	both ratings
+Reis	noun	m			rice	food-cooking	4.14	both ratings
+Salat	noun	m	Salate		salad, lettuce	food-cooking	4.1	both ratings
+Wurst	noun	f	Würste		sausage	food-cooking	4.1	both ratings
+Cola	noun	f	Colas		cola	food-cooking	4.09	ratings A2 and A1: frequency decided
+Teller	noun	m	Teller		plate	food-cooking	4.09	both ratings
+Tasse	noun	f	Tassen		cup	food-cooking	4.06	both ratings
+Apfel	noun	m	Äpfel		apple	food-cooking	4.03	both ratings
+Saft	noun	m	Säfte		juice	food-cooking	4.02	both ratings
+Brötchen	noun	n	Brötchen		bread roll	food-cooking	4.01	both ratings
+Suppe	noun	f	Suppen		soup	food-cooking	3.99	both ratings
+Pommes	noun		plural only		chips, French fries	food-cooking	3.88	both ratings
+Kellner	noun	m	Kellner		waiter	food-cooking	3.84	both ratings
+Getränk	noun	n	Getränke		drink	food-cooking	3.83	both ratings
+Pfeffer	noun	m			pepper	food-cooking	3.81	ratings A1 and A2: kept with its A1 theme
+Löffel	noun	m	Löffel		spoon	food-cooking	3.8	ratings A1 and A2: kept with its A1 theme
+Durst	noun	m			thirst	food-cooking	3.75	both ratings
+Kartoffel	noun	f	Kartoffeln		potato	food-cooking	3.74	both ratings
+Schinken	noun	m	Schinken		ham	food-cooking	3.73	ratings A1 and A2: kept with its A1 theme
+Banane	noun	f	Bananen		banana	food-cooking	3.66	both ratings
+Gabel	noun	f	Gabeln		fork	food-cooking	3.64	ratings A1 and A2: kept with its A1 theme
+Trinkgeld	noun	n	Trinkgelder		tip	food-cooking	3.61	ratings A1 and A2: kept with its A1 theme
+Birne	noun	f	Birnen		pear, light bulb	food-cooking	3.6	ratings A1 and A2: kept with its A1 theme
+frühstücken	verb				to have breakfast	food-cooking	3.57	both ratings
+Hähnchen	noun	n	Hähnchen		chicken	food-cooking	3.42	both ratings
+Speisekarte	noun	f	Speisekarten		menu	food-cooking	3.38	both ratings
+Tomate	noun	f	Tomaten		tomato	food-cooking	3.36	both ratings
+Nudel	noun	f	Nudeln		noodle, pasta (usually plural)	food-cooking	3.25	both ratings
+Spiel	noun	n	Spiele		game, match	free-time	5.49	both ratings
+spielen	verb				to play	free-time	5.42	both ratings
+Musik	noun	f			music	free-time	5.32	both ratings
+treffen	verb				to meet (sich treffen)	free-time	5.25	both ratings
+Film	noun	m	Filme		film	free-time	5.23	both ratings
+Spaß	noun	m	Späße		fun	free-time	5.22	ratings A2 and A1: frequency decided
+Fest	noun	n	Feste		party, festival	free-time	5.2	ratings A1 and A2: kept with its A1 theme
+laufen	verb				to run, to walk	free-time	5.05	both ratings
+Foto	noun	n	Fotos		photo	free-time	5.02	both ratings
+Fußball	noun	m	Fußbälle		football	free-time	5.01	both ratings
+Zeitung	noun	f	Zeitungen		newspaper	free-time	4.98	both ratings
+Sport	noun	m			sport	free-time	4.97	both ratings
+Natur	noun	f			nature	free-time	4.94	ratings A1 and A2: kept with its A1 theme
+Wald	noun	m	Wälder		forest	free-time	4.81	ratings A1 and A2: kept with its A1 theme
+Party	noun	f	Partys		party	free-time	4.8	both ratings
+See	noun	m	Seen		lake	free-time	4.8	both ratings
+feiern	verb				to celebrate	free-time	4.76	both ratings
+Lied	noun	n	Lieder		song	free-time	4.73	both ratings
+Fernsehen	noun	n			television	free-time	4.72	both ratings
+Meer	noun	n	Meere		sea	free-time	4.72	both ratings
+Radio	noun	n	Radios		radio	free-time	4.68	both ratings
+besuchen	verb				to visit	free-time	4.67	both ratings
+Ball	noun	m	Bälle		ball	free-time	4.64	both ratings
+Baum	noun	m	Bäume		tree	free-time	4.62	both ratings
+Berg	noun	m	Berge		mountain	free-time	4.62	ratings A1 and A2: kept with its A1 theme
+Konzert	noun	n	Konzerte		concert	free-time	4.61	ratings A1 and A2: kept with its A1 theme
+singen	verb				to sing	free-time	4.56	ratings A1 and A2: kept with its A1 theme
+Geschenk	noun	n	Geschenke		present, gift	free-time	4.55	both ratings
+Hochzeit	noun	f	Hochzeiten		wedding	free-time	4.48	ratings A1 and A2: kept with its A1 theme
+Zeitschrift	noun	f	Zeitschriften		magazine	free-time	4.48	ratings A1 and A2: kept with its A1 theme
+Fluss	noun	m	Flüsse		river	free-time	4.44	ratings A1 and A2: kept with its A1 theme
+Strand	noun	m	Strände		beach	free-time	4.44	both ratings
+tanzen	verb				to dance	free-time	4.4	both ratings
+Einladung	noun	f	Einladungen		invitation	free-time	4.39	both ratings
+ausgehen	verb			aus|	to go out	free-time	4.39	ratings A1 and A2: kept with its A1 theme
+Freizeit	noun	f			free time	free-time	4.38	both ratings
+schwimmen	verb				to swim	free-time	4.38	both ratings
+Hobby	noun	n	Hobbys		hobby	free-time	4.25	both ratings
+schenken	verb				to give (as a present)	free-time	4.25	ratings A1 and A2: kept with its A1 theme
+wandern	verb				to hike	free-time	4.2	ratings A1 and A2: kept with its A1 theme
+Tennis	noun	n			tennis	free-time	4.17	both ratings
+malen	verb				to paint	free-time	4.11	ratings A1 and A2: kept with its A1 theme
+Ausflug	noun	m	Ausflüge		outing, trip	free-time	4.07	ratings A1 and A2: kept with its A1 theme
+einladen	verb			ein|	to invite	free-time	3.99	both ratings
+spazieren gehen	verb				to go for a walk	free-time	3.98	both ratings
+Blume	noun	f	Blumen		flower	free-time	3.94	both ratings
+fotografieren	verb				to photograph	free-time	3.94	ratings A1 and A2: kept with its A1 theme
+grillen	verb				to have a barbecue	free-time	3.86	ratings A1 and A2: kept with its A1 theme
+mitkommen	verb			mit|	to come along	free-time	3.31	both ratings
+die	determiner				the (feminine, plural)	grammar-words	7.48	both ratings
+der	determiner				the (masculine)	grammar-words	7.46	both ratings
+und	conjunction				and	grammar-words	7.42	both ratings
+in	preposition				in, into	grammar-words	7.24	both ratings
+das	determiner				the (neuter)	grammar-words	7.16	both ratings
+das	pronoun				that, this	grammar-words	7.16	both ratings
+ich	pronoun				I	grammar-words	7.08	both ratings
+nicht	adverb				not	grammar-words	7.01	both ratings
+zu	adverb				too	grammar-words	7.01	both ratings
+zu	preposition				to	grammar-words	7.01	both ratings
+von	preposition				from, of	grammar-words	6.99	both ratings
+mit	preposition				with	grammar-words	6.98	both ratings
+es	pronoun				it	grammar-words	6.94	both ratings
+ein	determiner				a, an	grammar-words	6.91	both ratings
+auf	preposition				on, onto	grammar-words	6.89	both ratings
+für	preposition				for	grammar-words	6.88	both ratings
+Sie	pronoun				you (formal)	grammar-words	6.82	both ratings
+sie	pronoun				she, they	grammar-words	6.82	both ratings
+sich	pronoun				himself, herself, themselves	grammar-words	6.79	ratings A2 and A1: frequency decided
+auch	adverb				also, too	grammar-words	6.78	both ratings
+als	conjunction				than, when (past)	grammar-words	6.71	ratings A1 and A2: kept with its A1 theme
+er	pronoun				he	grammar-words	6.71	both ratings
+an	preposition				at, on (a side), to	grammar-words	6.69	both ratings
+dass	conjunction				that	grammar-words	6.69	ratings A1 and A2: kept with its A1 theme
+so	adverb				so, like this	grammar-words	6.69	both ratings
+bei	preposition				at, near, with	grammar-words	6.66	both ratings
+wie	adverb				how	grammar-words	6.65	both ratings
+aber	conjunction				but	grammar-words	6.63	both ratings
+aus	preposition				out of, from	grammar-words	6.6	both ratings
+nach	preposition				to (a place), after	grammar-words	6.56	both ratings
+wir	pronoun				we	grammar-words	6.54	both ratings
+du	pronoun				you (informal)	grammar-words	6.53	both ratings
+nur	adverb				only	grammar-words	6.52	both ratings
+wenn	conjunction				if, when	grammar-words	6.51	ratings A1 and A2: kept with its A1 theme
+oder	conjunction				or	grammar-words	6.5	both ratings
+was	pronoun				what	grammar-words	6.49	both ratings
+man	pronoun				one, people	grammar-words	6.46	ratings A1 and A2: kept with its A1 theme
+um	preposition				around, at (a time)	grammar-words	6.46	both ratings
+noch nicht	adverb				not yet	grammar-words	6.42	ratings A2 and A1: frequency decided
+über	preposition				over, above, about	grammar-words	6.39	both ratings
+da	adverb				there	grammar-words	6.37	both ratings
+mehr	adverb				more	grammar-words	6.33	both ratings
+mir	pronoun				(to) me	grammar-words	6.32	ratings A2 and A1: frequency decided
+sein	determiner				his, its	grammar-words	6.32	both ratings
+vor	preposition				before, in front of, ago	grammar-words	6.31	both ratings
+durch	preposition				through	grammar-words	6.26	both ratings
+hier	adverb				here	grammar-words	6.26	both ratings
+mich	pronoun				me	grammar-words	6.26	ratings A2 and A1: frequency decided
+bis	preposition				until, up to	grammar-words	6.23	both ratings
+Ihr	determiner				your (formal)	grammar-words	6.22	both ratings
+ihr	pronoun				you (informal plural)	grammar-words	6.22	both ratings
+ihr	determiner				her, their	grammar-words	6.22	both ratings
+alle	determiner				all, everyone	grammar-words	6.15	both ratings
+sehr	adverb				very	grammar-words	6.14	both ratings
+uns	pronoun				us	grammar-words	6.11	ratings A2 and A1: frequency decided
+unter	preposition				under, among	grammar-words	6.1	both ratings
+dieser	determiner				this	grammar-words	6.04	both ratings
+gegen	preposition				against, around	grammar-words	6.03	ratings A1 and A2: kept with its A1 theme
+alles	pronoun				everything	grammar-words	6.02	both ratings
+ab	preposition				from (a time) on	grammar-words	5.98	both ratings
+ganz	adverb				quite, completely	grammar-words	5.98	ratings A1 and A2: kept with its A1 theme
+denn	conjunction				because, for	grammar-words	5.97	both ratings
+dir	pronoun				(to) you	grammar-words	5.96	ratings A2 and A1: frequency decided
+ohne	preposition				without	grammar-words	5.95	both ratings
+weil	conjunction				because	grammar-words	5.95	ratings A1 and A2: kept with its A1 theme
+etwas	pronoun				something	grammar-words	5.94	both ratings
+mein	determiner				my	grammar-words	5.92	both ratings
+kein	determiner				no, not a	grammar-words	5.91	both ratings
+seit	preposition				since, for	grammar-words	5.91	both ratings
+wie viel	pronoun				how much	grammar-words	5.91	both ratings
+wo	adverb				where	grammar-words	5.9	both ratings
+dich	pronoun				you	grammar-words	5.89	ratings A2 and A1: frequency decided
+nichts	pronoun				nothing	grammar-words	5.88	both ratings
+wer	pronoun				who	grammar-words	5.86	both ratings
+ihm	pronoun				(to) him	grammar-words	5.84	ratings A2 and A1: frequency decided
+ihn	pronoun				him	grammar-words	5.83	ratings A2 and A1: frequency decided
+viele	determiner				many	grammar-words	5.83	both ratings
+zwischen	preposition				between	grammar-words	5.83	ratings A1 and A2: kept with its A1 theme
+dort	adverb				there	grammar-words	5.78	both ratings
+sondern	conjunction				but (rather)	grammar-words	5.77	ratings A1 and A2: kept with its A1 theme
+andere	adjective				other	grammar-words	5.75	ratings A1 and A2: kept with its A1 theme
+warum	adverb				why	grammar-words	5.75	both ratings
+ihnen	pronoun				(to) them	grammar-words	5.74	ratings A2 and A1: frequency decided
+vielleicht	adverb				perhaps	grammar-words	5.72	both ratings
+euch	pronoun				you (plural)	grammar-words	5.71	ratings A2 and A1: frequency decided
+weg	adverb				away, gone	grammar-words	5.67	ratings A1 and A2: kept with its A1 theme
+genau	adverb				exactly	grammar-words	5.65	ratings A1 and A2: kept with its A1 theme
+jeder	determiner				every, each	grammar-words	5.62	both ratings
+natürlich	adverb				of course	grammar-words	5.62	both ratings
+zurück	adverb				back	grammar-words	5.57	both ratings
+wie lange	adverb				how long	grammar-words	5.55	both ratings
+einige	determiner				some, several	grammar-words	5.54	ratings A1 and A2: kept with its A1 theme
+jemand	pronoun				someone	grammar-words	5.5	ratings A1 and A2: kept with its A1 theme
+alles Gute	interjection				all the best	grammar-words	5.47	ratings A2 and A1: frequency decided
+neben	preposition				next to	grammar-words	5.47	both ratings
+dein	determiner				your (informal)	grammar-words	5.46	both ratings
+besonders	adverb				especially	grammar-words	5.45	ratings A1 and A2: kept with its A1 theme
+unser	determiner				our	grammar-words	5.43	both ratings
+deshalb	adverb				that's why	grammar-words	5.39	ratings A1 and A2: kept with its A1 theme
+leider	adverb				unfortunately	grammar-words	5.38	both ratings
+hinter	preposition				behind	grammar-words	5.32	both ratings
+pro	preposition				per	grammar-words	5.32	ratings A1 and A2: kept with its A1 theme
+lieber	adverb				rather	grammar-words	5.31	both ratings
+zum Beispiel	adverb				for example	grammar-words	5.31	ratings A2 and A1: frequency decided
+bitte schön	interjection				here you are, you're welcome	grammar-words	5.3	ratings A2 and A1: frequency decided
+danke schön	interjection				thank you very much	grammar-words	5.27	ratings A2 and A1: frequency decided
+oben	adverb				upstairs, above	grammar-words	5.27	both ratings
+niemand	pronoun				nobody	grammar-words	5.24	ratings A1 and A2: kept with its A1 theme
+ein bisschen	adverb				a bit	grammar-words	5.22	ratings A2 and A1: frequency decided
+wann	adverb				when	grammar-words	5.17	both ratings
+zu Hause	adverb				at home	grammar-words	5.16	both ratings
+nach Hause	adverb				(to) home	grammar-words	5.15	both ratings
+welcher	determiner				which	grammar-words	5.03	both ratings
+unten	adverb				downstairs, below	grammar-words	5.01	both ratings
+draußen	adverb				outside	grammar-words	4.82	ratings A1 and A2: kept with its A1 theme
+gute Reise	interjection				have a good trip	grammar-words	4.82	ratings A2 and A1: frequency decided
+hinten	adverb				at the back	grammar-words	4.79	ratings A1 and A2: kept with its A1 theme
+wen	pronoun				whom	grammar-words	4.75	ratings A2 and A1: frequency decided
+ungefähr	adverb				about, approximately	grammar-words	4.7	ratings A1 and A2: kept with its A1 theme
+euer	determiner				your (informal plural)	grammar-words	4.65	both ratings
+woher	adverb				where from	grammar-words	4.64	both ratings
+wohin	adverb				where to	grammar-words	4.5	both ratings
+am liebsten	adverb				most of all	grammar-words	4.46	ratings A1 and A2: kept with its A1 theme
+vorn	adverb				at the front	grammar-words	4.44	ratings A1 and A2: kept with its A1 theme
+circa	adverb				about	grammar-words	4.09	ratings A1 and A2: kept with its A1 theme
+ja	adverb				yes	greetings	6.33	both ratings
+doch	particle				yes (against a no)	greetings	6.22	both ratings
+bitte	interjection				please, you're welcome	greetings	5.7	both ratings
+Frau	noun	f	Frauen		Mrs, woman, wife	greetings	5.66	both ratings
+danke	interjection				thank you	greetings	5.64	both ratings
+nein	adverb				no	greetings	5.52	both ratings
+bis morgen	interjection				see you tomorrow	greetings	5.37	both ratings
+Dank	noun	m			thanks	greetings	5.32	both ratings
+bis bald	interjection				see you soon	greetings	5.26	ratings A1 and A2: kept with its A1 theme
+Herr	noun	m	Herren		Mr, gentleman	greetings	5.24	both ratings
+guten Tag	interjection				good day, hello	greetings	5.24	both ratings
+oh	interjection				oh	greetings	5.23	both ratings
+gute Nacht	interjection				good night	greetings	5.17	both ratings
+ach	interjection				oh	greetings	5.15	ratings A1 and A2: kept with its A1 theme
+gern	adverb				gladly, with pleasure	greetings	5.15	both ratings
+viel Spaß	interjection				have fun	greetings	5.15	both ratings
+guten Morgen	interjection				good morning	greetings	5.13	both ratings
+guten Abend	interjection				good evening	greetings	5.07	both ratings
+hallo	interjection				hello	greetings	5.06	both ratings
+okay	interjection				OK	greetings	4.97	both ratings
+willkommen	interjection				welcome	greetings	4.82	both ratings
+es tut mir leid	interjection				I'm sorry	greetings	4.66	both ratings
+lieb	adjective				dear, kind	greetings	4.47	both ratings
+Entschuldigung	interjection				excuse me, sorry	greetings	4.28	both ratings
+auf Wiedersehen	interjection				goodbye	greetings	4.11	both ratings
+Gruß	noun	m	Grüße		greeting, regards	greetings	4.03	both ratings
+herzlichen Glückwunsch	interjection				congratulations	greetings	4.0	both ratings
+tschüss	interjection				bye	greetings	3.96	both ratings
+guten Appetit	interjection				enjoy your meal	greetings	3.84	both ratings
+Prost	interjection				cheers	greetings	3.79	ratings A1 and A2: kept with its A1 theme
+Haus	noun	n	Häuser		house	house-furniture	5.41	both ratings
+Bild	noun	n	Bilder		picture	house-furniture	5.4	both ratings
+Wohnung	noun	f	Wohnungen		flat	house-furniture	5.08	both ratings
+Bad	noun	n	Bäder		bath, bathroom	house-furniture	5.06	both ratings
+Boden	noun	m	Böden		floor, ground	house-furniture	5.01	ratings A1 and A2: kept with its A1 theme
+Zimmer	noun	n	Zimmer		room	house-furniture	4.97	both ratings
+Bett	noun	n	Betten		bed	house-furniture	4.94	both ratings
+Tür	noun	f	Türen		door	house-furniture	4.9	both ratings
+Fenster	noun	n	Fenster		window	house-furniture	4.88	both ratings
+Tisch	noun	m	Tische		table	house-furniture	4.83	both ratings
+Garten	noun	m	Gärten		garden	house-furniture	4.73	both ratings
+wohnen	verb				to live (somewhere)	house-furniture	4.73	both ratings
+Wand	noun	f	Wände		wall	house-furniture	4.68	ratings A1 and A2: kept with its A1 theme
+Küche	noun	f	Küchen		kitchen	house-furniture	4.67	both ratings
+Schlüssel	noun	m	Schlüssel		key	house-furniture	4.42	both ratings
+Miete	noun	f	Mieten		rent	house-furniture	4.35	both ratings
+Stock	noun	m			floor, storey	house-furniture	4.34	both ratings
+Stuhl	noun	m	Stühle		chair	house-furniture	4.28	both ratings
+mieten	verb				to rent	house-furniture	4.25	both ratings
+Dusche	noun	f	Duschen		shower	house-furniture	4.22	both ratings
+Kühlschrank	noun	m	Kühlschränke		fridge	house-furniture	4.21	both ratings
+Wohnzimmer	noun	n	Wohnzimmer		living room	house-furniture	4.2	both ratings
+Balkon	noun	m	Balkone		balcony	house-furniture	4.19	both ratings
+Schlafzimmer	noun	n	Schlafzimmer		bedroom	house-furniture	4.19	both ratings
+Treppe	noun	f	Treppen		stairs	house-furniture	4.19	ratings A2 and A1: frequency decided
+Schreibtisch	noun	m	Schreibtische		desk	house-furniture	4.18	ratings A2 and A1: frequency decided
+Sofa	noun	n	Sofas		sofa	house-furniture	4.15	both ratings
+Schrank	noun	m	Schränke		cupboard, wardrobe	house-furniture	4.14	both ratings
+Toilette	noun	f	Toiletten		toilet	house-furniture	4.13	both ratings
+Möbel	noun		plural only		furniture	house-furniture	4.07	both ratings
+Vermieter	noun	m	Vermieter		landlord	house-furniture	4.07	ratings A1 and A2: kept with its A1 theme
+duschen	verb				to have a shower	house-furniture	4.04	both ratings
+Lampe	noun	f	Lampen		lamp	house-furniture	3.99	both ratings
+Erdgeschoss	noun	n	Erdgeschosse		ground floor	house-furniture	3.95	ratings A1 and A2: kept with its A1 theme
+Badezimmer	noun	n	Badezimmer		bathroom	house-furniture	3.9	both ratings
+Regal	noun	n	Regale		shelf	house-furniture	3.88	ratings A1 and A2: kept with its A1 theme
+Herd	noun	m	Herde		cooker	house-furniture	3.87	ratings A1 and A2: kept with its A1 theme
+Aufzug	noun	m	Aufzüge		lift	house-furniture	3.85	ratings A1 and A2: kept with its A1 theme
+Quadratmeter	noun	m	Quadratmeter		square metre	house-furniture	3.83	ratings A1 and A2: kept with its A1 theme
+umziehen	verb			um|	to move house	house-furniture	3.83	ratings A1 and A2: kept with its A1 theme
+vermieten	verb				to rent out	house-furniture	3.73	ratings A1 and A2: kept with its A1 theme
+Kinderzimmer	noun	n	Kinderzimmer		child's room	house-furniture	3.52	ratings A1 and A2: kept with its A1 theme
+Deutschland	noun	n			Germany	identity	5.84	both ratings
+Mann	noun	m	Männer		man, husband	identity	5.73	both ratings
+Stadt	noun	f	Städte		town, city	identity	5.66	both ratings
+Leute	noun		plural only		people	identity	5.63	both ratings
+Deutsche	noun	m/f	Deutschen		German (person)	identity	5.57	ratings A2 and A1: frequency decided
+Seite	noun	f	Seiten		page, side	identity	5.49	both ratings
+Land	noun	n	Länder		country	identity	5.47	both ratings
+Junge	noun	m	Jungen		boy	identity	5.31	both ratings
+Ort	noun	m	Orte		place, town	identity	5.31	both ratings
+Person	noun	f	Personen		person	identity	5.29	both ratings
+Alter	noun	n	Alter		age	identity	5.27	both ratings
+Kind	noun	n	Kinder		child	identity	5.27	both ratings
+Straße	noun	f	Straßen		street	identity	5.27	both ratings
+Europa	noun	n			Europe	identity	5.26	both ratings
+Deutsch	noun	n			German (the language)	identity	5.24	both ratings
+deutsch	adjective				German	identity	5.24	both ratings
+Mensch	noun	m	Menschen		human being, person	identity	5.21	both ratings
+Mädchen	noun	n	Mädchen		girl	identity	5.21	both ratings
+Österreich	noun	n			Austria	identity	5.2	both ratings
+Name	noun	m	Namen		name	identity	5.14	both ratings
+Freund	noun	m	Freunde		friend, boyfriend	identity	5.11	both ratings
+Schweiz	noun	f			Switzerland	identity	5.09	both ratings
+Sprache	noun	f	Sprachen		language	identity	5.07	both ratings
+Frankreich	noun	n			France	identity	5.01	ratings A2 and A1: frequency decided
+Freundin	noun	f	Freundinnen		friend (female), girlfriend	identity	4.99	both ratings
+Englisch	noun	n			English (the language)	identity	4.89	both ratings
+englisch	adjective				English	identity	4.89	both ratings
+Italien	noun	n			Italy	identity	4.83	ratings A2 and A1: frequency decided
+geboren	adjective				born	identity	4.81	ratings A2 and A1: frequency decided
+Partner	noun	m	Partner		partner	identity	4.8	ratings A2 and A1: frequency decided
+Türkei	noun	f			Turkey	identity	4.78	ratings A2 and A1: frequency decided
+Geburtstag	noun	m	Geburtstage		birthday	identity	4.77	both ratings
+Dorf	noun	n	Dörfer		village	identity	4.74	both ratings
+England	noun	n			England	identity	4.72	both ratings
+Baby	noun	n	Babys		baby	identity	4.71	both ratings
+Beruf	noun	m	Berufe		occupation, job	identity	4.66	both ratings
+Dame	noun	f	Damen		lady	identity	4.58	ratings A2 and A1: frequency decided
+Adresse	noun	f	Adressen		address	identity	4.56	both ratings
+Pass	noun	m	Pässe		passport	identity	4.56	both ratings
+verheiratet	adjective				married	identity	4.51	both ratings
+französisch	adjective				French	identity	4.38	ratings A2 and A1: frequency decided
+Ausländer	noun	m	Ausländer		foreigner	identity	4.32	ratings A1 and A2: kept with its A1 theme
+Nachbar	noun	m	Nachbarn		neighbour	identity	4.13	both ratings
+Telefonnummer	noun	f	Telefonnummern		phone number	identity	4.08	both ratings
+Unterschrift	noun	f	Unterschriften		signature	identity	4.0	both ratings
+Ausweis	noun	m	Ausweise		identity card	identity	3.96	both ratings
+Nachbarin	noun	f	Nachbarinnen		neighbour (female)	identity	3.82	both ratings
+Vorname	noun	m	Vornamen		first name	identity	3.75	both ratings
+Formular	noun	n	Formulare		form	identity	3.74	both ratings
+geschieden	adjective				divorced	identity	3.74	ratings A1 and A2: kept with its A1 theme
+Nachname	noun	m	Nachnamen		surname	identity	3.56	both ratings
+Hausnummer	noun	f	Hausnummern		house number	identity	3.45	both ratings
+Geburtsdatum	noun	n	Geburtsdaten		date of birth	identity	3.35	both ratings
+ledig	adjective				single, unmarried	identity	3.23	both ratings
+Postleitzahl	noun	f	Postleitzahlen		postcode	identity	3.14	both ratings
+bekommen	verb				to get, to receive	media-tech	5.42	both ratings
+Internet	noun	n			internet	media-tech	5.23	both ratings
+Video	noun	n	Videos		video	media-tech	5.13	ratings A2 and A1: frequency decided
+Handy	noun	n	Handys		mobile phone	media-tech	4.84	both ratings
+Nachricht	noun	f	Nachrichten		message, piece of news	media-tech	4.8	ratings A1 and A2: kept with its A1 theme
+Telefon	noun	n	Telefone		telephone	media-tech	4.76	both ratings
+Brief	noun	m	Briefe		letter	media-tech	4.71	both ratings
+schicken	verb				to send	media-tech	4.7	ratings A1 and A2: kept with its A1 theme
+Information	noun	f	Informationen		information	media-tech	4.63	both ratings
+E-Mail	noun	f	E-Mails		email	media-tech	4.61	both ratings
+Anzeige	noun	f	Anzeigen		advert, report (to the police)	media-tech	4.56	ratings A1 and A2: kept with its A1 theme
+Paket	noun	n	Pakete		parcel	media-tech	4.39	both ratings
+anrufen	verb			an|	to phone	media-tech	4.29	both ratings
+Anruf	noun	m	Anrufe		phone call	media-tech	4.27	ratings A1 and A2: kept with its A1 theme
+SMS	noun	f	SMS		text message	media-tech	4.23	both ratings
+ausmachen	verb			aus|	to switch off, to arrange	media-tech	4.05	ratings A1 and A2: kept with its A1 theme
+telefonieren	verb				to talk on the phone	media-tech	3.98	both ratings
+Postkarte	noun	f	Postkarten		postcard	media-tech	3.46	ratings A1 and A2: kept with its A1 theme
+anmachen	verb			an|	to switch on	media-tech	3.36	ratings A1 and A2: kept with its A1 theme
+Briefmarke	noun	f	Briefmarken		stamp	media-tech	3.17	ratings A1 and A2: kept with its A1 theme
+Welt	noun	f	Welten		world	nature-geography	5.66	ratings A2 and A1: frequency decided
+zwei	numeral				two	numbers	5.94	both ratings
+drei	numeral				three	numbers	5.72	both ratings
+erste	adjective				first	numbers	5.57	both ratings
+vier	numeral				four	numbers	5.44	both ratings
+fünf	numeral				five	numbers	5.29	both ratings
+Prozent	noun	n	Prozente		percent	numbers	5.22	ratings A1 and A2: kept with its A1 theme
+zweite	adjective				second	numbers	5.14	both ratings
+sechs	numeral				six	numbers	5.13	both ratings
+Stück	noun	n	Stücke		piece	numbers	5.09	both ratings
+Zahl	noun	f	Zahlen		number	numbers	5.08	both ratings
+zehn	numeral				ten	numbers	5.08	both ratings
+Meter	noun	m	Meter		metre	numbers	5.06	ratings A1 and A2: kept with its A1 theme
+acht	numeral				eight	numbers	4.98	both ratings
+sieben	numeral				seven	numbers	4.98	both ratings
+Grad	noun	m	Grade		degree	numbers	4.97	ratings A1 and A2: kept with its A1 theme
+eins	numeral				one	numbers	4.97	both ratings
+Nummer	noun	f	Nummern		number	numbers	4.9	both ratings
+dritte	numeral				third	numbers	4.87	both ratings
+Kilometer	noun	m	Kilometer		kilometre	numbers	4.81	both ratings
+neun	numeral				nine	numbers	4.72	both ratings
+halb	adjective				half	numbers	4.66	both ratings
+zwölf	numeral				twelve	numbers	4.62	both ratings
+null	numeral				zero	numbers	4.56	both ratings
+hundert	numeral				hundred	numbers	4.53	both ratings
+elf	numeral				eleven	numbers	4.5	both ratings
+tausend	numeral				thousand	numbers	4.49	both ratings
+Million	noun	f	Millionen		million	numbers	4.43	ratings A1 and A2: kept with its A1 theme
+Liter	noun	m	Liter		litre	numbers	4.42	ratings A1 and A2: kept with its A1 theme
+Kilo	noun	n	Kilos		kilo	numbers	4.21	both ratings
+zwanzig	numeral				twenty	numbers	4.17	both ratings
+Gramm	noun	n	Gramme		gram	numbers	4.12	both ratings
+dreißig	numeral				thirty	numbers	3.85	both ratings
+vierzehn	numeral				fourteen	numbers	3.73	both ratings
+fünfzehn	numeral				fifteen	numbers	3.72	both ratings
+fünfzig	numeral				fifty	numbers	3.7	both ratings
+vierzig	numeral				forty	numbers	3.66	both ratings
+dreizehn	numeral				thirteen	numbers	3.56	both ratings
+sechzehn	numeral				sixteen	numbers	3.37	both ratings
+sechzig	numeral				sixty	numbers	3.35	both ratings
+achtzehn	numeral				eighteen	numbers	3.27	both ratings
+siebzehn	numeral				seventeen	numbers	3.26	both ratings
+siebzig	numeral				seventy	numbers	3.13	both ratings
+achtzig	numeral				eighty	numbers	3.08	both ratings
+neunzig	numeral				ninety	numbers	2.96	both ratings
+neunzehn	numeral				nineteen	numbers	2.95	both ratings
+richtig	adjective				right, correct	school-study	5.58	both ratings
+Frage	noun	f	Fragen		question	school-study	5.57	both ratings
+fragen	verb				to ask	school-study	5.47	both ratings
+Beispiel	noun	n	Beispiele		example	school-study	5.35	both ratings
+Schule	noun	f	Schulen		school	school-study	5.34	both ratings
+schreiben	verb				to write	school-study	5.25	both ratings
+lesen	verb				to read	school-study	5.23	both ratings
+Buch	noun	n	Bücher		book	school-study	5.22	both ratings
+Wort	noun	n	Wörter		word	school-study	5.22	both ratings
+verstehen	verb				to understand	school-study	5.17	both ratings
+Klasse	noun	f	Klassen		class	school-study	5.16	both ratings
+lernen	verb				to learn	school-study	5.14	both ratings
+sprechen	verb				to speak	school-study	5.13	both ratings
+hören	verb				to hear, to listen	school-study	5.09	both ratings
+Fehler	noun	m	Fehler		mistake	school-study	5.06	both ratings
+Antwort	noun	f	Antworten		answer	school-study	5.04	both ratings
+falsch	adjective				wrong	school-study	5.02	both ratings
+Schüler	noun	m	Schüler		pupil	school-study	4.98	both ratings
+Text	noun	m	Texte		text	school-study	4.98	both ratings
+erklären	verb				to explain	school-study	4.97	ratings A1 and A2: kept with its A1 theme
+Satz	noun	m	Sätze		sentence	school-study	4.93	both ratings
+Aufgabe	noun	f	Aufgaben		task, exercise	school-study	4.92	both ratings
+Lehrer	noun	m	Lehrer		teacher	school-study	4.92	both ratings
+Universität	noun	f	Universitäten		university	school-study	4.9	both ratings
+antworten	verb				to answer	school-study	4.81	both ratings
+Test	noun	m	Tests		test	school-study	4.74	ratings A1 and A2: kept with its A1 theme
+Kurs	noun	m	Kurse		course	school-study	4.65	both ratings
+Pause	noun	f	Pausen		break	school-study	4.63	both ratings
+Prüfung	noun	f	Prüfungen		exam	school-study	4.63	both ratings
+Papier	noun	n	Papiere		paper	school-study	4.59	ratings A1 and A2: kept with its A1 theme
+Unterricht	noun	m			lessons, teaching	school-study	4.57	both ratings
+üben	verb				to practise	school-study	4.34	ratings A1 and A2: kept with its A1 theme
+Heft	noun	n	Hefte		exercise book	school-study	4.33	both ratings
+wiederholen	verb				to repeat	school-study	4.25	both ratings
+Lehrerin	noun	f	Lehrerinnen		teacher (female)	school-study	4.24	both ratings
+studieren	verb				to study (at university)	school-study	4.24	both ratings
+Übung	noun	f	Übungen		exercise, practice	school-study	4.23	both ratings
+Tafel	noun	f	Tafeln		board	school-study	4.17	ratings A1 and A2: kept with its A1 theme
+Student	noun	m	Studenten		student	school-study	4.13	both ratings
+Stift	noun	m	Stifte		pen, pencil	school-study	4.08	both ratings
+Wörterbuch	noun	n	Wörterbücher		dictionary	school-study	3.9	ratings A1 and A2: kept with its A1 theme
+Schülerin	noun	f	Schülerinnen		pupil (female)	school-study	3.82	both ratings
+Studentin	noun	f	Studentinnen		student (female)	school-study	3.8	both ratings
+ausfüllen	verb			aus|	to fill in	school-study	3.77	both ratings
+markieren	verb				to mark	school-study	3.76	ratings A1 and A2: kept with its A1 theme
+Buchstabe	noun	m	Buchstaben		letter (of the alphabet)	school-study	3.67	both ratings
+Bleistift	noun	m	Bleistifte		pencil	school-study	3.52	both ratings
+Kugelschreiber	noun	m	Kugelschreiber		ballpoint pen	school-study	3.41	both ratings
+ankreuzen	verb			an|	to tick, to mark with a cross	school-study	3.05	both ratings
+Hausaufgabe	noun	f	Hausaufgaben		homework	school-study	3.04	both ratings
+buchstabieren	verb				to spell	school-study	2.78	both ratings
+Deutschkurs	noun	m	Deutschkurse		German course	school-study	2.76	both ratings
+ganz	adjective				whole, entire	second-pack	5.98	second German pack A1, second rating the same
+bisschen	determiner				a little, a bit	second-pack	5.23	second German pack A1, second rating the same
+ok	interjection				okay	second-pack	5.16	second German pack A1, second rating the same
+na	interjection				well	second-pack	5.15	second German pack A2, second rating A1: frequency decided
+alleine	adverb				alone, by oneself	second-pack	4.96	second German pack A2, second rating A1: frequency decided
+zuhause	adverb				at home	second-pack	4.77	second German pack A2, second rating A1: frequency decided
+plus	preposition				plus	second-pack	4.74	second German pack A2, second rating A1: frequency decided
+Mail	noun	f	Mails		email	second-pack	4.67	second German pack A2, second rating A1: frequency decided
+Entschuldigung	noun	f	Entschuldigungen		apology	second-pack	4.28	second German pack A1, second rating the same
+dankeschön	interjection				thank you very much	second-pack	4.04	second German pack A1, second rating the same
+Geld	noun	n			money	shopping-money	5.59	both ratings
+Euro	noun	m	Euro		euro	shopping-money	5.42	both ratings
+kosten	verb				to cost	shopping-money	5.18	both ratings
+Preis	noun	m	Preise		price, prize	shopping-money	5.16	both ratings
+zahlen	verb				to pay	shopping-money	5.15	both ratings
+kaufen	verb				to buy	shopping-money	5.14	both ratings
+Markt	noun	m	Märkte		market	shopping-money	4.99	both ratings
+offen	adjective				open	shopping-money	4.99	ratings A1 and A2: kept with its A1 theme
+Angebot	noun	n	Angebote		offer	shopping-money	4.94	both ratings
+Größe	noun	f	Größen		size	shopping-money	4.85	ratings A1 and A2: kept with its A1 theme
+verkaufen	verb				to sell	shopping-money	4.84	both ratings
+bezahlen	verb				to pay	shopping-money	4.76	both ratings
+kostenlos	adjective				free of charge	shopping-money	4.75	both ratings
+geschlossen	adjective				closed	shopping-money	4.72	both ratings
+Geschäft	noun	n	Geschäfte		shop, business	shopping-money	4.69	both ratings
+teuer	adjective				expensive	shopping-money	4.57	both ratings
+bar	adjective				in cash	shopping-money	4.55	ratings A1 and A2: kept with its A1 theme
+geöffnet	adjective				open	shopping-money	4.49	both ratings
+günstig	adjective				good value, cheap	shopping-money	4.44	ratings A1 and A2: kept with its A1 theme
+Cent	noun	m	Cent		cent	shopping-money	4.37	both ratings
+Kasse	noun	f	Kassen		till, checkout	shopping-money	4.28	both ratings
+billig	adjective				cheap	shopping-money	4.26	both ratings
+Supermarkt	noun	m	Supermärkte		supermarket	shopping-money	4.17	both ratings
+Dose	noun	f	Dosen		tin, can	shopping-money	3.91	ratings A1 and A2: kept with its A1 theme
+Kreditkarte	noun	f	Kreditkarten		credit card	shopping-money	3.9	both ratings
+Packung	noun	f	Packungen		packet	shopping-money	3.87	ratings A1 and A2: kept with its A1 theme
+Bäckerei	noun	f	Bäckereien		bakery	shopping-money	3.79	both ratings
+Metzgerei	noun	f	Metzgereien		butcher's shop	shopping-money	3.12	ratings A1 and A2: kept with its A1 theme
+Gruppe	noun	f	Gruppen		group	society-basics	5.25	ratings A2 and A1: frequency decided
+hey	interjection				hey	supplement	4.93	ratings A2 and A1: frequency decided
+China	noun	n			China	supplement	4.9	ratings A2 and A1: frequency decided
+noch	adverb				still, yet	time	6.55	both ratings
+dann	adverb				then	time	6.35	both ratings
+schon	adverb				already	time	6.34	both ratings
+immer	adverb				always	time	6.21	both ratings
+jetzt	adverb				now	time	6.21	both ratings
+wieder	adverb				again	time	6.18	both ratings
+Zeit	noun	f	Zeiten		time	time	5.99	both ratings
+heute	adverb				today	time	5.88	both ratings
+Jahr	noun	n	Jahre		year	time	5.84	both ratings
+Ende	noun	n	Enden		end	time	5.67	both ratings
+Uhr	noun	f	Uhren		clock, watch, o'clock	time	5.67	both ratings
+nie	adverb				never	time	5.67	both ratings
+einmal	adverb				once	time	5.66	ratings A2 and A1: frequency decided
+gleich	adverb				in a moment, right away	time	5.59	ratings A1 and A2: kept with its A1 theme
+später	adverb				later	time	5.5	both ratings
+oft	adverb				often	time	5.48	both ratings
+Morgen	noun	m	Morgen		morning	time	5.43	both ratings
+morgen	adverb				tomorrow	time	5.43	both ratings
+Woche	noun	f	Wochen		week	time	5.38	both ratings
+Nacht	noun	f	Nächte		night	time	5.36	both ratings
+Abend	noun	m	Abende		evening	time	5.32	both ratings
+bald	adverb				soon	time	5.31	both ratings
+sofort	adverb				immediately	time	5.31	both ratings
+danach	adverb				after that	time	5.3	ratings A1 and A2: kept with its A1 theme
+Anfang	noun	m	Anfänge		beginning	time	5.27	ratings A1 and A2: kept with its A1 theme
+manchmal	adverb				sometimes	time	5.19	both ratings
+Mai	noun	m	Maie		May	time	5.17	both ratings
+September	noun	m	September		September	time	5.17	both ratings
+März	noun	m	Märze		March	time	5.15	both ratings
+gestern	adverb				yesterday	time	5.15	both ratings
+Moment	noun	m	Momente		moment	time	5.13	both ratings
+August	noun	m	Auguste		August	time	5.12	both ratings
+November	noun	m	November		November	time	5.12	both ratings
+April	noun	m	Aprile		April	time	5.11	both ratings
+Juli	noun	m	Julis		July	time	5.1	both ratings
+Juni	noun	m	Junis		June	time	5.1	both ratings
+Oktober	noun	m	Oktober		October	time	5.1	both ratings
+Sommer	noun	m	Sommer		summer	time	5.08	both ratings
+Stunde	noun	f	Stunden		hour	time	5.08	both ratings
+nächste	adjective				next	time	5.08	ratings A2 and A1: frequency decided
+Dezember	noun	m	Dezember		December	time	5.04	both ratings
+Januar	noun	m	Januare		January	time	5.03	both ratings
+Februar	noun	m	Februare		February	time	5.01	both ratings
+Sonntag	noun	m	Sonntage		Sunday	time	5.01	both ratings
+nochmal	adverb				again	time	5.01	ratings A2 and A1: frequency decided
+Monat	noun	m	Monate		month	time	4.99	both ratings
+zuerst	adverb				first	time	4.97	both ratings
+Wochenende	noun	n	Wochenenden		weekend	time	4.96	both ratings
+Samstag	noun	m	Samstage		Saturday	time	4.93	both ratings
+Freitag	noun	m	Freitage		Friday	time	4.91	both ratings
+Montag	noun	m	Montage		Monday	time	4.87	both ratings
+Winter	noun	m	Winter		winter	time	4.84	both ratings
+täglich	adjective				daily	time	4.8	ratings A1 and A2: kept with its A1 theme
+Minute	noun	f	Minuten		minute	time	4.79	both ratings
+Herbst	noun	m	Herbste		autumn	time	4.74	both ratings
+Mittwoch	noun	m	Mittwoche		Wednesday	time	4.69	both ratings
+abends	adverb				in the evenings	time	4.69	both ratings
+beginnen	verb				to begin	time	4.69	both ratings
+anfangen	verb			an|	to start	time	4.66	both ratings
+Donnerstag	noun	m	Donnerstage		Thursday	time	4.65	both ratings
+Dienstag	noun	m	Dienstage		Tuesday	time	4.64	both ratings
+morgens	adverb				in the mornings	time	4.59	both ratings
+Nachmittag	noun	m	Nachmittage		afternoon	time	4.56	both ratings
+aufhören	verb			auf|	to stop	time	4.52	ratings A2 and A1: frequency decided
+Viertel	noun	n	Viertel		quarter	time	4.46	both ratings
+dauern	verb				to last, to take (time)	time	4.45	ratings A1 and A2: kept with its A1 theme
+enden	verb				to end	time	4.4	ratings A1 and A2: kept with its A1 theme
+Datum	noun	n	Daten		date	time	4.39	both ratings
+Mittag	noun	m	Mittage		midday	time	4.29	both ratings
+Frühling	noun	m	Frühlinge		spring	time	4.25	both ratings
+Kalender	noun	m	Kalender		calendar	time	4.16	both ratings
+Vormittag	noun	m	Vormittage		morning, forenoon	time	4.03	both ratings
+übermorgen	adverb				the day after tomorrow	time	3.61	ratings A1 and A2: kept with its A1 theme
+werden	verb				to become, will (future)	verbs	6.49	both ratings
+haben	verb				to have	verbs	6.45	both ratings
+sein	verb				to be	verbs	6.32	both ratings
+können	verb				can, to be able to	verbs	6.12	both ratings
+machen	verb				to do, to make	verbs	5.98	both ratings
+leben	verb				to live	verbs	5.86	both ratings
+müssen	verb				must, to have to	verbs	5.78	both ratings
+wollen	verb				to want	verbs	5.71	both ratings
+sehen	verb				to see	verbs	5.69	both ratings
+sagen	verb				to say	verbs	5.68	both ratings
+finden	verb				to find, to think (of something)	verbs	5.6	both ratings
+geben	verb				to give (es gibt: there is)	verbs	5.6	both ratings
+tun	verb				to do	verbs	5.58	both ratings
+wissen	verb				to know (a fact)	verbs	5.55	both ratings
+sollen	verb				should, to be supposed to	verbs	5.51	both ratings
+stehen	verb				to stand	verbs	5.5	both ratings
+nehmen	verb				to take	verbs	5.45	both ratings
+stellen	verb				to put (upright), to place	verbs	5.38	ratings A1 and A2: kept with its A1 theme
+bleiben	verb				to stay	verbs	5.37	both ratings
+bringen	verb				to bring	verbs	5.3	both ratings
+zeigen	verb				to show	verbs	5.29	both ratings
+denken	verb				to think	verbs	5.23	ratings A1 and A2: kept with its A1 theme
+dürfen	verb				may, to be allowed to	verbs	5.22	both ratings
+liegen	verb				to lie, to be situated	verbs	5.2	both ratings
+helfen	verb				to help	verbs	5.18	both ratings
+suchen	verb				to look for	verbs	5.18	both ratings
+brauchen	verb				to need	verbs	5.16	both ratings
+vergessen	verb				to forget	verbs	5.15	ratings A1 and A2: kept with its A1 theme
+reden	verb				to talk	verbs	5.14	ratings A1 and A2: kept with its A1 theme
+glauben	verb				to believe, to think	verbs	5.12	both ratings
+kennen	verb				to know (a person, a place)	verbs	5.07	both ratings
+ziehen	verb				to pull, to move	verbs	5.05	ratings A1 and A2: kept with its A1 theme
+gehören	verb				to belong to	verbs	5.03	ratings A1 and A2: kept with its A1 theme
+warten	verb				to wait	verbs	5.01	both ratings
+gefallen	verb				to please (es gefällt mir: I like it)	verbs	4.98	ratings A1 and A2: kept with its A1 theme
+freuen	verb			sich	to be glad (sich freuen)	verbs	4.92	both ratings
+sitzen	verb				to sit	verbs	4.9	both ratings
+vorstellen	verb			vor|	to introduce, to imagine (sich etwas vorstellen)	verbs	4.88	both ratings
+lieben	verb				to love	verbs	4.87	both ratings
+heißen	verb				to be called	verbs	4.83	both ratings
+legen	verb				to lay, to put	verbs	4.83	ratings A1 and A2: kept with its A1 theme
+holen	verb				to fetch	verbs	4.81	ratings A1 and A2: kept with its A1 theme
+lachen	verb				to laugh	verbs	4.76	both ratings
+schließen	verb				to close	verbs	4.73	both ratings
+ansehen	verb			an|	to look at	verbs	4.68	ratings A1 and A2: kept with its A1 theme
+benutzen	verb				to use	verbs	4.67	ratings A1 and A2: kept with its A1 theme
+passen	verb				to fit, to suit	verbs	4.64	ratings A1 and A2: kept with its A1 theme
+öffnen	verb				to open	verbs	4.63	both ratings
+bitten	verb				to ask, to request	verbs	4.51	ratings A1 and A2: kept with its A1 theme
+drücken	verb				to press, to push	verbs	4.45	ratings A1 and A2: kept with its A1 theme
+rauchen	verb				to smoke	verbs	4.39	both ratings
+abgeben	verb			ab|	to hand in	verbs	4.35	ratings A1 and A2: kept with its A1 theme
+weinen	verb				to cry	verbs	4.32	ratings A1 and A2: kept with its A1 theme
+anmelden	verb			an|	to register, to sign up	verbs	4.23	both ratings
+danken	verb				to thank	verbs	4.2	both ratings
+unterschreiben	verb				to sign	verbs	4.17	both ratings
+abholen	verb			ab|	to pick up	verbs	4.1	both ratings
+mitbringen	verb			mit|	to bring along	verbs	4.04	both ratings
+aufmachen	verb			auf|	to open	verbs	3.89	both ratings
+zumachen	verb			zu|	to close	verbs	3.39	both ratings
+Sonne	noun	f	Sonnen		sun	weather	4.85	both ratings
+Himmel	noun	m	Himmel		sky	weather	4.82	ratings A1 and A2: kept with its A1 theme
+Wetter	noun	n			weather	weather	4.76	both ratings
+Wind	noun	m	Winde		wind	weather	4.69	ratings A1 and A2: kept with its A1 theme
+Regen	noun	m			rain	weather	4.63	both ratings
+heiß	adjective				hot	weather	4.61	both ratings
+kalt	adjective				cold	weather	4.56	both ratings
+scheinen	verb				to shine, to seem	weather	4.55	ratings A1 and A2: kept with its A1 theme
+warm	adjective				warm	weather	4.51	both ratings
+Schnee	noun	m			snow	weather	4.45	ratings A1 and A2: kept with its A1 theme
+Wolke	noun	f	Wolken		cloud	weather	3.79	ratings A1 and A2: kept with its A1 theme
+regnen	verb				to rain	weather	3.59	both ratings
+schneien	verb				to snow	weather	2.96	ratings A1 and A2: kept with its A1 theme
+Arbeit	noun	f	Arbeiten		work, job	work	5.57	both ratings
+arbeiten	verb				to work	work	5.4	both ratings
+Stelle	noun	f	Stellen		job, position	work	5.22	ratings A1 and A2: kept with its A1 theme
+Job	noun	m	Jobs		job	work	5.08	both ratings
+Firma	noun	f	Firmen		company	work	5.0	both ratings
+Chef	noun	m	Chefs		boss	work	4.92	both ratings
+Urlaub	noun	m	Urlaube		holiday, leave	work	4.83	both ratings
+Büro	noun	n	Büros		office	work	4.73	both ratings
+verdienen	verb				to earn, to deserve	work	4.69	both ratings
+Computer	noun	m	Computer		computer	work	4.66	both ratings
+Koch	noun	m	Köche		cook	work	4.45	ratings A1 and A2: kept with its A1 theme
+Kunde	noun	m	Kunden		customer	work	4.44	both ratings
+Kollege	noun	m	Kollegen		colleague	work	4.31	both ratings
+Polizist	noun	m	Polizisten		police officer	work	4.31	ratings A1 and A2: kept with its A1 theme
+Arbeitsplatz	noun	m	Arbeitsplätze		workplace, job	work	4.14	ratings A1 and A2: kept with its A1 theme
+Verkäufer	noun	m	Verkäufer		shop assistant	work	4.14	both ratings
+Ingenieur	noun	m	Ingenieure		engineer	work	4.07	ratings A1 and A2: kept with its A1 theme
+Kollegin	noun	f	Kolleginnen		colleague (female)	work	3.98	both ratings
+Chefin	noun	f	Chefinnen		boss (female)	work	3.97	both ratings
+Feierabend	noun	m	Feierabende		end of the working day	work	3.91	ratings A1 and A2: kept with its A1 theme
+arbeitslos	adjective				unemployed	work	3.85	ratings A1 and A2: kept with its A1 theme
+Friseur	noun	m	Friseure		hairdresser	work	3.78	ratings A1 and A2: kept with its A1 theme
+Hausfrau	noun	f	Hausfrauen		housewife	work	3.74	ratings A1 and A2: kept with its A1 theme
+Taxifahrer	noun	m	Taxifahrer		taxi driver	work	3.71	both ratings
+Verkäuferin	noun	f	Verkäuferinnen		shop assistant (female)	work	3.48	both ratings
+Hausmann	noun	m	Hausmänner		house husband	work	3.25	ratings A1 and A2: kept with its A1 theme

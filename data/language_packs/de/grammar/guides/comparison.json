@@ -1,0 +1,162 @@
+{
+ "topic": "comparison",
+ "summary": "To compare, German adds -er: klein, kleiner. The highest form is am kleinsten, or der kleinste before a noun. Many short words take an umlaut: alt, älter. Say als after -er and wie after so: größer als, so groß wie. Gut, viel and gern are irregular.",
+ "subs": [
+  {
+   "key": "er-form",
+   "label": "-er for every adjective",
+   "focus": "schneller, interessanter; typical error: mehr schnell."
+  },
+  {
+   "key": "umlaut-comp",
+   "label": "älter, größer, jünger, kälter",
+   "focus": "typical errors: alter, grosser."
+  },
+  {
+   "key": "irregular",
+   "label": "besser, mehr, lieber, höher, näher",
+   "focus": "typical errors: guter, gerner, hocher."
+  },
+  {
+   "key": "als-wie",
+   "label": "als after -er, wie after so",
+   "focus": "typical errors: größer wie, so groß als."
+  },
+  {
+   "key": "am-sten",
+   "label": "am schnellsten",
+   "focus": "the highest form after a verb; typical errors: am schnellst, der am schnellste."
+  },
+  {
+   "key": "der-ste",
+   "label": "der schnellste, die jüngste",
+   "focus": "the highest form before a noun, with an ending."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "er-form",
+   "rule": "Add -er to any adjective, however long. Words in -el and -er often lose an e: teuer, teurer.",
+   "examples": [
+    {
+     "tl": "Der Zug ist schneller.",
+     "en": "The train is faster."
+    },
+    {
+     "tl": "Das Buch ist interessanter.",
+     "en": "The book is more interesting."
+    }
+   ]
+  },
+  {
+   "sub": "umlaut-comp",
+   "rule": "Many short words change a, o, u: alt, jung, groß, lang, kurz, warm, kalt, stark, oft, gesund.",
+   "examples": [
+    {
+     "tl": "Meine Schwester ist älter.",
+     "en": "My sister is older."
+    },
+    {
+     "tl": "Heute ist es kälter.",
+     "en": "It's colder today."
+    }
+   ]
+  },
+  {
+   "sub": "irregular",
+   "rule": "Learn these by heart: gut, besser, am besten; viel, mehr, am meisten; gern, lieber, am liebsten; hoch, höher; nah, näher.",
+   "examples": [
+    {
+     "tl": "Tee trinke ich lieber.",
+     "en": "I prefer tea."
+    },
+    {
+     "tl": "Sie verdient mehr.",
+     "en": "She earns more."
+    }
+   ]
+  },
+  {
+   "sub": "als-wie",
+   "rule": "Different things take -er and als. Equal things take so and wie.",
+   "examples": [
+    {
+     "tl": "Er ist größer als ich.",
+     "en": "He is taller than me."
+    },
+    {
+     "tl": "Er ist so groß wie ich.",
+     "en": "He is as tall as me."
+    }
+   ]
+  },
+  {
+   "sub": "am-sten",
+   "rule": "After a verb the highest form is am ... -sten. Words in -t, -d, -s, -z and -ß usually add -esten, but größten.",
+   "examples": [
+    {
+     "tl": "Im Juli ist es am heißesten.",
+     "en": "It's hottest in July."
+    },
+    {
+     "tl": "Lena läuft am schnellsten.",
+     "en": "Lena runs the fastest."
+    }
+   ]
+  },
+  {
+   "sub": "der-ste",
+   "rule": "Before a noun use der, die or das with -ste and the usual ending.",
+   "examples": [
+    {
+     "tl": "Das ist das älteste Haus.",
+     "en": "That's the oldest house."
+    },
+    {
+     "tl": "Ich nehme den billigsten Flug.",
+     "en": "I'll take the cheapest flight."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Mein Auto ist mehr schnell.",
+   "right": {
+    "tl": "Mein Auto ist schneller.",
+    "en": "My car is faster."
+   },
+   "why": "German always adds -er."
+  },
+  {
+   "wrong": "Er ist größer wie du.",
+   "right": {
+    "tl": "Er ist größer als du.",
+    "en": "He is taller than you."
+   },
+   "why": "After -er comes als."
+  },
+  {
+   "wrong": "Ich spreche guter Deutsch als Englisch.",
+   "right": {
+    "tl": "Ich spreche besser Deutsch als Englisch.",
+    "en": "I speak German better than English."
+   },
+   "why": "Gut becomes besser."
+  },
+  {
+   "wrong": "Lena ist am jüngste.",
+   "right": {
+    "tl": "Lena ist am jüngsten.",
+    "en": "Lena is the youngest."
+   },
+   "why": "Am always goes with -sten."
+  }
+ ],
+ "cheat": [
+  "Different: -er als. Equal: so ... wie.",
+  "Never mehr plus adjective.",
+  "gut, besser, am besten. viel, mehr, am meisten. gern, lieber, am liebsten.",
+  "am ... -sten after the verb, der ... -ste before the noun."
+ ]
+}

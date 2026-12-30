@@ -1,0 +1,162 @@
+{
+ "topic": "relative-clauses",
+ "summary": "A relative clause says more about a noun: der Mann, der dort steht. The pronoun takes its gender from the noun and its case from its job in the clause: der Mann, den ich kenne; der Mann, dem ich helfe. The forms are like the articles, but the dative plural is denen and the genitive is dessen or deren. The verb goes to the end, and commas stand on both sides.",
+ "subs": [
+  {
+   "key": "rel-nom",
+   "label": "der, die, das as the subject",
+   "focus": "typical errors: der Mann, wer kommt; das Haus, dass hier steht."
+  },
+  {
+   "key": "rel-acc",
+   "label": "den, die, das as the object",
+   "focus": "typical error: der Film, der ich sah."
+  },
+  {
+   "key": "rel-dat",
+   "label": "dem, der, denen",
+   "focus": "typical errors: die Frau, die ich helfe; die Leute, den ich helfe."
+  },
+  {
+   "key": "rel-prep",
+   "label": "preposition plus pronoun",
+   "focus": "mit dem, für die; typical error: der Mann, dem ich mit rede."
+  },
+  {
+   "key": "rel-order",
+   "label": "verb last and commas",
+   "focus": "typical error: der Mann, der wohnt hier."
+  },
+  {
+   "key": "gender-case",
+   "label": "gender from the noun, case from the clause",
+   "focus": "der Tisch, den; ich sehe den Mann, der."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "rel-nom",
+   "rule": "If the pronoun is the subject of the clause, use der, die, das, die.",
+   "examples": [
+    {
+     "tl": "Das ist die Frau, die hier wohnt.",
+     "en": "That's the woman who lives here."
+    },
+    {
+     "tl": "Das Kind, das weint, heißt Mia.",
+     "en": "The child who is crying is called Mia."
+    }
+   ]
+  },
+  {
+   "sub": "rel-acc",
+   "rule": "If it is the object, only the masculine changes: den.",
+   "examples": [
+    {
+     "tl": "Der Film, den ich gesehen habe, war gut.",
+     "en": "The film that I saw was good."
+    },
+    {
+     "tl": "Die Jacke, die du trägst, ist schön.",
+     "en": "The jacket that you're wearing is nice."
+    }
+   ]
+  },
+  {
+   "sub": "rel-dat",
+   "rule": "In the dative use dem, der, dem and in the plural denen.",
+   "examples": [
+    {
+     "tl": "Der Mann, dem ich helfe, ist alt.",
+     "en": "The man I'm helping is old."
+    },
+    {
+     "tl": "Die Kinder, denen er vorliest, sind müde.",
+     "en": "The children he's reading to are tired."
+    }
+   ]
+  },
+  {
+   "sub": "rel-prep",
+   "rule": "A preposition stands before the pronoun and decides the case.",
+   "examples": [
+    {
+     "tl": "Der Freund, mit dem ich reise, heißt Jan.",
+     "en": "The friend I'm travelling with is called Jan."
+    },
+    {
+     "tl": "Das ist das Haus, in dem ich geboren bin.",
+     "en": "That's the house in which I was born."
+    }
+   ]
+  },
+  {
+   "sub": "rel-order",
+   "rule": "The verb closes the clause, and the main sentence goes on after the comma.",
+   "examples": [
+    {
+     "tl": "Das Buch, das du mir gegeben hast, ist toll.",
+     "en": "The book that you gave me is great."
+    },
+    {
+     "tl": "Ich suche eine Wohnung, die nicht teuer ist.",
+     "en": "I'm looking for a flat that isn't expensive."
+    }
+   ]
+  },
+  {
+   "sub": "gender-case",
+   "rule": "Ask two questions: which noun is meant, and what does it do in the clause?",
+   "examples": [
+    {
+     "tl": "Ich kenne den Mann, der dort sitzt.",
+     "en": "I know the man who is sitting there."
+    },
+    {
+     "tl": "Der Mann, den du meinst, ist weg.",
+     "en": "The man you mean has gone."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Der Film, der ich gesehen habe, war lang.",
+   "right": {
+    "tl": "Der Film, den ich gesehen habe, war lang.",
+    "en": "The film that I saw was long."
+   },
+   "why": "I saw the film, so it is the object: den."
+  },
+  {
+   "wrong": "Die Leute, den ich geholfen habe, waren nett.",
+   "right": {
+    "tl": "Die Leute, denen ich geholfen habe, waren nett.",
+    "en": "The people I helped were nice."
+   },
+   "why": "The dative plural is denen."
+  },
+  {
+   "wrong": "Das ist der Mann, der wohnt neben uns.",
+   "right": {
+    "tl": "Das ist der Mann, der neben uns wohnt.",
+    "en": "That's the man who lives next to us."
+   },
+   "why": "The verb goes to the end."
+  },
+  {
+   "wrong": "Das ist die Frau, die ich mit gesprochen habe.",
+   "right": {
+    "tl": "Das ist die Frau, mit der ich gesprochen habe.",
+    "en": "That's the woman I spoke to."
+   },
+   "why": "The preposition stands before the pronoun, and mit takes the dative."
+  }
+ ],
+ "cheat": [
+  "Gender from the noun, case from the clause.",
+  "Like the articles, but denen in the dative plural.",
+  "Preposition first: mit dem, für die.",
+  "Verb last, commas on both sides."
+ ]
+}

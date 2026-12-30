@@ -1,0 +1,162 @@
+{
+ "topic": "verbs-with-prepositions",
+ "summary": "Many verbs, adjectives and nouns have a fixed preposition with a fixed case, often not the one English uses: warten auf den Bus, denken an dich, Angst vor Hunden. Learn the three parts together. Auf, an and über usually take the accusative in such phrases; mit, von, nach, bei, zu and vor take the dative.",
+ "subs": [
+  {
+   "key": "auf-an",
+   "label": "auf and an with the accusative",
+   "focus": "warten auf, sich freuen auf, denken an, sich erinnern an."
+  },
+  {
+   "key": "ueber-um-fuer",
+   "label": "über, um, für, gegen",
+   "focus": "sprechen über, sich kümmern um, sich interessieren für."
+  },
+  {
+   "key": "dat-preps",
+   "label": "mit, von, nach, zu, bei, aus",
+   "focus": "träumen von, fragen nach, telefonieren mit, gratulieren zu."
+  },
+  {
+   "key": "adj-prep",
+   "label": "adjectives with a preposition",
+   "focus": "zufrieden mit, stolz auf, verliebt in."
+  },
+  {
+   "key": "noun-prep",
+   "label": "nouns with a preposition",
+   "focus": "Angst vor, Lust auf, Interesse an."
+  },
+  {
+   "key": "two-meanings",
+   "label": "one verb, two prepositions",
+   "focus": "sich freuen auf or über, bestehen aus or auf, leiden an or unter."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "auf-an",
+   "rule": "These take the accusative: warten auf, hoffen auf, sich freuen auf, achten auf, denken an, sich erinnern an, glauben an.",
+   "examples": [
+    {
+     "tl": "Ich warte auf den Bus.",
+     "en": "I'm waiting for the bus."
+    },
+    {
+     "tl": "Denkst du oft an mich?",
+     "en": "Do you often think of me?"
+    }
+   ]
+  },
+  {
+   "sub": "ueber-um-fuer",
+   "rule": "These take the accusative too: sprechen über, lachen über, sich ärgern über, bitten um, sich kümmern um, sich interessieren für, danken für.",
+   "examples": [
+    {
+     "tl": "Wir sprechen über den Film.",
+     "en": "We're talking about the film."
+    },
+    {
+     "tl": "Sie bittet um Hilfe.",
+     "en": "She asks for help."
+    }
+   ]
+  },
+  {
+   "sub": "dat-preps",
+   "rule": "These take the dative: telefonieren mit, träumen von, abhängen von, fragen nach, suchen nach, gehören zu, einladen zu, teilnehmen an.",
+   "examples": [
+    {
+     "tl": "Er träumt von einem Haus.",
+     "en": "He dreams of a house."
+    },
+    {
+     "tl": "Ich nehme an dem Kurs teil.",
+     "en": "I'm taking part in the course."
+    }
+   ]
+  },
+  {
+   "sub": "adj-prep",
+   "rule": "Learn adjectives with their preposition: zufrieden mit, stolz auf, böse auf, verheiratet mit, gut in, typisch für.",
+   "examples": [
+    {
+     "tl": "Sie ist stolz auf ihren Sohn.",
+     "en": "She's proud of her son."
+    },
+    {
+     "tl": "Ich bin mit dem Hotel zufrieden.",
+     "en": "I'm happy with the hotel."
+    }
+   ]
+  },
+  {
+   "sub": "noun-prep",
+   "rule": "Nouns have them as well: Angst vor plus dative, Lust auf plus accusative, Interesse an plus dative.",
+   "examples": [
+    {
+     "tl": "Hast du Angst vor Spinnen?",
+     "en": "Are you afraid of spiders?"
+    },
+    {
+     "tl": "Ich habe Lust auf ein Eis.",
+     "en": "I feel like an ice cream."
+    }
+   ]
+  },
+  {
+   "sub": "two-meanings",
+   "rule": "A different preposition can change the meaning: sich freuen auf looks ahead, sich freuen über is about something here or past.",
+   "examples": [
+    {
+     "tl": "Ich freue mich auf den Urlaub.",
+     "en": "I'm looking forward to the holiday."
+    },
+    {
+     "tl": "Ich freue mich über das Geschenk.",
+     "en": "I'm pleased with the present."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Ich warte für dich.",
+   "right": {
+    "tl": "Ich warte auf dich.",
+    "en": "I'm waiting for you."
+   },
+   "why": "Warten takes auf plus the accusative."
+  },
+  {
+   "wrong": "Ich denke über dich, wenn ich allein bin.",
+   "right": {
+    "tl": "Ich denke an dich, wenn ich allein bin.",
+    "en": "I think of you when I'm alone."
+   },
+   "why": "To have someone in your mind is denken an."
+  },
+  {
+   "wrong": "Er hat Angst von Hunden.",
+   "right": {
+    "tl": "Er hat Angst vor Hunden.",
+    "en": "He's afraid of dogs."
+   },
+   "why": "Angst takes vor plus the dative."
+  },
+  {
+   "wrong": "Ich bin sauer mit dir.",
+   "right": {
+    "tl": "Ich bin sauer auf dich.",
+    "en": "I'm cross with you."
+   },
+   "why": "Being angry at a person is sauer auf plus the accusative."
+  }
+ ],
+ "cheat": [
+  "Learn three parts: verb, preposition, case.",
+  "auf, an, über in fixed phrases: mostly accusative.",
+  "Angst vor, teilnehmen an: dative.",
+  "Ahead: sich freuen auf. Now: sich freuen über."
+ ]
+}

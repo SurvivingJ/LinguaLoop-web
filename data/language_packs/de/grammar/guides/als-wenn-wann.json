@@ -1,0 +1,162 @@
+{
+ "topic": "als-wenn-wann",
+ "summary": "English when has three German words. Als is for one time in the past: Als ich ein Kind war. Wenn is for repeated times and for the present and future: Wenn ich Zeit habe. Wann asks for a time, also inside a sentence: Weißt du, wann er kommt? Other time words are während, bis, seit, bevor, sobald and solange.",
+ "subs": [
+  {
+   "key": "als",
+   "label": "als for one time or period in the past",
+   "focus": "typical error: Wenn ich ein Kind war."
+  },
+  {
+   "key": "wenn-time",
+   "label": "wenn for repeated or future time",
+   "focus": "immer wenn; typical error: Als ich nach Hause komme."
+  },
+  {
+   "key": "wann",
+   "label": "wann in questions",
+   "focus": "Ich weiß nicht, wann; typical error: Ich weiß nicht, wenn er kommt."
+  },
+  {
+   "key": "while-until",
+   "label": "während, bis, solange",
+   "focus": "at the same time or up to a point."
+  },
+  {
+   "key": "since-before",
+   "label": "seit, seitdem, bevor, sobald",
+   "focus": "from a point on, earlier, as soon as."
+  },
+  {
+   "key": "clause-noun",
+   "label": "clause or preposition plus noun",
+   "focus": "während des Essens, während ich esse; bevor, vor dem Essen."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "als",
+   "rule": "One event or one period in the past takes als.",
+   "examples": [
+    {
+     "tl": "Als ich jung war, spielte ich Tennis.",
+     "en": "When I was young, I played tennis."
+    },
+    {
+     "tl": "Es regnete, als wir ankamen.",
+     "en": "It was raining when we arrived."
+    }
+   ]
+  },
+  {
+   "sub": "wenn-time",
+   "rule": "Things that happen again and again, or have not happened yet, take wenn.",
+   "examples": [
+    {
+     "tl": "Immer wenn ich lüge, werde ich rot.",
+     "en": "Whenever I lie, I go red."
+    },
+    {
+     "tl": "Ruf mich an, wenn du da bist.",
+     "en": "Call me when you're there."
+    }
+   ]
+  },
+  {
+   "sub": "wann",
+   "rule": "Wann means at what time. It asks, also inside a sentence.",
+   "examples": [
+    {
+     "tl": "Wann kommst du?",
+     "en": "When are you coming?"
+    },
+    {
+     "tl": "Ich weiß nicht, wann er kommt.",
+     "en": "I don't know when he's coming."
+    }
+   ]
+  },
+  {
+   "sub": "while-until",
+   "rule": "Während is two things at the same time, bis the end point, solange as long as.",
+   "examples": [
+    {
+     "tl": "Während ich koche, deckst du den Tisch.",
+     "en": "While I cook, you set the table."
+    },
+    {
+     "tl": "Warte, bis ich fertig bin.",
+     "en": "Wait until I'm ready."
+    }
+   ]
+  },
+  {
+   "sub": "since-before",
+   "rule": "Seit or seitdem gives the start, bevor what comes later, sobald the moment right after.",
+   "examples": [
+    {
+     "tl": "Seit ich Sport mache, schlafe ich besser.",
+     "en": "Since I've been doing sport, I've been sleeping better."
+    },
+    {
+     "tl": "Iss etwas, bevor du gehst.",
+     "en": "Eat something before you go."
+    }
+   ]
+  },
+  {
+   "sub": "clause-noun",
+   "rule": "Before a noun use the preposition: während, vor, nach, seit, bei. Before a clause use während, bevor, nachdem, seit, wenn or als.",
+   "examples": [
+    {
+     "tl": "vor dem Essen, bevor wir essen",
+     "en": "before the meal, before we eat"
+    },
+    {
+     "tl": "nach der Arbeit, nachdem ich gearbeitet habe",
+     "en": "after work, after I've worked"
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Wenn ich zehn war, zogen wir um.",
+   "right": {
+    "tl": "Als ich zehn war, zogen wir um.",
+    "en": "When I was ten, we moved."
+   },
+   "why": "One period in the past takes als."
+  },
+  {
+   "wrong": "Ich weiß nicht, wenn der Zug fährt.",
+   "right": {
+    "tl": "Ich weiß nicht, wann der Zug fährt.",
+    "en": "I don't know when the train leaves."
+   },
+   "why": "At what time is wann."
+  },
+  {
+   "wrong": "Als ich Zeit habe, besuche ich dich.",
+   "right": {
+    "tl": "Wenn ich Zeit habe, besuche ich dich.",
+    "en": "When I have time, I'll visit you."
+   },
+   "why": "The present and the future take wenn."
+  },
+  {
+   "wrong": "Vor ich gehe, esse ich etwas.",
+   "right": {
+    "tl": "Bevor ich gehe, esse ich etwas.",
+    "en": "Before I go, I eat something."
+   },
+   "why": "Before a clause it is bevor."
+  }
+ ],
+ "cheat": [
+  "Once in the past: als.",
+  "Again and again, or still to come: wenn.",
+  "At what time: wann.",
+  "vor plus noun, bevor plus clause."
+ ]
+}

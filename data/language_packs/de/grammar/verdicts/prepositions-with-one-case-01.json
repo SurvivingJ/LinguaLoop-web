@@ -1,0 +1,36 @@
+{
+ "flagged": 1,
+ "fixed": 6,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "prepositions-with-one-case-01-024": {
+   "v": "fix",
+   "note": "plurals in -n and -s add nothing"
+  },
+  "prepositions-with-one-case-01-027": {
+   "v": "fix",
+   "note": "more natural orders"
+  },
+  "prepositions-with-one-case-01-029": {
+   "v": "fix",
+   "note": "more natural orders"
+  },
+  "prepositions-with-one-case-01-030": {
+   "v": "fix",
+   "note": "more natural orders"
+  },
+  "prepositions-with-one-case-01-032": {
+   "v": "fix",
+   "note": "heute was a tile but not in the prompt; more natural orders"
+  },
+  "prepositions-with-one-case-01-036": {
+   "v": "fix",
+   "note": "von for material exists in elevated older style"
+  }
+ },
+ "guide_notes": [
+  "After the dative group the plural is den, and the noun adds -n. -> After the dative group the plural is den, and the noun adds -n unless it already ends in -n or -s.",
+  "The dative plural adds -n. -> Monate becomes Monaten in the dative plural."
+ ]
+}

@@ -1,0 +1,166 @@
+{
+ "topic": "dative",
+ "summary": "The dative shows who gets something or who is affected: Ich helfe dem Kind. The articles are dem, der, dem and den in the plural, where the noun also adds -n. Some verbs always take the dative: helfen, danken, gefallen, gehören, schmecken, passen.",
+ "subs": [
+  {
+   "key": "articles-dat",
+   "label": "dem, der, dem, den",
+   "focus": "dative articles; typical errors: die Frau for der Frau, den Kinder."
+  },
+  {
+   "key": "ein-kein",
+   "label": "einem, einer, meinem, meiner",
+   "focus": "the same endings on ein, kein and possessives; typical error: mit mein Bruder."
+  },
+  {
+   "key": "plural-n",
+   "label": "-n on the plural noun",
+   "focus": "den Kindern, but den Autos; typical error: den Kinder."
+  },
+  {
+   "key": "dative-verbs",
+   "label": "helfen, danken, gefallen, gehören",
+   "focus": "typical errors: Ich helfe dich, Ich danke Sie."
+  },
+  {
+   "key": "give-verbs",
+   "label": "geben, schenken, zeigen, erzählen",
+   "focus": "the person in the dative, the thing in the accusative."
+  },
+  {
+   "key": "object-order",
+   "label": "two objects in order",
+   "focus": "dative noun before accusative noun; pronouns first, and es ihm."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "articles-dat",
+   "rule": "Masculine and neuter take dem, feminine takes der, plural takes den.",
+   "examples": [
+    {
+     "tl": "Ich helfe dem Mann.",
+     "en": "I help the man."
+    },
+    {
+     "tl": "Er dankt der Lehrerin.",
+     "en": "He thanks the teacher."
+    }
+   ]
+  },
+  {
+   "sub": "ein-kein",
+   "rule": "Ein, kein and the possessives end in -em for der and das nouns, in -er for die nouns and in -en in the plural.",
+   "examples": [
+    {
+     "tl": "Ich schreibe meinem Bruder.",
+     "en": "I write to my brother."
+    },
+    {
+     "tl": "Sie hilft einer Freundin.",
+     "en": "She helps a friend."
+    }
+   ]
+  },
+  {
+   "sub": "plural-n",
+   "rule": "In the dative plural the noun adds -n, unless it already ends in -n or -s.",
+   "examples": [
+    {
+     "tl": "Wir spielen mit den Kindern.",
+     "en": "We play with the children."
+    },
+    {
+     "tl": "Er wohnt bei seinen Großeltern.",
+     "en": "He lives with his grandparents."
+    }
+   ]
+  },
+  {
+   "sub": "dative-verbs",
+   "rule": "Helfen, danken, gefallen, gehören, schmecken, passen, antworten, glauben and gratulieren take the dative.",
+   "examples": [
+    {
+     "tl": "Das Buch gehört meiner Schwester.",
+     "en": "The book belongs to my sister."
+    },
+    {
+     "tl": "Die Suppe schmeckt dem Kind nicht.",
+     "en": "The child doesn't like the soup."
+    }
+   ]
+  },
+  {
+   "sub": "give-verbs",
+   "rule": "With giving, showing and telling, the person is dative and the thing accusative.",
+   "examples": [
+    {
+     "tl": "Ich schenke meiner Mutter Blumen.",
+     "en": "I give my mother flowers."
+    },
+    {
+     "tl": "Er zeigt dem Gast das Zimmer.",
+     "en": "He shows the guest the room."
+    }
+   ]
+  },
+  {
+   "sub": "object-order",
+   "rule": "Two nouns: usually the person first. If one is a pronoun, the pronoun comes first. Two pronouns: accusative first.",
+   "examples": [
+    {
+     "tl": "Ich gebe dem Kind den Ball.",
+     "en": "I give the child the ball."
+    },
+    {
+     "tl": "Ich gebe ihn dem Kind.",
+     "en": "I give it to the child."
+    },
+    {
+     "tl": "Ich gebe ihn ihm.",
+     "en": "I give it to him."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Ich helfe die Frau.",
+   "right": {
+    "tl": "Ich helfe der Frau.",
+    "en": "I help the woman."
+   },
+   "why": "Helfen takes the dative: der Frau."
+  },
+  {
+   "wrong": "Das gefällt meine Mutter.",
+   "right": {
+    "tl": "Das gefällt meiner Mutter.",
+    "en": "My mother likes that."
+   },
+   "why": "The person who likes it is dative."
+  },
+  {
+   "wrong": "Ich spiele mit den Kinder.",
+   "right": {
+    "tl": "Ich spiele mit den Kindern.",
+    "en": "I play with the children."
+   },
+   "why": "The dative plural adds -n to the noun."
+  },
+  {
+   "wrong": "Ich gebe das Buch dir.",
+   "right": {
+    "tl": "Ich gebe dir das Buch.",
+    "en": "I'll give you the book."
+   },
+   "why": "A pronoun comes before a noun."
+  }
+ ],
+ "cheat": [
+  "dem, der, dem, den plus -n.",
+  "helfen, danken, gefallen, gehören: dative.",
+  "Person dative, thing accusative.",
+  "Pronoun before noun; es before ihm."
+ ]
+}

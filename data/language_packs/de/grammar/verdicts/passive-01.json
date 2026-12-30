@@ -1,0 +1,44 @@
+{
+ "flagged": 3,
+ "fixed": 8,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "passive-01-001": {
+   "v": "fix",
+   "note": "option was not a real German word group"
+  },
+  "passive-01-004": {
+   "v": "fix",
+   "note": "seid ... eingeladen is also possible"
+  },
+  "passive-01-012": {
+   "v": "fix",
+   "note": "option was not a real German word group"
+  },
+  "passive-01-019": {
+   "v": "fix",
+   "note": "'wird ... übersetzt werden' is a correct future passive, and the why denied it"
+  },
+  "passive-01-032": {
+   "v": "fix",
+   "note": "added natural orders"
+  },
+  "passive-01-033": {
+   "v": "fix",
+   "note": "source was Perfekt but the answer is simple past; added natural orders"
+  },
+  "passive-01-034": {
+   "v": "fix",
+   "note": "added natural orders"
+  },
+  "passive-01-038": {
+   "v": "fix",
+   "note": "bei ihrem Bruder is correct (at her brother's place); replaced by a clear error"
+  }
+ },
+ "guide_notes": [
+  "Von names who does it, durch the means or the cause. Often you leave both out. -> Von names who does it, durch the means or the cause; a force such as a storm can take either. Often you leave both out.",
+  "Verbs without an accusative object can be passive too. -> Many verbs without an accusative object can be passive too."
+ ]
+}

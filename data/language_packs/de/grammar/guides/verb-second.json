@@ -1,0 +1,135 @@
+{
+ "topic": "verb-second",
+ "summary": "In a German statement the verb is always the second part. Something else may come first, such as a time or a place, but then the subject moves behind the verb: Heute gehe ich ins Kino. In a yes or no question the verb comes first.",
+ "subs": [
+  {
+   "key": "subject-first",
+   "label": "subject, then verb",
+   "focus": "Normal order: Ich komme morgen; typical error: Ich morgen komme."
+  },
+  {
+   "key": "other-first",
+   "label": "time or place first",
+   "focus": "Heute gehe ich; typical error: Heute ich gehe."
+  },
+  {
+   "key": "long-first",
+   "label": "a long first part",
+   "focus": "Am nächsten Tag um acht ... counts as one part; typical error: two parts before the verb."
+  },
+  {
+   "key": "yes-no",
+   "label": "verb first in yes and no questions",
+   "focus": "Kommst du mit? typical error: do-questions copied from English."
+  },
+  {
+   "key": "und-aber",
+   "label": "und, aber, oder do not count",
+   "focus": "Ich koche und du liest; typical error: verb straight after und."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "subject-first",
+   "rule": "The verb comes right after the first part. No time word may stand between the subject and the verb.",
+   "examples": [
+    {
+     "tl": "Ich komme morgen.",
+     "en": "I'm coming tomorrow."
+    },
+    {
+     "tl": "Anna trinkt immer Tee.",
+     "en": "Anna always drinks tea."
+    }
+   ]
+  },
+  {
+   "sub": "other-first",
+   "rule": "If something else comes first, the subject goes behind the verb, usually straight after it.",
+   "examples": [
+    {
+     "tl": "Heute kocht Max.",
+     "en": "Max is cooking today."
+    },
+    {
+     "tl": "Hier wohnen meine Eltern.",
+     "en": "My parents live here."
+    }
+   ]
+  },
+  {
+   "sub": "long-first",
+   "rule": "The first part can have several words, but it is one unit that answers one question.",
+   "examples": [
+    {
+     "tl": "Am Montag um neun beginnt der Kurs.",
+     "en": "The course begins on Monday at nine."
+    },
+    {
+     "tl": "In der kleinen Straße hinter der Kirche wohnt meine Tante.",
+     "en": "My aunt lives in the little street behind the church."
+    }
+   ]
+  },
+  {
+   "sub": "yes-no",
+   "rule": "A question without a question word begins with the verb. German has no helper like do.",
+   "examples": [
+    {
+     "tl": "Kommst du morgen?",
+     "en": "Are you coming tomorrow?"
+    },
+    {
+     "tl": "Trinken Sie Kaffee?",
+     "en": "Do you drink coffee?"
+    }
+   ]
+  },
+  {
+   "sub": "und-aber",
+   "rule": "After und, aber, oder and denn a new count begins.",
+   "examples": [
+    {
+     "tl": "Ich koche und du liest.",
+     "en": "I cook and you read."
+    },
+    {
+     "tl": "Er ist müde, aber er arbeitet.",
+     "en": "He is tired, but he's working."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Heute ich gehe nicht zur Arbeit.",
+   "right": {
+    "tl": "Heute gehe ich nicht zur Arbeit.",
+    "en": "I'm not going to work today."
+   },
+   "why": "Heute is the first part, so the verb comes next."
+  },
+  {
+   "wrong": "Ich immer trinke Kaffee.",
+   "right": {
+    "tl": "Ich trinke immer Kaffee.",
+    "en": "I always drink coffee."
+   },
+   "why": "No time word may stand between the subject and the verb."
+  },
+  {
+   "wrong": "Tust du sprechen Deutsch?",
+   "right": {
+    "tl": "Sprichst du Deutsch?",
+    "en": "Do you speak German?"
+   },
+   "why": "German has no do-question; the main verb comes first."
+  }
+ ],
+ "cheat": [
+  "One part, then the verb.",
+  "Something else first: the subject goes behind the verb.",
+  "Yes or no question: verb first.",
+  "und, aber, oder, denn: count zero."
+ ]
+}
