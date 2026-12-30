@@ -1,0 +1,139 @@
+{
+ "topic": "object-and-recipient",
+ "summary": "을/를 marks what the action is done to. Korean gives an object to some verbs that have a preposition or nothing in English: 버스를 타다, 친구를 만나다. The person who receives something takes 에게 or 한테, and the person it comes from takes 에게서 or 한테서.",
+ "subs": [
+  {
+   "key": "form",
+   "label": "을 or 를",
+   "focus": "을 after a consonant, 를 after a vowel; typical errors: 커피을, 밥를."
+  },
+  {
+   "key": "verbs",
+   "label": "verbs that take an object",
+   "focus": "타다, 만나다, 좋아하다, 졸업하다; typical errors: 버스에 타다 for taking the bus, 친구에게 만나다."
+  },
+  {
+   "key": "recipient",
+   "label": "에게, 한테, 께",
+   "focus": "the person who receives; typical errors: 친구에 주다, 친구를 주다."
+  },
+  {
+   "key": "source",
+   "label": "에게서, 한테서",
+   "focus": "the person something comes from; typical errors: 친구에서 받다."
+  },
+  {
+   "key": "thing",
+   "label": "에 for things and places that receive",
+   "focus": "꽃에 물을 주다, 회사에 전화하다; typical errors: 회사에게 전화하다."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "form",
+   "rule": "Write 을 after a consonant and 를 after a vowel.",
+   "examples": [
+    {
+     "tl": "밥을 먹어요.",
+     "en": "I eat rice."
+    },
+    {
+     "tl": "커피를 마셔요.",
+     "en": "I drink coffee."
+    }
+   ]
+  },
+  {
+   "sub": "verbs",
+   "rule": "만나다, 타다 and 좋아하다 take 을/를.",
+   "examples": [
+    {
+     "tl": "친구를 만나요.",
+     "en": "I meet a friend."
+    },
+    {
+     "tl": "지하철을 타요.",
+     "en": "I take the underground."
+    }
+   ]
+  },
+  {
+   "sub": "recipient",
+   "rule": "A person or animal that receives takes 에게, or 한테 in speech; 께 is for people you respect.",
+   "examples": [
+    {
+     "tl": "동생에게 책을 줬어요.",
+     "en": "I gave my brother a book."
+    },
+    {
+     "tl": "친구한테 전화했어요.",
+     "en": "I called a friend."
+    },
+    {
+     "tl": "할머니께 편지를 썼어요.",
+     "en": "I wrote a letter to my grandmother."
+    }
+   ]
+  },
+  {
+   "sub": "source",
+   "rule": "A person you get something from takes 에게서 or 한테서; 에게 and 한테 alone are also used with 받다 and 듣다.",
+   "examples": [
+    {
+     "tl": "친구한테서 선물을 받았어요.",
+     "en": "I got a present from a friend."
+    },
+    {
+     "tl": "언니에게서 들었어요.",
+     "en": "I heard it from my older sister."
+    }
+   ]
+  },
+  {
+   "sub": "thing",
+   "rule": "Things, plants and organisations take 에.",
+   "examples": [
+    {
+     "tl": "꽃에 물을 줬어요.",
+     "en": "I watered the flowers."
+    },
+    {
+     "tl": "회사에 전화했어요.",
+     "en": "I called the office."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "저는 친구에게 만났어요.",
+   "right": {
+    "tl": "저는 친구를 만났어요.",
+    "en": "I met a friend."
+   },
+   "why": "만나다 takes 을/를 (or 와/과)."
+  },
+  {
+   "wrong": "동생을 책을 줬어요.",
+   "right": {
+    "tl": "동생에게 책을 줬어요.",
+    "en": "I gave my brother a book."
+   },
+   "why": "The person who receives takes 에게."
+  },
+  {
+   "wrong": "나무에게 물을 줬어요.",
+   "right": {
+    "tl": "나무에 물을 줬어요.",
+    "en": "I watered the tree."
+   },
+   "why": "Plants and things take 에, not 에게."
+  }
+ ],
+ "cheat": [
+  "Consonant 을, vowel 를.",
+  "타다, 만나다, 좋아하다: 을/를.",
+  "To a person: 에게, 한테. To a thing: 에.",
+  "From a person: 한테서, 에게서."
+ ]
+}

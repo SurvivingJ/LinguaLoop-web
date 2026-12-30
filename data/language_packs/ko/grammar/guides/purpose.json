@@ -1,0 +1,116 @@
+{
+ "topic": "purpose",
+ "summary": "To say what you go somewhere for, use -(으)러 with 가다, 오다 or 다니다. With any other verb, in order to is -(으)려고, and -(으)려고 하다 says what you intend. In careful speech and writing use -기 위해서, and 을/를 위해서 after a noun.",
+ "subs": [
+  {
+   "key": "reo",
+   "label": "-(으)러 with going and coming",
+   "focus": "typical errors: 공부하러 책을 샀어요, 먹러 가요."
+  },
+  {
+   "key": "ryeogo",
+   "label": "-(으)려고 with any verb",
+   "focus": "typical errors: an order after it, 살려고 for 사려고."
+  },
+  {
+   "key": "intend",
+   "label": "-(으)려고 하다",
+   "focus": "intending to; typical errors: 가려고 without 해요, 갈려고."
+  },
+  {
+   "key": "wihae",
+   "label": "-기 위해서, 을/를 위해서",
+   "focus": "typical errors: 가족 위해서, 합격하는 위해서."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "reo",
+   "rule": "Add 러 after a vowel or ㄹ and 으러 after a consonant; 가다, 오다 or 다니다 follows.",
+   "examples": [
+    {
+     "tl": "책을 빌리러 도서관에 가요.",
+     "en": "I'm going to the library to borrow books."
+    },
+    {
+     "tl": "점심 먹으러 갑시다.",
+     "en": "Let's go and have lunch."
+    }
+   ]
+  },
+  {
+   "sub": "ryeogo",
+   "rule": "Add 려고 after a vowel or ㄹ and 으려고 after a consonant. Any main verb may follow, going included, but no order or suggestion.",
+   "examples": [
+    {
+     "tl": "한국 회사에 취직하려고 한국어를 배워요.",
+     "en": "I'm learning Korean to get a job at a Korean company."
+    },
+    {
+     "tl": "안 잊어버리려고 메모했어요.",
+     "en": "I made a note so as not to forget."
+    }
+   ]
+  },
+  {
+   "sub": "intend",
+   "rule": "-(으)려고 하다 says what someone intends or is about to do.",
+   "examples": [
+    {
+     "tl": "내년에 결혼하려고 해요.",
+     "en": "I'm planning to get married next year."
+    },
+    {
+     "tl": "막 나가려고 했어요.",
+     "en": "I was just about to go out."
+    }
+   ]
+  },
+  {
+   "sub": "wihae",
+   "rule": "Verb + 기 위해서, noun + 을/를 위해서.",
+   "examples": [
+    {
+     "tl": "건강을 위해서 운동해요.",
+     "en": "I exercise for my health."
+    },
+    {
+     "tl": "성공하기 위해 노력합니다.",
+     "en": "We work hard to succeed."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "저는 공부하러 책을 샀어요.",
+   "right": {
+    "tl": "저는 공부하려고 책을 샀어요.",
+    "en": "I bought a book to study."
+   },
+   "why": "-(으)러 needs a verb of going or coming."
+  },
+  {
+   "wrong": "살을 빼려고 매일 걸으세요.",
+   "right": {
+    "tl": "살을 빼려면 매일 걸으세요.",
+    "en": "To lose weight, walk every day."
+   },
+   "why": "No order follows -(으)려고; use -(으)려면."
+  },
+  {
+   "wrong": "가족 위해서 일해요.",
+   "right": {
+    "tl": "가족을 위해서 일해요.",
+    "en": "I work for my family."
+   },
+   "why": "A noun takes 을/를 before 위해서."
+  }
+ ],
+ "cheat": [
+  "Go to do: -(으)러 가다.",
+  "In order to: -(으)려고.",
+  "Intend to: -(으)려고 해요.",
+  "Careful style: -기 위해(서), 을/를 위해(서)."
+ ]
+}

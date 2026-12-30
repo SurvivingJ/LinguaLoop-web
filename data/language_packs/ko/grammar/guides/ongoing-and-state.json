@@ -1,0 +1,115 @@
+{
+ "topic": "ongoing-and-state",
+ "summary": "-고 있다 says that an action is under way, or that something goes on these days. -아/어 있다 describes the state that is left when an action is over: 앉아 있다 is seated, 열려 있다 is open. With clothes, 입고 있다 means wearing.",
+ "subs": [
+  {
+   "key": "doing",
+   "label": "-고 있다",
+   "focus": "an action under way, life these days; typical errors: 먹어 있어요, 앉고 있어요 for is seated."
+  },
+  {
+   "key": "state",
+   "label": "-아/어 있다",
+   "focus": "the state after an action; typical errors: 문이 열고 있어요, 서고 있어요."
+  },
+  {
+   "key": "clothes",
+   "label": "입고 있다, 쓰고 있다, 신고 있다",
+   "focus": "wearing; typical errors: 입어 있다, one verb for all clothes."
+  },
+  {
+   "key": "past",
+   "label": "-고 있었다, -아 있었다",
+   "focus": "the background to a past event; typical errors: 했고 있었어요."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "doing",
+   "rule": "Add 고 있다 to the stem of an action.",
+   "examples": [
+    {
+     "tl": "지금 밥을 먹고 있어요.",
+     "en": "I'm eating now."
+    },
+    {
+     "tl": "저는 은행에 다니고 있어요.",
+     "en": "I'm working at a bank."
+    }
+   ]
+  },
+  {
+   "sub": "state",
+   "rule": "Verbs without an object take -아/어 있다 for the state that remains.",
+   "examples": [
+    {
+     "tl": "창문이 열려 있어요.",
+     "en": "The window is open."
+    },
+    {
+     "tl": "할머니가 의자에 앉아 있어요.",
+     "en": "Grandma is sitting on a chair."
+    }
+   ]
+  },
+  {
+   "sub": "clothes",
+   "rule": "Clothes take 입다, shoes 신다, hats and glasses 쓰다, all with -고 있다.",
+   "examples": [
+    {
+     "tl": "동생은 모자를 쓰고 있어요.",
+     "en": "My brother is wearing a hat."
+    },
+    {
+     "tl": "빨간 치마를 입고 있어요.",
+     "en": "She's wearing a red skirt."
+    }
+   ]
+  },
+  {
+   "sub": "past",
+   "rule": "Put 있다 in the past for what was going on.",
+   "examples": [
+    {
+     "tl": "전화가 왔을 때 자고 있었어요.",
+     "en": "I was asleep when the phone rang."
+    },
+    {
+     "tl": "문이 닫혀 있었어요.",
+     "en": "The door was closed."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "아이가 바닥에 앉고 있어요. (이미 앉았어요)",
+   "right": {
+    "tl": "아이가 바닥에 앉아 있어요.",
+    "en": "The child is sitting on the floor."
+   },
+   "why": "The state after sitting down is -아 있다."
+  },
+  {
+   "wrong": "문이 열고 있어요.",
+   "right": {
+    "tl": "문이 열려 있어요.",
+    "en": "The door is open."
+   },
+   "why": "The state of a door takes the passive verb + 어 있다: 열려 있다."
+  },
+  {
+   "wrong": "언니는 안경을 입고 있어요.",
+   "right": {
+    "tl": "언니는 안경을 쓰고 있어요.",
+    "en": "My sister is wearing glasses."
+   },
+   "why": "Glasses take 쓰다."
+  }
+ ],
+ "cheat": [
+  "Doing: -고 있어요.",
+  "Done and still so: -아/어 있어요.",
+  "Clothes 입고, shoes 신고, hat and glasses 쓰고 있어요."
+ ]
+}

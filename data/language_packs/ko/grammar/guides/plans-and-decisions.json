@@ -1,0 +1,135 @@
+{
+ "topic": "plans-and-decisions",
+ "summary": "How firm is the plan? -(으)ㄹ까 하다 is only an idea. -(으)려고 하다 is an intention. -기로 하다 is a decision or an agreement. -(으)려던 참이다 says you were just about to. -(으)려다가 says you meant to but did something else. -(으)ㄹ 계획이다 states a plan.",
+ "subs": [
+  {
+   "key": "giro",
+   "label": "-기로 하다",
+   "focus": "a decision or agreement; typical errors: 가기 하다, 가기를 하다, 갔기로 하다."
+  },
+  {
+   "key": "kka",
+   "label": "-(으)ㄹ까 하다",
+   "focus": "a loose idea; typical errors: 갈까고 하다, for someone else's plan."
+  },
+  {
+   "key": "cham",
+   "label": "-(으)려던 참이다",
+   "focus": "just about to; typical errors: 가던 참 for was about to, 가려고 참이다."
+  },
+  {
+   "key": "ryeodaga",
+   "label": "-(으)려다가",
+   "focus": "meant to, but; typical errors: 가려고다가, 갔으려다가."
+  },
+  {
+   "key": "plan",
+   "label": "-(으)ㄹ 계획이다, -(으)ㄹ 생각이다",
+   "focus": "typical errors: 가는 계획이다, 갈 계획해요."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "giro",
+   "rule": "Stem + 기로 하다; the past goes on 하다.",
+   "examples": [
+    {
+     "tl": "우리는 다섯 시에 만나기로 했어요.",
+     "en": "We agreed to meet at five."
+    },
+    {
+     "tl": "담배를 끊기로 했어요.",
+     "en": "I've decided to stop smoking."
+    }
+   ]
+  },
+  {
+   "sub": "kka",
+   "rule": "Stem + (으)ㄹ까 하다: I'm thinking of.",
+   "examples": [
+    {
+     "tl": "주말에 산에 갈까 해요.",
+     "en": "I'm thinking of going to the mountains at the weekend."
+    },
+    {
+     "tl": "차를 바꿀까 하고 있어요.",
+     "en": "I'm thinking of changing my car."
+    }
+   ]
+  },
+  {
+   "sub": "cham",
+   "rule": "Stem + (으)려던 참이다, usually 참이었어요.",
+   "examples": [
+    {
+     "tl": "지금 막 전화하려던 참이었어요.",
+     "en": "I was just about to call you."
+    },
+    {
+     "tl": "나가려던 참인데 왜요?",
+     "en": "I'm just about to go out. Why?"
+    }
+   ]
+  },
+  {
+   "sub": "ryeodaga",
+   "rule": "Stem + (으)려다가, then what happened instead.",
+   "examples": [
+    {
+     "tl": "버스를 타려다가 그냥 걸었어요.",
+     "en": "I was going to take the bus but walked instead."
+    },
+    {
+     "tl": "말하려다가 안 했어요.",
+     "en": "I was going to say something but didn't."
+    }
+   ]
+  },
+  {
+   "sub": "plan",
+   "rule": "Stem + (으)ㄹ 계획이다, 생각이다 or 예정이다.",
+   "examples": [
+    {
+     "tl": "내년에 유학을 갈 계획이에요.",
+     "en": "I plan to study abroad next year."
+    },
+    {
+     "tl": "회사를 그만둘 생각이에요.",
+     "en": "I intend to quit my job."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "우리는 내일 만나기 했어요.",
+   "right": {
+    "tl": "우리는 내일 만나기로 했어요.",
+    "en": "We agreed to meet tomorrow."
+   },
+   "why": "A decision is -기로 하다."
+  },
+  {
+   "wrong": "저는 다음 달에 이사하는 계획이에요.",
+   "right": {
+    "tl": "저는 다음 달에 이사할 계획이에요.",
+    "en": "I plan to move next month."
+   },
+   "why": "계획 follows -(으)ㄹ."
+  },
+  {
+   "wrong": "영화를 봤으려다가 집에 왔어요.",
+   "right": {
+    "tl": "영화를 보려다가 집에 왔어요.",
+    "en": "I was going to see a film but came home."
+   },
+   "why": "No past goes before -(으)려다가."
+  }
+ ],
+ "cheat": [
+  "Decided: -기로 했어요.",
+  "Thinking of: -(으)ㄹ까 해요.",
+  "Just about to: -(으)려던 참이에요.",
+  "Meant to, but: -(으)려다가."
+ ]
+}

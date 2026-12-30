@@ -1,0 +1,154 @@
+{
+ "topic": "timing-actions",
+ "summary": "Five ways to set two actions in time. -(으)면서: one person doing both at once. -는 동안: while something lasts. -자마자: as soon as. -다가: breaking off one action for another, and -았다가 for doing and then undoing. -(으)ㄴ 지: how long it is since.",
+ "subs": [
+  {
+   "key": "myeonseo",
+   "label": "-(으)면서",
+   "focus": "both at once, same person; typical errors: 먹면서, two different people."
+  },
+  {
+   "key": "dongan",
+   "label": "-는 동안",
+   "focus": "while; typical errors: 자고 동안, 없은 동안."
+  },
+  {
+   "key": "jamaja",
+   "label": "-자마자",
+   "focus": "as soon as; typical errors: 갔자마자, 가는 자마자."
+  },
+  {
+   "key": "daga",
+   "label": "-다가",
+   "focus": "breaking off; typical errors: 갔다가 for on the way, 먹어다가."
+  },
+  {
+   "key": "atdaga",
+   "label": "-았/었다가",
+   "focus": "done and then undone; typical errors: 열다가 닫았어요 for opened and then closed."
+  },
+  {
+   "key": "ji",
+   "label": "-(으)ㄴ 지",
+   "focus": "how long since; typical errors: 온지, 오는 지 일 년."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "myeonseo",
+   "rule": "After a vowel or ㄹ 면서, after a consonant 으면서.",
+   "examples": [
+    {
+     "tl": "음악을 들으면서 공부해요.",
+     "en": "I study while listening to music."
+    },
+    {
+     "tl": "걸으면서 이야기해요.",
+     "en": "Let's talk while we walk."
+    }
+   ]
+  },
+  {
+   "sub": "dongan",
+   "rule": "Verb + 는 동안, noun + 동안. For a state left by a finished action -(으)ㄴ 동안 is also used: 나간 동안, 안 계신 동안.",
+   "examples": [
+    {
+     "tl": "제가 요리하는 동안 청소 좀 해 주세요.",
+     "en": "Please clean while I cook."
+    },
+    {
+     "tl": "방학 동안 집에 있었어요.",
+     "en": "I was at home during the holidays."
+    }
+   ]
+  },
+  {
+   "sub": "jamaja",
+   "rule": "Plain stem + 자마자, with no past before it.",
+   "examples": [
+    {
+     "tl": "집에 오자마자 잤어요.",
+     "en": "I went to bed as soon as I got home."
+    },
+    {
+     "tl": "문을 열자마자 고양이가 나갔어요.",
+     "en": "The cat went out as soon as I opened the door."
+    }
+   ]
+  },
+  {
+   "sub": "daga",
+   "rule": "Plain stem + 다가: the first action stops or is interrupted.",
+   "examples": [
+    {
+     "tl": "공부하다가 잠이 들었어요.",
+     "en": "I fell asleep while studying."
+    },
+    {
+     "tl": "가다가 친구를 만났어요.",
+     "en": "I met a friend on the way."
+    }
+   ]
+  },
+  {
+   "sub": "atdaga",
+   "rule": "-았/었다가: the first action is complete and then reversed or changed.",
+   "examples": [
+    {
+     "tl": "창문을 열었다가 닫았어요.",
+     "en": "I opened the window and then closed it."
+    },
+    {
+     "tl": "학교에 갔다가 왔어요.",
+     "en": "I went to school and came back."
+    }
+   ]
+  },
+  {
+   "sub": "ji",
+   "rule": "Verb + (으)ㄴ 지 + time + 되다 or 넘다.",
+   "examples": [
+    {
+     "tl": "한국에 온 지 이 년 됐어요.",
+     "en": "It's two years since I came to Korea."
+    },
+    {
+     "tl": "밥을 먹은 지 한 시간 됐어요.",
+     "en": "It's an hour since I ate."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "집에 갔자마자 샤워했어요.",
+   "right": {
+    "tl": "집에 가자마자 샤워했어요.",
+    "en": "I had a shower as soon as I got home."
+   },
+   "why": "No past goes before 자마자."
+  },
+  {
+   "wrong": "저는 요리하면서 동생은 청소했어요.",
+   "right": {
+    "tl": "제가 요리하는 동안 동생은 청소했어요.",
+    "en": "While I cooked, my brother cleaned."
+   },
+   "why": "Two people take -는 동안."
+  },
+  {
+   "wrong": "한국어를 배우는 지 일 년 됐어요.",
+   "right": {
+    "tl": "한국어를 배운 지 일 년 됐어요.",
+    "en": "I've been learning Korean for a year."
+   },
+   "why": "Time since takes -(으)ㄴ 지."
+  }
+ ],
+ "cheat": [
+  "Same person, both at once: -(으)면서.",
+  "While it lasts: -는 동안. As soon as: -자마자.",
+  "Broken off: -다가. Done and undone: -았다가.",
+  "How long since: -(으)ㄴ 지."
+ ]
+}

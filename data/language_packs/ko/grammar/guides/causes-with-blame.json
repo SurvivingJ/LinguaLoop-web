@@ -1,0 +1,135 @@
+{
+ "topic": "causes-with-blame",
+ "summary": "Some causes carry blame, thanks or an excuse. -느라고: I was busy doing one thing, so I missed another. -는 바람에: something sudden spoiled things. 덕분에 thanks someone, 탓에 blames. -거든요 adds the reason afterwards, as news to the listener.",
+ "subs": [
+  {
+   "key": "neurago",
+   "label": "-느라고",
+   "focus": "busy with one thing, missed another; same subject, no past before it; typical errors: 잤느라고, 비가 오느라고."
+  },
+  {
+   "key": "baram",
+   "label": "-는 바람에",
+   "focus": "a sudden cause, a bad result; typical errors: 넘어진 바람에, for a good result."
+  },
+  {
+   "key": "deok",
+   "label": "덕분에, -(으)ㄴ 덕분에",
+   "focus": "thanks to; typical errors: 덕분에 for something bad."
+  },
+  {
+   "key": "tat",
+   "label": "탓에, -(으)ㄴ / -는 탓에",
+   "focus": "because of, with blame; typical errors: 탓에 for something good."
+  },
+  {
+   "key": "geodeun",
+   "label": "-거든요",
+   "focus": "the reason after the fact; typical errors: at the start of a sentence as because, 거든요 to repeat what both know."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "neurago",
+   "rule": "Verb stem + 느라고; the person who was busy is the one who missed out.",
+   "examples": [
+    {
+     "tl": "자느라고 전화를 못 받았어요.",
+     "en": "I was asleep, so I didn't hear the phone."
+    },
+    {
+     "tl": "준비하느라고 바빴어요.",
+     "en": "I was busy getting ready."
+    }
+   ]
+  },
+  {
+   "sub": "baram",
+   "rule": "Verb stem + 는 바람에, also for the past.",
+   "examples": [
+    {
+     "tl": "버스가 늦게 오는 바람에 지각했어요.",
+     "en": "The bus came late, so I was late."
+    },
+    {
+     "tl": "넘어지는 바람에 다쳤어요.",
+     "en": "I fell and hurt myself."
+    }
+   ]
+  },
+  {
+   "sub": "deok",
+   "rule": "Noun + 덕분에, verb + (으)ㄴ 덕분에: a good result.",
+   "examples": [
+    {
+     "tl": "친구 덕분에 잘 지내요.",
+     "en": "I'm doing well thanks to my friend."
+    },
+    {
+     "tl": "도와주신 덕분에 끝났어요.",
+     "en": "It's finished thanks to your help."
+    }
+   ]
+  },
+  {
+   "sub": "tat",
+   "rule": "Noun + 탓에, verb + (으)ㄴ or 는 탓에: a bad result.",
+   "examples": [
+    {
+     "tl": "더운 날씨 탓에 잠을 못 잤어요.",
+     "en": "I couldn't sleep because of the hot weather."
+    },
+    {
+     "tl": "늦잠을 잔 탓에 늦었어요.",
+     "en": "I was late because I overslept."
+    }
+   ]
+  },
+  {
+   "sub": "geodeun",
+   "rule": "Say the main thing first, then add the reason with 거든요.",
+   "examples": [
+    {
+     "tl": "오늘은 못 가요. 약속이 있거든요.",
+     "en": "I can't go today. I have plans, you see."
+    },
+    {
+     "tl": "이거 드세요. 맛있거든요.",
+     "en": "Have this. It's good."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "어제 영화를 봤느라고 못 잤어요.",
+   "right": {
+    "tl": "어제 영화를 보느라고 못 잤어요.",
+    "en": "I didn't sleep yesterday because I was watching a film."
+   },
+   "why": "No past goes before 느라고."
+  },
+  {
+   "wrong": "친구가 도와준 바람에 일찍 끝났어요.",
+   "right": {
+    "tl": "친구가 도와준 덕분에 일찍 끝났어요.",
+    "en": "I finished early thanks to a friend's help."
+   },
+   "why": "A good result takes 덕분에."
+  },
+  {
+   "wrong": "비가 오느라고 못 나갔어요.",
+   "right": {
+    "tl": "비가 오는 바람에 못 나갔어요.",
+    "en": "It rained, so we couldn't go out."
+   },
+   "why": "-느라고 needs a person who is busy, and the same subject."
+  }
+ ],
+ "cheat": [
+  "Busy doing it, so I missed: -느라고.",
+  "Suddenly it happened, so: -는 바람에.",
+  "Thanks to 덕분에, the fault of 탓에.",
+  "You see: -거든요, after the main point."
+ ]
+}

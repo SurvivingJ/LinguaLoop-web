@@ -1,0 +1,135 @@
+{
+ "topic": "inevitability",
+ "summary": "-(으)ㄹ 수밖에 없다 leaves no other choice. -기 마련이다 and -는 법이다 say how things naturally go. -(으)ㄹ 리가 없다 says it cannot be true. -(으)ㄹ 뻔했다 says that it nearly happened but did not. -(으)ㄹ 뿐이다 says there is nothing more to it.",
+ "subs": [
+  {
+   "key": "subakke",
+   "label": "-(으)ㄹ 수밖에 없다",
+   "focus": "no choice but; typical errors: 갈 수밖에 있다, 가기 수밖에."
+  },
+  {
+   "key": "maryeon",
+   "label": "-기 마련이다, -는 법이다",
+   "focus": "naturally, always; typical errors: 하는 마련이다, for a single event."
+  },
+  {
+   "key": "riga",
+   "label": "-(으)ㄹ 리가 없다",
+   "focus": "it cannot be; typical errors: 그런 리가, 간 리가 for the past."
+  },
+  {
+   "key": "ppeon",
+   "label": "-(으)ㄹ 뻔하다",
+   "focus": "nearly; typical errors: 넘어진 뻔했다, 뻔하다 in the present for nearly did."
+  },
+  {
+   "key": "ppun",
+   "label": "-(으)ㄹ 뿐이다, -(으)ㄹ 따름이다",
+   "focus": "no more than; typical errors: 하는 뿐이다."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "subakke",
+   "rule": "Stem + (으)ㄹ 수밖에 없다.",
+   "examples": [
+    {
+     "tl": "버스가 없어서 걸어갈 수밖에 없었다.",
+     "en": "There was no bus, so I had no choice but to walk."
+    },
+    {
+     "tl": "이해할 수밖에 없네요.",
+     "en": "I can only understand."
+    }
+   ]
+  },
+  {
+   "sub": "maryeon",
+   "rule": "Stem + 기 마련이다, verb + 는 법이다.",
+   "examples": [
+    {
+     "tl": "누구나 실수하기 마련이다.",
+     "en": "Everyone is bound to make mistakes."
+    },
+    {
+     "tl": "겨울이 가면 봄이 오는 법이다.",
+     "en": "When winter goes, spring comes; that is how it is."
+    }
+   ]
+  },
+  {
+   "sub": "riga",
+   "rule": "Stem + (으)ㄹ 리가 없다; for the past -았을 리가 없다.",
+   "examples": [
+    {
+     "tl": "유나 씨가 거짓말할 리가 없어요.",
+     "en": "Yuna can't be lying."
+    },
+    {
+     "tl": "벌써 도착했을 리가 없다.",
+     "en": "They can't have arrived already."
+    }
+   ]
+  },
+  {
+   "sub": "ppeon",
+   "rule": "Stem + (으)ㄹ 뻔했다, normally in the past.",
+   "examples": [
+    {
+     "tl": "길에서 넘어질 뻔했어요.",
+     "en": "I nearly fell in the street."
+    },
+    {
+     "tl": "기차를 놓칠 뻔했어요.",
+     "en": "I nearly missed the train."
+    }
+   ]
+  },
+  {
+   "sub": "ppun",
+   "rule": "Stem + (으)ㄹ 뿐이다, noun + 일 뿐이다.",
+   "examples": [
+    {
+     "tl": "저는 제 일을 했을 뿐입니다.",
+     "en": "I only did my job."
+    },
+    {
+     "tl": "그냥 친구일 뿐이에요.",
+     "en": "We're just friends."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "돈이 없어서 집에 있기 수밖에 없었다.",
+   "right": {
+    "tl": "돈이 없어서 집에 있을 수밖에 없었다.",
+    "en": "I had no money, so I had no choice but to stay at home."
+   },
+   "why": "수밖에 follows -(으)ㄹ, never -기."
+  },
+  {
+   "wrong": "어제 계단에서 넘어진 뻔했어요.",
+   "right": {
+    "tl": "어제 계단에서 넘어질 뻔했어요.",
+    "en": "I nearly fell on the stairs yesterday."
+   },
+   "why": "뻔하다 follows -(으)ㄹ."
+  },
+  {
+   "wrong": "사람은 누구나 늙는 마련이다.",
+   "right": {
+    "tl": "사람은 누구나 늙기 마련이다.",
+    "en": "Everyone is bound to grow old."
+   },
+   "why": "마련이다 follows -기."
+  }
+ ],
+ "cheat": [
+  "No choice: -(으)ㄹ 수밖에 없다.",
+  "Bound to: -기 마련이다. That's how it goes: -는 법이다.",
+  "Can't be: -(으)ㄹ 리가 없다.",
+  "Nearly: -(으)ㄹ 뻔했다. Nothing more: -(으)ㄹ 뿐이다."
+ ]
+}

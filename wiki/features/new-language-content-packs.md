@@ -30,6 +30,7 @@ As the owner, I want to add a language without months of one-off pipelines: I na
 ## Constraints & Edge Cases
 - Nothing is uploaded. The pack is files in the repository until the owner decides.
 - No human native speaker checks the content. By the owner's decision the final language check is an Opus reviewer; that is a stronger reader than the authors, not a guarantee.
+- Korean is planned to B2 on the TOPIK exam, with a Hangul course; it needs more code than the others ([[evaluations/korean-pack-plan-2026-12-27]]).
 - The exercise documents are checked for shape only: the real exercise pipeline cannot run for a language that has no prompt and capability rows yet.
 - The drill page reads Chinese field names today, so built Italian drills are not served.
 - Italian is planned out to B2 on the CILS exam: word lists, test topics, grammar and conjugation exercises are written ([[evaluations/italian-pack-plan-2026-12-27]]). Most meanings, the exercises for each word and the tests are not.
@@ -51,6 +52,7 @@ As the owner, I want to add a language without months of one-off pipelines: I na
 ## Related Pages
 - [[features/new-language-content-packs.tech]]
 - [[decisions/ADR-067-new-language-content-as-file-packs]]
+- [[evaluations/korean-pack-plan-2026-12-27]]
 - [[evaluations/italian-pack-pilot-2026-11-28]]
 - [[tasklist/new-language-content-packs.tasks]]
 - [[evaluations/italian-pack-plan-2026-12-27]]

@@ -1,0 +1,158 @@
+{
+ "topic": "reported-questions-orders",
+ "summary": "Questions are reported with -냐고: 어디 가냐고 물었어요. Orders take -(으)라고: 기다리라고 했어요, and suggestions -자고: 가자고 했어요. When someone asks for a thing or a favour for themselves, 주세요 becomes 달라고. In speech the endings shorten to -대요, -냬요, -래요, -재요.",
+ "subs": [
+  {
+   "key": "question",
+   "label": "-냐고",
+   "focus": "questions; typical errors: 가고 물었다, 학생냐고, 뭐 한다고 물었다."
+  },
+  {
+   "key": "order",
+   "label": "-(으)라고",
+   "focus": "orders; typical errors: 앉라고, 기다린다고 for an order."
+  },
+  {
+   "key": "dont",
+   "label": "-지 말라고",
+   "focus": "negative orders; typical errors: 안 가라고, 가지 마라고."
+  },
+  {
+   "key": "suggest",
+   "label": "-자고",
+   "focus": "suggestions; typical errors: 가자라고, 갈까고."
+  },
+  {
+   "key": "favour",
+   "label": "달라고, 주라고",
+   "focus": "typical errors: 도와주라고 for a favour to the person who asks."
+  },
+  {
+   "key": "short",
+   "label": "-대요, -냬요, -래요, -재요",
+   "focus": "typical errors: 온대요 and 오래요 mixed up."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "question",
+   "rule": "Add 냐고 to the stem; after a noun (이)냐고; the past is 았냐고.",
+   "examples": [
+    {
+     "tl": "친구가 언제 오냐고 물었어요.",
+     "en": "My friend asked when I was coming."
+    },
+    {
+     "tl": "학생이냐고 물어봤어요.",
+     "en": "They asked whether I was a student."
+    }
+   ]
+  },
+  {
+   "sub": "order",
+   "rule": "After a vowel or ㄹ 라고, after a consonant 으라고.",
+   "examples": [
+    {
+     "tl": "선생님이 조용히 하라고 하셨어요.",
+     "en": "The teacher told us to be quiet."
+    },
+    {
+     "tl": "여기에 앉으라고 했어요.",
+     "en": "They told me to sit here."
+    }
+   ]
+  },
+  {
+   "sub": "dont",
+   "rule": "A negative order takes -지 말라고.",
+   "examples": [
+    {
+     "tl": "의사가 술을 마시지 말라고 했어요.",
+     "en": "The doctor told me not to drink."
+    },
+    {
+     "tl": "걱정하지 말라고 했어요.",
+     "en": "They told me not to worry."
+    }
+   ]
+  },
+  {
+   "sub": "suggest",
+   "rule": "Suggestions take 자고, negative ones -지 말자고.",
+   "examples": [
+    {
+     "tl": "동생이 같이 가자고 해요.",
+     "en": "My brother suggests going together."
+    },
+    {
+     "tl": "친구가 싸우지 말자고 했어요.",
+     "en": "My friend said let's not fight."
+    }
+   ]
+  },
+  {
+   "sub": "favour",
+   "rule": "If the person who asks is the one who receives, 달라고; if someone else does, 주라고.",
+   "examples": [
+    {
+     "tl": "아이가 물을 달라고 해요.",
+     "en": "The child is asking for some water."
+    },
+    {
+     "tl": "동생에게 이 책을 주라고 했어요.",
+     "en": "They told me to give this book to my brother."
+    }
+   ]
+  },
+  {
+   "sub": "short",
+   "rule": "-다고 해요 shortens to -대요, -냐고 to -냬요, -(으)라고 to -(으)래요, -자고 to -재요.",
+   "examples": [
+    {
+     "tl": "내일 비가 온대요.",
+     "en": "They say it'll rain tomorrow."
+    },
+    {
+     "tl": "엄마가 빨리 오래요.",
+     "en": "Mum says to come quickly."
+    },
+    {
+     "tl": "같이 먹재요.",
+     "en": "They suggest eating together."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "선생님이 앉라고 하셨어요.",
+   "right": {
+    "tl": "선생님이 앉으라고 하셨어요.",
+    "en": "The teacher told me to sit down."
+   },
+   "why": "After a consonant the form is 으라고."
+  },
+  {
+   "wrong": "친구가 저에게 도와주라고 했어요. (친구가 도움을 받아요)",
+   "right": {
+    "tl": "친구가 저에게 도와 달라고 했어요.",
+    "en": "My friend asked me to help them."
+   },
+   "why": "A favour for the person who asks is 달라고."
+  },
+  {
+   "wrong": "의사가 담배를 안 피우라고 했어요.",
+   "right": {
+    "tl": "의사가 담배를 피우지 말라고 했어요.",
+    "en": "The doctor told me not to smoke."
+   },
+   "why": "A negative order is -지 말라고."
+  }
+ ],
+ "cheat": [
+  "Question -냐고, order -(으)라고, suggestion -자고.",
+  "Don't: -지 말라고.",
+  "Give me: 달라고. Give them: 주라고.",
+  "온대요 says they come; 오래요 says to come."
+ ]
+}

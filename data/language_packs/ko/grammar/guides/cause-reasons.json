@@ -1,0 +1,135 @@
+{
+ "topic": "cause-reasons",
+ "summary": "Three ways to give a reason. -아서/-어서 is the everyday one, with no tense before it and no order or suggestion after it. -(으)니까 goes with orders, suggestions and the past. After a noun use 때문에, after a verb -기 때문에. -아서 also joins two steps that belong together: 가서, 만나서.",
+ "subs": [
+  {
+   "key": "aseo",
+   "label": "-아서/-어서 for a reason",
+   "focus": "typical errors: 바빴어서, 아파서 병원에 가세요."
+  },
+  {
+   "key": "nikka",
+   "label": "-(으)니까 before orders and suggestions",
+   "focus": "typical errors: 비가 와서 우산을 가져가세요."
+  },
+  {
+   "key": "ttaemune",
+   "label": "때문에, -기 때문에",
+   "focus": "typical errors: 비가 때문에, 바쁜 때문에."
+  },
+  {
+   "key": "steps",
+   "label": "-아서/-어서 for one step after another",
+   "focus": "가서, 만나서, 만들어서; typical errors: 시장에 가고 사과를 샀어요."
+  },
+  {
+   "key": "feelings",
+   "label": "-아서 with 고맙다, 미안하다, 반갑다",
+   "focus": "typical errors: 도와주니까 고마워요, 만났어서 반가워요."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "aseo",
+   "rule": "Use the -아/어 form + 서, with no past before it.",
+   "examples": [
+    {
+     "tl": "배가 아파서 못 갔어요.",
+     "en": "I couldn't go because I had a stomach ache."
+    },
+    {
+     "tl": "길이 막혀서 늦었어요.",
+     "en": "I was late because the traffic was bad."
+    }
+   ]
+  },
+  {
+   "sub": "nikka",
+   "rule": "Before an order or a suggestion use -(으)니까; the past may stand before it.",
+   "examples": [
+    {
+     "tl": "비가 오니까 우산을 가져가세요.",
+     "en": "It's raining, so take an umbrella."
+    },
+    {
+     "tl": "많이 먹었으니까 좀 걸을까요?",
+     "en": "We've eaten a lot, so shall we walk a bit?"
+    }
+   ]
+  },
+  {
+   "sub": "ttaemune",
+   "rule": "Noun + 때문에; verb stem + 기 때문에. No order follows.",
+   "examples": [
+    {
+     "tl": "눈 때문에 차가 많이 막혀요.",
+     "en": "Because of the snow the traffic is bad."
+    },
+    {
+     "tl": "주말이기 때문에 사람이 많아요.",
+     "en": "There are a lot of people because it's the weekend."
+    }
+   ]
+  },
+  {
+   "sub": "steps",
+   "rule": "When the second step uses the first (go there and do it there), join them with -아서/-어서.",
+   "examples": [
+    {
+     "tl": "시장에 가서 과일을 샀어요.",
+     "en": "I went to the market and bought fruit."
+    },
+    {
+     "tl": "친구를 만나서 영화를 봤어요.",
+     "en": "I met a friend and we saw a film."
+    }
+   ]
+  },
+  {
+   "sub": "feelings",
+   "rule": "Thanks, apologies and pleasure take -아서/-어서.",
+   "examples": [
+    {
+     "tl": "늦어서 미안해요.",
+     "en": "I'm sorry I'm late."
+    },
+    {
+     "tl": "도와주셔서 감사합니다.",
+     "en": "Thank you for helping me."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "어제 바빴어서 전화 못 했어요.",
+   "right": {
+    "tl": "어제 바빠서 전화 못 했어요.",
+    "en": "I was busy yesterday, so I couldn't call."
+   },
+   "why": "No past goes before -아서."
+  },
+  {
+   "wrong": "추워서 창문을 닫으세요.",
+   "right": {
+    "tl": "추우니까 창문을 닫으세요.",
+    "en": "It's cold, so please close the window."
+   },
+   "why": "Before an order use -(으)니까."
+  },
+  {
+   "wrong": "감기가 때문에 학교에 못 갔어요.",
+   "right": {
+    "tl": "감기 때문에 학교에 못 갔어요.",
+    "en": "I couldn't go to school because of a cold."
+   },
+   "why": "때문에 follows the bare noun."
+  }
+ ],
+ "cheat": [
+  "Reason, everyday: -아서/-어서. No past before it.",
+  "Order or suggestion after it: -(으)니까.",
+  "Noun 때문에, verb -기 때문에.",
+  "Sorry, thanks, glad: -아서/-어서."
+ ]
+}

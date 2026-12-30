@@ -1,0 +1,71 @@
+{
+ "flagged": 0,
+ "fixed": 15,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "honorifics-01-001": {
+   "v": "fix",
+   "note": "two options were no forms at all"
+  },
+  "honorifics-01-004": {
+   "v": "fix",
+   "note": "가셨을은 is no form"
+  },
+  "honorifics-01-005": {
+   "v": "fix",
+   "note": "쓰셨은 replaced by the likelier error"
+  },
+  "honorifics-01-011": {
+   "v": "fix",
+   "note": "이름은 + 이 is impossible"
+  },
+  "honorifics-01-012": {
+   "v": "fix",
+   "note": "particle 가 gave the answer away; 나이는가 impossible"
+  },
+  "honorifics-01-013": {
+   "v": "fix",
+   "note": "집은에 is impossible"
+  },
+  "honorifics-01-014": {
+   "v": "fix",
+   "note": "생일은이에요 is impossible"
+  },
+  "honorifics-01-015": {
+   "v": "fix",
+   "note": "사람은이 is impossible"
+  },
+  "honorifics-01-026": {
+   "v": "fix",
+   "note": "찾습니까요 is no form"
+  },
+  "honorifics-01-028": {
+   "v": "fix",
+   "note": "natural orders missing"
+  },
+  "honorifics-01-029": {
+   "v": "fix",
+   "note": "full stop on the decoy tile gave it away"
+  },
+  "honorifics-01-030": {
+   "v": "fix",
+   "note": "full stop on the decoy tile gave it away"
+  },
+  "honorifics-01-031": {
+   "v": "fix",
+   "note": "full stop on the decoy tile; task did not say who gives"
+  },
+  "honorifics-01-032": {
+   "v": "fix",
+   "note": "question mark on the decoy tile gave it away"
+  },
+  "honorifics-01-033": {
+   "v": "fix",
+   "note": "full stop on the decoy tile gave it away"
+  }
+ },
+ "guide_notes": [
+  "These verbs replace the plain ones. -> These verbs replace the plain ones. For having something, 있다 becomes 있으시다: 시간 있으세요?"
+ ]
+}

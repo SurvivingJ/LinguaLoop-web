@@ -1,0 +1,154 @@
+{
+ "topic": "reported-statements",
+ "summary": "To report what someone says, use the plain form + 고 하다: 온다고 해요, 바쁘다고 했어요, 학생이라고 해요. Verbs take -ㄴ다고 or -는다고, adjectives and every past take -다고, nouns take -(이)라고. An exact quote takes 라고 after the quotation marks, or 이라고 if it ends in a consonant.",
+ "subs": [
+  {
+   "key": "verb",
+   "label": "-ㄴ다고, -는다고",
+   "focus": "verbs in the present; typical errors: 가다고 해요, 먹다고 해요, 온다 해요고."
+  },
+  {
+   "key": "adj",
+   "label": "-다고",
+   "focus": "adjectives, 있다, 없다; typical errors: 바쁜다고, 예쁜다고, 있는다고."
+  },
+  {
+   "key": "noun",
+   "label": "-(이)라고",
+   "focus": "typical errors: 학생이다고, 의사이라고."
+  },
+  {
+   "key": "past",
+   "label": "-았/었다고",
+   "focus": "typical errors: 갔는다고, 갔다라고."
+  },
+  {
+   "key": "future",
+   "label": "-(으)ㄹ 거라고, -겠다고",
+   "focus": "typical errors: 갈 거다고, 올 거예요고."
+  },
+  {
+   "key": "quote",
+   "label": "라고 for exact words; 자기 for 저",
+   "focus": "typical errors: \"가요\"고 했다, 저 left unchanged."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "verb",
+   "rule": "After a vowel ㄴ다고, after a consonant 는다고.",
+   "examples": [
+    {
+     "tl": "유나 씨가 내일 온다고 해요.",
+     "en": "Yuna says she's coming tomorrow."
+    },
+    {
+     "tl": "동생은 고기를 안 먹는다고 해요.",
+     "en": "My brother says he doesn't eat meat."
+    }
+   ]
+  },
+  {
+   "sub": "adj",
+   "rule": "Adjectives, 있다 and 없다 take 다고.",
+   "examples": [
+    {
+     "tl": "요즘 바쁘다고 했어요.",
+     "en": "They said they were busy these days."
+    },
+    {
+     "tl": "시간이 없다고 해요.",
+     "en": "They say they have no time."
+    }
+   ]
+  },
+  {
+   "sub": "noun",
+   "rule": "After a consonant 이라고, after a vowel 라고.",
+   "examples": [
+    {
+     "tl": "저분이 선생님이라고 해요.",
+     "en": "They say that person is a teacher."
+    },
+    {
+     "tl": "여기가 도서관이 아니라고 했어요.",
+     "en": "They said this isn't a library."
+    }
+   ]
+  },
+  {
+   "sub": "past",
+   "rule": "Every past takes 다고.",
+   "examples": [
+    {
+     "tl": "어제 비가 왔다고 해요.",
+     "en": "They say it rained yesterday."
+    },
+    {
+     "tl": "시험이 어려웠다고 했어요.",
+     "en": "They said the exam was hard."
+    }
+   ]
+  },
+  {
+   "sub": "future",
+   "rule": "거예요 becomes 거라고; a promise or intention takes -겠다고.",
+   "examples": [
+    {
+     "tl": "내년에 결혼할 거라고 했어요.",
+     "en": "They said they'd get married next year."
+    },
+    {
+     "tl": "꼭 오겠다고 했어요.",
+     "en": "They promised to come."
+    }
+   ]
+  },
+  {
+   "sub": "quote",
+   "rule": "Exact words in quotation marks take 라고; in reported speech 저 becomes 자기 or is left out.",
+   "examples": [
+    {
+     "tl": "친구가 \"안녕\"이라고 했어요.",
+     "en": "My friend said \"Hi\"."
+    },
+    {
+     "tl": "준호 씨는 자기가 하겠다고 했어요.",
+     "en": "Junho said he'd do it."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "지영 씨가 지금 가다고 했어요.",
+   "right": {
+    "tl": "지영 씨가 지금 간다고 했어요.",
+    "en": "Jiyoung said she was going now."
+   },
+   "why": "A verb takes -ㄴ다고 after a vowel."
+  },
+  {
+   "wrong": "뉴스에서 내일 춥는다고 했어요.",
+   "right": {
+    "tl": "뉴스에서 내일 춥다고 했어요.",
+    "en": "They said on the news that it'll be cold tomorrow."
+   },
+   "why": "An adjective takes -다고."
+  },
+  {
+   "wrong": "마이클은 의사이다고 해요.",
+   "right": {
+    "tl": "마이클은 의사라고 해요.",
+    "en": "They say Michael is a doctor."
+   },
+   "why": "A noun takes -(이)라고."
+  }
+ ],
+ "cheat": [
+  "Verb: -ㄴ다고, -는다고.",
+  "Adjective, 있다, 없다, any past: -다고.",
+  "Noun: -(이)라고. Future: -(으)ㄹ 거라고.",
+  "Exact words: \"...\"라고."
+ ]
+}

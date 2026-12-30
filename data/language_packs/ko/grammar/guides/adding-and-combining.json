@@ -1,0 +1,135 @@
+{
+ "topic": "adding-and-combining",
+ "summary": "Ways to pile things up. 뿐만 아니라 ... 도: not only, but also. -는 데다가: on top of that, in the same direction. -는 김에: since I'm doing it anyway. -(으)ㄹ 겸: for two purposes at once. (이)며 lists. 는 물론: to say nothing of.",
+ "subs": [
+  {
+   "key": "ppunman",
+   "label": "-(으)ㄹ 뿐만 아니라, 뿐만 아니라",
+   "focus": "not only; typical errors: 하는 뿐만 아니라, no 도 in the second part."
+  },
+  {
+   "key": "dedaga",
+   "label": "-는 / -(으)ㄴ 데다가",
+   "focus": "on top of that; typical errors: good with bad, 비싼데다가 joined."
+  },
+  {
+   "key": "gimme",
+   "label": "-는 / -(으)ㄴ 김에",
+   "focus": "while at it; typical errors: 가는 길에 for any chance, 김에서."
+  },
+  {
+   "key": "gyeom",
+   "label": "-(으)ㄹ 겸, noun + 겸",
+   "focus": "two purposes at once; typical errors: 하는 겸."
+  },
+  {
+   "key": "myeo",
+   "label": "(으)며, 는 물론",
+   "focus": "listing, of course also; typical errors: 물론은, 이며 after a verb."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "ppunman",
+   "rule": "Stem + (으)ㄹ 뿐만 아니라, noun + 뿐만 아니라, then 도.",
+   "examples": [
+    {
+     "tl": "영어뿐만 아니라 중국어도 잘한다.",
+     "en": "They speak not only English but also Chinese well."
+    },
+    {
+     "tl": "값이 쌀 뿐만 아니라 품질도 좋다.",
+     "en": "It is not only cheap but also of good quality."
+    }
+   ]
+  },
+  {
+   "sub": "dedaga",
+   "rule": "Verb + 는, adjective + (으)ㄴ, past + (으)ㄴ, then 데다가; both parts point the same way.",
+   "examples": [
+    {
+     "tl": "길이 좁은 데다가 어두워요.",
+     "en": "The road is narrow, and dark on top of that."
+    },
+    {
+     "tl": "비가 오는 데다가 바람도 불어요.",
+     "en": "It's raining, and the wind is blowing too."
+    }
+   ]
+  },
+  {
+   "sub": "gimme",
+   "rule": "Verb + 는 김에 or -(으)ㄴ 김에.",
+   "examples": [
+    {
+     "tl": "시장에 가는 김에 과일도 사 오세요.",
+     "en": "Since you're going to the market anyway, buy some fruit too."
+    },
+    {
+     "tl": "말이 나온 김에 물어볼게요.",
+     "en": "Since it's come up, let me ask."
+    }
+   ]
+  },
+  {
+   "sub": "gyeom",
+   "rule": "Verb + (으)ㄹ 겸, noun + 겸.",
+   "examples": [
+    {
+     "tl": "친구도 만날 겸 쇼핑도 할 겸 나갔어요.",
+     "en": "I went out both to meet a friend and to shop."
+    },
+    {
+     "tl": "거실 겸 침실이에요.",
+     "en": "It's a living room and bedroom in one."
+    }
+   ]
+  },
+  {
+   "sub": "myeo",
+   "rule": "Written lists take (으)며; noun + 은/는 물론(이고) with 도.",
+   "examples": [
+    {
+     "tl": "이 도시는 역사가 깊으며 볼거리가 많다.",
+     "en": "This city has a long history and many sights."
+    },
+    {
+     "tl": "아이들은 물론 어른들도 좋아한다.",
+     "en": "Adults like it, to say nothing of children."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "그 가수는 노래를 하는 뿐만 아니라 춤도 잘 춘다.",
+   "right": {
+    "tl": "그 가수는 노래를 잘할 뿐만 아니라 춤도 잘 춘다.",
+    "en": "That singer not only sings well but also dances well."
+   },
+   "why": "뿐만 아니라 follows -(으)ㄹ."
+  },
+  {
+   "wrong": "이 식당은 비싼 데다가 맛있어서 좋아요.",
+   "right": {
+    "tl": "이 식당은 싼 데다가 맛있어서 좋아요.",
+    "en": "I like this restaurant: it's cheap and good on top of that."
+   },
+   "why": "Both parts of -는 데다가 point the same way."
+  },
+  {
+   "wrong": "서울에 오는 김에서 친구를 만났어요.",
+   "right": {
+    "tl": "서울에 온 김에 친구를 만났어요.",
+    "en": "Since I was in Seoul anyway, I met a friend."
+   },
+   "why": "The pattern is 김에, with no 서, and the coming is done, so 온 김에."
+  }
+ ],
+ "cheat": [
+  "Not only, also: 뿐만 아니라 ... 도.",
+  "On top of that: -는 데다가, same direction.",
+  "While I'm at it: -는 김에.",
+  "Two purposes: -(으)ㄹ 겸."
+ ]
+}

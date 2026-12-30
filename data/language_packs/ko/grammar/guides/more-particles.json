@@ -1,0 +1,135 @@
+{
+ "topic": "more-particles",
+ "summary": "도 (also) and 만 (only) replace 은/는, 이/가 and 을/를, but follow 에, 에서 and 에게: 저도, 물만, 집에서도. 밖에 also means only, and always takes a negative. (이)나 means or, or a surprisingly large number. 마다 means every, 씩 means each.",
+ "subs": [
+  {
+   "key": "do",
+   "label": "도",
+   "focus": "also, even; typical errors: 저는도, 저를도, 도 before 에서."
+  },
+  {
+   "key": "man",
+   "label": "만",
+   "focus": "only; typical errors: 물을만 in place of 물만, 만에."
+  },
+  {
+   "key": "bakke",
+   "label": "밖에 + a negative",
+   "focus": "only; typical errors: 천 원밖에 있어요."
+  },
+  {
+   "key": "na",
+   "label": "(이)나",
+   "focus": "or; as many as; typical errors: 커피이나, 두 시간나."
+  },
+  {
+   "key": "every",
+   "label": "마다, 씩",
+   "focus": "every, each; typical errors: 마다 주말, 두 개마다 for two each, 매일마다 (says every twice; 매일 is enough)."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "do",
+   "rule": "도 takes the place of 은/는, 이/가 and 을/를, and follows other particles.",
+   "examples": [
+    {
+     "tl": "저도 학생이에요.",
+     "en": "I'm a student too."
+    },
+    {
+     "tl": "집에서도 일해요.",
+     "en": "I work at home too."
+    }
+   ]
+  },
+  {
+   "sub": "man",
+   "rule": "만 works the same way: only.",
+   "examples": [
+    {
+     "tl": "물만 마셨어요.",
+     "en": "I drank only water."
+    },
+    {
+     "tl": "주말에만 쉬어요.",
+     "en": "I rest only at weekends."
+    }
+   ]
+  },
+  {
+   "sub": "bakke",
+   "rule": "밖에 with 없다, 안, 못 or 모르다 means only, and sounds like too little.",
+   "examples": [
+    {
+     "tl": "천 원밖에 없어요.",
+     "en": "I only have a thousand won."
+    },
+    {
+     "tl": "한 시간밖에 못 잤어요.",
+     "en": "I only slept for an hour."
+    }
+   ]
+  },
+  {
+   "sub": "na",
+   "rule": "After a consonant 이나, after a vowel 나. Between nouns it means or; after a number, as many as.",
+   "examples": [
+    {
+     "tl": "커피나 차 드릴까요?",
+     "en": "Would you like coffee or tea?"
+    },
+    {
+     "tl": "빵을 다섯 개나 먹었어요.",
+     "en": "I ate as many as five rolls."
+    }
+   ]
+  },
+  {
+   "sub": "every",
+   "rule": "마다 after a noun or a stretch of time (오 분마다) is every; 씩 after a number is each or at a time.",
+   "examples": [
+    {
+     "tl": "아침마다 운동해요.",
+     "en": "I exercise every morning."
+    },
+    {
+     "tl": "한 사람에 두 개씩 가져가세요.",
+     "en": "Take two each."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "저는도 가고 싶어요.",
+   "right": {
+    "tl": "저도 가고 싶어요.",
+    "en": "I want to go too."
+   },
+   "why": "도 replaces 는."
+  },
+  {
+   "wrong": "오천 원밖에 있어요.",
+   "right": {
+    "tl": "오천 원밖에 없어요.",
+    "en": "I only have five thousand won."
+   },
+   "why": "밖에 always takes a negative."
+  },
+  {
+   "wrong": "매일 사과를 한 개마다 먹어요.",
+   "right": {
+    "tl": "매일 사과를 한 개씩 먹어요.",
+    "en": "I eat one apple a day."
+   },
+   "why": "One at a time is 씩."
+  }
+ ],
+ "cheat": [
+  "Also 도, only 만: they replace 은/는, 이/가, 을/를.",
+  "밖에 + negative: only, and too little.",
+  "Or, or as many as: (이)나.",
+  "Every 마다, each 씩."
+ ]
+}

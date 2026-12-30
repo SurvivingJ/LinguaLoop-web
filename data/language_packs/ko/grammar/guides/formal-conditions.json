@@ -1,0 +1,135 @@
+{
+ "topic": "formal-conditions",
+ "summary": "How real is the condition? -다면 supposes, and with the past -았더라면 it imagines what did not happen. -는 한 means as long as. -아야만 says that there is no other way. -거든 comes before a request: if you see them, tell them. 만약 may open any of these.",
+ "subs": [
+  {
+   "key": "damyeon",
+   "label": "-ㄴ다면, -는다면, -다면, (이)라면",
+   "focus": "supposing; typical errors: 가다면, 크는다면, 학생다면."
+  },
+  {
+   "key": "atdeora",
+   "label": "-았/었더라면",
+   "focus": "an unreal past; typical errors: 가더라면, 간더라면, or a plain future result after it."
+  },
+  {
+   "key": "han",
+   "label": "-는 한, -(으)ㄴ 한",
+   "focus": "as long as; typical errors: 살 한, 있은 한."
+  },
+  {
+   "key": "aya",
+   "label": "-아/어야(만)",
+   "focus": "only if; typical errors: 가면만, an order after it."
+  },
+  {
+   "key": "geodeun",
+   "label": "-거든",
+   "focus": "before a request; typical errors: a plain statement after it."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "damyeon",
+   "rule": "Verb ㄴ다면 or 는다면, adjective 다면, noun (이)라면.",
+   "examples": [
+    {
+     "tl": "내가 새라면 하늘을 날 텐데.",
+     "en": "If I were a bird I'd fly in the sky."
+    },
+    {
+     "tl": "다시 태어난다면 무엇이 되고 싶어요?",
+     "en": "If you were born again, what would you like to be?"
+    }
+   ]
+  },
+  {
+   "sub": "atdeora",
+   "rule": "-았/었더라면 with -았을 것이다 or -았을 텐데.",
+   "examples": [
+    {
+     "tl": "일찍 출발했더라면 안 늦었을 텐데.",
+     "en": "If we had left early we wouldn't have been late."
+    },
+    {
+     "tl": "네가 없었더라면 힘들었을 거야.",
+     "en": "It would have been hard without you."
+    }
+   ]
+  },
+  {
+   "sub": "han",
+   "rule": "Verb, 있다, 없다 + 는 한, adjective + (으)ㄴ 한.",
+   "examples": [
+    {
+     "tl": "내가 살아 있는 한 잊지 않겠다.",
+     "en": "I will not forget as long as I live."
+    },
+    {
+     "tl": "가능한 한 빨리 오세요.",
+     "en": "Come as soon as possible."
+    }
+   ]
+  },
+  {
+   "sub": "aya",
+   "rule": "The -아/어 form + 야 or 야만.",
+   "examples": [
+    {
+     "tl": "열심히 해야 성공할 수 있다.",
+     "en": "You can succeed only if you work hard."
+    },
+    {
+     "tl": "직접 봐야만 알 수 있다.",
+     "en": "You can know only by seeing for yourself."
+    }
+   ]
+  },
+  {
+   "sub": "geodeun",
+   "rule": "Stem + 거든, then a request, an order or a promise.",
+   "examples": [
+    {
+     "tl": "유나를 만나거든 안부 전해 주세요.",
+     "en": "If you see Yuna, give her my regards."
+    },
+    {
+     "tl": "도착하거든 전화해.",
+     "en": "Call me when you arrive."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "만약 내가 부자다면 세계를 여행하겠다.",
+   "right": {
+    "tl": "만약 내가 부자라면 세계를 여행하겠다.",
+    "en": "If I were rich I would travel round the world."
+   },
+   "why": "A noun takes (이)라면."
+  },
+  {
+   "wrong": "비가 오거든 길이 미끄러워요.",
+   "right": {
+    "tl": "비가 오면 길이 미끄러워요.",
+    "en": "When it rains the road is slippery."
+   },
+   "why": "거든 comes before a request, not a plain statement."
+  },
+  {
+   "wrong": "열심히 공부하면만 합격할 수 있다.",
+   "right": {
+    "tl": "열심히 공부해야만 합격할 수 있다.",
+    "en": "You can pass only if you study hard."
+   },
+   "why": "Only if is -아/어야만."
+  }
+ ],
+ "cheat": [
+  "Supposing: -ㄴ다면, -다면, (이)라면.",
+  "If it had: -았더라면, then -았을 텐데.",
+  "As long as: -는 한.",
+  "Only if: -아야만. If you see them, tell them: -거든."
+ ]
+}

@@ -1,0 +1,154 @@
+{
+ "topic": "formal-causes",
+ "summary": "In essays and notices the reason is put more formally. -(으)므로 gives a reason from which something follows. 로 인해 names an event or fact as the cause, usually of something bad. -기에 explains why the speaker acted. 까닭에 is for that reason. 따라서 and 그 결과 open the result.",
+ "subs": [
+  {
+   "key": "meuro",
+   "label": "-(으)므로",
+   "focus": "written reason; typical errors: with a casual order, 먹므로."
+  },
+  {
+   "key": "inhae",
+   "label": "(으)로 인해(서), (으)로 인한",
+   "focus": "a noun as the cause; typical errors: 를 인해, 비로 인해 for a verb, 인한 before a verb."
+  },
+  {
+   "key": "gie",
+   "label": "-기에",
+   "focus": "why the speaker acted; typical errors: 했기에 with an order."
+  },
+  {
+   "key": "kkadak",
+   "label": "-(으)ㄴ / -는 까닭에",
+   "focus": "for that reason; typical errors: 까닭으로 때문에, 바쁘는 까닭."
+  },
+  {
+   "key": "aseoinji",
+   "label": "-아/어서인지",
+   "focus": "perhaps because; typical errors: 피곤한인지, 더워서지."
+  },
+  {
+   "key": "result",
+   "label": "따라서, 그 결과, 이에 따라",
+   "focus": "opening the result; typical errors: 따라서 before the cause."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "meuro",
+   "rule": "After a vowel 므로, after a consonant 으므로.",
+   "examples": [
+    {
+     "tl": "위험하므로 들어가지 마십시오.",
+     "en": "It is dangerous, so do not enter."
+    },
+    {
+     "tl": "증거가 없으므로 결론을 내릴 수 없다.",
+     "en": "There is no evidence, so no conclusion can be drawn."
+    }
+   ]
+  },
+  {
+   "sub": "inhae",
+   "rule": "Noun + (으)로 인해 before a verb, (으)로 인한 before a noun.",
+   "examples": [
+    {
+     "tl": "폭우로 인해 도로가 통제되었다.",
+     "en": "The road was closed because of heavy rain."
+    },
+    {
+     "tl": "사고로 인한 피해가 크다.",
+     "en": "The damage caused by the accident is great."
+    }
+   ]
+  },
+  {
+   "sub": "gie",
+   "rule": "Stem + 기에 gives what led the speaker to act or conclude.",
+   "examples": [
+    {
+     "tl": "날씨가 좋기에 산책을 나갔다.",
+     "en": "The weather was nice, so I went out for a walk."
+    },
+    {
+     "tl": "맛있어 보이기에 하나 샀다.",
+     "en": "It looked good, so I bought one."
+    }
+   ]
+  },
+  {
+   "sub": "kkadak",
+   "rule": "Verb + 는, past verb or adjective + (으)ㄴ, past state + -았/었던, then 까닭에.",
+   "examples": [
+    {
+     "tl": "사람마다 생각이 다른 까닭에 의견이 갈렸다.",
+     "en": "Opinions were divided because everyone thinks differently."
+    },
+    {
+     "tl": "길이 좁은 까닭에 사고가 잦다.",
+     "en": "Accidents are frequent because the road is narrow."
+    }
+   ]
+  },
+  {
+   "sub": "aseoinji",
+   "rule": "The -아서 form + 인지: the speaker is not sure of the cause.",
+   "examples": [
+    {
+     "tl": "날씨가 더워서인지 손님이 없다.",
+     "en": "There are no customers, perhaps because it is hot."
+    },
+    {
+     "tl": "긴장해서인지 실수를 했다.",
+     "en": "Perhaps because I was nervous, I made a mistake."
+    }
+   ]
+  },
+  {
+   "sub": "result",
+   "rule": "First the cause, then a new sentence with the result. 왜냐하면 does the reverse: it opens the reason, which ends in 때문이다.",
+   "examples": [
+    {
+     "tl": "수요가 늘었다. 그 결과 값이 올랐다.",
+     "en": "Demand rose. As a result the price went up."
+    },
+    {
+     "tl": "자료가 부족하다. 따라서 조사가 더 필요하다.",
+     "en": "There is not enough data. Therefore more research is needed."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "태풍을 인해 경기가 취소되었다.",
+   "right": {
+    "tl": "태풍으로 인해 경기가 취소되었다.",
+    "en": "The match was cancelled because of the typhoon."
+   },
+   "why": "인해 takes (으)로."
+  },
+  {
+   "wrong": "이것은 사고로 인해 피해이다.",
+   "right": {
+    "tl": "이것은 사고로 인한 피해이다.",
+    "en": "This is damage caused by the accident."
+   },
+   "why": "Before a noun the form is 인한."
+  },
+  {
+   "wrong": "따라서 비가 많이 왔다. 강물이 불었다.",
+   "right": {
+    "tl": "비가 많이 왔다. 따라서 강물이 불었다.",
+    "en": "It rained a lot. As a result the river rose."
+   },
+   "why": "따라서 opens the result."
+  }
+ ],
+ "cheat": [
+  "Written because: -(으)므로.",
+  "Because of an event: (으)로 인해; before a noun (으)로 인한.",
+  "What made me do it: -기에.",
+  "Perhaps because: -아서인지. Therefore: 따라서."
+ ]
+}

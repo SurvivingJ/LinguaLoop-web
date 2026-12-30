@@ -1,0 +1,154 @@
+{
+ "topic": "hanja-word-building",
+ "summary": "Many TOPIK words are built from short parts that came from Chinese characters. -적 makes a describing word, -성 a quality, -화 a change. -자, -가, -인 and -원 name people, -비, -료 and -금 money, -장, -실 and -관 places. 불-, 비-, 무- and 미- say not, 재- again, 최- most.",
+ "subs": [
+  {
+   "key": "jeok",
+   "label": "-적, -적인, -적으로",
+   "focus": "typical errors: 적극적 참여하다, 문화적으로 행사."
+  },
+  {
+   "key": "seonghwa",
+   "label": "-성, -화",
+   "focus": "a quality; a change; typical errors: 가능화, 세계성 for globalisation."
+  },
+  {
+   "key": "people",
+   "label": "-자, -가, -인, -원",
+   "focus": "typical errors: 소설인, 소방자, 외국원."
+  },
+  {
+   "key": "money",
+   "label": "-비, -료, -금",
+   "focus": "typical errors: 교통료, 등록비 for 등록금, 입장비."
+  },
+  {
+   "key": "places",
+   "label": "-장, -실, -관",
+   "focus": "typical errors: 회의장 and 회의실 mixed up, 도서실관."
+  },
+  {
+   "key": "prefixes",
+   "label": "불-, 비-, 무-, 미-, 재-, 최-",
+   "focus": "typical errors: 비가능, 불성년자, 불책임."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "jeok",
+   "rule": "적인 before a noun, 적으로 before a verb or describing word.",
+   "examples": [
+    {
+     "tl": "적극적인 태도가 필요하다.",
+     "en": "An active attitude is needed."
+    },
+    {
+     "tl": "적극적으로 참여했다.",
+     "en": "They took an active part."
+    }
+   ]
+  },
+  {
+   "sub": "seonghwa",
+   "rule": "성 names a quality, 화 a change; 화하다 changes something, 화되다 becomes.",
+   "examples": [
+    {
+     "tl": "안전성을 검사한다.",
+     "en": "They test the safety."
+    },
+    {
+     "tl": "도시화가 빠르게 진행되었다.",
+     "en": "Urbanisation went fast."
+    }
+   ]
+  },
+  {
+   "sub": "people",
+   "rule": "자 for a doer, 가 for a profession or art, 인 for a kind of person, 원 for a member or employee.",
+   "examples": [
+    {
+     "tl": "그는 유명한 소설가이다.",
+     "en": "He is a famous novelist."
+    },
+    {
+     "tl": "참가자가 많다.",
+     "en": "There are many participants."
+    }
+   ]
+  },
+  {
+   "sub": "money",
+   "rule": "비 is what something costs, 료 a fee for use, 금 a sum of money.",
+   "examples": [
+    {
+     "tl": "교통비가 올랐다.",
+     "en": "Travel costs have gone up."
+    },
+    {
+     "tl": "입장료는 무료이다.",
+     "en": "Admission is free."
+    }
+   ]
+  },
+  {
+   "sub": "places",
+   "rule": "장 is a site or ground, 실 a room, 관 a building.",
+   "examples": [
+    {
+     "tl": "주차장이 어디예요?",
+     "en": "Where is the car park?"
+    },
+    {
+     "tl": "박물관에 갔다.",
+     "en": "I went to the museum."
+    }
+   ]
+  },
+  {
+   "sub": "prefixes",
+   "rule": "불 and 비 not, 무 without, 미 not yet, 재 again, 최 most.",
+   "examples": [
+    {
+     "tl": "불가능한 일이다.",
+     "en": "It is impossible."
+    },
+    {
+     "tl": "아직 미완성이다.",
+     "en": "It is still unfinished."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "학생들이 토론에 적극적인 참여했다.",
+   "right": {
+    "tl": "학생들이 토론에 적극적으로 참여했다.",
+    "en": "The students took an active part in the debate."
+   },
+   "why": "Before a verb the form is 적으로."
+  },
+  {
+   "wrong": "이 일은 비가능하다.",
+   "right": {
+    "tl": "이 일은 불가능하다.",
+    "en": "This is impossible."
+   },
+   "why": "The word is 불가능."
+  },
+  {
+   "wrong": "버스 요금이 올라서 교통료가 많이 든다.",
+   "right": {
+    "tl": "버스 요금이 올라서 교통비가 많이 든다.",
+    "en": "Bus fares have gone up, so travel costs a lot."
+   },
+   "why": "What you spend on travel is 교통비."
+  }
+ ],
+ "cheat": [
+  "Noun after it: -적인. Verb after it: -적으로.",
+  "Quality -성, change -화.",
+  "Money: 교통비, 입장료, 등록금.",
+  "Not: 불-, 비-, 무-. Not yet: 미-. Again: 재-."
+ ]
+}

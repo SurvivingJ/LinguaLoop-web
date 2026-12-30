@@ -1,0 +1,154 @@
+{
+ "topic": "background-neunde",
+ "summary": "-는데 sets the scene for what comes next: a question, a request, a suggestion or a surprise. Verbs and 있다, 없다 take 는데, adjectives (으)ㄴ데, nouns 인데, and every past takes 는데: 갔는데. It also marks a soft contrast, and at the end of a sentence it leaves something politely unsaid.",
+ "subs": [
+  {
+   "key": "verb",
+   "label": "-는데 after verbs, 있다, 없다",
+   "focus": "typical errors: 먹은데, 맛있은데, 만들는데."
+  },
+  {
+   "key": "adj",
+   "label": "-(으)ㄴ데 after adjectives",
+   "focus": "typical errors: 비싸는데, 좋는데, 춥은데."
+  },
+  {
+   "key": "noun",
+   "label": "인데",
+   "focus": "typical errors: 학생는데, 의사은데."
+  },
+  {
+   "key": "past",
+   "label": "-았/었는데",
+   "focus": "typical errors: 갔은데, 비쌌은데."
+  },
+  {
+   "key": "use",
+   "label": "scene, request, contrast",
+   "focus": "typical errors: -아서 before a request, -고 for a contrast."
+  },
+  {
+   "key": "end",
+   "label": "-는데요 at the end",
+   "focus": "softening, politely leaving something open; typical errors: a blunt 없어요 to a caller."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "verb",
+   "rule": "Add 는데 to the stem; ㄹ drops.",
+   "examples": [
+    {
+     "tl": "지금 시장에 가는데 뭐 필요해요?",
+     "en": "I'm off to the market. Do you need anything?"
+    },
+    {
+     "tl": "저는 서울에 사는데 부모님은 부산에 사세요.",
+     "en": "I live in Seoul, but my parents live in Busan."
+    }
+   ]
+  },
+  {
+   "sub": "adj",
+   "rule": "After a vowel ㄴ데, after a consonant 은데. ㄹ drops (먼데) and ㅂ becomes 우 (추운데).",
+   "examples": [
+    {
+     "tl": "이 옷은 예쁜데 너무 비싸요.",
+     "en": "These clothes are pretty but too expensive."
+    },
+    {
+     "tl": "날씨가 좋은데 산책할까요?",
+     "en": "It's nice out. Shall we go for a walk?"
+    }
+   ]
+  },
+  {
+   "sub": "noun",
+   "rule": "After a noun use 인데.",
+   "examples": [
+    {
+     "tl": "저는 외국인인데 여기 처음 왔어요.",
+     "en": "I'm a foreigner, and this is my first time here."
+    },
+    {
+     "tl": "내일이 생일인데 뭐 할 거예요?",
+     "en": "It's your birthday tomorrow. What are you going to do?"
+    }
+   ]
+  },
+  {
+   "sub": "past",
+   "rule": "The past always takes 는데.",
+   "examples": [
+    {
+     "tl": "어제 전화했는데 안 받았어요.",
+     "en": "I called yesterday, but nobody answered."
+    },
+    {
+     "tl": "방이 작았는데 깨끗했어요.",
+     "en": "The room was small but clean."
+    }
+   ]
+  },
+  {
+   "sub": "use",
+   "rule": "Say the situation with -는데, then ask, suggest or add what is different.",
+   "examples": [
+    {
+     "tl": "길을 모르는데 좀 가르쳐 주세요.",
+     "en": "I don't know the way. Please tell me."
+    },
+    {
+     "tl": "비가 오는데 우산이 없어요.",
+     "en": "It's raining, and I have no umbrella."
+    }
+   ]
+  },
+  {
+   "sub": "end",
+   "rule": "At the end -는데요 leaves the rest to the listener.",
+   "examples": [
+    {
+     "tl": "김 과장님은 지금 안 계시는데요.",
+     "en": "Mr Kim isn't here just now."
+    },
+    {
+     "tl": "좀 비싼데요.",
+     "en": "That's a bit expensive."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "이 식당은 맛있은데 비싸요.",
+   "right": {
+    "tl": "이 식당은 맛있는데 비싸요.",
+    "en": "This restaurant is good but expensive."
+   },
+   "why": "있다 and words with 있다 take 는데."
+  },
+  {
+   "wrong": "저는 배가 고파서 뭐 먹을까요?",
+   "right": {
+    "tl": "저는 배가 고픈데 뭐 먹을까요?",
+    "en": "I'm hungry. Shall we eat something?"
+   },
+   "why": "The scene before a question or suggestion takes -는데."
+  },
+  {
+   "wrong": "어제 산에 갔은데 추웠어요.",
+   "right": {
+    "tl": "어제 산에 갔는데 추웠어요.",
+    "en": "I went to the mountains yesterday, and it was cold."
+   },
+   "why": "Every past takes 는데."
+  }
+ ],
+ "cheat": [
+  "Verb, 있다, 없다, any past: 는데.",
+  "Adjective: (으)ㄴ데. Noun: 인데.",
+  "Situation first, then the question or request.",
+  "-는데요 at the end softens."
+ ]
+}

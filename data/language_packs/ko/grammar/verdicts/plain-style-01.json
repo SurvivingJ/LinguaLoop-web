@@ -1,0 +1,91 @@
+{
+ "flagged": 1,
+ "fixed": 20,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "plain-style-01-001": {
+   "v": "fix",
+   "note": "clearer why"
+  },
+  "plain-style-01-002": {
+   "v": "fix",
+   "note": "made-up form replaced; clearer why"
+  },
+  "plain-style-01-005": {
+   "v": "fix",
+   "note": "made-up form replaced"
+  },
+  "plain-style-01-006": {
+   "v": "fix",
+   "note": "made-up form replaced"
+  },
+  "plain-style-01-008": {
+   "v": "fix",
+   "note": "made-up form replaced"
+  },
+  "plain-style-01-009": {
+   "v": "fix",
+   "note": "doubled 의"
+  },
+  "plain-style-01-013": {
+   "v": "fix",
+   "note": "made-up form replaced"
+  },
+  "plain-style-01-014": {
+   "v": "fix",
+   "note": "늘어날 거예요 was correct without a plain-style context"
+  },
+  "plain-style-01-018": {
+   "v": "fix",
+   "note": "written context added so that 되게 is clearly out; odd options replaced"
+  },
+  "plain-style-01-021": {
+   "v": "fix",
+   "note": "second natural order"
+  },
+  "plain-style-01-022": {
+   "v": "fix",
+   "note": "second natural order"
+  },
+  "plain-style-01-023": {
+   "v": "fix",
+   "note": "decoy had end punctuation that gave it away; clearer why"
+  },
+  "plain-style-01-024": {
+   "v": "fix",
+   "note": "decoy had end punctuation that gave it away"
+  },
+  "plain-style-01-026": {
+   "v": "fix",
+   "note": "decoy had end punctuation that gave it away"
+  },
+  "plain-style-01-027": {
+   "v": "fix",
+   "note": "decoy had end punctuation that gave it away; 거다요 is no form"
+  },
+  "plain-style-01-028": {
+   "v": "fix",
+   "note": "decoy had end punctuation that gave it away"
+  },
+  "plain-style-01-029": {
+   "v": "fix",
+   "note": "decoy had end punctuation that gave it away; 그렇게 was missing from the source"
+  },
+  "plain-style-01-030": {
+   "v": "fix",
+   "note": "decoy had end punctuation that gave it away; 의사이었다 is the uncontracted form, not wrong"
+  },
+  "plain-style-01-031": {
+   "v": "fix",
+   "note": "decoy had end punctuation that gave it away; second natural order"
+  },
+  "plain-style-01-038": {
+   "v": "fix",
+   "note": "나는 ... 생각해요 is correct on its own; a plain sentence before it makes the mix clear"
+  }
+ },
+ "guide_notes": [
+  "typical errors: 갔는다, 학생다, 의사이었다. -> typical errors: 갔는다, 학생다, 학생였다."
+ ]
+}

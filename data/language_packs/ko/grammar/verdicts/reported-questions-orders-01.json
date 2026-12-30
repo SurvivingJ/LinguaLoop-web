@@ -1,0 +1,53 @@
+{
+ "flagged": 0,
+ "fixed": 9,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "reported-questions-orders-01-002": {
+   "v": "fix",
+   "note": "non-word option replaced"
+  },
+  "reported-questions-orders-01-006": {
+   "v": "fix",
+   "note": "non-word option replaced"
+  },
+  "reported-questions-orders-01-014": {
+   "v": "fix",
+   "note": "non-word option replaced"
+  },
+  "reported-questions-orders-01-023": {
+   "v": "fix",
+   "note": "why was false for the other natural order; orders added; more natural orders accepted"
+  },
+  "reported-questions-orders-01-025": {
+   "v": "fix",
+   "note": "more natural orders accepted"
+  },
+  "reported-questions-orders-01-026": {
+   "v": "fix",
+   "note": "more natural orders accepted"
+  },
+  "reported-questions-orders-01-029": {
+   "v": "fix",
+   "note": "more natural orders accepted"
+  },
+  "reported-questions-orders-01-031": {
+   "v": "fix",
+   "note": "more natural orders accepted"
+  },
+  "reported-questions-orders-01-032": {
+   "v": "fix",
+   "note": "많이 was missing from the source sentence; stray full stop in decoy tile"
+  }
+ },
+ "guide_notes": [
+  "If the speaker is the one who receives, 달라고; if someone else does, 주라고. -> If the person who asks is the one who receives, 달라고; if someone else does, 주라고.",
+  "A favour for the speaker is 달라고. -> A favour for the person who asks is 달라고.",
+  "도와주라고 for a favour to the speaker. -> 도와주라고 for a favour to the person who asks."
+ ],
+ "second_check": {
+  "reported-questions-orders-01-023": "natural order with the quoted question first was missing",
+  "reported-questions-orders-01-031": "natural order with the quote first was missing"
+ }
+}

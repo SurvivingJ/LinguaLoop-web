@@ -1,0 +1,158 @@
+{
+ "topic": "word-spacing",
+ "summary": "Particles and endings are written onto the word before them: 학교에서, 먹습니다. Separate words stand apart, and that includes small ones that need a word in front: 것, 수, 적, 때, 지. A counter stands apart from a word number: 두 개. Some forms look alike and change with the spacing: 만큼, 대로, 뿐, 데, 지.",
+ "subs": [
+  {
+   "key": "particle",
+   "label": "particles and endings are joined",
+   "focus": "학교에서, 저는, 갔습니다; typical errors: 학교 에서, 친구 하고."
+  },
+  {
+   "key": "dependent",
+   "label": "것, 수, 적, 때, 줄 stand apart",
+   "focus": "typical errors: 할수 있다, 먹은적, 갈때."
+  },
+  {
+   "key": "counter",
+   "label": "counters and units stand apart from word numbers",
+   "focus": "두 개, 세 시간; typical errors: 두개, 한번 for 한 번 (one time)."
+  },
+  {
+   "key": "neg",
+   "label": "안 and 못 stand apart",
+   "focus": "typical errors: 안가요, 못먹어요, 안되요."
+  },
+  {
+   "key": "double",
+   "label": "만큼, 대로, 뿐, 데, 지",
+   "focus": "joined after a noun or as an ending, apart after a verb form; typical errors: 먹는만큼, 집 만큼, 온지 일 년."
+  },
+  {
+   "key": "compound",
+   "label": "compounds written as one word",
+   "focus": "집안일, 물어보다, 한국말; typical errors: 집안 일, 물어 보다."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "particle",
+   "rule": "Join every particle and every ending to the word before it, however many there are.",
+   "examples": [
+    {
+     "tl": "도서관에서도 공부해요.",
+     "en": "I study in the library too."
+    },
+    {
+     "tl": "저까지 가야 해요?",
+     "en": "Do I have to go too?"
+    }
+   ]
+  },
+  {
+   "sub": "dependent",
+   "rule": "After -는, -(으)ㄴ or -(으)ㄹ, leave a space before 것, 수, 적, 때, 줄.",
+   "examples": [
+    {
+     "tl": "혼자 할 수 있어요.",
+     "en": "I can do it alone."
+    },
+    {
+     "tl": "가 본 적이 없어요.",
+     "en": "I've never been there."
+    }
+   ]
+  },
+  {
+   "sub": "counter",
+   "rule": "Leave a space between the number word and the counter.",
+   "examples": [
+    {
+     "tl": "사과 두 개를 먹었어요.",
+     "en": "I ate two apples."
+    },
+    {
+     "tl": "세 시간 걸려요.",
+     "en": "It takes three hours."
+    }
+   ]
+  },
+  {
+   "sub": "neg",
+   "rule": "Leave a space after 안 and 못, except in one-word verbs such as 못하다 (be bad at).",
+   "examples": [
+    {
+     "tl": "오늘은 안 가요.",
+     "en": "I'm not going today."
+    },
+    {
+     "tl": "못 들었어요.",
+     "en": "I didn't hear."
+    }
+   ]
+  },
+  {
+   "sub": "double",
+   "rule": "After a noun 만큼, 대로 and 뿐 are particles and are joined; after a verb form they stand apart. 데 (doing something, place) and 지 (time since) also stand apart, but the endings -는데 and -는지 are joined.",
+   "examples": [
+    {
+     "tl": "노력한 만큼 받아요.",
+     "en": "You get as much as you put in."
+    },
+    {
+     "tl": "저도 언니만큼 커요.",
+     "en": "I'm as tall as my sister."
+    },
+    {
+     "tl": "한국에 온 지 일 년 됐어요.",
+     "en": "It's a year since I came to Korea."
+    }
+   ]
+  },
+  {
+   "sub": "compound",
+   "rule": "Words that have become one word are written together.",
+   "examples": [
+    {
+     "tl": "집안일을 도와요.",
+     "en": "I help with the housework."
+    },
+    {
+     "tl": "선생님께 물어보세요.",
+     "en": "Ask the teacher."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "저는 수영할수 있어요.",
+   "right": {
+    "tl": "저는 수영할 수 있어요.",
+    "en": "I can swim."
+   },
+   "why": "수 is a word of its own."
+  },
+  {
+   "wrong": "친구 하고 놀았어요.",
+   "right": {
+    "tl": "친구하고 놀았어요.",
+    "en": "I hung out with a friend."
+   },
+   "why": "하고 is a particle here, so it is joined."
+  },
+  {
+   "wrong": "한국에 온지 이 년 됐어요.",
+   "right": {
+    "tl": "한국에 온 지 이 년 됐어요.",
+    "en": "It's two years since I came to Korea."
+   },
+   "why": "지 for time that has passed stands apart."
+  }
+ ],
+ "cheat": [
+  "Particle or ending: join it.",
+  "것, 수, 적, 때, 줄 after a verb: leave a space.",
+  "안 가요, 못 가요, 두 개.",
+  "Noun + 만큼, 대로, 뿐: joined. Verb form + 만큼, 대로, 뿐: apart."
+ ]
+}

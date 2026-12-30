@@ -1,0 +1,135 @@
+{
+ "topic": "change-and-becoming",
+ "summary": "-아/어지다 turns an adjective into a change: 추워지다, get cold. With an action verb it means that something gets done: 만들어지다. -게 되다 says that things turned out that way, not by your own plan: 알게 됐어요. A noun takes 이/가 되다, and -게 before a verb says how.",
+ "subs": [
+  {
+   "key": "adj",
+   "label": "adjective + 아/어지다",
+   "focus": "typical errors: 추워 되다, 추우지다, 예쁘어지다."
+  },
+  {
+   "key": "verb",
+   "label": "verb + 아/어지다",
+   "focus": "something gets done; typical errors: 케이크를 만들어졌어요."
+  },
+  {
+   "key": "ge",
+   "label": "-게 되다",
+   "focus": "it turned out so; typical errors: 알아 됐어요, -게 되다 for a plain change of quality."
+  },
+  {
+   "key": "noun",
+   "label": "이/가 되다",
+   "focus": "typical errors: 의사를 되다, 의사에 되다."
+  },
+  {
+   "key": "how",
+   "label": "-게 before a verb",
+   "focus": "typical errors: 크다 말하세요, 예쁜 입었어요."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "adj",
+   "rule": "Adjective in the -아/어 form + 지다: get, become.",
+   "examples": [
+    {
+     "tl": "날씨가 추워졌어요.",
+     "en": "It has got cold."
+    },
+    {
+     "tl": "얼굴이 빨개졌어요.",
+     "en": "My face went red."
+    }
+   ]
+  },
+  {
+   "sub": "verb",
+   "rule": "Verb in the -아/어 form + 지다: be done, get done.",
+   "examples": [
+    {
+     "tl": "이 건물은 백 년 전에 지어졌어요.",
+     "en": "This building was built a hundred years ago."
+    },
+    {
+     "tl": "불이 켜졌어요.",
+     "en": "The light came on."
+    }
+   ]
+  },
+  {
+   "sub": "ge",
+   "rule": "Stem + 게 되다: end up, come to.",
+   "examples": [
+    {
+     "tl": "한국에서 일하게 됐어요.",
+     "en": "I've ended up working in Korea."
+    },
+    {
+     "tl": "그 사람을 좋아하게 됐어요.",
+     "en": "I've come to like that person."
+    }
+   ]
+  },
+  {
+   "sub": "noun",
+   "rule": "Noun + 이/가 되다: become.",
+   "examples": [
+    {
+     "tl": "동생이 의사가 됐어요.",
+     "en": "My brother became a doctor."
+    },
+    {
+     "tl": "봄이 되면 꽃이 피어요.",
+     "en": "When spring comes, the flowers bloom."
+    }
+   ]
+  },
+  {
+   "sub": "how",
+   "rule": "Adjective stem + 게 says how something is done.",
+   "examples": [
+    {
+     "tl": "크게 말해 주세요.",
+     "en": "Please speak up."
+    },
+    {
+     "tl": "머리를 짧게 잘랐어요.",
+     "en": "I had my hair cut short."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "날씨가 춥게 졌어요.",
+   "right": {
+    "tl": "날씨가 추워졌어요.",
+    "en": "It has got cold."
+   },
+   "why": "A change of quality is -아/어지다."
+  },
+  {
+   "wrong": "저는 선생님을 되고 싶어요.",
+   "right": {
+    "tl": "저는 선생님이 되고 싶어요.",
+    "en": "I want to become a teacher."
+   },
+   "why": "되다 takes 이/가."
+  },
+  {
+   "wrong": "글씨를 큰 써 주세요.",
+   "right": {
+    "tl": "글씨를 크게 써 주세요.",
+    "en": "Please write in big letters."
+   },
+   "why": "Before a verb the adjective takes -게."
+  }
+ ],
+ "cheat": [
+  "Get cold: 추워지다.",
+  "Get done: 만들어지다, 켜지다.",
+  "Turn out so: -게 되다.",
+  "Become a doctor: 의사가 되다."
+ ]
+}
