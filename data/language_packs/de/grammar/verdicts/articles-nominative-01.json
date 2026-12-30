@@ -1,0 +1,97 @@
+{
+ "flagged": 0,
+ "fixed": 21,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "articles-nominative-01-002": {
+   "v": "fix",
+   "note": "Sentence was a verbatim guide example; changed the noun (die Lampe)."
+  },
+  "articles-nominative-01-003": {
+   "v": "fix",
+   "note": "Sentence was a verbatim guide example; changed the noun (das Zimmer)."
+  },
+  "articles-nominative-01-007": {
+   "v": "fix",
+   "note": "Sentence was a verbatim guide example; changed the noun (ein Kuchen)."
+  },
+  "articles-nominative-01-008": {
+   "v": "fix",
+   "note": "Sentence was a verbatim guide example; changed the noun (eine neue Uhr)."
+  },
+  "articles-nominative-01-009": {
+   "v": "fix",
+   "note": "Sentence was a verbatim guide example; changed the noun (ein Handy)."
+  },
+  "articles-nominative-01-013": {
+   "v": "fix",
+   "note": "Sentence was a verbatim guide contrast and duplicated judge item 045's tl; changed the ending (spielen draußen)."
+  },
+  "articles-nominative-01-014": {
+   "v": "fix",
+   "note": "Sentence was a verbatim guide example; changed the noun (meine Geschwister)."
+  },
+  "articles-nominative-01-018": {
+   "v": "fix",
+   "note": "Sentence was a verbatim guide example; changed the predicate (kommt gleich)."
+  },
+  "articles-nominative-01-019": {
+   "v": "fix",
+   "note": "Sentence was a verbatim guide example; changed the noun (diese Tasche)."
+  },
+  "articles-nominative-01-023": {
+   "v": "fix",
+   "note": "Sentence was a verbatim guide contrast; changed the place phrase (auf der Liste)."
+  },
+  "articles-nominative-01-030": {
+   "v": "fix",
+   "note": "Sentence was a verbatim guide example; changed the opener (am Abend), why trimmed to match."
+  },
+  "articles-nominative-01-031": {
+   "v": "fix",
+   "note": "why said city names take no article, unqualified; the guide says most. Softened."
+  },
+  "articles-nominative-01-032": {
+   "v": "fix",
+   "note": "No-article exception was not tested: options were der/die/das/den with no ∅, so only gender was tested. Den replaced by ∅."
+  },
+  "articles-nominative-01-033": {
+   "v": "fix",
+   "note": "Sentence was the guide example with only sehr added; changed the adjective (geduldig)."
+  },
+  "articles-nominative-01-034": {
+   "v": "fix",
+   "note": "Sentence was a verbatim guide example; changed the noun (eine gute Idee)."
+  },
+  "articles-nominative-01-035": {
+   "v": "fix",
+   "note": "Missing alt (heute im Park zusammen); also moved from Garten to Park, the third Kinder-im-Garten sentence in the batch."
+  },
+  "articles-nominative-01-039": {
+   "v": "fix",
+   "note": "Missing alt: sehr freundlich und ein guter Lehrer is the same sentence with the conjuncts swapped."
+  },
+  "articles-nominative-01-040": {
+   "v": "fix",
+   "note": "Missing alt: das sind in der Stadt alte Bahnhöfe is also correct."
+  },
+  "articles-nominative-01-041": {
+   "v": "fix",
+   "note": "Sentence was a verbatim guide contrast; changed the noun (der Junge)."
+  },
+  "articles-nominative-01-043": {
+   "v": "fix",
+   "note": "Sentence was a verbatim guide contrast; changed the noun (ein Auto)."
+  },
+  "articles-nominative-01-045": {
+   "v": "fix",
+   "note": "Sentence was a verbatim guide contrast and its tl duplicated cloze 013, so the build would drop one; retargeted at die Autos."
+  }
+ },
+ "guide_notes": [
+  "Batch authors copy guide examples and contrasts verbatim as drill sentences (15 of 50 here, plus near-copies with one word added or a weil-clause appended); the guide or author brief should say examples must not be reused.",
+  "No item yet covers mass nouns / indefinite plurals (ich trinke Wasser, sie liest Bücher) or die Türkei / die USA; both are in the guide's no-article rule and should land in the next batch.",
+  "Ergebnis (017, 027) relies on the -nis neuter cue, which the guide does not list; either add -nis to the gender-cues rule or keep such nouns out of this topic."
+ ]
+}

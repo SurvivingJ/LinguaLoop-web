@@ -1,0 +1,492 @@
+[
+ {
+  "confidence": 0.96,
+  "example": "Ich brauche einen neuen Stift.",
+  "glosses": {
+   "en": {
+    "simple": "to need",
+    "standard": "to need — have to have something necessary"
+   }
+  },
+  "lemma": "brauchen",
+  "lexical": {
+   "auxiliary": "haben",
+   "class": "weak",
+   "partizip2": "gebraucht",
+   "praeteritum": "brauchte",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "verb",
+  "pronunciation": "/ˈbʁaʊ.xən/",
+  "tl_simple": "Man muss etwas haben, weil es nötig ist.",
+  "tl_standard": "Etwas als nötig haben."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Ich denke oft an meine Familie.",
+  "glosses": {
+   "en": {
+    "simple": "to think",
+    "standard": "to think — form ideas or hold an opinion"
+   }
+  },
+  "lemma": "denken",
+  "lexical": {
+   "auxiliary": "haben",
+   "class": "mixed",
+   "partizip2": "gedacht",
+   "praeteritum": "dachte",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "verb",
+  "pronunciation": "/ˈdɛŋ.kən/",
+  "tl_simple": "Man hat Gedanken im Kopf, zum Beispiel über eine Person oder eine Idee.",
+  "tl_standard": "Ideen im Geist bilden, überlegen oder eine Meinung haben."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Eine Gruppe von Kindern spielt im Park.",
+  "glosses": {
+   "en": {
+    "simple": "group",
+    "standard": "group — several people or things together"
+   }
+  },
+  "lemma": "Gruppe",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Gruppen"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈɡʁʊ.pə/",
+  "tl_simple": "Das sind mehrere Menschen oder Dinge zusammen.",
+  "tl_standard": "Mehrere Personen oder Dinge, die zusammengehören oder gemeinsam auftreten."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Komm bitte schnell her!",
+  "glosses": {
+   "en": {
+    "simple": "here; towards here",
+    "standard": "here; towards here — to the speaker's place"
+   }
+  },
+  "lemma": "her",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/heːɐ/",
+  "tl_simple": "Etwas bewegt sich zu der Person, die spricht, oder zu diesem Ort.",
+  "tl_standard": "Adverb für eine Bewegung auf den Sprecher oder einen Bezugsort zu."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Die Stadt hat eine Million Einwohner.",
+  "glosses": {
+   "en": {
+    "simple": "million",
+    "standard": "million — a thousand thousand"
+   }
+  },
+  "lemma": "Million",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Millionen"
+  },
+  "pos": "noun",
+  "pronunciation": "/mɪ.ˈljoːn/",
+  "tl_simple": "Das ist eine sehr große Zahl: tausend mal tausend.",
+  "tl_standard": "Zahl von tausend mal tausend."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Sie schreibt einen Brief an ihre Freundin.",
+  "glosses": {
+   "en": {
+    "simple": "to write",
+    "standard": "to write — put words into writing"
+   }
+  },
+  "lemma": "schreiben",
+  "lexical": {
+   "auxiliary": "haben",
+   "class": "strong",
+   "partizip2": "geschrieben",
+   "praeteritum": "schrieb",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "verb",
+  "pronunciation": "/ˈʃʁaɪ.bən/",
+  "tl_simple": "Man macht Buchstaben und Wörter, die man lesen kann.",
+  "tl_standard": "Buchstaben, Wörter oder Texte in Schrift festhalten."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Wir treffen morgen unsere Freunde im Park.",
+  "glosses": {
+   "en": {
+    "simple": "to meet",
+    "standard": "to meet — come together with another person"
+   }
+  },
+  "lemma": "treffen",
+  "lexical": {
+   "auxiliary": "haben",
+   "class": "strong",
+   "partizip2": "getroffen",
+   "praeteritum": "traf",
+   "present_er": "trifft",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "verb",
+  "pronunciation": "/ˈtʁɛ.fən/",
+  "tl_simple": "Man kommt mit einer anderen Person zusammen, zum Beispiel um zu reden.",
+  "tl_standard": "Mit einer anderen Person zusammenkommen."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Es regnet, aber wir gehen trotzdem spazieren.",
+  "glosses": {
+   "en": {
+    "simple": "nevertheless; anyway",
+    "standard": "nevertheless; anyway — despite an obstacle or objection"
+   }
+  },
+  "lemma": "trotzdem",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/ˈtʁɔts.deːm/",
+  "tl_simple": "Etwas passiert, auch wenn es einen Grund dagegen gibt.",
+  "tl_standard": "Adverb, das ausdrückt, dass etwas entgegen einem Hindernis oder Einwand geschieht."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Ich lese einen Artikel über Sport.",
+  "glosses": {
+   "en": {
+    "simple": "article",
+    "standard": "article — a written piece on a topic"
+   }
+  },
+  "lemma": "Artikel",
+  "lexical": {
+   "article": "der",
+   "gender": "m",
+   "plural": "Artikel"
+  },
+  "pos": "noun",
+  "pronunciation": "/aʁ.ˈtiː.kəl/",
+  "tl_simple": "Das ist ein Text über ein Thema, zum Beispiel in einer Zeitung oder im Internet.",
+  "tl_standard": "Veröffentlichter Beitrag zu einem Thema."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Sie kommt bestimmt noch heute.",
+  "glosses": {
+   "en": {
+    "simple": "certainly; definitely",
+    "standard": "certainly; definitely — with firm confidence"
+   }
+  },
+  "lemma": "bestimmt",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/bə.ˈʃtɪmt/",
+  "tl_simple": "Man ist sich sicher, dass etwas so ist oder passieren wird.",
+  "tl_standard": "Adverb, das Sicherheit oder feste Überzeugung über etwas ausdrückt."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Die Folge war ein langer Stau.",
+  "glosses": {
+   "en": {
+    "simple": "consequence; result",
+    "standard": "consequence; result — what follows from an earlier event"
+   }
+  },
+  "lemma": "Folge",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Folgen"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈfɔl.ɡə/",
+  "tl_simple": "Das passiert, weil vorher etwas anderes passiert ist.",
+  "tl_standard": "Ergebnis oder Auswirkung eines früheren Geschehens."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Sie hatte Glück und fand ihren Schlüssel.",
+  "glosses": {
+   "en": {
+    "simple": "luck; good fortune",
+    "standard": "luck; good fortune — a favourable chance outcome"
+   }
+  },
+  "lemma": "Glück",
+  "lexical": {
+   "article": "das",
+   "gender": "n"
+  },
+  "pos": "noun",
+  "pronunciation": "/ɡlʏk/",
+  "tl_simple": "Etwas Gutes passiert, ohne dass man es geplant hat.",
+  "tl_standard": "Günstiger Zufall, durch den etwas gut ausgeht."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Herr Müller kommt heute zu uns.",
+  "glosses": {
+   "en": {
+    "simple": "Mr; sir; gentleman",
+    "standard": "Mr; sir; gentleman — polite word for a man"
+   }
+  },
+  "lemma": "Herr",
+  "lexical": {
+   "article": "der",
+   "gender": "m",
+   "genitive": "Herrn",
+   "plural": "Herren"
+  },
+  "pos": "noun",
+  "pronunciation": "/hɛʁ/",
+  "tl_simple": "So sagt man höflich zu einem Mann oder vor seinem Namen.",
+  "tl_standard": "Höfliche Anrede oder Bezeichnung für einen Mann, oft vor dem Namen."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Danke für deine Hilfe!",
+  "glosses": {
+   "en": {
+    "simple": "help; assistance",
+    "standard": "help; assistance — support given to someone"
+   }
+  },
+  "lemma": "Hilfe",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Hilfen"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈhɪl.fə/",
+  "tl_simple": "Jemand tut etwas für einen anderen, um ihn zu unterstützen.",
+  "tl_standard": "Unterstützung, die jemand einem anderen gibt."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Die Aufgabe ist leicht für sie.",
+  "glosses": {
+   "en": {
+    "simple": "easy",
+    "standard": "easy — simple to do or understand"
+   }
+  },
+  "lemma": "leicht",
+  "lexical": {
+   "comparative": "leichter",
+   "superlative": "am leichtesten"
+  },
+  "pos": "adjective",
+  "pronunciation": "/laɪçt/",
+  "tl_simple": "Etwas ist einfach zu tun oder zu verstehen und macht wenig Mühe.",
+  "tl_standard": "Wenig Mühe erfordernd und einfach zu tun oder zu verstehen."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Mehrere Leute warten vor dem Kino.",
+  "glosses": {
+   "en": {
+    "simple": "several",
+    "standard": "several — more than two but not many"
+   }
+  },
+  "lemma": "mehrere",
+  "lexical": {
+   "forms": "mehrere, mehrerer, mehreren"
+  },
+  "pos": "determiner",
+  "pronunciation": "/ˈmeː.ʁə.ʁə/",
+  "tl_simple": "Das sind einige, mehr als zwei, aber nicht sehr viele.",
+  "tl_standard": "Bestimmungswort für eine unbestimmte Anzahl von mehr als zwei."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Niemand weiß die Antwort.",
+  "glosses": {
+   "en": {
+    "simple": "nobody; no one",
+    "standard": "nobody; no one — not a single person"
+   }
+  },
+  "lemma": "niemand",
+  "lexical": {
+   "forms": "niemand, niemanden, niemandem"
+  },
+  "pos": "pronoun",
+  "pronunciation": "/ˈniː.mant/",
+  "tl_simple": "Keine einzige Person ist gemeint.",
+  "tl_standard": "Pronomen, das ausdrückt, dass keine Person gemeint ist."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Sie interessiert sich für Politik.",
+  "glosses": {
+   "en": {
+    "simple": "politics",
+    "standard": "politics — governing and public decisions"
+   }
+  },
+  "lemma": "Politik",
+  "lexical": {
+   "article": "die",
+   "gender": "f"
+  },
+  "pos": "noun",
+  "pronunciation": "/po.li.ˈtiːk/",
+  "tl_simple": "Das hat mit Regieren und mit Entscheidungen für viele Menschen zu tun.",
+  "tl_standard": "Bereich des Regierens und öffentlicher Entscheidungen."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Das ist eine wichtige Sache für uns.",
+  "glosses": {
+   "en": {
+    "simple": "thing; matter",
+    "standard": "thing; matter — an object or affair in question"
+   }
+  },
+  "lemma": "Sache",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Sachen"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈza.xə/",
+  "tl_simple": "Das ist ein Ding oder etwas, um das es gerade geht.",
+  "tl_standard": "Ding oder Angelegenheit, von der die Rede ist."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Sie scheint heute sehr müde zu sein.",
+  "glosses": {
+   "en": {
+    "simple": "to seem; to appear",
+    "standard": "to seem; to appear — give an impression without certainty"
+   }
+  },
+  "lemma": "scheinen",
+  "lexical": {
+   "auxiliary": "haben",
+   "class": "strong",
+   "partizip2": "geschienen",
+   "praeteritum": "schien",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "verb",
+  "pronunciation": "/ˈʃaɪ.nən/",
+  "tl_simple": "Etwas wirkt so, als wäre es wahr, aber man weiß es nicht sicher.",
+  "tl_standard": "Den Eindruck erwecken, dass etwas so ist, ohne dass es sicher feststeht."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Zunächst trinken wir einen Kaffee.",
+  "glosses": {
+   "en": {
+    "simple": "first of all; for now",
+    "standard": "first of all; for now — as a first or temporary step"
+   }
+  },
+  "lemma": "zunächst",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/tsu.ˈnɛːçst/",
+  "tl_simple": "Am Anfang oder für den Moment macht man erst einmal das.",
+  "tl_standard": "Adverb, das den ersten Schritt oder einen vorläufigen Zustand bezeichnet."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Ich möchte ein bisschen Zucker.",
+  "glosses": {
+   "en": {
+    "simple": "a little; a bit",
+    "standard": "a little; a bit — a small amount"
+   }
+  },
+  "lemma": "bisschen",
+  "lexical": {
+   "forms": "ein bisschen",
+   "invariable": true
+  },
+  "pos": "determiner",
+  "pronunciation": "/ˈbɪs.çən/",
+  "tl_simple": "Das ist eine kleine Menge von etwas.",
+  "tl_standard": "Bestimmungswort für eine kleine, unbestimmte Menge."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Der Film war sehr spannend.",
+  "glosses": {
+   "en": {
+    "simple": "film; movie",
+    "standard": "film; movie — a work of moving pictures"
+   }
+  },
+  "lemma": "Film",
+  "lexical": {
+   "article": "der",
+   "gender": "m",
+   "plural": "Filme"
+  },
+  "pos": "noun",
+  "pronunciation": "/fɪlm/",
+  "tl_simple": "Das sind bewegte Bilder, die man sich ansieht.",
+  "tl_standard": "Werk aus bewegten Bildern."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Sie sucht die Adresse im Internet.",
+  "glosses": {
+   "en": {
+    "simple": "internet",
+    "standard": "internet — the worldwide network of connected computers"
+   }
+  },
+  "lemma": "Internet",
+  "lexical": {
+   "article": "das",
+   "gender": "n"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈɪn.tɐ.nɛt/",
+  "tl_simple": "Das ist das große Netz, mit dem Geräte auf der ganzen Welt verbunden sind.",
+  "tl_standard": "Weltweites Netz verbundener Geräte."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Laut Wetterbericht regnet es morgen.",
+  "glosses": {
+   "en": {
+    "simple": "according to",
+    "standard": "according to — as stated by a source"
+   }
+  },
+  "lemma": "laut",
+  "lexical": {
+   "case": "genitive; dative"
+  },
+  "pos": "preposition",
+  "pronunciation": "/laʊt/",
+  "tl_simple": "Man sagt etwas, weil eine Person oder ein Text es so gesagt hat.",
+  "tl_standard": "Präposition, die die Quelle einer Aussage oder Angabe nennt."
+ }
+]

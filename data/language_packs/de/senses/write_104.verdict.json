@@ -1,0 +1,107 @@
+{
+ "ok": 12,
+ "fixed": 13,
+ "skipped": 0,
+ "items": {
+  "Abitur": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Anliegen": {
+   "v": "fix",
+   "note": "removed 'important' requirement"
+  },
+  "Autorin": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Begegnung": {
+   "v": "fix",
+   "note": "broadened beyond exactly two people"
+  },
+  "bequem": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Diesel": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Dokumentation": {
+   "v": "fix",
+   "note": "broadened beyond paper and beyond a collection"
+  },
+  "Dusche": {
+   "v": "fix",
+   "note": "removed fixture sense joined to the washing sense"
+  },
+  "Einschätzung": {
+   "v": "fix",
+   "note": "removed requirement of prior examination"
+  },
+  "exakt": {
+   "v": "fix",
+   "note": "removed unnatural 'ohne ungefähr'"
+  },
+  "Gesang": {
+   "v": "fix",
+   "note": "removed song/chant, second senses not in definitions"
+  },
+  "Halbzeit": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Hütte": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "infolge": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Jahrgang": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Maus": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Monster": {
+   "v": "fix",
+   "note": "removed 'large' requirement"
+  },
+  "Persönlichkeit": {
+   "v": "fix",
+   "note": "plural Persönlichkeiten belongs to public-figure sense, removed"
+  },
+  "Platte": {
+   "v": "fix",
+   "note": "example now shows slab sense, not record/dish"
+  },
+  "Schauspielerin": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "schick": {
+   "v": "fix",
+   "note": "broadened beyond clothing suiting a person"
+  },
+  "schrecklich": {
+   "v": "fix",
+   "note": "removed fear/grief requirement"
+  },
+  "seither": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Spruch": {
+   "v": "fix",
+   "note": "removed 'well-known/repeated' requirement"
+  },
+  "Störung": {
+   "v": "ok",
+   "note": "ok"
+  }
+ }
+}

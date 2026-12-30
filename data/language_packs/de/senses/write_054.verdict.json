@@ -1,0 +1,107 @@
+{
+ "ok": 5,
+ "fixed": 20,
+ "skipped": 0,
+ "items": {
+  "teuer": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "unmittelbar": {
+   "v": "fix",
+   "note": "added time sense breadth (immediate, not only spatial)"
+  },
+  "Unterricht": {
+   "v": "fix",
+   "note": "broadened beyond children at school"
+  },
+  "verfolgen": {
+   "v": "fix",
+   "note": "broadened chase beyond persons"
+  },
+  "verlangen": {
+   "v": "fix",
+   "note": "removed speaking requirement"
+  },
+  "Vorschlag": {
+   "v": "fix",
+   "note": "removed asking/decision requirements"
+  },
+  "weisen": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Widerstand": {
+   "v": "fix",
+   "note": "broadened beyond people fighting a plan"
+  },
+  "Wolf": {
+   "v": "fix",
+   "note": "removed forest/howling/pack requirements"
+  },
+  "Zentrale": {
+   "v": "fix",
+   "note": "broadened beyond firm and big plans"
+  },
+  "äußerst": {
+   "v": "fix",
+   "note": "removed good-only narrowing contradicted by example"
+  },
+  "Abteilung": {
+   "v": "fix",
+   "note": "broadened beyond large firm/authority"
+  },
+  "Adresse": {
+   "v": "fix",
+   "note": "broadened beyond street/house where one lives"
+  },
+  "Amerikaner": {
+   "v": "fix",
+   "note": "removed mere-residence criterion"
+  },
+  "Anzeige": {
+   "v": "fix",
+   "note": "broadened beyond newspaper/internet and selling"
+  },
+  "Ausnahme": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "bisherig": {
+   "v": "fix",
+   "note": "removed later-change implication"
+  },
+  "Fläche": {
+   "v": "fix",
+   "note": "removed top-of-object and measurability requirements"
+  },
+  "gestalten": {
+   "v": "fix",
+   "note": "broadened beyond physical form"
+  },
+  "gesund": {
+   "v": "fix",
+   "note": "removed strength requirement; added mind"
+  },
+  "Hauptstadt": {
+   "v": "fix",
+   "note": "removed most-important-city requirement"
+  },
+  "Info": {
+   "v": "fix",
+   "note": "removed short/must-know/useful narrowing"
+  },
+  "jener": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "kalt": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Medizin": {
+   "v": "fix",
+   "note": "broadened beyond taking it to feel better"
+  }
+ }
+}

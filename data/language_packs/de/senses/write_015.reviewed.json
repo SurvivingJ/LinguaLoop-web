@@ -1,0 +1,497 @@
+[
+ {
+  "confidence": 0.96,
+  "example": "Das ist eine gute Idee!",
+  "glosses": {
+   "en": {
+    "simple": "idea",
+    "standard": "idea — a thought or plan in someone's mind"
+   }
+  },
+  "lemma": "Idee",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Ideen"
+  },
+  "pos": "noun",
+  "pronunciation": "/i.ˈdeː/",
+  "tl_simple": "Das ist ein Gedanke, den man im Kopf hat.",
+  "tl_standard": "Gedanke, der als Möglichkeit oder Plan im Kopf ist."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Keiner von uns kennt den Weg.",
+  "glosses": {
+   "en": {
+    "simple": "none; no one",
+    "standard": "none; no one — not one of a group"
+   }
+  },
+  "lemma": "keiner",
+  "lexical": {
+   "forms": "keiner, keine, keines; keinen, keinem"
+  },
+  "pos": "pronoun",
+  "pronunciation": "/ˈkaɪ.nɐ/",
+  "tl_simple": "Nicht eine einzige Person oder Sache aus einer Gruppe ist gemeint.",
+  "tl_standard": "Pronomen, das ausdrückt, dass keine Person oder Sache einer Gruppe gemeint ist."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Bevor wir gehen, trinken wir Wasser.",
+  "glosses": {
+   "en": {
+    "simple": "before",
+    "standard": "before — earlier than another event"
+   }
+  },
+  "lemma": "bevor",
+  "lexical": {
+   "subordinate": true
+  },
+  "pos": "conjunction",
+  "pronunciation": "/bə.ˈfoːɐ/",
+  "tl_simple": "Das eine passiert früher als das andere.",
+  "tl_standard": "Konjunktion, die ein Geschehen als zeitlich vor einem anderen liegend einführt."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Manchmal fahre ich mit dem Rad zur Arbeit.",
+  "glosses": {
+   "en": {
+    "simple": "sometimes",
+    "standard": "sometimes — now and then, not always"
+   }
+  },
+  "lemma": "manchmal",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/ˈmanç.maːl/",
+  "tl_simple": "Etwas passiert ab und zu, aber nicht immer.",
+  "tl_standard": "Adverb, das ausdrückt, dass etwas gelegentlich geschieht."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Komm schnell raus, die Sonne scheint!",
+  "glosses": {
+   "en": {
+    "simple": "out",
+    "standard": "out — from inside to outside, colloquial"
+   }
+  },
+  "lemma": "raus",
+  "lexical": {
+   "register": "colloquial"
+  },
+  "pos": "adverb",
+  "pronunciation": "/ʁaʊs/",
+  "tl_simple": "Etwas geht von drinnen nach draußen.",
+  "tl_standard": "Umgangssprachliches Adverb für eine Bewegung von innen nach außen."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Das Konzert war super!",
+  "glosses": {
+   "en": {
+    "simple": "great; super",
+    "standard": "great; super — excellent, in colloquial use"
+   }
+  },
+  "lemma": "super",
+  "lexical": {
+   "register": "colloquial",
+   "invariable": true
+  },
+  "pos": "adjective",
+  "pronunciation": "/ˈzuː.pɐ/",
+  "tl_simple": "Etwas ist wirklich toll.",
+  "tl_standard": "Umgangssprachlich für ausgezeichnet."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Die Wahl findet im Herbst statt.",
+  "glosses": {
+   "en": {
+    "simple": "election",
+    "standard": "election — voting to choose someone for a role"
+   }
+  },
+  "lemma": "Wahl",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Wahlen"
+  },
+  "pos": "noun",
+  "pronunciation": "/vaːl/",
+  "tl_simple": "Menschen stimmen ab und entscheiden, wer eine Aufgabe oder ein Amt bekommt.",
+  "tl_standard": "Abstimmung, bei der Personen für ein Amt oder eine Aufgabe bestimmt werden."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Das Haus hat einen hohen Wert.",
+  "glosses": {
+   "en": {
+    "simple": "value; worth",
+    "standard": "value; worth — how much something is worth"
+   }
+  },
+  "lemma": "Wert",
+  "lexical": {
+   "article": "der",
+   "gender": "m",
+   "plural": "Werte"
+  },
+  "pos": "noun",
+  "pronunciation": "/veːɐt/",
+  "tl_simple": "Das sagt, wie viel etwas kostet oder wie wichtig es ist.",
+  "tl_standard": "Maß dafür, wie viel etwas in Geld oder Bedeutung gilt."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Die Entwicklung des Kindes ist normal.",
+  "glosses": {
+   "en": {
+    "simple": "development",
+    "standard": "development — growth or change over time"
+   }
+  },
+  "lemma": "Entwicklung",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Entwicklungen"
+  },
+  "pos": "noun",
+  "pronunciation": "/ɛnt.ˈvɪk.lʊŋ/",
+  "tl_simple": "Etwas verändert sich und wird anders oder besser.",
+  "tl_standard": "Prozess, in dem etwas entsteht, wächst oder sich verändert."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Der Hund folgt dem Mädchen.",
+  "glosses": {
+   "en": {
+    "simple": "to follow",
+    "standard": "to follow — go behind or after someone"
+   }
+  },
+  "lemma": "folgen",
+  "lexical": {
+   "auxiliary": "sein",
+   "case": "dative",
+   "class": "weak",
+   "partizip2": "gefolgt",
+   "praeteritum": "folgte",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "verb",
+  "pronunciation": "/ˈfɔl.ɡən/",
+  "tl_simple": "Man geht hinter einer Person her oder kommt nach ihr.",
+  "tl_standard": "Hinter jemandem hergehen oder zeitlich nach jemandem kommen."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Er hilft seiner Mutter im Garten.",
+  "glosses": {
+   "en": {
+    "simple": "to help",
+    "standard": "to help — support someone"
+   }
+  },
+  "lemma": "helfen",
+  "lexical": {
+   "auxiliary": "haben",
+   "case": "dative",
+   "class": "strong",
+   "imperative_du": "hilf",
+   "partizip2": "geholfen",
+   "praeteritum": "half",
+   "present_er": "hilft",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "verb",
+  "pronunciation": "/ˈhɛl.fən/",
+  "tl_simple": "Man tut etwas für eine andere Person, um sie zu unterstützen.",
+  "tl_standard": "Jemanden unterstützen."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Das Ticket kostet zehn Euro.",
+  "glosses": {
+   "en": {
+    "simple": "to cost",
+    "standard": "to cost — require money, time or effort"
+   }
+  },
+  "lemma": "kosten",
+  "lexical": {
+   "auxiliary": "haben",
+   "class": "weak",
+   "partizip2": "gekostet",
+   "praeteritum": "kostete",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "verb",
+  "pronunciation": "/ˈkɔs.tən/",
+  "tl_simple": "Man muss dafür Geld, Zeit oder Kraft geben.",
+  "tl_standard": "Einen bestimmten Preis oder Aufwand haben."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Obwohl es regnet, gehen wir spazieren.",
+  "glosses": {
+   "en": {
+    "simple": "although",
+    "standard": "although — despite a contrasting fact"
+   }
+  },
+  "lemma": "obwohl",
+  "lexical": {
+   "subordinate": true
+  },
+  "pos": "conjunction",
+  "pronunciation": "/ɔp.ˈvoːl/",
+  "tl_simple": "Etwas passiert, auch wenn ein anderer Grund dagegen spricht.",
+  "tl_standard": "Konjunktion, die einen Gegensatz oder ein Hindernis zum Hauptsatz einführt."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Sie sucht ihren Schlüssel im Haus.",
+  "glosses": {
+   "en": {
+    "simple": "to look for; to search for",
+    "standard": "to look for — try to find someone or something"
+   }
+  },
+  "lemma": "suchen",
+  "lexical": {
+   "auxiliary": "haben",
+   "class": "weak",
+   "partizip2": "gesucht",
+   "praeteritum": "suchte",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "verb",
+  "pronunciation": "/ˈzuː.xən/",
+  "tl_simple": "Man versucht, eine Person oder Sache zu finden.",
+  "tl_standard": "Sich bemühen, eine Person oder Sache zu finden."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Ihr Ziel ist ein guter Abschluss.",
+  "glosses": {
+   "en": {
+    "simple": "goal; aim",
+    "standard": "goal; aim — what someone wants to achieve"
+   }
+  },
+  "lemma": "Ziel",
+  "lexical": {
+   "article": "das",
+   "gender": "n",
+   "plural": "Ziele"
+  },
+  "pos": "noun",
+  "pronunciation": "/tsiːl/",
+  "tl_simple": "Das ist etwas, das man erreichen will.",
+  "tl_standard": "Etwas, das man erreichen möchte."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Das Wasser ist ziemlich kalt.",
+  "glosses": {
+   "en": {
+    "simple": "quite; rather; fairly",
+    "standard": "quite; rather — to a moderate or high degree"
+   }
+  },
+  "lemma": "ziemlich",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/ˈtsiːm.lɪç/",
+  "tl_simple": "Etwas ist deutlich mehr als nur ein bisschen.",
+  "tl_standard": "Adverb, das einen mittleren bis hohen Grad bezeichnet."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Ihre Angst war sehr groß.",
+  "glosses": {
+   "en": {
+    "simple": "fear; anxiety",
+    "standard": "fear; anxiety — an unpleasant feeling of worry or threat"
+   }
+  },
+  "lemma": "Angst",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Ängste"
+  },
+  "pos": "noun",
+  "pronunciation": "/aŋst/",
+  "tl_simple": "Das ist ein schlechtes Gefühl, wenn man denkt, dass etwas Schlimmes passieren kann oder gerade passiert.",
+  "tl_standard": "Unangenehmes Gefühl der Sorge oder Bedrohung."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Er übt viel und wird dadurch besser.",
+  "glosses": {
+   "en": {
+    "simple": "as a result; thereby",
+    "standard": "as a result; thereby — through that cause or means"
+   }
+  },
+  "lemma": "dadurch",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/da.ˈdʊʁç/",
+  "tl_simple": "Wegen dieser Sache passiert etwas anderes.",
+  "tl_standard": "Adverb, das eine Folge oder ein Mittel aus dem vorher Genannten bezeichnet."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Sie wünscht ihm viel Erfolg.",
+  "glosses": {
+   "en": {
+    "simple": "success",
+    "standard": "success — a good outcome"
+   }
+  },
+  "lemma": "Erfolg",
+  "lexical": {
+   "article": "der",
+   "gender": "m",
+   "plural": "Erfolge"
+  },
+  "pos": "noun",
+  "pronunciation": "/ɛɐ.ˈfɔlk/",
+  "tl_simple": "Etwas geht gut aus und bringt ein gutes Ergebnis.",
+  "tl_standard": "Gutes Ergebnis einer Sache oder Handlung."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Der Krieg dauerte viele Jahre.",
+  "glosses": {
+   "en": {
+    "simple": "war",
+    "standard": "war — armed fighting between states or groups"
+   }
+  },
+  "lemma": "Krieg",
+  "lexical": {
+   "article": "der",
+   "gender": "m",
+   "plural": "Kriege"
+  },
+  "pos": "noun",
+  "pronunciation": "/kʁiːk/",
+  "tl_simple": "Länder oder Gruppen kämpfen mit Waffen gegeneinander.",
+  "tl_standard": "Bewaffneter Kampf zwischen Staaten oder Gruppen."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Die Lage ist schwierig für alle.",
+  "glosses": {
+   "en": {
+    "simple": "situation",
+    "standard": "situation — the circumstances at a given time"
+   }
+  },
+  "lemma": "Lage",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Lagen"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈlaː.ɡə/",
+  "tl_simple": "Das sagt, wie die Dinge gerade sind und was gerade passiert.",
+  "tl_standard": "Gesamtheit der Umstände, in denen sich jemand oder etwas gerade befindet."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Im Mai blühen viele Blumen.",
+  "glosses": {
+   "en": {
+    "simple": "May",
+    "standard": "May — the fifth month of the year"
+   }
+  },
+  "lemma": "Mai",
+  "lexical": {
+   "article": "der",
+   "gender": "m"
+  },
+  "pos": "noun",
+  "pronunciation": "/maɪ/",
+  "tl_simple": "Das ist der Monat nach April und vor Juni.",
+  "tl_standard": "Fünfter Monat des Jahres zwischen April und Juni."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Im September beginnt die Schule wieder.",
+  "glosses": {
+   "en": {
+    "simple": "September",
+    "standard": "September — the ninth month of the year"
+   }
+  },
+  "lemma": "September",
+  "lexical": {
+   "article": "der",
+   "gender": "m"
+  },
+  "pos": "noun",
+  "pronunciation": "/zɛp.ˈtɛm.bɐ/",
+  "tl_simple": "Das ist der Monat nach August und vor Oktober.",
+  "tl_standard": "Neunter Monat des Jahres zwischen August und Oktober."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Ich verstehe die Frage nicht.",
+  "glosses": {
+   "en": {
+    "simple": "to understand",
+    "standard": "to understand — grasp the meaning of something"
+   }
+  },
+  "lemma": "verstehen",
+  "lexical": {
+   "auxiliary": "haben",
+   "class": "strong",
+   "partizip2": "verstanden",
+   "praeteritum": "verstand",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "verb",
+  "pronunciation": "/fɛɐ.ˈʃteː.ən/",
+  "tl_simple": "Man weiß, was jemand meint oder wie etwas funktioniert.",
+  "tl_standard": "Den Sinn einer Aussage oder die Funktionsweise einer Sache erfassen."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Das Glas ist voll Wasser.",
+  "glosses": {
+   "en": {
+    "simple": "full",
+    "standard": "full — filled completely or almost completely"
+   }
+  },
+  "lemma": "voll",
+  "lexical": {
+   "comparative": "voller",
+   "superlative": "am vollsten"
+  },
+  "pos": "adjective",
+  "pronunciation": "/fɔl/",
+  "tl_simple": "Etwas ist ganz oder fast ganz gefüllt.",
+  "tl_standard": "Ganz oder fast ganz gefüllt."
+ }
+]

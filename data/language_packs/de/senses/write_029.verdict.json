@@ -1,0 +1,107 @@
+{
+ "ok": 14,
+ "fixed": 11,
+ "skipped": 0,
+ "items": {
+  "absolut": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "Auswahl": {
+   "v": "fix",
+   "note": "breadth: few options count; range sense only"
+  },
+  "derzeit": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "erfolgreich": {
+   "v": "fix",
+   "note": "breadth: things/treatments too; goals and results not both required"
+  },
+  "Freude": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "interessiert": {
+   "v": "fix",
+   "note": "breadth: topic need not be exciting"
+  },
+  "Leistung": {
+   "v": "fix",
+   "note": "breadth: machine performance; effort not required"
+  },
+  "lieben": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "Montag": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "Plan": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "regelmäßig": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "Versuch": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "Vertrag": {
+   "v": "fix",
+   "note": "breadth: contract need not be written/signed"
+  },
+  "Zusammenhang": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "Arzt": {
+   "v": "fix",
+   "note": "breadth: healthy patients/prevention too"
+  },
+  "daraus": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "erstmals": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "Hund": {
+   "v": "fix",
+   "note": "breadth: need not bark or be a pet/helper"
+  },
+  "Sicht": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "Zeitpunkt": {
+   "v": "fix",
+   "note": "breadth: moment for something, before it happens"
+  },
+  "Anzahl": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "baden": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "Bau": {
+   "v": "fix",
+   "note": "breadth: workers not required in definition"
+  },
+  "bloß": {
+   "v": "fix",
+   "note": "breadth: not only a small amount"
+  },
+  "entsprechend": {
+   "v": "fix",
+   "note": "corresponding sense only; removed preposition use"
+  }
+ }
+}

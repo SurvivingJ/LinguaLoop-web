@@ -1,0 +1,107 @@
+{
+ "ok": 11,
+ "fixed": 14,
+ "skipped": 0,
+ "items": {
+  "denn": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "mein": {
+   "v": "fix",
+   "note": "Breadth: possessive belonging includes family/relations, not only ownership."
+  },
+  "damit": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "wollen": {
+   "v": "fix",
+   "note": "Breadth: wollen also takes a noun object (ein Eis wollen), not only an action."
+  },
+  "einfach": {
+   "v": "fix",
+   "note": "Lexical: comparative/superlative are regular, so omitted per brief."
+  },
+  "ohne": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "weil": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "etwas": {
+   "v": "fix",
+   "note": "Breadth: something can be an event, not only a thing."
+  },
+  "zwei": {
+   "v": "fix",
+   "note": "Breadth: two need not form a pair."
+  },
+  "seit": {
+   "v": "fix",
+   "note": "Breadth/example: seit einem Jahr is a duration up to now, not only a starting point."
+  },
+  "sollen": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "selbst": {
+   "v": "fix",
+   "note": "Breadth: selbst emphasises the person; acting without help is merely typical."
+  },
+  "wo": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "Mensch": {
+   "v": "fix",
+   "note": "Breadth: a human need not be able to think/speak (baby, illness)."
+  },
+  "heute": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "kommen": {
+   "v": "fix",
+   "note": "Breadth: coming is towards a goal generally, not only towards us; regular present_er removed."
+  },
+  "nichts": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "nun": {
+   "v": "fix",
+   "note": "One sense: removed next-step/transition sense from definitions, keeping now."
+  },
+  "leben": {
+   "v": "fix",
+   "note": "Breadth: plants live too; standard dropped vague spend-time clause; regular present_er removed."
+  },
+  "wer": {
+   "v": "fix",
+   "note": "Breadth: wer can ask which of known people, not only an unknown person."
+  },
+  "andere": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "Jahr": {
+   "v": "fix",
+   "note": "Breadth: a year need not contain four seasons (tropics, school year)."
+  },
+  "ob": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "zwischen": {
+   "v": "fix",
+   "note": "Breadth: between/among a group, not only exactly two things."
+  },
+  "dabei": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  }
+ }
+}

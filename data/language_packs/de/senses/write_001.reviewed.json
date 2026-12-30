@@ -1,0 +1,502 @@
+[
+ {
+  "confidence": 0.95,
+  "example": "Die Frau liest ein Buch.",
+  "glosses": {
+   "en": {
+    "simple": "the",
+    "standard": "the — feminine singular and all plurals"
+   }
+  },
+  "lemma": "die",
+  "lexical": {
+   "forms": {
+    "accusative": "die",
+    "dative": "der (feminine singular), den (plural)",
+    "genitive": "der",
+    "nominative": "die (feminine singular and plural)"
+   }
+  },
+  "pos": "determiner",
+  "pronunciation": "/diː/",
+  "tl_simple": "Steht vor Wörtern wie Frau oder Kinder, wenn wir wissen, welche gemeint sind.",
+  "tl_standard": "Bestimmter Artikel im Nominativ und Akkusativ für weibliche Hauptwörter im Singular und für alle Hauptwörter im Plural."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Der Hund spielt im Garten.",
+  "glosses": {
+   "en": {
+    "simple": "the",
+    "standard": "the — masculine nominative singular"
+   }
+  },
+  "lemma": "der",
+  "lexical": {
+   "forms": {
+    "accusative": "den",
+    "dative": "dem",
+    "genitive": "des",
+    "nominative": "der"
+   }
+  },
+  "pos": "determiner",
+  "pronunciation": "/deːɐ/",
+  "tl_simple": "Steht vor Wörtern wie Mann oder Hund, wenn wir wissen, welcher gemeint ist.",
+  "tl_standard": "Bestimmter Artikel im Nominativ für männliche Hauptwörter im Singular."
+ },
+ {
+  "confidence": 0.98,
+  "example": "Anna und Tom kommen heute.",
+  "glosses": {
+   "en": {
+    "simple": "and",
+    "standard": "and — joins words or clauses"
+   }
+  },
+  "lemma": "und",
+  "lexical": {
+   "clause_type": "coordinating"
+  },
+  "pos": "conjunction",
+  "pronunciation": "/ʊnt/",
+  "tl_simple": "Verbindet Wörter oder Gedanken miteinander.",
+  "tl_standard": "Nebenordnende Konjunktion, die gleichrangige Wörter, Satzteile oder Sätze verbindet."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Das Buch liegt in der Tasche.",
+  "glosses": {
+   "en": {
+    "simple": "in; into",
+    "standard": "in; into; at — inside a place or movement into it"
+   }
+  },
+  "lemma": "in",
+  "lexical": {
+   "case": "accusative for direction, dative for location",
+   "contractions": "im, ins"
+  },
+  "pos": "preposition",
+  "pronunciation": "/ɪn/",
+  "tl_simple": "Zeigt, dass etwas innerhalb eines Ortes ist oder dorthin kommt.",
+  "tl_standard": "Wechselpräposition für eine Lage im Inneren oder eine Bewegung dorthin."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Das Kind spielt draußen.",
+  "glosses": {
+   "en": {
+    "simple": "the",
+    "standard": "the — neuter nominative and accusative singular"
+   }
+  },
+  "lemma": "das",
+  "lexical": {
+   "forms": {
+    "accusative": "das",
+    "dative": "dem",
+    "genitive": "des",
+    "nominative": "das"
+   }
+  },
+  "pos": "determiner",
+  "pronunciation": "/das/",
+  "tl_simple": "Steht vor Wörtern wie Kind oder Buch, wenn wir wissen, welches gemeint ist.",
+  "tl_standard": "Bestimmter Artikel im Nominativ und Akkusativ für sächliche Hauptwörter im Singular."
+ },
+ {
+  "confidence": 0.98,
+  "example": "Ich wohne in Berlin.",
+  "glosses": {
+   "en": {
+    "simple": "I",
+    "standard": "I — the person speaking"
+   }
+  },
+  "lemma": "ich",
+  "lexical": {
+   "forms": {
+    "accusative": "mich",
+    "dative": "mir",
+    "nominative": "ich",
+    "possessive": "mein"
+   }
+  },
+  "pos": "pronoun",
+  "pronunciation": "/ɪç/",
+  "tl_simple": "Steht für die Person, die gerade spricht, also für mich selbst.",
+  "tl_standard": "Personalpronomen der ersten Person Singular im Nominativ."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Anna ist Lehrerin.",
+  "glosses": {
+   "en": {
+    "simple": "to be",
+    "standard": "to be — identity, quality, state or place"
+   }
+  },
+  "lemma": "sein",
+  "lexical": {
+   "auxiliary": "sein",
+   "class": "irregular",
+   "imperative_du": "sei",
+   "partizip2": "gewesen",
+   "praeteritum": "war",
+   "present_er": "ist",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "verb",
+  "pronunciation": "/zaɪn/",
+  "tl_simple": "Sagt, wer jemand ist, wie jemand oder etwas ist oder wo jemand oder etwas ist.",
+  "tl_standard": "Verb, das Identität, Eigenschaft, Zustand oder Ort des Subjekts ausdrückt."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Ich komme heute nicht.",
+  "glosses": {
+   "en": {
+    "simple": "not",
+    "standard": "not — negates a statement"
+   }
+  },
+  "lemma": "nicht",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/nɪçt/",
+  "tl_simple": "Macht klar, dass eine Aussage falsch ist oder etwas ausbleibt.",
+  "tl_standard": "Negationswort, das eine Aussage, Eigenschaft oder Handlung verneint."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Wir gehen zu Anna.",
+  "glosses": {
+   "en": {
+    "simple": "to",
+    "standard": "to — towards a person or place"
+   }
+  },
+  "lemma": "zu",
+  "lexical": {
+   "case": "dative",
+   "contractions": "zum, zur"
+  },
+  "pos": "preposition",
+  "pronunciation": "/tsuː/",
+  "tl_simple": "Zeigt das Ziel einer Bewegung, oft eine Person oder einen Ort.",
+  "tl_standard": "Präposition, die den Dativ verlangt und das Ziel einer Bewegung angibt."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Ich habe das Geschenk von meiner Mutter.",
+  "glosses": {
+   "en": {
+    "simple": "from",
+    "standard": "from — origin or source"
+   }
+  },
+  "lemma": "von",
+  "lexical": {
+   "case": "dative",
+   "contractions": "vom"
+  },
+  "pos": "preposition",
+  "pronunciation": "/fɔn/",
+  "tl_simple": "Zeigt den Anfang oder die Herkunft einer Person oder Sache.",
+  "tl_standard": "Präposition mit Dativ, die Herkunft oder Ausgangspunkt einer Person oder Sache angibt."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Ich gehe mit Anna in die Schule.",
+  "glosses": {
+   "en": {
+    "simple": "with",
+    "standard": "with — in the company of, or by means of"
+   }
+  },
+  "lemma": "mit",
+  "lexical": {
+   "case": "dative"
+  },
+  "pos": "preposition",
+  "pronunciation": "/mɪt/",
+  "tl_simple": "Zeigt, dass Personen oder Dinge zusammen sind, oder nennt das Mittel für etwas.",
+  "tl_standard": "Präposition, die den Dativ verlangt und Begleitung, gemeinsames Handeln oder ein Mittel ausdrückt."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Das Buch ist neu, es liegt hier.",
+  "glosses": {
+   "en": {
+    "simple": "it",
+    "standard": "it — for a neuter noun already mentioned"
+   }
+  },
+  "lemma": "es",
+  "lexical": {
+   "forms": {
+    "accusative": "es",
+    "dative": "ihm",
+    "nominative": "es"
+   }
+  },
+  "pos": "pronoun",
+  "pronunciation": "/ɛs/",
+  "tl_simple": "Steht für jemanden oder etwas, den oder das wir schon kennen, etwa ein Kind oder ein Buch.",
+  "tl_standard": "Personalpronomen der dritten Person Singular für sächliche Hauptwörter im Nominativ und Akkusativ."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Ein Hund spielt im Garten.",
+  "glosses": {
+   "en": {
+    "simple": "a; an",
+    "standard": "a; an — indefinite, masculine and neuter singular"
+   }
+  },
+  "lemma": "ein",
+  "lexical": {
+   "forms": {
+    "accusative": "einen (masculine), eine (feminine), ein (neuter)",
+    "dative": "einem (masculine and neuter), einer (feminine)",
+    "genitive": "eines (masculine and neuter), einer (feminine)",
+    "nominative": "ein (masculine and neuter), eine (feminine)"
+   },
+   "plural": "none"
+  },
+  "pos": "determiner",
+  "pronunciation": "/aɪn/",
+  "tl_simple": "Steht vor Wörtern wie Mann oder Kind, wenn wir nicht genau sagen, welcher oder welches gemeint ist.",
+  "tl_standard": "Unbestimmter Artikel für männliche und sächliche Hauptwörter im Singular, wenn sie nicht näher bestimmt sind."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Das Buch liegt auf dem Tisch.",
+  "glosses": {
+   "en": {
+    "simple": "on; onto",
+    "standard": "on; onto — on a surface or movement onto it"
+   }
+  },
+  "lemma": "auf",
+  "lexical": {
+   "case": "accusative for direction, dative for location",
+   "contractions": "aufs"
+  },
+  "pos": "preposition",
+  "pronunciation": "/aʊf/",
+  "tl_simple": "Zeigt eine Lage an der Oberseite von etwas oder eine Bewegung dorthin.",
+  "tl_standard": "Wechselpräposition für eine Lage an der Oberseite einer Fläche oder eine Bewegung dorthin."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Das Geschenk ist für dich.",
+  "glosses": {
+   "en": {
+    "simple": "for",
+    "standard": "for — intended for someone or something"
+   }
+  },
+  "lemma": "für",
+  "lexical": {
+   "case": "accusative",
+   "contractions": "fürs"
+  },
+  "pos": "preposition",
+  "pronunciation": "/fyːɐ/",
+  "tl_simple": "Zeigt, wer etwas bekommen soll oder wozu etwas gut ist.",
+  "tl_standard": "Präposition mit Akkusativ, die den Empfänger oder den Zweck einer Sache angibt."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Anna ist müde, sie geht nach Hause.",
+  "glosses": {
+   "en": {
+    "simple": "she; they; you (formal)",
+    "standard": "she; they; you — formal address when capitalised"
+   }
+  },
+  "lemma": "sie",
+  "lexical": {
+   "forms": {
+    "accusative": "sie, Sie",
+    "dative": "ihr (her), ihnen (them), Ihnen (formal you)",
+    "nominative": "sie (she, they), Sie (formal you)"
+   }
+  },
+  "pos": "pronoun",
+  "pronunciation": "/ziː/",
+  "tl_simple": "Steht für eine Frau oder ein Mädchen, für mehrere Personen oder höflich für die Person, mit der man spricht.",
+  "tl_standard": "Personalpronomen für eine weibliche Person, für mehrere Personen oder, großgeschrieben, als höfliche Anrede."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Er wäscht sich die Hände.",
+  "glosses": {
+   "en": {
+    "simple": "oneself; himself; herself; themselves",
+    "standard": "oneself — himself, herself, itself or themselves, referring back to the subject"
+   }
+  },
+  "lemma": "sich",
+  "lexical": {
+   "forms": {
+    "accusative": "sich",
+    "dative": "sich"
+   },
+   "person": "third person singular and plural, and formal address"
+  },
+  "pos": "pronoun",
+  "pronunciation": "/zɪç/",
+  "tl_simple": "Zeigt, dass eine Handlung oder ein Gefühl auf die eigene Person zurückgeht.",
+  "tl_standard": "Reflexivpronomen der dritten Person, das auf das Subjekt des Satzes zurückverweist."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Ich komme auch mit.",
+  "glosses": {
+   "en": {
+    "simple": "also; too",
+    "standard": "also; too — in addition"
+   }
+  },
+  "lemma": "auch",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/aʊx/",
+  "tl_simple": "Zeigt, dass etwas zusätzlich gilt oder eine weitere Person mitgemeint ist.",
+  "tl_standard": "Adverb, das eine zusätzliche Person, Sache oder Aussage einbezieht."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Anna ist größer als ich.",
+  "glosses": {
+   "en": {
+    "simple": "than",
+    "standard": "than — after a comparative"
+   }
+  },
+  "lemma": "als",
+  "lexical": {
+   "use": "after comparatives"
+  },
+  "pos": "conjunction",
+  "pronunciation": "/als/",
+  "tl_simple": "Steht beim Vergleichen zwischen dem größeren und dem kleineren Ding.",
+  "tl_standard": "Vergleichswort, das nach einem Komparativ das Verglichene einleitet."
+ },
+ {
+  "confidence": 0.98,
+  "example": "Tom ist müde, er geht nach Hause.",
+  "glosses": {
+   "en": {
+    "simple": "he",
+    "standard": "he; it — for a masculine noun already mentioned"
+   }
+  },
+  "lemma": "er",
+  "lexical": {
+   "forms": {
+    "accusative": "ihn",
+    "dative": "ihm",
+    "nominative": "er",
+    "possessive": "sein"
+   }
+  },
+  "pos": "pronoun",
+  "pronunciation": "/eːɐ/",
+  "tl_simple": "Steht für einen Mann, einen Jungen, ein Tier oder eine Sache, die wir schon kennen.",
+  "tl_standard": "Personalpronomen der dritten Person Singular im Nominativ für männliche Hauptwörter."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Das Bild hängt an der Wand.",
+  "glosses": {
+   "en": {
+    "simple": "at; on",
+    "standard": "at; on — at a surface, edge or place"
+   }
+  },
+  "lemma": "an",
+  "lexical": {
+   "case": "accusative for direction, dative for location",
+   "contractions": "am, ans"
+  },
+  "pos": "preposition",
+  "pronunciation": "/an/",
+  "tl_simple": "Zeigt, dass etwas eine Fläche oder einen Rand berührt, bei einem Ort ist oder dorthin kommt.",
+  "tl_standard": "Wechselpräposition für eine Lage an einer Fläche, einem Rand oder einem Ort oder eine Bewegung dorthin."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Ich weiß, dass du heute kommst.",
+  "glosses": {
+   "en": {
+    "simple": "that",
+    "standard": "that — introduces a subordinate clause"
+   }
+  },
+  "lemma": "dass",
+  "lexical": {
+   "clause_type": "subordinating",
+   "verb_position": "final"
+  },
+  "pos": "conjunction",
+  "pronunciation": "/das/",
+  "tl_simple": "Leitet einen Gedanken ein, den jemand sagt, denkt oder weiß.",
+  "tl_standard": "Unterordnende Konjunktion, die einen Nebensatz mit dem Verb am Ende einleitet."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Du musst es so machen.",
+  "glosses": {
+   "en": {
+    "simple": "so; like this",
+    "standard": "so; like this — in this way"
+   }
+  },
+  "lemma": "so",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/zoː/",
+  "tl_simple": "Zeigt die Art, wie jemand etwas macht, und meint: auf diese Weise.",
+  "tl_standard": "Adverb, das auf eine gezeigte oder bekannte Art und Weise verweist."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Wir essen heute bei Anna.",
+  "glosses": {
+   "en": {
+    "simple": "at; near; with",
+    "standard": "at; near — at someone's home or place"
+   }
+  },
+  "lemma": "bei",
+  "lexical": {
+   "case": "dative",
+   "contractions": "beim"
+  },
+  "pos": "preposition",
+  "pronunciation": "/baɪ/",
+  "tl_simple": "Zeigt, dass jemand in der Nähe von einer Person oder einem Ort ist.",
+  "tl_standard": "Präposition mit Dativ für eine Lage in der Nähe einer Person oder eines Ortes, oft in deren Wohnung oder Firma."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Wie machst du das?",
+  "glosses": {
+   "en": {
+    "simple": "how",
+    "standard": "how — in what way"
+   }
+  },
+  "lemma": "wie",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/viː/",
+  "tl_simple": "Fragt, auf welche Art etwas geschieht oder in welchem Zustand jemand ist.",
+  "tl_standard": "Fragewort, das nach der Art und Weise oder dem Zustand fragt."
+ }
+]

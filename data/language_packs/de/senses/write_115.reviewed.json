@@ -1,0 +1,492 @@
+[
+ {
+  "lemma": "Kompetenz",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/kɔm.pe.ˈtɛnts/",
+  "tl_simple": "Man kann etwas gut, weil man viel darüber weiß.",
+  "tl_standard": "Fähigkeit und Wissen, eine Aufgabe gut zu bewältigen.",
+  "example": "Ihre Kompetenz im Team ist sehr gefragt.",
+  "glosses": {
+   "en": {
+    "simple": "competence; skill",
+    "standard": "competence; skill — ability and knowledge to do a task well"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Kompetenzen"
+  }
+ },
+ {
+  "lemma": "Käufer",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈkɔʏ.fɐ/",
+  "tl_simple": "Eine Person, die etwas kauft.",
+  "tl_standard": "Person, die eine Ware oder Sache kauft.",
+  "example": "Der Käufer zahlt den Preis in bar.",
+  "glosses": {
+   "en": {
+    "simple": "buyer",
+    "standard": "buyer — a person who buys something"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Käufer",
+   "feminine": "Käuferin"
+  }
+ },
+ {
+  "lemma": "leeren",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/ˈleː.ʁən/",
+  "tl_simple": "Man nimmt alles aus einem Gefäß oder Raum heraus, sodass nichts mehr darin ist.",
+  "tl_standard": "Den Inhalt aus einem Gefäß oder Raum vollständig entfernen.",
+  "example": "Er leert die Tasche auf den Tisch.",
+  "glosses": {
+   "en": {
+    "simple": "to empty",
+    "standard": "to empty — to remove all the contents from a container or space"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "leerte",
+   "partizip2": "geleert",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "mithilfe",
+  "pos": "preposition",
+  "confidence": 0.94,
+  "pronunciation": "/mɪt.ˈhɪl.fə/",
+  "tl_simple": "Man benutzt eine Person oder Sache, damit eine Arbeit leichter oder möglich wird.",
+  "tl_standard": "Präposition mit Genitiv, die ein Hilfsmittel oder eine helfende Person nennt.",
+  "example": "Mithilfe eines Plans gelang die Arbeit.",
+  "glosses": {
+   "en": {
+    "simple": "with the help of",
+    "standard": "with the help of — using a person or thing to make something possible"
+   }
+  },
+  "lexical": {
+   "case": "genitive"
+  }
+ },
+ {
+  "lemma": "Moral",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/mo.ˈʁaːl/",
+  "tl_simple": "Regeln darüber, was gut und richtig ist und was man nicht tun soll.",
+  "tl_standard": "Gesamtheit der Werte und Regeln über gutes und richtiges Verhalten.",
+  "example": "Seine Moral verbietet ihm zu lügen.",
+  "glosses": {
+   "en": {
+    "simple": "morals; morality",
+    "standard": "morals; morality — values and rules about right and wrong behaviour"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die"
+  }
+ },
+ {
+  "lemma": "Pilot",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/pi.ˈloːt/",
+  "tl_simple": "Eine Person, die ein Flugzeug fliegt und steuert.",
+  "tl_standard": "Person, die ein Flugzeug steuert und fliegt.",
+  "example": "Der Pilot landet das Flugzeug sicher.",
+  "glosses": {
+   "en": {
+    "simple": "pilot",
+    "standard": "pilot — a person who flies and controls an aircraft"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Piloten",
+   "feminine": "Pilotin",
+   "declension": "weak (n-declension)"
+  }
+ },
+ {
+  "lemma": "pleite",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/ˈplaɪ.tə/",
+  "tl_simple": "Man hat fast kein Geld mehr und kann seine Rechnungen nicht bezahlen.",
+  "tl_standard": "Mit fast keinem Geld und unfähig, Schulden oder Rechnungen zu bezahlen.",
+  "example": "Die kleine Firma ist leider pleite.",
+  "glosses": {
+   "en": {
+    "simple": "broke; bankrupt",
+    "standard": "broke; bankrupt — colloquial, having almost no money left"
+   }
+  },
+  "lexical": {
+   "predicative_only": true,
+   "register": "colloquial"
+  }
+ },
+ {
+  "lemma": "Probe",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈpʁoː.bə/",
+  "tl_simple": "Man prüft etwas oder versucht es, um zu sehen, ob es gut ist oder geht.",
+  "tl_standard": "Versuch oder Prüfung, um zu sehen, ob etwas funktioniert oder gut ist.",
+  "example": "Der erste Versuch war nur eine Probe.",
+  "glosses": {
+   "en": {
+    "simple": "test; trial",
+    "standard": "test; trial — an attempt or check to see if something works"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Proben"
+  }
+ },
+ {
+  "lemma": "Regime",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ʁe.ˈʒiːm/",
+  "tl_simple": "Die Menschen, die ein Land regieren und dort die Macht haben.",
+  "tl_standard": "Gruppe, die ein Land regiert und dort herrscht.",
+  "example": "Das Regime kontrolliert alle Zeitungen im Land.",
+  "glosses": {
+   "en": {
+    "simple": "regime",
+    "standard": "regime — the group ruling a country"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Regime"
+  }
+ },
+ {
+  "lemma": "regional",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/ʁe.ɡjo.ˈnaːl/",
+  "tl_simple": "Etwas gehört zu einem bestimmten Gebiet oder gilt nur dort.",
+  "tl_standard": "Auf ein bestimmtes Gebiet bezogen oder nur dort gültig.",
+  "example": "Wir kaufen gern regionale Produkte vom Markt.",
+  "glosses": {
+   "en": {
+    "simple": "regional",
+    "standard": "regional — relating to a particular area or valid only there"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "rüber",
+  "pos": "adverb",
+  "confidence": 0.92,
+  "pronunciation": "/ˈʁyː.bɐ/",
+  "tl_simple": "Auf die andere Seite, zu einem anderen Ort hin.",
+  "tl_standard": "Umgangssprachlich für herüber oder hinüber, auf die andere Seite.",
+  "example": "Komm bitte rüber zu mir an den Tisch.",
+  "glosses": {
+   "en": {
+    "simple": "over",
+    "standard": "over — colloquial, to the other side or over here"
+   }
+  },
+  "lexical": {
+   "register": "colloquial",
+   "variant": "herüber, hinüber"
+  }
+ },
+ {
+  "lemma": "Saal",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/zaːl/",
+  "tl_simple": "Ein großer Raum, in dem viele Menschen zusammenkommen können.",
+  "tl_standard": "Großer Raum für Versammlungen, Feste oder Veranstaltungen.",
+  "example": "Der Saal ist heute Abend ganz voll.",
+  "glosses": {
+   "en": {
+    "simple": "hall; large room",
+    "standard": "hall; large room — a large room for gatherings or events"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Säle"
+  }
+ },
+ {
+  "lemma": "Schande",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈʃan.də/",
+  "tl_simple": "Etwas bringt einem einen sehr schlechten Ruf.",
+  "tl_standard": "Zustand der Entehrung, bei dem andere schlecht über jemanden denken.",
+  "example": "Diese Tat ist eine Schande für die Stadt.",
+  "glosses": {
+   "en": {
+    "simple": "shame; disgrace",
+    "standard": "shame; disgrace — a state of dishonour in other people's eyes"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die"
+  }
+ },
+ {
+  "lemma": "Scheibe",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈʃaɪ.bə/",
+  "tl_simple": "Ein dünnes, flaches Stück, zum Beispiel von Brot oder Käse.",
+  "tl_standard": "Dünnes, flaches Stück eines Lebensmittels oder Materials.",
+  "example": "Ich esse eine Scheibe Brot mit Käse.",
+  "glosses": {
+   "en": {
+    "simple": "slice",
+    "standard": "slice — a thin, flat piece of food or material"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Scheiben"
+  }
+ },
+ {
+  "lemma": "solo",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/ˈzoː.lo/",
+  "tl_simple": "Man macht etwas allein, ohne Begleitung durch andere Menschen.",
+  "tl_standard": "Allein und ohne Begleitung, besonders bei einem Auftritt.",
+  "example": "Sie singt heute Abend solo auf der Bühne.",
+  "glosses": {
+   "en": {
+    "simple": "solo; alone",
+    "standard": "solo; alone — done alone, without accompaniment"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "Theologie",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/te.o.lo.ˈɡiː/",
+  "tl_simple": "Das Lernen und Nachdenken über Gott, Glauben und Religion.",
+  "tl_standard": "Wissenschaft und Lehre von Gott, Glauben und Religion.",
+  "example": "Er studiert Theologie an der Universität.",
+  "glosses": {
+   "en": {
+    "simple": "theology",
+    "standard": "theology — the study of God, faith and religion"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die"
+  }
+ },
+ {
+  "lemma": "unsicher",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/ˈʊn.zɪ.çɐ/",
+  "tl_simple": "Man weiß nicht genau, ob etwas stimmt oder ob es passieren wird.",
+  "tl_standard": "Nicht sicher, ob etwas stimmt oder geschehen wird.",
+  "example": "Er ist unsicher, ob er morgen kommen kann.",
+  "glosses": {
+   "en": {
+    "simple": "uncertain; unsure",
+    "standard": "uncertain; unsure — not sure whether something is true or will happen"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "verbieten",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/fɛɐ.ˈbiː.tn̩/",
+  "tl_simple": "Man sagt klar, dass jemand etwas nicht tun darf.",
+  "tl_standard": "Ausdrücklich bestimmen, dass jemand etwas nicht tun darf.",
+  "example": "Die Schule verbietet Handys im Unterricht.",
+  "glosses": {
+   "en": {
+    "simple": "to forbid; to ban",
+    "standard": "to forbid; to ban — to state clearly that something is not allowed"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "verbot",
+   "partizip2": "verboten",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false,
+   "present_er": "verbietet"
+  }
+ },
+ {
+  "lemma": "Vorfeld",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈfoːɐ.fɛlt/",
+  "tl_simple": "Die Zeit kurz vor einem wichtigen Ereignis.",
+  "tl_standard": "Zeitabschnitt unmittelbar vor einem wichtigen Ereignis.",
+  "example": "Im Vorfeld der Wahl gab es viele Gespräche.",
+  "glosses": {
+   "en": {
+    "simple": "run-up; lead-up",
+    "standard": "run-up; lead-up — the period just before an important event"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das"
+  }
+ },
+ {
+  "lemma": "Allianz",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/a.ˈljants/",
+  "tl_simple": "Länder oder Gruppen arbeiten zusammen und helfen einander bei gemeinsamen Zielen.",
+  "tl_standard": "Bündnis von Staaten oder Gruppen für gemeinsame Ziele.",
+  "example": "Die Allianz der Länder bleibt weiterhin stark.",
+  "glosses": {
+   "en": {
+    "simple": "alliance",
+    "standard": "alliance — a union of countries or groups for shared aims"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Allianzen"
+  }
+ },
+ {
+  "lemma": "Asyl",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/a.ˈzyːl/",
+  "tl_simple": "Schutz in einem anderen Land, wenn man zu Hause in Gefahr ist.",
+  "tl_standard": "Schutz, den ein Land Menschen gewährt, die vor Gefahr oder Verfolgung fliehen.",
+  "example": "Die Familie sucht Asyl in einem sicheren Land.",
+  "glosses": {
+   "en": {
+    "simple": "asylum",
+    "standard": "asylum — protection given by a country to people fleeing danger"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das"
+  }
+ },
+ {
+  "lemma": "aufpassen",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/ˈaʊf.pa.sn̩/",
+  "tl_simple": "Man ist aufmerksam und achtet auf etwas, damit nichts Schlimmes passiert.",
+  "tl_standard": "Aufmerksam sein und auf etwas achten, um nichts Wichtiges zu verpassen oder Schaden zu vermeiden.",
+  "example": "Pass bitte gut auf den Weg auf!",
+  "glosses": {
+   "en": {
+    "simple": "to pay attention; to watch out",
+    "standard": "to pay attention; to watch out — to be careful and attentive"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "passte auf",
+   "partizip2": "aufgepasst",
+   "auxiliary": "haben",
+   "separable": true,
+   "reflexive": false,
+   "prefix": "auf"
+  }
+ },
+ {
+  "lemma": "ausführlich",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/ˈaʊs.fyːɐ.lɪç/",
+  "tl_simple": "Mit vielen Einzelheiten, sodass man viel darüber erfährt.",
+  "tl_standard": "Mit vielen Einzelheiten und gründlich dargestellt oder erklärt.",
+  "example": "Sie gibt eine ausführliche Antwort auf die Frage.",
+  "glosses": {
+   "en": {
+    "simple": "detailed; thorough",
+    "standard": "detailed; thorough — explained with many details and care"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Ausrüstung",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈaʊs.ʁʏs.tʊŋ/",
+  "tl_simple": "Alle Dinge, die man für eine Arbeit, eine Reise oder einen Sport braucht.",
+  "tl_standard": "Gesamtheit der Gegenstände, die man für eine Tätigkeit benötigt.",
+  "example": "Die Ausrüstung für die Reise ist schon gepackt.",
+  "glosses": {
+   "en": {
+    "simple": "equipment; gear",
+    "standard": "equipment; gear — all the things needed for an activity"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Ausrüstungen"
+  }
+ },
+ {
+  "lemma": "Basketball",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈbaːs.kət.bal/",
+  "tl_simple": "Ein Spiel, bei dem man einen Ball in einen hohen Korb werfen muss.",
+  "tl_standard": "Ballsport, bei dem Spieler einen Ball in einen hohen Korb werfen.",
+  "example": "Wir spielen heute Nachmittag Basketball im Park.",
+  "glosses": {
+   "en": {
+    "simple": "basketball",
+    "standard": "basketball — a sport in which players throw a ball into a high hoop"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der"
+  }
+ }
+]

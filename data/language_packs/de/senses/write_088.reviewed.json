@@ -1,0 +1,540 @@
+[
+  {
+    "lemma": "Mathematik",
+    "pos": "noun",
+    "confidence": 0.95,
+    "pronunciation": "/ma.te.ma.ˈtiːk/",
+    "tl_simple": "Man rechnet mit Zahlen und lernt Formen und Regeln dafür.",
+    "tl_standard": "Wissenschaft von Zahlen, Mengen, Formen und ihren Beziehungen.",
+    "example": "Mathematik fällt ihm leicht.",
+    "glosses": {
+      "en": {
+        "simple": "mathematics; maths",
+        "standard": "mathematics; maths — science of numbers and shapes"
+      }
+    },
+    "lexical": {
+      "gender": "f",
+      "article": "die"
+    }
+  },
+  {
+    "lemma": "mitnehmen",
+    "pos": "verb",
+    "confidence": 0.95,
+    "pronunciation": "/ˈmɪt.neː.mən/",
+    "tl_simple": "Jemand hat eine Person oder Sache bei sich, wenn er irgendwohin geht.",
+    "tl_standard": "Eine Person oder Sache bei einem Weg bei sich haben und mit sich führen.",
+    "example": "Nimm bitte deinen Regenschirm mit!",
+    "glosses": {
+      "en": {
+        "simple": "take along",
+        "standard": "take along — bring someone or something with you"
+      }
+    },
+    "lexical": {
+      "class": "strong",
+      "praeteritum": "nahm mit",
+      "partizip2": "mitgenommen",
+      "auxiliary": "haben",
+      "separable": true,
+      "reflexive": false,
+      "prefix": "mit",
+      "present_er": "nimmt mit",
+      "imperative_du": "nimm mit"
+    }
+  },
+  {
+    "lemma": "Motivation",
+    "pos": "noun",
+    "confidence": 0.93,
+    "pronunciation": "/mo.ti.va.ˈtsjoːn/",
+    "tl_simple": "Grund, warum man etwas gern und mit Kraft tut.",
+    "tl_standard": "Innerer Antrieb, etwas zu tun oder ein Ziel zu erreichen.",
+    "example": "Ihre Motivation zum Lernen ist groß.",
+    "glosses": {
+      "en": {
+        "simple": "motivation",
+        "standard": "motivation — drive or reason for doing something"
+      }
+    },
+    "lexical": {
+      "gender": "f",
+      "article": "die",
+      "plural": "Motivationen"
+    }
+  },
+  {
+    "lemma": "Neubau",
+    "pos": "noun",
+    "confidence": 0.95,
+    "pronunciation": "/ˈnɔʏ.baʊ/",
+    "tl_simple": "Haus oder Gebäude, das gerade erst gebaut wurde.",
+    "tl_standard": "Neu errichtetes Gebäude.",
+    "example": "Der Neubau steht neben der alten Schule.",
+    "glosses": {
+      "en": {
+        "simple": "new building; new-build",
+        "standard": "new building; new-build — recently built building"
+      }
+    },
+    "lexical": {
+      "gender": "m",
+      "article": "der",
+      "plural": "Neubauten"
+    }
+  },
+  {
+    "lemma": "Prinzessin",
+    "pos": "noun",
+    "confidence": 0.95,
+    "pronunciation": "/pʁɪn.ˈtsɛ.sɪn/",
+    "tl_simple": "Mädchen oder Frau aus einer königlichen Familie, oft Tochter eines Königs.",
+    "tl_standard": "Weibliches Mitglied einer königlichen Familie, meist Tochter eines Königs.",
+    "example": "Die Prinzessin winkte den Kindern zu.",
+    "glosses": {
+      "en": {
+        "simple": "princess",
+        "standard": "princess — female member of a royal family"
+      }
+    },
+    "lexical": {
+      "gender": "f",
+      "article": "die",
+      "plural": "Prinzessinnen"
+    }
+  },
+  {
+    "lemma": "probieren",
+    "pos": "verb",
+    "confidence": 0.9,
+    "pronunciation": "/pʁo.ˈbiː.ʁən/",
+    "tl_simple": "Man versucht etwas, um zu sehen, ob es geht oder gefällt.",
+    "tl_standard": "Etwas versuchsweise tun oder prüfen, ob es geeignet ist.",
+    "example": "Probier doch mal diese Jacke.",
+    "glosses": {
+      "en": {
+        "simple": "try; try out",
+        "standard": "try; try out — test something to see if it works or suits"
+      }
+    },
+    "lexical": {
+      "class": "weak",
+      "praeteritum": "probierte",
+      "partizip2": "probiert",
+      "auxiliary": "haben",
+      "separable": false,
+      "reflexive": false
+    }
+  },
+  {
+    "lemma": "Profi",
+    "pos": "noun",
+    "confidence": 0.92,
+    "pronunciation": "/ˈpʁoː.fi/",
+    "tl_simple": "Mensch, der eine Sache als Beruf macht.",
+    "tl_standard": "Person, die eine Tätigkeit beruflich ausübt.",
+    "example": "Er ist Profi und spielt in einer großen Mannschaft.",
+    "glosses": {
+      "en": {
+        "simple": "professional; pro",
+        "standard": "professional; pro — person who does something as a job"
+      }
+    },
+    "lexical": {
+      "gender": "m",
+      "article": "der",
+      "plural": "Profis"
+    }
+  },
+  {
+    "lemma": "Quatsch",
+    "pos": "noun",
+    "confidence": 0.95,
+    "pronunciation": "/kvatʃ/",
+    "tl_simple": "Etwas Dummes oder Falsches, das jemand sagt oder tut.",
+    "tl_standard": "Umgangssprachlich für Unsinn, dummes Gerede oder albernes Verhalten.",
+    "example": "Erzähl keinen Quatsch!",
+    "glosses": {
+      "en": {
+        "simple": "nonsense; rubbish",
+        "standard": "nonsense; rubbish — foolish talk or behaviour (colloquial)"
+      }
+    },
+    "lexical": {
+      "gender": "m",
+      "article": "der",
+      "register": "colloquial"
+    }
+  },
+  {
+    "lemma": "Technologie",
+    "pos": "noun",
+    "confidence": 0.95,
+    "pronunciation": "/tɛç.no.lo.ˈɡiː/",
+    "tl_simple": "Maschinen und Wissen, mit denen Menschen neue Sachen machen und Probleme lösen.",
+    "tl_standard": "Anwendung wissenschaftlicher Erkenntnisse in Geräten, Verfahren und Systemen.",
+    "example": "Neue Technologie verändert unsere Arbeit.",
+    "glosses": {
+      "en": {
+        "simple": "technology",
+        "standard": "technology — machines and methods developed from science"
+      }
+    },
+    "lexical": {
+      "gender": "f",
+      "article": "die",
+      "plural": "Technologien"
+    }
+  },
+  {
+    "lemma": "teilnehmen",
+    "pos": "verb",
+    "confidence": 0.95,
+    "pronunciation": "/ˈtaɪl.neː.mən/",
+    "tl_simple": "Man ist bei etwas dabei und macht mit.",
+    "tl_standard": "Bei einer Veranstaltung oder Tätigkeit dabei sein und sich daran beteiligen.",
+    "example": "Viele Schüler nehmen am Wettbewerb teil.",
+    "glosses": {
+      "en": {
+        "simple": "take part; participate",
+        "standard": "take part; participate — join in an activity or event"
+      }
+    },
+    "lexical": {
+      "class": "strong",
+      "praeteritum": "nahm teil",
+      "partizip2": "teilgenommen",
+      "auxiliary": "haben",
+      "separable": true,
+      "reflexive": false,
+      "prefix": "teil",
+      "present_er": "nimmt teil",
+      "imperative_du": "nimm teil",
+      "government": "an + dative"
+    }
+  },
+  {
+    "lemma": "verbinden",
+    "pos": "verb",
+    "confidence": 0.92,
+    "pronunciation": "/fɛɐ.ˈbɪn.dən/",
+    "tl_simple": "Zwei Sachen oder Menschen werden so zusammengebracht, dass sie miteinander zu tun haben oder aneinander hängen.",
+    "tl_standard": "Zwei Dinge oder Personen miteinander in Kontakt oder Beziehung bringen oder räumlich aneinander anschließen.",
+    "example": "Eine Brücke verbindet die beiden Ufer.",
+    "glosses": {
+      "en": {
+        "simple": "connect; link",
+        "standard": "connect; link — join things or people together"
+      }
+    },
+    "lexical": {
+      "class": "strong",
+      "praeteritum": "verband",
+      "partizip2": "verbunden",
+      "auxiliary": "haben",
+      "separable": false,
+      "reflexive": false
+    }
+  },
+  {
+    "lemma": "Vereinigung",
+    "pos": "noun",
+    "confidence": 0.9,
+    "pronunciation": "/fɛɐ.ˈaɪ.nɪ.ɡʊŋ/",
+    "tl_simple": "Viele Menschen oder Gruppen gehören zusammen und arbeiten für ein gemeinsames Ziel.",
+    "tl_standard": "Zusammenschluss von Personen oder Gruppen mit gemeinsamen Zielen.",
+    "example": "Die Vereinigung hilft Familien in der Stadt.",
+    "glosses": {
+      "en": {
+        "simple": "association; union",
+        "standard": "association; union — organisation of people with shared aims"
+      }
+    },
+    "lexical": {
+      "gender": "f",
+      "article": "die",
+      "plural": "Vereinigungen"
+    }
+  },
+  {
+    "lemma": "Verletzung",
+    "pos": "noun",
+    "confidence": 0.95,
+    "pronunciation": "/fɛɐ.ˈlɛ.tsʊŋ/",
+    "tl_simple": "Schaden am Körper, zum Beispiel eine Wunde oder ein gebrochener Knochen.",
+    "tl_standard": "Schädigung des Körpers, zum Beispiel eine Wunde oder ein Knochenbruch.",
+    "example": "Die Verletzung am Bein heilt langsam.",
+    "glosses": {
+      "en": {
+        "simple": "injury",
+        "standard": "injury — damage or wound to the body"
+      }
+    },
+    "lexical": {
+      "gender": "f",
+      "article": "die",
+      "plural": "Verletzungen"
+    }
+  },
+  {
+    "lemma": "weinen",
+    "pos": "verb",
+    "confidence": 0.95,
+    "pronunciation": "/ˈvaɪ.nən/",
+    "tl_simple": "Tränen kommen aus den Augen, weil man traurig ist, Schmerzen hat oder sich sehr freut.",
+    "tl_standard": "Tränen vergießen, meist aus Trauer, Schmerz oder Rührung.",
+    "example": "Das Baby weint, weil es Hunger hat.",
+    "glosses": {
+      "en": {
+        "simple": "cry; weep",
+        "standard": "cry; weep — shed tears"
+      }
+    },
+    "lexical": {
+      "class": "weak",
+      "praeteritum": "weinte",
+      "partizip2": "geweint",
+      "auxiliary": "haben",
+      "separable": false,
+      "reflexive": false
+    }
+  },
+  {
+    "lemma": "ausführen",
+    "pos": "verb",
+    "confidence": 0.92,
+    "pronunciation": "/ˈaʊs.fyː.ʁən/",
+    "tl_simple": "Man macht eine Aufgabe oder einen Plan wirklich, statt nur darüber zu sprechen.",
+    "tl_standard": "Eine Aufgabe, Anweisung oder einen Plan in die Tat umsetzen.",
+    "example": "Die Firma führt den Plan Schritt für Schritt aus.",
+    "glosses": {
+      "en": {
+        "simple": "carry out; execute",
+        "standard": "carry out; execute — put a task or plan into practice"
+      }
+    },
+    "lexical": {
+      "class": "weak",
+      "praeteritum": "führte aus",
+      "partizip2": "ausgeführt",
+      "auxiliary": "haben",
+      "separable": true,
+      "reflexive": false,
+      "prefix": "aus"
+    }
+  },
+  {
+    "lemma": "Ausstattung",
+    "pos": "noun",
+    "confidence": 0.92,
+    "pronunciation": "/ˈaʊs.ʃta.tʊŋ/",
+    "tl_simple": "Alle Sachen, die in einem Raum oder bei einer Sache dabei sind und die man braucht.",
+    "tl_standard": "Gesamtheit der Geräte, Möbel oder Merkmale, mit denen etwas versehen ist.",
+    "example": "Die Ausstattung der Wohnung ist modern.",
+    "glosses": {
+      "en": {
+        "simple": "equipment; furnishings; fittings",
+        "standard": "equipment; furnishings; fittings — things provided for a room or purpose"
+      }
+    },
+    "lexical": {
+      "gender": "f",
+      "article": "die",
+      "plural": "Ausstattungen"
+    }
+  },
+  {
+    "lemma": "beeinflussen",
+    "pos": "verb",
+    "confidence": 0.95,
+    "pronunciation": "/bə.ˈaɪn.flʊ.sən/",
+    "tl_simple": "Man wirkt auf jemanden oder etwas und verändert dadurch vielleicht, was er denkt oder tut.",
+    "tl_standard": "Auf eine Person oder Sache einwirken und ihre Entwicklung, Meinung oder Entscheidung mitprägen.",
+    "example": "Musik kann unsere Stimmung beeinflussen.",
+    "glosses": {
+      "en": {
+        "simple": "influence",
+        "standard": "influence — affect someone or something, e.g. opinions or decisions"
+      }
+    },
+    "lexical": {
+      "class": "weak",
+      "praeteritum": "beeinflusste",
+      "partizip2": "beeinflusst",
+      "auxiliary": "haben",
+      "separable": false,
+      "reflexive": false
+    }
+  },
+  {
+    "lemma": "begrenzt",
+    "pos": "adjective",
+    "confidence": 0.95,
+    "pronunciation": "/bə.ˈɡʁɛntst/",
+    "tl_simple": "Es gibt nur eine bestimmte Menge oder Zeit davon, nicht mehr.",
+    "tl_standard": "In Menge, Zeit oder Umfang mit einer festen Grenze versehen.",
+    "example": "Die Zahl der Plätze ist begrenzt.",
+    "glosses": {
+      "en": {
+        "simple": "limited",
+        "standard": "limited — restricted in amount, time or extent"
+      }
+    },
+    "lexical": {}
+  },
+  {
+    "lemma": "Beschluss",
+    "pos": "noun",
+    "confidence": 0.93,
+    "pronunciation": "/bə.ˈʃlʊs/",
+    "tl_simple": "Eine Gruppe entscheidet zusammen, was getan werden soll.",
+    "tl_standard": "Förmliche Entscheidung eines Gremiums oder einer Versammlung.",
+    "example": "Der Beschluss wurde gestern gefasst.",
+    "glosses": {
+      "en": {
+        "simple": "decision; resolution",
+        "standard": "decision; resolution — formal decision by a group"
+      }
+    },
+    "lexical": {
+      "gender": "m",
+      "article": "der",
+      "plural": "Beschlüsse"
+    }
+  },
+  {
+    "lemma": "Bestandteil",
+    "pos": "noun",
+    "confidence": 0.95,
+    "pronunciation": "/bə.ˈʃtant.taɪl/",
+    "tl_simple": "Ein Teil, aus dem eine größere Sache besteht.",
+    "tl_standard": "Einzelner Teil, aus dem sich ein Ganzes zusammensetzt.",
+    "example": "Wasser ist ein wichtiger Bestandteil des Körpers.",
+    "glosses": {
+      "en": {
+        "simple": "component; part",
+        "standard": "component; part — one of the parts making up a whole"
+      }
+    },
+    "lexical": {
+      "gender": "m",
+      "article": "der",
+      "plural": "Bestandteile"
+    }
+  },
+  {
+    "lemma": "brechen",
+    "pos": "verb",
+    "confidence": 0.93,
+    "pronunciation": "/ˈbʁɛ.çən/",
+    "tl_simple": "Etwas geht in Stücke, oder man macht, dass es in Stücke geht.",
+    "tl_standard": "Etwas in Stücke gehen lassen oder selbst in Stücke gehen.",
+    "example": "Der Ast bricht unter dem schweren Schnee.",
+    "glosses": {
+      "en": {
+        "simple": "break",
+        "standard": "break — separate into pieces or cause to do so"
+      }
+    },
+    "lexical": {
+      "class": "strong",
+      "praeteritum": "brach",
+      "partizip2": "gebrochen",
+      "auxiliary": "both",
+      "separable": false,
+      "reflexive": false,
+      "present_er": "bricht",
+      "imperative_du": "brich",
+      "auxiliary_note": "sein intransitive, haben transitive"
+    }
+  },
+  {
+    "lemma": "Demo",
+    "pos": "noun",
+    "confidence": 0.93,
+    "pronunciation": "/ˈdeː.mo/",
+    "tl_simple": "Viele Menschen gehen zusammen auf die Straße und zeigen, dass sie für oder gegen etwas sind.",
+    "tl_standard": "Öffentliche Versammlung oder Marsch, um eine Meinung oder Forderung zu zeigen.",
+    "example": "Tausende kamen zur Demo in die Innenstadt.",
+    "glosses": {
+      "en": {
+        "simple": "demonstration; protest march",
+        "standard": "demonstration; protest march — public march expressing an opinion"
+      }
+    },
+    "lexical": {
+      "gender": "f",
+      "article": "die",
+      "plural": "Demos",
+      "note": "short form"
+    }
+  },
+  {
+    "lemma": "Drama",
+    "pos": "noun",
+    "confidence": 0.92,
+    "pronunciation": "/ˈdʁaː.ma/",
+    "tl_simple": "Theaterstück mit ernster, trauriger Handlung.",
+    "tl_standard": "Ernstes Theaterstück oder literarische Gattung für die Bühne.",
+    "example": "Das Drama wird im Theater gespielt.",
+    "glosses": {
+      "en": {
+        "simple": "drama; play",
+        "standard": "drama; play — serious work written for the theatre"
+      }
+    },
+    "lexical": {
+      "gender": "n",
+      "article": "das",
+      "plural": "Dramen"
+    }
+  },
+  {
+    "lemma": "ehren",
+    "pos": "verb",
+    "confidence": 0.95,
+    "pronunciation": "/ˈeː.ʁən/",
+    "tl_simple": "Man zeigt einem Menschen großen Respekt und Anerkennung.",
+    "tl_standard": "Jemandem Achtung und Anerkennung zeigen.",
+    "example": "Die Stadt ehrt die mutige Frau mit einem Preis.",
+    "glosses": {
+      "en": {
+        "simple": "honour; honor",
+        "standard": "honour; honor — show public respect and recognition"
+      }
+    },
+    "lexical": {
+      "class": "weak",
+      "praeteritum": "ehrte",
+      "partizip2": "geehrt",
+      "auxiliary": "haben",
+      "separable": false,
+      "reflexive": false
+    }
+  },
+  {
+    "lemma": "empfangen",
+    "pos": "verb",
+    "confidence": 0.9,
+    "pronunciation": "/ɛm.ˈpfaŋ.ən/",
+    "tl_simple": "Man begrüßt einen Gast freundlich, wenn er ankommt.",
+    "tl_standard": "Einen Gast oder Besucher bei seiner Ankunft begrüßen und aufnehmen.",
+    "example": "Sie empfängt ihre Gäste an der Tür.",
+    "glosses": {
+      "en": {
+        "simple": "welcome; receive (guests)",
+        "standard": "welcome; receive (guests) — greet guests when they arrive"
+      }
+    },
+    "lexical": {
+      "class": "strong",
+      "praeteritum": "empfing",
+      "partizip2": "empfangen",
+      "auxiliary": "haben",
+      "separable": false,
+      "reflexive": false,
+      "present_er": "empfängt"
+    }
+  }
+]

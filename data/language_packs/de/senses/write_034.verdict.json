@@ -1,0 +1,107 @@
+{
+ "ok": 10,
+ "fixed": 15,
+ "skipped": 0,
+ "items": {
+  "See": {
+   "v": "fix",
+   "note": "Dropped large/smaller-than-sea requirements"
+  },
+  "Tor": {
+   "v": "fix",
+   "note": "Dropped large requirement; vehicles allowed"
+  },
+  "täglich": {
+   "v": "ok",
+   "note": "checked against hint; breadth, gloss, IPA and lexical correct"
+  },
+  "verlieren": {
+   "v": "fix",
+   "note": "Dropped not-knowing-where requirement"
+  },
+  "wahr": {
+   "v": "ok",
+   "note": "checked against hint; breadth, gloss, IPA and lexical correct"
+  },
+  "Aktion": {
+   "v": "fix",
+   "note": "Single person allowed, not only a group"
+  },
+  "Anteil": {
+   "v": "fix",
+   "note": "Proportion allowed, not only owned share"
+  },
+  "App": {
+   "v": "fix",
+   "note": "Dropped small/phone-or-computer requirements"
+  },
+  "ausschließlich": {
+   "v": "ok",
+   "note": "checked against hint; breadth, gloss, IPA and lexical correct"
+  },
+  "Beziehung": {
+   "v": "fix",
+   "note": "Dropped knowing-well/loving requirement"
+  },
+  "cool": {
+   "v": "fix",
+   "note": "Dropped young-people/modern requirements"
+  },
+  "froh": {
+   "v": "ok",
+   "note": "checked against hint; breadth, gloss, IPA and lexical correct"
+  },
+  "Funktion": {
+   "v": "fix",
+   "note": "Person allowed as bearer of a function"
+  },
+  "Haut": {
+   "v": "ok",
+   "note": "checked against hint; breadth, gloss, IPA and lexical correct"
+  },
+  "hinten": {
+   "v": "ok",
+   "note": "checked against hint; breadth, gloss, IPA and lexical correct"
+  },
+  "Inhalt": {
+   "v": "ok",
+   "note": "checked against hint; breadth, gloss, IPA and lexical correct"
+  },
+  "Kontrolle": {
+   "v": "fix",
+   "note": "Dropped exactness requirement"
+  },
+  "leisten": {
+   "v": "fix",
+   "note": "Dropped success requirement"
+  },
+  "Rücken": {
+   "v": "fix",
+   "note": "Animal backs allowed; gloss corrected"
+  },
+  "Vergangenheit": {
+   "v": "ok",
+   "note": "checked against hint; breadth, gloss, IPA and lexical correct"
+  },
+  "Vertrauen": {
+   "v": "fix",
+   "note": "Trust in things and competence allowed"
+  },
+  "Zustand": {
+   "v": "ok",
+   "note": "checked against hint; breadth, gloss, IPA and lexical correct"
+  },
+  "aussehen": {
+   "v": "ok",
+   "note": "checked against hint; breadth, gloss, IPA and lexical correct"
+  },
+  "bewusst": {
+   "v": "fix",
+   "note": "Dropped clear-thinking requirement"
+  },
+  "Diskussion": {
+   "v": "fix",
+   "note": "Dropped differing-opinions requirement"
+  }
+ }
+}

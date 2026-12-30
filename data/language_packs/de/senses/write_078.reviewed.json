@@ -1,0 +1,500 @@
+[
+ {
+  "lemma": "ausgehen",
+  "pos": "verb",
+  "confidence": 0.9,
+  "pronunciation": "/ˈaʊs.ɡeː.ən/",
+  "tl_simple": "Das Haus verlassen, um etwas zu unternehmen, zum Beispiel Freunde zu treffen.",
+  "tl_standard": "Das Haus verlassen, um sich zu vergnügen oder etwas zu unternehmen.",
+  "example": "Wir gehen heute Abend zusammen aus.",
+  "glosses": {
+   "en": {
+    "simple": "to go out",
+    "standard": "to go out — to leave home for entertainment or an activity"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "ging aus",
+   "partizip2": "ausgegangen",
+   "auxiliary": "sein",
+   "separable": true,
+   "reflexive": false,
+   "prefix": "aus",
+   "present_er": "geht aus"
+  }
+ },
+ {
+  "lemma": "betonen",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/bə.ˈtoː.nən/",
+  "tl_simple": "Etwas besonders deutlich sagen, damit andere es gut merken.",
+  "tl_standard": "Etwas als besonders wichtig hervorheben.",
+  "example": "Sie betont die Bedeutung des Plans.",
+  "glosses": {
+   "en": {
+    "simple": "to emphasise; to stress",
+    "standard": "to emphasise; to stress — to give special importance to something"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "betonte",
+   "partizip2": "betont",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Datum",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈdaː.tʊm/",
+  "tl_simple": "Der Tag, der Monat und das Jahr, an dem etwas ist oder geschieht.",
+  "tl_standard": "Angabe eines bestimmten Tages mit Tag, Monat und Jahr.",
+  "example": "Das Datum steht oben auf dem Brief.",
+  "glosses": {
+   "en": {
+    "simple": "date",
+    "standard": "date — the day, month and year when something happens"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Daten"
+  }
+ },
+ {
+  "lemma": "Definition",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/de.fi.ni.ˈtsi̯oːn/",
+  "tl_simple": "Eine genaue Erklärung, was ein Wort oder eine Sache bedeutet.",
+  "tl_standard": "Genaue Bestimmung der Bedeutung eines Begriffs.",
+  "example": "Die Definition steht im Wörterbuch.",
+  "glosses": {
+   "en": {
+    "simple": "definition",
+    "standard": "definition — an exact statement of what a word or concept means"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Definitionen"
+  }
+ },
+ {
+  "lemma": "drohen",
+  "pos": "verb",
+  "confidence": 0.9,
+  "pronunciation": "/ˈdʁoː.ən/",
+  "tl_simple": "Jemandem zeigen oder sagen, dass man etwas Schlimmes tun wird.",
+  "tl_standard": "Jemandem ein Übel ankündigen oder in Aussicht stellen.",
+  "example": "Der Mann droht dem Kind mit Strafe.",
+  "glosses": {
+   "en": {
+    "simple": "to threaten",
+    "standard": "to threaten — to warn someone that you will harm or punish them"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "drohte",
+   "partizip2": "gedroht",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Einladung",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈaɪn.laː.dʊŋ/",
+  "tl_simple": "Eine Bitte an jemanden, zu kommen oder mitzumachen.",
+  "tl_standard": "Aufforderung an eine Person, an etwas teilzunehmen oder zu kommen.",
+  "example": "Die Einladung liegt auf dem Tisch.",
+  "glosses": {
+   "en": {
+    "simple": "invitation",
+    "standard": "invitation — a request for someone to come or take part"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Einladungen"
+  }
+ },
+ {
+  "lemma": "endgültig",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/ˈɛnt.ɡʏl.tɪç/",
+  "tl_simple": "So, dass es nicht mehr geändert wird; es bleibt jetzt so.",
+  "tl_standard": "Nicht mehr zu ändern und für immer oder abschließend geltend.",
+  "example": "Die Entscheidung ist jetzt endgültig.",
+  "glosses": {
+   "en": {
+    "simple": "final; definitive",
+    "standard": "final; definitive — settled and not to be changed"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "fair",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/fɛːɐ/",
+  "tl_simple": "Gerecht und ehrlich, sodass alle dieselben Chancen haben und niemand betrogen wird.",
+  "tl_standard": "Gerecht, ehrlich und den Regeln entsprechend gegenüber allen Beteiligten.",
+  "example": "Das Spiel war hart, aber fair.",
+  "glosses": {
+   "en": {
+    "simple": "fair",
+    "standard": "fair — just and honest, with the same rules for everyone"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Finanzierung",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/fi.nan.ˈtsiː.ʁʊŋ/",
+  "tl_simple": "Die Art, wie man das Geld für etwas beschafft und bezahlt.",
+  "tl_standard": "Beschaffung und Bereitstellung der Mittel, die für ein Vorhaben nötig sind.",
+  "example": "Die Finanzierung des Hauses ist schwierig.",
+  "glosses": {
+   "en": {
+    "simple": "financing; funding",
+    "standard": "financing; funding — providing the money needed for a project"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Finanzierungen"
+  }
+ },
+ {
+  "lemma": "gefühlt",
+  "pos": "adjective",
+  "confidence": 0.9,
+  "pronunciation": "/ɡə.ˈfyːlt/",
+  "tl_simple": "So, wie es einem Menschen vorkommt, auch wenn es in Wahrheit anders sein kann.",
+  "tl_standard": "Nach dem subjektiven Empfinden, nicht nach gemessenen Tatsachen.",
+  "example": "Die gefühlte Temperatur ist heute viel niedriger.",
+  "glosses": {
+   "en": {
+    "simple": "perceived; felt",
+    "standard": "perceived; felt; seemingly — as it seems to someone, not as measured"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Gerechtigkeit",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ɡə.ˈʁɛç.tɪç.kaɪt/",
+  "tl_simple": "Wenn alle Menschen fair behandelt werden und jeder bekommt, was ihm zusteht.",
+  "tl_standard": "Grundsatz und Zustand, in dem alle fair behandelt werden und Recht geschieht.",
+  "example": "Die Menschen wünschen sich mehr Gerechtigkeit.",
+  "glosses": {
+   "en": {
+    "simple": "justice; fairness",
+    "standard": "justice; fairness — fair treatment and what is right for everyone"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die"
+  }
+ },
+ {
+  "lemma": "gering",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/ɡə.ˈʁɪŋ/",
+  "tl_simple": "Nur wenig oder klein, zum Beispiel wenig Geld oder ein kleiner Unterschied.",
+  "tl_standard": "In Menge oder Maß klein.",
+  "example": "Der Unterschied ist sehr gering.",
+  "glosses": {
+   "en": {
+    "simple": "slight; small",
+    "standard": "slight; small — little in amount or degree"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Hut",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/huːt/",
+  "tl_simple": "Etwas, das man auf dem Kopf trägt, oft mit einem Rand rundherum.",
+  "tl_standard": "Kopfbedeckung, meist mit Krempe, zum Schutz oder als Schmuck.",
+  "example": "Sein Hut ist schwarz und rund.",
+  "glosses": {
+   "en": {
+    "simple": "hat",
+    "standard": "hat — a covering for the head, often with a brim"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Hüte"
+  }
+ },
+ {
+  "lemma": "Kapitän",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ka.pi.ˈtɛːn/",
+  "tl_simple": "Der Mensch, der ein Schiff oder ein Flugzeug führt und für alle an Bord verantwortlich ist.",
+  "tl_standard": "Person, die ein Schiff oder Flugzeug führt und die Verantwortung trägt.",
+  "example": "Der Kapitän begrüßt die Gäste an Bord.",
+  "glosses": {
+   "en": {
+    "simple": "captain",
+    "standard": "captain — the person in command of a ship or aircraft"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Kapitäne",
+   "feminine": "Kapitänin"
+  }
+ },
+ {
+  "lemma": "klicken",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/ˈklɪ.kən/",
+  "tl_simple": "Auf dem Bildschirm auf etwas drücken, damit der Computer etwas tut.",
+  "tl_standard": "Mit der Maus oder dem Finger eine Stelle auf dem Bildschirm auswählen.",
+  "example": "Klick bitte auf den blauen Link.",
+  "glosses": {
+   "en": {
+    "simple": "to click",
+    "standard": "to click — to press a mouse or tap a screen to select something"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "klickte",
+   "partizip2": "geklickt",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Koalition",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ko.a.li.ˈtsi̯oːn/",
+  "tl_simple": "Wenn Parteien oder Gruppen zusammen arbeiten, um gemeinsam zu regieren oder ein Ziel zu erreichen.",
+  "tl_standard": "Bündnis von Parteien oder Gruppen zur gemeinsamen Regierung oder Zielverfolgung.",
+  "example": "Die Koalition regiert das Land seit einem Jahr.",
+  "glosses": {
+   "en": {
+    "simple": "coalition",
+    "standard": "coalition — parties or groups joining to govern or act together"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Koalitionen"
+  }
+ },
+ {
+  "lemma": "Mode",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈmoː.də/",
+  "tl_simple": "Die Art von Kleidung und Dingen, die gerade viele Menschen schön finden und tragen.",
+  "tl_standard": "Zeitgeschmack in Kleidung und Aussehen, der sich immer wieder ändert.",
+  "example": "Die Mode ändert sich jedes Jahr.",
+  "glosses": {
+   "en": {
+    "simple": "fashion",
+    "standard": "fashion — the style of clothes popular at a particular time"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Moden"
+  }
+ },
+ {
+  "lemma": "Paket",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/pa.ˈkeːt/",
+  "tl_simple": "Dinge, die zusammen verpackt sind, oft für die Post.",
+  "tl_standard": "Verpackte Sendung mit Waren oder Gegenständen, meist per Post verschickt.",
+  "example": "Das Paket steht vor der Tür.",
+  "glosses": {
+   "en": {
+    "simple": "parcel; package",
+    "standard": "parcel; package — a wrapped box or bundle, often sent by post"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Pakete"
+  }
+ },
+ {
+  "lemma": "Perspektive",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/pɛʁ.spɛk.ˈtiː.və/",
+  "tl_simple": "Die Art, wie ein Mensch etwas sieht und darüber denkt; andere Menschen sehen es vielleicht anders.",
+  "tl_standard": "Blickwinkel, aus dem jemand eine Sache betrachtet und beurteilt.",
+  "example": "Aus ihrer Perspektive ist der Plan gut.",
+  "glosses": {
+   "en": {
+    "simple": "perspective",
+    "standard": "perspective — a particular way of seeing or judging things"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Perspektiven"
+  }
+ },
+ {
+  "lemma": "rauchen",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/ˈʁaʊ.xən/",
+  "tl_simple": "Eine Zigarette oder Ähnliches anzünden und den Rauch einatmen.",
+  "tl_standard": "Tabak oder Ähnliches verbrennen und den Rauch einatmen.",
+  "example": "Er raucht nie im Haus.",
+  "glosses": {
+   "en": {
+    "simple": "to smoke",
+    "standard": "to smoke — to breathe in smoke from a cigarette or similar"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "rauchte",
+   "partizip2": "geraucht",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Regelung",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈʁeː.ɡə.lʊŋ/",
+  "tl_simple": "Eine feste Abmachung oder Vorschrift, die sagt, wie etwas gemacht werden soll.",
+  "tl_standard": "Festlegung, wie ein Sachverhalt geordnet oder gehandhabt wird.",
+  "example": "Die neue Regelung gilt ab morgen.",
+  "glosses": {
+   "en": {
+    "simple": "regulation; arrangement",
+    "standard": "regulation; arrangement — a rule or arrangement for how something is handled"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Regelungen"
+  }
+ },
+ {
+  "lemma": "Teufel",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈtɔʏ.fəl/",
+  "tl_simple": "Im Glauben und in Geschichten ein böser Geist, der Menschen zu schlechten Dingen bringen will.",
+  "tl_standard": "Böse Gestalt in Religion und Sage, die als Gegner des Guten gilt.",
+  "example": "Der Teufel kommt in vielen alten Geschichten vor.",
+  "glosses": {
+   "en": {
+    "simple": "devil",
+    "standard": "devil — an evil being in religion and stories"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Teufel"
+  }
+ },
+ {
+  "lemma": "umgehen",
+  "pos": "verb",
+  "confidence": 0.88,
+  "pronunciation": "/ˈʊm.ɡeː.ən/",
+  "tl_simple": "Sich gegenüber einem Menschen oder einer Sache auf eine bestimmte Art verhalten.",
+  "tl_standard": "Sich gegenüber Personen oder Sachen in bestimmter Weise verhalten oder sie handhaben.",
+  "example": "Sie geht gut mit Kindern um.",
+  "glosses": {
+   "en": {
+    "simple": "to deal with; to handle",
+    "standard": "to deal with; to handle — to treat or manage people or things"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "ging um",
+   "partizip2": "umgegangen",
+   "auxiliary": "sein",
+   "separable": true,
+   "reflexive": false,
+   "prefix": "um",
+   "present_er": "geht um"
+  }
+ },
+ {
+  "lemma": "vermisst",
+  "pos": "adjective",
+  "confidence": 0.92,
+  "pronunciation": "/fɛɐ.ˈmɪst/",
+  "tl_simple": "Ein Mensch ist weg und niemand weiß, wo er ist; man sucht ihn.",
+  "tl_standard": "Als verschwunden gemeldet und noch nicht gefunden.",
+  "example": "Die Polizei sucht das vermisste Kind.",
+  "glosses": {
+   "en": {
+    "simple": "missing",
+    "standard": "missing — disappeared and not yet found, of a person"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "vorgesehen",
+  "pos": "adjective",
+  "confidence": 0.9,
+  "pronunciation": "/ˈfoːɐ.ɡə.zeː.ən/",
+  "tl_simple": "Für einen bestimmten Zweck geplant oder bestimmt, zum Beispiel ein Raum für Gäste.",
+  "tl_standard": "Für einen bestimmten Zweck geplant oder bestimmt.",
+  "example": "Der Raum ist für Gäste vorgesehen.",
+  "glosses": {
+   "en": {
+    "simple": "intended; planned",
+    "standard": "intended; planned — meant for a particular purpose"
+   }
+  },
+  "lexical": {}
+ }
+]

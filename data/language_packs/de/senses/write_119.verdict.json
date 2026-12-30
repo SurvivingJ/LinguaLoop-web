@@ -1,0 +1,107 @@
+{
+ "ok": 15,
+ "fixed": 10,
+ "skipped": 0,
+ "items": {
+  "Schrank": {
+   "v": "fix",
+   "note": "removed tall-only narrowing"
+  },
+  "steigern": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "streichen": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Treue": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Trick": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "untereinander": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "vergleichsweise": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Verkäufer": {
+   "v": "fix",
+   "note": "broadened beyond shop/professional seller to any seller"
+  },
+  "Vision": {
+   "v": "fix",
+   "note": "vision need not be of a good future"
+  },
+  "wehren": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Zelle": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "angemessen": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "anlegen": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "attraktiv": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Aufruf": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "bedeckt": {
+   "v": "fix",
+   "note": "removed second sense overcast smuggled into glosses"
+  },
+  "beeindruckt": {
+   "v": "fix",
+   "note": "removed merely-typical not forgetting"
+  },
+  "Benzin": {
+   "v": "fix",
+   "note": "broadened beyond car engines"
+  },
+  "Camp": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "denkbar": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "drinnen": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Empfänger": {
+   "v": "fix",
+   "note": "tl_simple list excluded e.g. money recipients; broadened"
+  },
+  "Experiment": {
+   "v": "fix",
+   "note": "removed science-only narrowing"
+  },
+  "fleißig": {
+   "v": "fix",
+   "note": "hard-working need not be enjoyed (gern removed)"
+  },
+  "freilich": {
+   "v": "fix",
+   "note": "removed second sense of course joined in standard/glosses; concessive sense kept"
+  }
+ }
+}

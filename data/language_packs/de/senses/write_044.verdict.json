@@ -1,0 +1,107 @@
+{
+ "ok": 14,
+ "fixed": 11,
+ "skipped": 0,
+ "items": {
+  "Mail": {
+   "v": "fix",
+   "note": "breadth: email is a message, not only a letter via computer/phone"
+  },
+  "Masse": {
+   "v": "fix",
+   "note": "breadth/one sense: large quantity; example aligned"
+  },
+  "melden": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "mitten": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Schiff": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "seitdem": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "sowieso": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Stiftung": {
+   "v": "fix",
+   "note": "breadth: purpose need not be a good cause"
+  },
+  "unmöglich": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "verdammt": {
+   "v": "fix",
+   "note": "IPA ver-"
+  },
+  "vollständig": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "ah": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "anfangen": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Beruf": {
+   "v": "fix",
+   "note": "example naturalness"
+  },
+  "Computer": {
+   "v": "fix",
+   "note": "breadth: computer need not have screen/keyboard or be for writing/playing"
+  },
+  "Finger": {
+   "v": "fix",
+   "note": "breadth: not all fingers are long (thumb)"
+  },
+  "Fleisch": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "fliegen": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Geist": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "halb": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "offiziell": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Roman": {
+   "v": "fix",
+   "note": "breadth: novel need not be a physical book"
+  },
+  "Stein": {
+   "v": "fix",
+   "note": "breadth: stone need not come from earth/mountain"
+  },
+  "unabhängig": {
+   "v": "fix",
+   "note": "breadth: independence is not only deciding/no one telling you what to do"
+  },
+  "Verhältnis": {
+   "v": "fix",
+   "note": "one sense relationship (people); IPA ver-"
+  }
+ }
+}

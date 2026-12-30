@@ -1,0 +1,505 @@
+[
+ {
+  "lemma": "Mission",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/mɪ.ˈsjoːn/",
+  "tl_simple": "Es ist eine wichtige Aufgabe, für die Menschen an einen anderen Ort gehen.",
+  "tl_standard": "Wichtiger Auftrag, für den eine Gruppe an einen anderen Ort entsandt wird.",
+  "example": "Die Mission zum Mond beginnt im nächsten Jahr.",
+  "glosses": {
+   "en": {
+    "simple": "mission",
+    "standard": "mission; important task a group is sent away to carry out"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Missionen"
+  }
+ },
+ {
+  "lemma": "Nachmittag",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈnaːx.mɪ.taːk/",
+  "tl_simple": "Es ist die Zeit nach dem Mittagessen bis zum Abend.",
+  "tl_standard": "Tageszeit zwischen Mittag und Abend.",
+  "example": "Am Nachmittag spielen die Kinder im Garten.",
+  "glosses": {
+   "en": {
+    "simple": "afternoon",
+    "standard": "afternoon; part of the day between midday and evening"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Nachmittage"
+  }
+ },
+ {
+  "lemma": "null",
+  "pos": "numeral",
+  "confidence": 0.96,
+  "pronunciation": "/ˈnʊl/",
+  "tl_simple": "Es ist die Zahl vor der Eins. Sie heißt: gar nichts ist da.",
+  "tl_standard": "Zahl, die für kein einziges Stück oder keinen Wert steht.",
+  "example": "Die Temperatur liegt heute bei null Grad.",
+  "glosses": {
+   "en": {
+    "simple": "zero",
+    "standard": "zero; the number standing for nothing at all"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Pass",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ˈpas/",
+  "tl_simple": "Es ist ein kleines Buch mit einem Foto. Man braucht es, wenn man in ein fremdes Land fährt.",
+  "tl_standard": "Amtliches Dokument mit Foto, das die Person ausweist und Reisen ins Ausland erlaubt.",
+  "example": "Mein Pass liegt noch zu Hause auf dem Tisch.",
+  "glosses": {
+   "en": {
+    "simple": "passport",
+    "standard": "passport; official document with a photo for travel abroad"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Pässe"
+  }
+ },
+ {
+  "lemma": "Pflicht",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈpflɪçt/",
+  "tl_simple": "Man muss es tun, weil es eine Regel sagt oder weil es richtig ist.",
+  "tl_standard": "Aufgabe oder Verhalten, zu dem man durch Regeln oder Verantwortung gebunden ist.",
+  "example": "Es ist seine Pflicht, den Kindern zu helfen.",
+  "glosses": {
+   "en": {
+    "simple": "duty; obligation",
+    "standard": "duty; obligation, something one is bound to do"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Pflichten"
+  }
+ },
+ {
+  "lemma": "Ruf",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ˈʁuːf/",
+  "tl_simple": "Es ist das, was viele Menschen über eine Person oder Firma denken und sagen.",
+  "tl_standard": "Ansehen einer Person oder Firma in der Öffentlichkeit.",
+  "example": "Die Firma hat einen guten Ruf in der Stadt.",
+  "glosses": {
+   "en": {
+    "simple": "reputation",
+    "standard": "reputation; what the public thinks and says about someone"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der"
+  }
+ },
+ {
+  "lemma": "rufen",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/ˈʁuː.fən/",
+  "tl_simple": "Man sagt laut einen Namen, damit eine Person kommt oder zuhört.",
+  "tl_standard": "Laut sprechen, damit jemand kommt, hört oder antwortet.",
+  "example": "Sie ruft den Hund laut aus dem Garten.",
+  "glosses": {
+   "en": {
+    "simple": "to call; to shout",
+    "standard": "to call; to shout so that someone comes or listens"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "rief",
+   "partizip2": "gerufen",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "singen",
+  "pos": "verb",
+  "confidence": 0.96,
+  "pronunciation": "/ˈzɪŋ.ən/",
+  "tl_simple": "Man macht mit der Stimme Töne und Worte zu einem Lied.",
+  "tl_standard": "Mit der Stimme eine Melodie, meist mit Worten, hervorbringen.",
+  "example": "Die Kinder singen ein Lied in der Schule.",
+  "glosses": {
+   "en": {
+    "simple": "to sing",
+    "standard": "to sing; to produce a melody with the voice"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "sang",
+   "partizip2": "gesungen",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Zeug",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ˈtsɔʏk/",
+  "tl_simple": "Es sind Sachen aller Art, die man nicht einzeln nennen will.",
+  "tl_standard": "Gesamtheit von Dingen aller Art, die man nicht einzeln benennt.",
+  "example": "Räum bitte dein Zeug vom Tisch weg.",
+  "glosses": {
+   "en": {
+    "simple": "stuff; things",
+    "standard": "stuff; things of all kinds not named individually"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das"
+  }
+ },
+ {
+  "lemma": "Zeuge",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈtsɔʏ.ɡə/",
+  "tl_simple": "Diese Person hat etwas gesehen und kann später davon erzählen.",
+  "tl_standard": "Person, die ein Geschehen selbst gesehen hat und darüber Auskunft geben kann.",
+  "example": "Der Zeuge erzählt der Polizei alles genau.",
+  "glosses": {
+   "en": {
+    "simple": "witness",
+    "standard": "witness; person who saw an event and can report it"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Zeugen",
+   "feminine": "Zeugin",
+   "declension": "weak (n-declension)"
+  }
+ },
+ {
+  "lemma": "anscheinend",
+  "pos": "adverb",
+  "confidence": 0.93,
+  "pronunciation": "/ˈan.ʃaɪ.nənt/",
+  "tl_simple": "Es sieht so aus, als wäre es wahr, aber man weiß es nicht ganz sicher.",
+  "tl_standard": "Dem äußeren Eindruck nach vermutlich, ohne sichere Kenntnis.",
+  "example": "Er ist anscheinend schon zu Hause angekommen.",
+  "glosses": {
+   "en": {
+    "simple": "apparently",
+    "standard": "apparently; seemingly, judging by outward signs"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Bar",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈbaːɐ/",
+  "tl_simple": "Dort kann man abends etwas trinken und mit Freunden sitzen.",
+  "tl_standard": "Lokal, in dem vor allem am Abend Getränke ausgeschenkt werden.",
+  "example": "Wir treffen uns heute Abend in einer Bar.",
+  "glosses": {
+   "en": {
+    "simple": "bar",
+    "standard": "bar; place serving drinks, especially in the evening"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Bars"
+  }
+ },
+ {
+  "lemma": "Beweis",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/bə.ˈvaɪs/",
+  "tl_simple": "Er zeigt klar, dass etwas wahr ist oder dass eine Person etwas getan hat.",
+  "tl_standard": "Tatsache oder Gegenstand, der die Wahrheit einer Behauptung belegt.",
+  "example": "Die Polizei hat einen klaren Beweis gefunden.",
+  "glosses": {
+   "en": {
+    "simple": "proof; evidence",
+    "standard": "proof; evidence that shows a claim is true"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Beweise"
+  }
+ },
+ {
+  "lemma": "breit",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈbʁaɪt/",
+  "tl_simple": "Es geht weit von einer Seite zur anderen, wie eine große Straße.",
+  "tl_standard": "Eine große Ausdehnung von einer Seite zur anderen habend.",
+  "example": "Der Fluss ist hier sehr breit und tief.",
+  "glosses": {
+   "en": {
+    "simple": "wide; broad",
+    "standard": "wide; broad, extending far from side to side"
+   }
+  },
+  "lexical": {
+   "comparative": "breiter",
+   "superlative": "am breitesten"
+  }
+ },
+ {
+  "lemma": "Droge",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ˈdʁoː.ɡə/",
+  "tl_simple": "Es ist ein Stoff, der den Körper und das Denken stark ändert und oft verboten ist.",
+  "tl_standard": "Stoff, der auf Körper und Bewusstsein wirkt und oft abhängig macht oder verboten ist.",
+  "example": "Diese Droge ist in vielen Ländern verboten.",
+  "glosses": {
+   "en": {
+    "simple": "drug",
+    "standard": "drug; substance affecting body and mind, often illegal"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Drogen"
+  }
+ },
+ {
+  "lemma": "enden",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/ˈɛn.dən/",
+  "tl_simple": "Etwas hört auf und geht nicht weiter.",
+  "tl_standard": "Zu Ende gehen und nicht weiter dauern.",
+  "example": "Der Film endet um zehn Uhr abends.",
+  "glosses": {
+   "en": {
+    "simple": "to end",
+    "standard": "to end; to come to a close and not continue"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "endete",
+   "partizip2": "geendet",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "ersetzen",
+  "pos": "verb",
+  "confidence": 0.93,
+  "pronunciation": "/ɛɐ.ˈzɛt.sən/",
+  "tl_simple": "Man nimmt eine neue Sache an die Stelle einer alten Sache.",
+  "tl_standard": "Etwas Altes oder Fehlendes durch etwas Neues austauschen.",
+  "example": "Sie ersetzt das alte Handy durch ein neues.",
+  "glosses": {
+   "en": {
+    "simple": "to replace",
+    "standard": "to replace; to put something new in place of the old"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "ersetzte",
+   "partizip2": "ersetzt",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Geschenk",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ɡə.ˈʃɛŋk/",
+  "tl_simple": "Man gibt es einer Person, um ihr eine Freude zu machen, zum Beispiel am Geburtstag.",
+  "tl_standard": "Sache, die man jemandem ohne Bezahlung gibt, um ihm eine Freude zu machen.",
+  "example": "Das Geschenk für meine Mutter liegt hier.",
+  "glosses": {
+   "en": {
+    "simple": "gift; present",
+    "standard": "gift; present given to make someone happy"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Geschenke"
+  }
+ },
+ {
+  "lemma": "großartig",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/ˈɡʁoːs.aːɐ.tɪç/",
+  "tl_simple": "Es ist sehr gut und macht einen starken Eindruck auf alle.",
+  "tl_standard": "Außergewöhnlich gut und beeindruckend in Art oder Wirkung.",
+  "example": "Das Konzert gestern war wirklich großartig.",
+  "glosses": {
+   "en": {
+    "simple": "great; magnificent",
+    "standard": "great; magnificent, exceptionally good and impressive"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Kommunikation",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/kɔ.mu.ni.ka.ˈtsjoːn/",
+  "tl_simple": "Menschen sprechen, schreiben oder zeigen sich Dinge und verstehen sich so.",
+  "tl_standard": "Austausch von Nachrichten und Gedanken zwischen Menschen durch Sprache oder Zeichen.",
+  "example": "Gute Kommunikation hilft bei jeder Arbeit.",
+  "glosses": {
+   "en": {
+    "simple": "communication",
+    "standard": "communication; exchange of messages and thoughts between people"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die"
+  }
+ },
+ {
+  "lemma": "lauten",
+  "pos": "verb",
+  "confidence": 0.9,
+  "pronunciation": "/ˈlaʊ.tən/",
+  "tl_simple": "So sind die genauen Worte eines Satzes oder einer Antwort.",
+  "tl_standard": "Einen bestimmten Wortlaut haben; in bestimmter Weise formuliert sein.",
+  "example": "Seine Antwort lautet einfach ja.",
+  "glosses": {
+   "en": {
+    "simple": "to read; to be worded",
+    "standard": "to read; to be worded in a particular way"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "lautete",
+   "partizip2": "gelautet",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Leser",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈleː.zɐ/",
+  "tl_simple": "Diese Person liest ein Buch, eine Zeitung oder einen Text.",
+  "tl_standard": "Person, die einen Text, ein Buch oder eine Zeitung liest.",
+  "example": "Jeder Leser findet hier ein gutes Buch.",
+  "glosses": {
+   "en": {
+    "simple": "reader",
+    "standard": "reader; person who reads a book, paper or text"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Leser",
+   "feminine": "Leserin"
+  }
+ },
+ {
+  "lemma": "Manager",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈmɛ.nɪ.dʒɐ/",
+  "tl_simple": "Diese Person führt eine Firma oder eine Gruppe und trifft wichtige Pläne.",
+  "tl_standard": "Person, die ein Unternehmen oder einen Bereich leitet und Entscheidungen trifft.",
+  "example": "Der Manager führt ein großes Team in der Firma.",
+  "glosses": {
+   "en": {
+    "simple": "manager",
+    "standard": "manager; person who runs a company or a team"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Manager",
+   "feminine": "Managerin"
+  }
+ },
+ {
+  "lemma": "Mühe",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ˈmyː.ə/",
+  "tl_simple": "Man arbeitet hart und gibt viel Kraft für eine Sache.",
+  "tl_standard": "Anstrengung und Aufwand, die man für etwas aufbringt.",
+  "example": "Mit viel Mühe schafft er die schwere Aufgabe.",
+  "glosses": {
+   "en": {
+    "simple": "effort; trouble",
+    "standard": "effort; trouble taken to achieve something"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Mühen"
+  }
+ },
+ {
+  "lemma": "Rang",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ˈʁaŋ/",
+  "tl_simple": "Er sagt, wie hoch eine Person in einer Gruppe oder bei der Arbeit steht.",
+  "tl_standard": "Stellung einer Person in einer Ordnung nach Wichtigkeit oder Leistung.",
+  "example": "Sie hat einen hohen Rang in der Firma.",
+  "glosses": {
+   "en": {
+    "simple": "rank",
+    "standard": "rank; position in an order of importance or achievement"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Ränge"
+  }
+ }
+]

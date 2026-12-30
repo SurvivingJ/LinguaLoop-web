@@ -1,0 +1,107 @@
+{
+ "ok": 13,
+ "fixed": 12,
+ "skipped": 0,
+ "items": {
+  "Strafe": {
+   "v": "ok",
+   "note": "checked against hint; breadth, IPA, lexical and glosses correct"
+  },
+  "Sturm": {
+   "v": "ok",
+   "note": "checked against hint; breadth, IPA, lexical and glosses correct"
+  },
+  "verheiratet": {
+   "v": "fix",
+   "note": "tl_simple required living together; removed"
+  },
+  "Verlust": {
+   "v": "fix",
+   "note": "removed resulting-damage second sense from tl_standard"
+  },
+  "verpassen": {
+   "v": "ok",
+   "note": "checked against hint; breadth, IPA, lexical and glosses correct"
+  },
+  "versehen": {
+   "v": "fix",
+   "note": "tl_simple required everything needed; government style"
+  },
+  "verzichten": {
+   "v": "fix",
+   "note": "government style to match pack"
+  },
+  "via": {
+   "v": "ok",
+   "note": "checked against hint; breadth, IPA, lexical and glosses correct"
+  },
+  "warm": {
+   "v": "fix",
+   "note": "warm defined as hot; corrected breadth"
+  },
+  "Webseite": {
+   "v": "fix",
+   "note": "removed website (whole site) from gloss; page only"
+  },
+  "Zeitraum": {
+   "v": "fix",
+   "note": "tl_simple used spatial Strecke for time"
+  },
+  "Zustimmung": {
+   "v": "ok",
+   "note": "checked against hint; breadth, IPA, lexical and glosses correct"
+  },
+  "Abschnitt": {
+   "v": "ok",
+   "note": "checked against hint; breadth, IPA, lexical and glosses correct"
+  },
+  "Alltag": {
+   "v": "ok",
+   "note": "checked against hint; breadth, IPA, lexical and glosses correct"
+  },
+  "anfangs": {
+   "v": "ok",
+   "note": "checked against hint; breadth, IPA, lexical and glosses correct"
+  },
+  "angesehen": {
+   "v": "ok",
+   "note": "checked against hint; breadth, IPA, lexical and glosses correct"
+  },
+  "Auflage": {
+   "v": "fix",
+   "note": "removed edition sense from gloss/example; print run only"
+  },
+  "ausreichend": {
+   "v": "ok",
+   "note": "checked against hint; breadth, IPA, lexical and glosses correct"
+  },
+  "betroffen": {
+   "v": "fix",
+   "note": "tl_simple required bad/life-changing; dubious comparatives removed"
+  },
+  "Brot": {
+   "v": "fix",
+   "note": "removed sliced requirement and loaf gloss"
+  },
+  "derjenige": {
+   "v": "ok",
+   "note": "checked against hint; breadth, IPA, lexical and glosses correct"
+  },
+  "Einwohner": {
+   "v": "fix",
+   "note": "tl_standard required permanent residence"
+  },
+  "elf": {
+   "v": "ok",
+   "note": "checked against hint; breadth, IPA, lexical and glosses correct"
+  },
+  "ernsthaft": {
+   "v": "fix",
+   "note": "joined earnest person and grave matter; kept serious sense of example"
+  },
+  "feststellen": {
+   "v": "ok",
+   "note": "checked against hint; breadth, IPA, lexical and glosses correct"
+  }
+ }
+}

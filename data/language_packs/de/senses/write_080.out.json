@@ -1,0 +1,499 @@
+[
+ {
+  "lemma": "schwimmen",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/ˈʃvɪ.mən/",
+  "tl_simple": "Sich im Wasser mit Armen und Beinen bewegen, ohne den Boden zu berühren.",
+  "tl_standard": "Sich durch Bewegungen von Armen und Beinen im Wasser fortbewegen.",
+  "example": "Die Kinder schwimmen im See.",
+  "glosses": {
+   "en": {
+    "simple": "to swim",
+    "standard": "to swim — to move through water using arms and legs"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "schwamm",
+   "partizip2": "geschwommen",
+   "auxiliary": "sein",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "spüren",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/ˈʃpyː.ʁən/",
+  "tl_simple": "Etwas mit dem Körper oder im Herzen fühlen, auch wenn man es nicht sieht.",
+  "tl_standard": "Etwas körperlich oder innerlich wahrnehmen und empfinden.",
+  "example": "Ich spüre die Kälte an meinen Händen.",
+  "glosses": {
+   "en": {
+    "simple": "to feel; to sense",
+    "standard": "to feel; to sense — to perceive something physically or inwardly"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "spürte",
+   "partizip2": "gespürt",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Verbesserung",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/fɛɐ.ˈbɛ.sə.ʁʊŋ/",
+  "tl_simple": "Wenn etwas besser wird als vorher oder man es besser macht.",
+  "tl_standard": "Änderung, durch die etwas besser wird, oder das Besserwerden selbst.",
+  "example": "Die Verbesserung ist deutlich zu sehen.",
+  "glosses": {
+   "en": {
+    "simple": "improvement",
+    "standard": "improvement — a change that makes something better"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Verbesserungen"
+  }
+ },
+ {
+  "lemma": "Versicherung",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/fɛɐ.ˈzɪ.çə.ʁʊŋ/",
+  "tl_simple": "Ein Vertrag: Man zahlt regelmäßig Geld, und wenn etwas Schlimmes geschieht, hilft eine Firma mit Geld.",
+  "tl_standard": "Vertrag, bei dem eine Gesellschaft gegen Beiträge Schäden oder Risiken übernimmt.",
+  "example": "Die Versicherung zahlt nach dem Unfall.",
+  "glosses": {
+   "en": {
+    "simple": "insurance",
+    "standard": "insurance — a contract that pays out after loss or damage"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Versicherungen"
+  }
+ },
+ {
+  "lemma": "Versorgung",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/fɛɐ.ˈzɔʁ.ɡʊŋ/",
+  "tl_simple": "Wenn Menschen alles bekommen, was sie zum Leben brauchen, zum Beispiel Essen, Wasser und Hilfe.",
+  "tl_standard": "Bereitstellung der Güter und Leistungen, die Menschen zum Leben brauchen.",
+  "example": "Die Versorgung der Stadt mit Wasser ist sicher.",
+  "glosses": {
+   "en": {
+    "simple": "supply; provision",
+    "standard": "supply; provision — providing people with what they need to live"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die"
+  }
+ },
+ {
+  "lemma": "Veröffentlichung",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/fɛɐ.ˈœ.fənt.lɪ.çʊŋ/",
+  "tl_simple": "Wenn ein Buch, ein Text oder eine Nachricht für alle Menschen herauskommt und gelesen werden kann.",
+  "tl_standard": "Herausgabe eines Werkes oder einer Mitteilung an die Öffentlichkeit.",
+  "example": "Die Veröffentlichung des Buches ist im Herbst.",
+  "glosses": {
+   "en": {
+    "simple": "publication",
+    "standard": "publication — making a book or announcement available to the public"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Veröffentlichungen"
+  }
+ },
+ {
+  "lemma": "übergeben",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/yː.bɐ.ˈɡeː.bən/",
+  "tl_simple": "Etwas in die Hand einer anderen Person geben, damit es nun ihr gehört oder ihre Aufgabe ist.",
+  "tl_standard": "Etwas einer anderen Person aushändigen oder in ihre Verantwortung geben.",
+  "example": "Sie übergibt ihm den Schlüssel.",
+  "glosses": {
+   "en": {
+    "simple": "to hand over; to transfer",
+    "standard": "to hand over; to transfer — to give something into another person's care"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "übergab",
+   "partizip2": "übergeben",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false,
+   "present_er": "übergibt",
+   "imperative_du": "übergib"
+  }
+ },
+ {
+  "lemma": "überlassen",
+  "pos": "verb",
+  "confidence": 0.9,
+  "pronunciation": "/yː.bɐ.ˈla.sən/",
+  "tl_simple": "Jemandem etwas geben oder eine Entscheidung für ihn lassen, ohne sich weiter darum zu kümmern.",
+  "tl_standard": "Etwas einer anderen Person zur Verfügung stellen oder ihr eine Entscheidung anvertrauen.",
+  "example": "Ich überlasse dir die Entscheidung.",
+  "glosses": {
+   "en": {
+    "simple": "to leave to someone; to entrust",
+    "standard": "to leave to someone; to entrust — to let another person have or decide"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "überließ",
+   "partizip2": "überlassen",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false,
+   "present_er": "überlässt"
+  }
+ },
+ {
+  "lemma": "üblich",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/ˈyːp.lɪç/",
+  "tl_simple": "So, wie es fast immer gemacht wird und wie es alle kennen.",
+  "tl_standard": "Der allgemeinen Gewohnheit entsprechend und häufig vorkommend.",
+  "example": "Das ist hier ein üblicher Weg.",
+  "glosses": {
+   "en": {
+    "simple": "usual; customary",
+    "standard": "usual; customary — normal and commonly done"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Aussicht",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ˈaʊs.zɪçt/",
+  "tl_simple": "Was man von einem Ort aus weit sehen kann, zum Beispiel Berge oder das Meer.",
+  "tl_standard": "Blick von einem Standpunkt aus auf eine Landschaft oder Umgebung.",
+  "example": "Die Aussicht vom Berg ist wunderbar.",
+  "glosses": {
+   "en": {
+    "simple": "view",
+    "standard": "view — what can be seen from a particular place"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Aussichten"
+  }
+ },
+ {
+  "lemma": "Bauch",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/baʊx/",
+  "tl_simple": "Der runde Teil vorne am Körper unter der Brust, in dem das Essen landet.",
+  "tl_standard": "Vorderer Teil des Rumpfes unterhalb der Brust mit den Verdauungsorganen.",
+  "example": "Mein Bauch tut nach dem Essen weh.",
+  "glosses": {
+   "en": {
+    "simple": "stomach; belly",
+    "standard": "stomach; belly — the front of the body below the chest"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Bäuche"
+  }
+ },
+ {
+  "lemma": "beziehungsweise",
+  "pos": "adverb",
+  "confidence": 0.88,
+  "pronunciation": "/bə.ˈtsiː.ʊŋs.vaɪ.zə/",
+  "tl_simple": "Es verbindet zwei Dinge und sagt genauer, was gemeint ist, oft: oder besser gesagt.",
+  "tl_standard": "Verbindet Angaben und präzisiert sie im Sinne von genauer gesagt oder jeweils.",
+  "example": "Er kommt morgen beziehungsweise am Freitag.",
+  "glosses": {
+   "en": {
+    "simple": "or rather; respectively",
+    "standard": "or rather; respectively — more precisely, or in each case"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Cent",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/tsɛnt/",
+  "tl_simple": "Ein kleines Geldstück; hundert davon sind ein Euro.",
+  "tl_standard": "Kleinste Münzeinheit des Euro, von der hundert einen Euro ergeben.",
+  "example": "Das Brot kostet einen Cent mehr.",
+  "glosses": {
+   "en": {
+    "simple": "cent",
+    "standard": "cent — a euro coin worth a hundredth of a euro"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Cents"
+  }
+ },
+ {
+  "lemma": "divers",
+  "pos": "adjective",
+  "confidence": 0.9,
+  "pronunciation": "/di.ˈvɛʁs/",
+  "tl_simple": "Verschieden und nicht alle gleich; es gibt mehrere Arten davon.",
+  "tl_standard": "Verschiedenartig und in mehreren Formen oder Arten vorhanden.",
+  "example": "Es gibt diverse Gründe für den Plan.",
+  "glosses": {
+   "en": {
+    "simple": "various; diverse",
+    "standard": "various; diverse — of several different kinds"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Entfernung",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ɛnt.ˈfɛʁ.nʊŋ/",
+  "tl_simple": "Wie weit ein Ort von einem anderen Ort weg ist.",
+  "tl_standard": "Abstand zwischen zwei Punkten oder Orten.",
+  "example": "Die Entfernung zur Stadt ist groß.",
+  "glosses": {
+   "en": {
+    "simple": "distance",
+    "standard": "distance — how far apart two places or points are"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Entfernungen"
+  }
+ },
+ {
+  "lemma": "entlassen",
+  "pos": "verb",
+  "confidence": 0.88,
+  "pronunciation": "/ɛnt.ˈla.sən/",
+  "tl_simple": "Jemandem sagen, dass er nicht mehr für eine Firma arbeiten darf.",
+  "tl_standard": "Einer Person die Arbeit kündigen und sie aus dem Arbeitsverhältnis lösen.",
+  "example": "Die Firma entlässt viele Arbeiter.",
+  "glosses": {
+   "en": {
+    "simple": "to dismiss; to sack",
+    "standard": "to dismiss; to sack — to end someone's employment"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "entließ",
+   "partizip2": "entlassen",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false,
+   "present_er": "entlässt"
+  }
+ },
+ {
+  "lemma": "erheblich",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/ɛɐ.ˈheːp.lɪç/",
+  "tl_simple": "Ziemlich groß oder viel, sodass man es deutlich merkt.",
+  "tl_standard": "In beträchtlichem Maß vorhanden und deutlich spürbar.",
+  "example": "Die Kosten sind erheblich gestiegen.",
+  "glosses": {
+   "en": {
+    "simple": "considerable; substantial",
+    "standard": "considerable; substantial — large in amount or degree"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Eröffnung",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ɛɐ.ˈœf.nʊŋ/",
+  "tl_simple": "Der Anfang, wenn ein neues Geschäft, ein Haus oder eine Feier feierlich beginnt.",
+  "tl_standard": "Feierlicher Beginn oder erste Inbetriebnahme von etwas Neuem.",
+  "example": "Die Eröffnung des Ladens ist am Samstag.",
+  "glosses": {
+   "en": {
+    "simple": "opening",
+    "standard": "opening — the ceremonial start of something new"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Eröffnungen"
+  }
+ },
+ {
+  "lemma": "Fach",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/fax/",
+  "tl_simple": "Ein Bereich, den man in der Schule lernt, zum Beispiel Musik oder Geschichte.",
+  "tl_standard": "Abgegrenztes Wissensgebiet, das in Schule oder Studium gelehrt wird.",
+  "example": "Mathematik ist mein liebstes Fach.",
+  "glosses": {
+   "en": {
+    "simple": "subject",
+    "standard": "subject — an area of study at school or university"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Fächer"
+  }
+ },
+ {
+  "lemma": "Feier",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈfaɪ.ɐ/",
+  "tl_simple": "Ein fröhliches Treffen mit Gästen, Essen und Musik, weil es einen besonderen Grund gibt.",
+  "tl_standard": "Geselliges Fest aus einem besonderen Anlass mit Gästen.",
+  "example": "Die Feier dauert bis in die Nacht.",
+  "glosses": {
+   "en": {
+    "simple": "celebration; party",
+    "standard": "celebration; party; ceremony — a festive gathering for an occasion"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Feiern"
+  }
+ },
+ {
+  "lemma": "filmen",
+  "pos": "verb",
+  "confidence": 0.94,
+  "pronunciation": "/ˈfɪl.mən/",
+  "tl_simple": "Mit einer Kamera bewegte Bilder von etwas machen.",
+  "tl_standard": "Mit einer Kamera bewegte Bilder aufnehmen.",
+  "example": "Sie filmt die Kinder im Garten.",
+  "glosses": {
+   "en": {
+    "simple": "to film",
+    "standard": "to film — to record moving pictures with a camera"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "filmte",
+   "partizip2": "gefilmt",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Geheimnis",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ɡə.ˈhaɪm.nɪs/",
+  "tl_simple": "Etwas, das nur wenige Menschen wissen und das andere nicht erfahren sollen.",
+  "tl_standard": "Etwas Verborgenes, das nicht allen bekannt werden soll.",
+  "example": "Das Geheimnis bleibt unter uns.",
+  "glosses": {
+   "en": {
+    "simple": "secret",
+    "standard": "secret — something known to few and kept from others"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Geheimnisse"
+  }
+ },
+ {
+  "lemma": "gerecht",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/ɡə.ˈʁɛçt/",
+  "tl_simple": "Fair gegenüber allen, sodass jeder bekommt, was ihm zusteht, und niemand bevorzugt wird.",
+  "tl_standard": "Den Grundsätzen der Fairness und des Rechts entsprechend.",
+  "example": "Die Strafe ist hart, aber gerecht.",
+  "glosses": {
+   "en": {
+    "simple": "just; fair",
+    "standard": "just; fair — treating everyone rightly and without favour"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Hauptsache",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈhaʊpt.za.xə/",
+  "tl_simple": "Das Wichtigste an einer Sache; alles andere ist weniger wichtig.",
+  "tl_standard": "Wichtigster Punkt oder wesentlicher Teil einer Sache.",
+  "example": "Die Hauptsache ist deine Gesundheit.",
+  "glosses": {
+   "en": {
+    "simple": "main thing",
+    "standard": "main thing — the most important point or part"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Hauptsachen"
+  }
+ },
+ {
+  "lemma": "heutzutage",
+  "pos": "adverb",
+  "confidence": 0.94,
+  "pronunciation": "/ˈhɔʏt.tsu.ˈtaː.ɡə/",
+  "tl_simple": "In der Zeit, in der wir jetzt leben, nicht früher.",
+  "tl_standard": "In der gegenwärtigen Zeit, im Gegensatz zu früher.",
+  "example": "Heutzutage telefonieren viele mit dem Handy.",
+  "glosses": {
+   "en": {
+    "simple": "nowadays; these days",
+    "standard": "nowadays; these days — in the present time, unlike the past"
+   }
+  },
+  "lexical": {}
+ }
+]

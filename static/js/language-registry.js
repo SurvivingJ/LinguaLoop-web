@@ -89,6 +89,54 @@
         "fontSans": null,
         "fontSerif": null,
         "features": []
+      },
+      {
+        "id": 5,
+        "code": "es",
+        "name": "Spanish",
+        "nativeName": "Español",
+        "locale": "es-ES",
+        "flag": "🇪🇸",
+        "glyph": "Ñ",
+        "script": "latin",
+        "spaced": true,
+        "active": false,
+        "legacyCodes": [],
+        "fontSans": null,
+        "fontSerif": null,
+        "features": []
+      },
+      {
+        "id": 6,
+        "code": "fr",
+        "name": "French",
+        "nativeName": "Français",
+        "locale": "fr-FR",
+        "flag": "🇫🇷",
+        "glyph": "F",
+        "script": "latin",
+        "spaced": true,
+        "active": false,
+        "legacyCodes": [],
+        "fontSans": null,
+        "fontSerif": null,
+        "features": []
+      },
+      {
+        "id": 7,
+        "code": "de",
+        "name": "German",
+        "nativeName": "Deutsch",
+        "locale": "de-DE",
+        "flag": "🇩🇪",
+        "glyph": "D",
+        "script": "latin",
+        "spaced": true,
+        "active": false,
+        "legacyCodes": [],
+        "fontSans": null,
+        "fontSerif": null,
+        "features": []
       }
     ]
   };

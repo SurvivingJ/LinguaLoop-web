@@ -1,0 +1,481 @@
+[
+ {
+  "lemma": "System",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/zʏs.ˈteːm/",
+  "tl_simple": "Viele Teile arbeiten zusammen nach festen Regeln, zum Beispiel in einem Computer.",
+  "tl_standard": "Gesamtheit von Teilen, die nach festen Regeln zusammenwirken.",
+  "example": "Das System funktioniert wieder gut.",
+  "glosses": {
+   "en": {
+    "simple": "system",
+    "standard": "system — parts working together under set rules"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Systeme"
+  }
+ },
+ {
+  "lemma": "tatsächlich",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/tat.ˈzɛç.lɪç/",
+  "tl_simple": "Etwas ist wirklich so und nicht nur eine Idee oder ein Traum.",
+  "tl_standard": "Wort, das die Wirklichkeit einer Tatsache betont.",
+  "example": "Er hat tatsächlich gewonnen.",
+  "glosses": {
+   "en": {
+    "simple": "actually; really",
+    "standard": "actually; really; in fact — emphasising that something is true"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "gemeinsam",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ɡə.ˈmaɪn.zaːm/",
+  "tl_simple": "Menschen tun etwas zusammen und nicht allein.",
+  "tl_standard": "Von mehreren Personen zusammen getan oder geteilt.",
+  "example": "Das ist unser gemeinsames Ziel.",
+  "glosses": {
+   "en": {
+    "simple": "joint; together",
+    "standard": "joint; together — done or shared by several people"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Juli",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈjuː.li/",
+  "tl_simple": "Das ist ein Monat im Sommer. Er kommt nach dem Juni.",
+  "tl_standard": "Siebter Monat des Jahres, zwischen Juni und August.",
+  "example": "Im Juli sind die Tage lang.",
+  "glosses": {
+   "en": {
+    "simple": "July",
+    "standard": "July — the seventh month of the year"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der"
+  }
+ },
+ {
+  "lemma": "Juni",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈjuː.ni/",
+  "tl_simple": "Das ist ein Monat im Sommer. Er kommt nach dem Mai.",
+  "tl_standard": "Sechster Monat des Jahres, zwischen Mai und Juli.",
+  "example": "Im Juni wird es oft warm.",
+  "glosses": {
+   "en": {
+    "simple": "June",
+    "standard": "June — the sixth month of the year"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der"
+  }
+ },
+ {
+  "lemma": "links",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/lɪŋks/",
+  "tl_simple": "Das ist die Seite gegenüber von rechts.",
+  "tl_standard": "Wort für die Seite, die der rechten gegenüberliegt.",
+  "example": "Das Haus ist links von der Schule.",
+  "glosses": {
+   "en": {
+    "simple": "on the left; to the left",
+    "standard": "on the left; to the left — on the side opposite the right"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "nämlich",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈnɛːm.lɪç/",
+  "tl_simple": "Du erklärst damit, warum etwas so ist. Der Grund kommt direkt danach.",
+  "tl_standard": "Wort, das eine Erklärung oder Begründung für das Vorherige einleitet.",
+  "example": "Ich komme nicht, ich bin nämlich krank.",
+  "glosses": {
+   "en": {
+    "simple": "because; you see",
+    "standard": "you see; because — introducing an explanation for something"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Oktober",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ɔk.ˈtoː.bɐ/",
+  "tl_simple": "Das ist ein Monat im Herbst. Er kommt nach dem September.",
+  "tl_standard": "Zehnter Monat des Jahres, zwischen September und November.",
+  "example": "Im Oktober fallen die Blätter.",
+  "glosses": {
+   "en": {
+    "simple": "October",
+    "standard": "October — the tenth month of the year"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der"
+  }
+ },
+ {
+  "lemma": "schaffen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈʃa.fən/",
+  "tl_simple": "Du machst eine schwere Sache fertig, auch wenn es nicht leicht ist.",
+  "tl_standard": "Eine Aufgabe oder ein Ziel trotz Schwierigkeiten zu Ende bringen.",
+  "example": "Wir schaffen das bis morgen.",
+  "glosses": {
+   "en": {
+    "simple": "manage; accomplish",
+    "standard": "manage; accomplish — to succeed in doing something difficult"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "schaffte",
+   "partizip2": "geschafft",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "setzen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈzɛt.sən/",
+  "tl_simple": "Du stellst oder legst eine Sache an einen bestimmten Platz.",
+  "tl_standard": "Eine Sache an einen bestimmten Platz stellen oder legen.",
+  "example": "Sie setzt das Kind auf den Stuhl.",
+  "glosses": {
+   "en": {
+    "simple": "put; set",
+    "standard": "put; set — to place something in a position"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "setzte",
+   "partizip2": "gesetzt",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Suche",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈzuː.xə/",
+  "tl_simple": "Du schaust überall, weil du eine Sache oder Person finden möchtest.",
+  "tl_standard": "Handlung, bei der man versucht, etwas oder jemanden zu finden.",
+  "example": "Die Suche nach dem Schlüssel dauert lange.",
+  "glosses": {
+   "en": {
+    "simple": "search",
+    "standard": "search — trying to find someone or something"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Suchen"
+  }
+ },
+ {
+  "lemma": "Einsatz",
+  "pos": "noun",
+  "confidence": 0.88,
+  "pronunciation": "/ˈaɪn.zats/",
+  "tl_simple": "Menschen, Geld oder Geräte werden für eine Aufgabe benutzt.",
+  "tl_standard": "Verwendung von Menschen oder Mitteln für eine bestimmte Aufgabe.",
+  "example": "Der Einsatz neuer Geräte spart Zeit.",
+  "glosses": {
+   "en": {
+    "simple": "use; deployment",
+    "standard": "use; deployment — using people or resources for a task"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Einsätze"
+  }
+ },
+ {
+  "lemma": "falls",
+  "pos": "conjunction",
+  "confidence": 0.95,
+  "pronunciation": "/fals/",
+  "tl_simple": "Etwas geschieht nur, wenn eine andere Sache zuerst wahr ist.",
+  "tl_standard": "Wort, das eine mögliche Bedingung für ein Geschehen einführt.",
+  "example": "Falls es regnet, bleiben wir hier.",
+  "glosses": {
+   "en": {
+    "simple": "if; in case",
+    "standard": "if; in case — introducing a possible condition"
+   }
+  },
+  "lexical": {
+   "verb_position": "final"
+  }
+ },
+ {
+  "lemma": "gleichzeitig",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈɡlaɪç.tsaɪ.tɪç/",
+  "tl_simple": "Zwei Dinge geschehen zur gleichen Zeit.",
+  "tl_standard": "Wort für Vorgänge, die zur selben Zeit stattfinden.",
+  "example": "Beide Kinder lachen gleichzeitig.",
+  "glosses": {
+   "en": {
+    "simple": "at the same time; simultaneously",
+    "standard": "simultaneously; at the same time — happening at one and the same time"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "hören",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈhøː.ʁən/",
+  "tl_simple": "Deine Ohren nehmen Töne, Worte oder Musik wahr.",
+  "tl_standard": "Töne oder Sprache mit den Ohren wahrnehmen.",
+  "example": "Ich höre Musik aus dem Garten.",
+  "glosses": {
+   "en": {
+    "simple": "hear; listen to",
+    "standard": "hear; listen to — to perceive sounds with the ears"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "hörte",
+   "partizip2": "gehört",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Möglichkeit",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈmøːk.lɪç.kaɪt/",
+  "tl_simple": "Etwas kann geschehen oder du kannst es auf eine Art tun.",
+  "tl_standard": "Umstand, der etwas geschehen lässt, oder Weg, etwas zu tun.",
+  "example": "Diese Möglichkeit gefällt mir sehr.",
+  "glosses": {
+   "en": {
+    "simple": "possibility; opportunity",
+    "standard": "possibility; opportunity — a chance or way for something to happen"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Möglichkeiten"
+  }
+ },
+ {
+  "lemma": "Rahmen",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈʁaː.mən/",
+  "tl_simple": "Das ist der Rand um ein Bild. Er hält das Bild fest.",
+  "tl_standard": "Fester Rand, der ein Bild oder eine Öffnung umgibt.",
+  "example": "Der Rahmen des Bildes ist aus Holz.",
+  "glosses": {
+   "en": {
+    "simple": "frame",
+    "standard": "frame — the border around a picture"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Rahmen"
+  }
+ },
+ {
+  "lemma": "rechts",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ʁɛçts/",
+  "tl_simple": "Das ist die Seite gegenüber von links.",
+  "tl_standard": "Wort für die Seite, die der linken gegenüberliegt.",
+  "example": "Die Bank ist rechts von der Tür.",
+  "glosses": {
+   "en": {
+    "simple": "on the right; to the right",
+    "standard": "on the right; to the right — on the side opposite the left"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Stück",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ʃtʏk/",
+  "tl_simple": "Das ist ein Teil von einer größeren Sache, zum Beispiel von einem Kuchen.",
+  "tl_standard": "Abgetrennter oder einzelner Teil eines Ganzen.",
+  "example": "Ich esse ein Stück Kuchen.",
+  "glosses": {
+   "en": {
+    "simple": "piece",
+    "standard": "piece — a part of a larger thing"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Stücke"
+  }
+ },
+ {
+  "lemma": "Höhe",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈhøː.ə/",
+  "tl_simple": "Das ist der Abstand von unten bis zum höchsten Punkt.",
+  "tl_standard": "Vertikale Ausdehnung oder Abstand eines Punktes vom Boden.",
+  "example": "Die Höhe des Berges ist groß.",
+  "glosses": {
+   "en": {
+    "simple": "height",
+    "standard": "height — how far something extends upwards"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Höhen"
+  }
+ },
+ {
+  "lemma": "Job",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/dʒɔp/",
+  "tl_simple": "Das ist Arbeit, für die du Geld bekommst.",
+  "tl_standard": "Berufliche Tätigkeit, mit der man Geld verdient.",
+  "example": "Sie hat einen neuen Job gefunden.",
+  "glosses": {
+   "en": {
+    "simple": "job",
+    "standard": "job — paid work that someone does"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Jobs"
+  }
+ },
+ {
+  "lemma": "Sex",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/zɛks/",
+  "tl_simple": "Erwachsene berühren sich dabei auf eine besondere, private Art mit ihren Körpern.",
+  "tl_standard": "Körperliche Vereinigung oder sexuelle Handlungen zwischen Menschen.",
+  "example": "Sie sprechen offen über Sex.",
+  "glosses": {
+   "en": {
+    "simple": "sex",
+    "standard": "sex — physical sexual activity between people"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der"
+  }
+ },
+ {
+  "lemma": "Sommer",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈzɔ.mɐ/",
+  "tl_simple": "Das ist die warme Zeit im Jahr mit langen Tagen.",
+  "tl_standard": "Warme Jahreszeit zwischen Frühling und Herbst.",
+  "example": "Im Sommer gehen wir oft schwimmen.",
+  "glosses": {
+   "en": {
+    "simple": "summer",
+    "standard": "summer — the warm season of the year"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Sommer"
+  }
+ },
+ {
+  "lemma": "Titel",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈtiː.təl/",
+  "tl_simple": "Das ist der Name von einem Buch, Film oder Lied.",
+  "tl_standard": "Name eines Buches, Films, Liedes oder anderen Werkes.",
+  "example": "Der Titel des Buches ist lang.",
+  "glosses": {
+   "en": {
+    "simple": "title",
+    "standard": "title — the name of a book, film or song"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Titel"
+  }
+ },
+ {
+  "lemma": "Tochter",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈtɔx.tɐ/",
+  "tl_simple": "Das ist das weibliche Kind von Eltern.",
+  "tl_standard": "Weibliches Kind in Bezug auf seine Eltern.",
+  "example": "Ihre Tochter geht schon zur Schule.",
+  "glosses": {
+   "en": {
+    "simple": "daughter",
+    "standard": "daughter — a female child in relation to her parents"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Töchter"
+  }
+ }
+]

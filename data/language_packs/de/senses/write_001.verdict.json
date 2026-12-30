@@ -1,0 +1,107 @@
+{
+ "ok": 11,
+ "fixed": 14,
+ "skipped": 0,
+ "items": {
+  "die": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "der": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "und": {
+   "v": "fix",
+   "note": "Breadth: und can join more than two items."
+  },
+  "in": {
+   "v": "fix",
+   "note": "Grammar/breadth: innerhalb needs genitive; widened place wording."
+  },
+  "das": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "ich": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "sein": {
+   "v": "fix",
+   "note": "Breadth: simple omitted state/place/identity beyond name, job, property."
+  },
+  "nicht": {
+   "v": "fix",
+   "note": "Breadth: negation is not only turning yes into no."
+  },
+  "zu": {
+   "v": "fix",
+   "note": "Breadth: goal/direction, not only an actual movement."
+  },
+  "von": {
+   "v": "fix",
+   "note": "Breadth: origin/source, not only a giver."
+  },
+  "mit": {
+   "v": "fix",
+   "note": "Breadth: mit also names the means/instrument, not only company."
+  },
+  "es": {
+   "v": "fix",
+   "note": "Breadth: es can stand for a child/person (das Kind/Mädchen), not only a thing."
+  },
+  "ein": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "auf": {
+   "v": "fix",
+   "note": "Breadth: on a surface need not be touching it from above in every use."
+  },
+  "für": {
+   "v": "fix",
+   "note": "Breadth: simple omitted purpose, which standard/gloss included."
+  },
+  "sie": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "sich": {
+   "v": "fix",
+   "note": "Breadth: reflexive covers feelings/states (sich freuen), not only doing something to oneself."
+  },
+  "auch": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "als": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "er": {
+   "v": "fix",
+   "note": "Breadth: er also stands for masculine nouns/animals, not only a man or boy."
+  },
+  "an": {
+   "v": "fix",
+   "note": "Breadth: an is also at a place/edge, not only against a vertical surface."
+  },
+  "dass": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "so": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "bei": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "wie": {
+   "v": "fix",
+   "note": "Breadth: wie also asks about state/degree, not only manner."
+  }
+ }
+}

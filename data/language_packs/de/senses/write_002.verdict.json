@@ -1,0 +1,107 @@
+{
+ "ok": 14,
+ "fixed": 11,
+ "skipped": 0,
+ "items": {
+  "aber": {
+   "v": "fix",
+   "note": "Breadth: contrast need not be unexpected."
+  },
+  "aus": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "haben": {
+   "v": "fix",
+   "note": "Breadth: possession/belonging, not only owning or having with one."
+  },
+  "nach": {
+   "v": "fix",
+   "note": "Breadth: direction as well as a journey goal."
+  },
+  "noch": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "wir": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "du": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "nur": {
+   "v": "fix",
+   "note": "Breadth: nur restricts any focus, not only a quantity or number."
+  },
+  "wenn": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "oder": {
+   "v": "fix",
+   "note": "Breadth: oder can join more than two alternatives."
+  },
+  "werden": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "was": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "man": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "um": {
+   "v": "fix",
+   "note": "Breadth: around need not fully enclose (um die Ecke, um den Hals)."
+  },
+  "können": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "über": {
+   "v": "fix",
+   "note": "Breadth: over can touch, and movement across was in standard only."
+  },
+  "da": {
+   "v": "fix",
+   "note": "Breadth/example: da also means present/here (ist da), not only away from here."
+  },
+  "dann": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "schon": {
+   "v": "fix",
+   "note": "Breadth: already need not be earlier than expected."
+  },
+  "ja": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "mehr": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "vor": {
+   "v": "fix",
+   "note": "Breadth: simple omitted movement to the front, in standard."
+  },
+  "mal": {
+   "v": "fix",
+   "note": "Breadth: softens commands as well as requests."
+  },
+  "durch": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "hier": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  }
+ }
+}

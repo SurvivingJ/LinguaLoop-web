@@ -1,0 +1,477 @@
+[
+ {
+  "lemma": "Bestimmung",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/bə.ˈʃtɪ.mʊŋ/",
+  "tl_simple": "Eine feste Regel, die sagt, was gelten soll.",
+  "tl_standard": "Vorschrift in einem Gesetz, Vertrag oder einer Ordnung, die etwas festlegt.",
+  "example": "Diese Bestimmung gilt für alle Mieter.",
+  "glosses": {
+   "en": {
+    "simple": "regulation; provision",
+    "standard": "regulation; provision — a rule in a law or contract"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Bestimmungen"
+  }
+ },
+ {
+  "lemma": "Betroffene",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/bə.ˈtʁɔ.fə.nə/",
+  "tl_simple": "Eine Person, auf die etwas direkt wirkt oder die etwas direkt erlebt.",
+  "tl_standard": "Person, die von einem Ereignis, einer Entscheidung oder einem Zustand unmittelbar berührt wird.",
+  "example": "Die Betroffene bekam Hilfe von der Stadt.",
+  "glosses": {
+   "en": {
+    "simple": "person affected",
+    "standard": "person affected — someone directly hit by an event"
+   }
+  },
+  "lexical": {
+   "gender": "m/f",
+   "article": "der/die",
+   "plural": "Betroffenen",
+   "note": "declines like an adjective: ein Betroffener, eine Betroffene"
+  }
+ },
+ {
+  "lemma": "beurteilen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/bə.ˈʊʁ.taɪ.lən/",
+  "tl_simple": "Man schaut sich etwas genau an und sagt, wie gut oder wichtig es ist.",
+  "tl_standard": "Etwas nach Prüfung einschätzen und ein Urteil über seinen Wert oder seine Qualität bilden.",
+  "example": "Der Lehrer beurteilt die Arbeit fair.",
+  "glosses": {
+   "en": {
+    "simple": "to judge; to assess",
+    "standard": "to judge; to assess — to form an opinion on quality or value"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "beurteilte",
+   "partizip2": "beurteilt",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Diagnose",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/di.a.ˈɡnoː.zə/",
+  "tl_simple": "Man findet heraus, welche Krankheit oder welcher Fehler vorliegt, und gibt dem einen Namen.",
+  "tl_standard": "Feststellung einer Krankheit oder eines Fehlers aufgrund von Zeichen und Untersuchungen.",
+  "example": "Die Diagnose war für sie ein Schock.",
+  "glosses": {
+   "en": {
+    "simple": "diagnosis",
+    "standard": "diagnosis — identification of an illness or fault"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Diagnosen"
+  }
+ },
+ {
+  "lemma": "entschuldigen",
+  "pos": "verb",
+  "confidence": 0.9,
+  "pronunciation": "/ɛnt.ˈʃʊl.dɪ.ɡən/",
+  "tl_simple": "Man sagt, dass einem etwas leidtut, weil man einen Fehler gemacht hat.",
+  "tl_standard": "Für einen Fehler oder ein Fehlverhalten um Verzeihung bitten.",
+  "example": "Ich entschuldige mich für die Verspätung.",
+  "glosses": {
+   "en": {
+    "simple": "to apologise",
+    "standard": "to apologise — to say sorry for a mistake"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "entschuldigte",
+   "partizip2": "entschuldigt",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": true
+  }
+ },
+ {
+  "lemma": "gemein",
+  "pos": "adjective",
+  "confidence": 0.92,
+  "pronunciation": "/ɡə.ˈmaɪn/",
+  "tl_simple": "Jemand ist unfreundlich und behandelt andere schlecht oder tut ihnen weh.",
+  "tl_standard": "Unfreundlich und verletzend im Umgang mit anderen Menschen.",
+  "example": "Das war gemein von dir.",
+  "glosses": {
+   "en": {
+    "simple": "mean; nasty",
+    "standard": "mean; nasty — unkind and hurtful to others"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "genial",
+  "pos": "adjective",
+  "confidence": 0.93,
+  "pronunciation": "/ɡe.ˈnjaːl/",
+  "tl_simple": "Jemand oder etwas ist sehr klug und besonders gut.",
+  "tl_standard": "Von außergewöhnlicher Klugheit oder Erfindungsgabe zeugend.",
+  "example": "Das ist eine geniale Idee!",
+  "glosses": {
+   "en": {
+    "simple": "brilliant; ingenious",
+    "standard": "brilliant; ingenious — exceptionally clever"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "hierher",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/hiːɐ.ˈheːɐ/",
+  "tl_simple": "An den Ort, wo ich gerade bin, in meine Richtung.",
+  "tl_standard": "An diesen Ort, zur sprechenden Person hin.",
+  "example": "Komm bitte hierher zu mir!",
+  "glosses": {
+   "en": {
+    "simple": "here; this way",
+    "standard": "here; this way — to this place, towards the speaker"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Höhle",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈhøː.lə/",
+  "tl_simple": "Ein hohler Raum in Felsen oder unter der Erde.",
+  "tl_standard": "Natürlicher Hohlraum in Gestein oder unter der Erdoberfläche.",
+  "example": "In der Höhle war es dunkel und kalt.",
+  "glosses": {
+   "en": {
+    "simple": "cave",
+    "standard": "cave — a hollow space in rock or underground"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Höhlen"
+  }
+ },
+ {
+  "lemma": "Image",
+  "pos": "noun",
+  "confidence": 0.9,
+  "pronunciation": "/ˈɪ.mɪtʃ/",
+  "tl_simple": "Das Bild, das andere Menschen von einer Person oder einer Firma haben.",
+  "tl_standard": "Öffentliches Ansehen einer Person, Firma oder Sache in den Augen anderer.",
+  "example": "Die Firma hat ein gutes Image.",
+  "glosses": {
+   "en": {
+    "simple": "image; public image",
+    "standard": "image; public image — how others see a person or firm"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Images"
+  }
+ },
+ {
+  "lemma": "Kanzler",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ˈkan.tslɐ/",
+  "tl_simple": "Die Person, die die Regierung in Deutschland oder Österreich leitet.",
+  "tl_standard": "Regierungschef in Deutschland oder Österreich.",
+  "example": "Der Kanzler spricht heute im Parlament.",
+  "glosses": {
+   "en": {
+    "simple": "chancellor",
+    "standard": "chancellor — head of government in Germany or Austria"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Kanzler",
+   "feminine": "Kanzlerin"
+  }
+ },
+ {
+  "lemma": "konzentriert",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/kɔn.tsɛn.ˈtʁiːɐt/",
+  "tl_simple": "Man denkt nur an eine Sache und lässt sich nicht ablenken.",
+  "tl_standard": "Mit voller Aufmerksamkeit auf eine Sache gerichtet.",
+  "example": "Sie arbeitet sehr konzentriert.",
+  "glosses": {
+   "en": {
+    "simple": "concentrated; focused",
+    "standard": "concentrated; focused — giving full attention to one thing"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Konzern",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/kɔn.ˈtsɛʁn/",
+  "tl_simple": "Mehrere Firmen, die zusammen zu einer Gruppe gehören und gemeinsam geleitet werden.",
+  "tl_standard": "Gruppe rechtlich selbstständiger Unternehmen unter einheitlicher Leitung.",
+  "example": "Der Konzern hat Firmen in vielen Ländern.",
+  "glosses": {
+   "en": {
+    "simple": "corporation; group",
+    "standard": "corporation; corporate group — companies under one management"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Konzerne"
+  }
+ },
+ {
+  "lemma": "Leiche",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ˈlaɪ.çə/",
+  "tl_simple": "Der Körper eines Menschen, der tot ist.",
+  "tl_standard": "Körper eines verstorbenen Menschen.",
+  "example": "Die Leiche lag im Krankenhaus.",
+  "glosses": {
+   "en": {
+    "simple": "corpse; dead body",
+    "standard": "corpse; dead body — the body of a dead person"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Leichen"
+  }
+ },
+ {
+  "lemma": "matt",
+  "pos": "adjective",
+  "confidence": 0.88,
+  "pronunciation": "/mat/",
+  "tl_simple": "Eine Fläche glänzt nicht, sondern sieht stumpf und ohne Glanz aus.",
+  "tl_standard": "Ohne Glanz, stumpf in der Oberfläche oder Farbe.",
+  "example": "Die Wand hat eine matte Farbe.",
+  "glosses": {
+   "en": {
+    "simple": "dull; matt",
+    "standard": "dull; matt — not shiny, without gloss"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Medium",
+  "pos": "noun",
+  "confidence": 0.87,
+  "pronunciation": "/ˈmeː.di.ʊm/",
+  "tl_simple": "Etwas, über das Menschen Nachrichten, Bilder oder Geschichten bekommen.",
+  "tl_standard": "Einrichtung oder Mittel zur Verbreitung von Informationen, etwa Fernsehen, Radio oder Internet.",
+  "example": "Das Fernsehen ist ein wichtiges Medium.",
+  "glosses": {
+   "en": {
+    "simple": "medium",
+    "standard": "medium — a means of spreading information"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Medien"
+  }
+ },
+ {
+  "lemma": "Mitgliedschaft",
+  "pos": "noun",
+  "confidence": 0.94,
+  "pronunciation": "/ˈmɪt.ɡliːt.ʃaft/",
+  "tl_simple": "Man gehört zu einer Gruppe oder einem Verein und darf dort mitmachen.",
+  "tl_standard": "Zugehörigkeit einer Person zu einer Organisation, einem Verein oder einer Partei.",
+  "example": "Ihre Mitgliedschaft kostet wenig im Jahr.",
+  "glosses": {
+   "en": {
+    "simple": "membership",
+    "standard": "membership — belonging to a club or organisation"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Mitgliedschaften"
+  }
+ },
+ {
+  "lemma": "monatlich",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/ˈmoː.nat.lɪç/",
+  "tl_simple": "Etwas geschieht jeden Monat oder gilt für einen Monat.",
+  "tl_standard": "Einmal im Monat geschehend oder auf einen Monat bezogen.",
+  "example": "Sie zahlt eine monatliche Miete.",
+  "glosses": {
+   "en": {
+    "simple": "monthly",
+    "standard": "monthly — happening every month or for one month"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "neugierig",
+  "pos": "adjective",
+  "confidence": 0.96,
+  "pronunciation": "/ˈnɔʏ.ɡiː.ʁɪç/",
+  "tl_simple": "Man will gern wissen, was passiert oder wie etwas ist.",
+  "tl_standard": "Gern Neues erfahren oder wissen wollend.",
+  "example": "Die Kinder sind sehr neugierig.",
+  "glosses": {
+   "en": {
+    "simple": "curious; nosy",
+    "standard": "curious; nosy — keen to know or find out"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "niedrig",
+  "pos": "adjective",
+  "confidence": 0.94,
+  "pronunciation": "/ˈniː.dʁɪç/",
+  "tl_simple": "Etwas ist nicht hoch, liegt weit unten oder ist nur wenig.",
+  "tl_standard": "Von geringer Höhe, Lage oder geringem Wert beziehungsweise Betrag.",
+  "example": "Der Tisch ist ziemlich niedrig.",
+  "glosses": {
+   "en": {
+    "simple": "low",
+    "standard": "low — not high, or small in amount or value"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "orange",
+  "pos": "adjective",
+  "confidence": 0.97,
+  "pronunciation": "/o.ˈʁɑ̃ːʒ/",
+  "tl_simple": "In der Farbe zwischen Rot und Gelb.",
+  "tl_standard": "In der Farbe, die zwischen Rot und Gelb liegt.",
+  "example": "Das Kleid ist orange.",
+  "glosses": {
+   "en": {
+    "simple": "orange",
+    "standard": "orange — the colour between red and yellow"
+   }
+  },
+  "lexical": {
+   "note": "often indeclinable as a colour adjective"
+  }
+ },
+ {
+  "lemma": "Orchester",
+  "pos": "noun",
+  "confidence": 0.96,
+  "pronunciation": "/ɔʁ.ˈkɛs.tɐ/",
+  "tl_simple": "Viele Menschen, die zusammen Musik machen und dabei Instrumente spielen.",
+  "tl_standard": "Gruppe von Musikern, die gemeinsam Musik aufführen.",
+  "example": "Das Orchester spielt heute Abend im Saal.",
+  "glosses": {
+   "en": {
+    "simple": "orchestra",
+    "standard": "orchestra — a group of musicians playing together"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Orchester"
+  }
+ },
+ {
+  "lemma": "Performance",
+  "pos": "noun",
+  "confidence": 0.85,
+  "pronunciation": "/pɐ.ˈfɔʁ.məns/",
+  "tl_simple": "Eine künstlerische Darbietung, bei der jemand etwas vor anderen zeigt.",
+  "tl_standard": "Künstlerische Darbietung vor Publikum, oft als Teil moderner Kunst.",
+  "example": "Ihre Performance dauerte eine Stunde.",
+  "glosses": {
+   "en": {
+    "simple": "performance",
+    "standard": "performance — an artistic presentation before an audience"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Performances"
+  }
+ },
+ {
+  "lemma": "Rechtsanwalt",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈʁɛçts.an.valt/",
+  "tl_simple": "Eine Person, die andere in Fragen des Rechts berät und für sie spricht.",
+  "tl_standard": "Person, die andere in Rechtsfragen berät und vor Gericht vertritt.",
+  "example": "Der Rechtsanwalt hilft ihr vor Gericht.",
+  "glosses": {
+   "en": {
+    "simple": "lawyer; solicitor",
+    "standard": "lawyer; solicitor — a person who advises on the law"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Rechtsanwälte",
+   "feminine": "Rechtsanwältin"
+  }
+ },
+ {
+  "lemma": "Route",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈʁuː.tə/",
+  "tl_simple": "Der Weg, den man von einem Ort zu einem anderen nimmt.",
+  "tl_standard": "Festgelegter Weg oder Strecke von einem Ort zu einem anderen.",
+  "example": "Wir nehmen die Route über die Berge.",
+  "glosses": {
+   "en": {
+    "simple": "route",
+    "standard": "route — the way taken from one place to another"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Routen"
+  }
+ }
+]

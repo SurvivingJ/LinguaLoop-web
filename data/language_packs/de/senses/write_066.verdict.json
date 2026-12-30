@@ -1,0 +1,107 @@
+{
+ "ok": 13,
+ "fixed": 12,
+ "skipped": 0,
+ "items": {
+  "genügend": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Graf": {
+   "v": "fix",
+   "note": "dropped old-family/rank requirements"
+  },
+  "hinein": {
+   "v": "fix",
+   "note": "broadened beyond room/container"
+  },
+  "Kombination": {
+   "v": "fix",
+   "note": "combination need not form something new"
+  },
+  "lieb": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "maximal": {
+   "v": "fix",
+   "note": "broadened beyond number; removed adverbial 'at most' from adjective gloss"
+  },
+  "Motor": {
+   "v": "fix",
+   "note": "broadened beyond car/vehicle"
+  },
+  "Niederlage": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Papst": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "prüfen": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Rand": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "sammeln": {
+   "v": "fix",
+   "note": "dropped keep/over-time requirements"
+  },
+  "Server": {
+   "v": "fix",
+   "note": "long ö in loanword; simple now matches program sense in standard"
+  },
+  "Stadion": {
+   "v": "fix",
+   "note": "dropped playing-field requirement"
+  },
+  "Station": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Verbot": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Verhandlung": {
+   "v": "fix",
+   "note": "negotiation need not reach agreement"
+  },
+  "verändern": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Vorstand": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Vortrag": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Absicht": {
+   "v": "fix",
+   "note": "removed mere wish"
+  },
+  "aufstellen": {
+   "v": "fix",
+   "note": "removed separable stem stellen from tl_simple"
+  },
+  "Aufklärung": {
+   "v": "fix",
+   "note": "added plural"
+  },
+  "Begründung": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "bezeichnen": {
+   "v": "ok",
+   "note": "ok"
+  }
+ }
+}

@@ -1,0 +1,378 @@
+{
+ "core": {
+  "definition": "Ein Verb für das Ausführen einer Handlung oder das Herstellen von etwas.",
+  "forms": [
+   "machen",
+   "mache",
+   "machst",
+   "macht",
+   "machte",
+   "mach",
+   "gemacht",
+   "machend"
+  ],
+  "pos": "verb",
+  "primary_collocate": null,
+  "pronunciation": "/ˈma.xən/",
+  "register": "neutral",
+  "sentences": [
+   {
+    "target_word": "mache",
+    "text": "Ich mache meine Hausaufgaben am Nachmittag nach der Schule."
+   },
+   {
+    "target_word": "machst",
+    "text": "Was machst du am Wochenende mit deiner Familie?"
+   },
+   {
+    "target_word": "macht",
+    "text": "Meine Mutter macht eine sehr leckere Gemüsesuppe."
+   },
+   {
+    "target_word": "machen",
+    "text": "Wir machen jeden Morgen Sport im Park."
+   },
+   {
+    "target_word": "machen",
+    "text": "Die Kinder machen ein Bild für ihre Lehrerin."
+   },
+   {
+    "target_word": "machen",
+    "text": "Ich habe heute zu Hause noch viele Dinge zu machen."
+   },
+   {
+    "target_word": "gemacht",
+    "text": "Ich habe die Einkäufe für die ganze Woche schon gemacht."
+   },
+   {
+    "target_word": "macht",
+    "text": "Das neue Spiel macht uns allen viel Spaß."
+   },
+   {
+    "target_word": "machen",
+    "text": "Für das Abendessen werde ich Reis mit Hähnchen machen."
+   },
+   {
+    "target_word": "machen",
+    "text": "Sie machen sonntags zu Hause Brot."
+   }
+  ]
+ },
+ "lemma": "machen",
+ "pos": "verb",
+ "sense_hint": "machen: eine Handlung ausführen oder etwas herstellen",
+ "variants": {
+  "A": {
+   "level_1": {
+    "options": [
+     {
+      "explanation": "Correct: this is the headword, /ˈma.xən/, with the ach-Laut /x/ after the stressed /a/.",
+      "is_correct": true,
+      "text": "machen"
+     },
+     {
+      "explanation": "lachen is /ˈla.xən/: it starts with /l/ where machen starts with /m/; lachen means to laugh.",
+      "is_correct": false,
+      "text": "lachen"
+     },
+     {
+      "explanation": "wachen is /ˈva.xən/: it starts with /v/ where machen starts with /m/; wachen means to be awake or keep watch.",
+      "is_correct": false,
+      "text": "wachen"
+     },
+     {
+      "explanation": "Sachen is /ˈza.xən/: it starts with a voiced /z/ where machen starts with /m/; Sachen means things.",
+      "is_correct": false,
+      "text": "Sachen"
+     }
+    ]
+   },
+   "level_3": {
+    "options": [
+     {
+      "explanation": "Correct: eine Suppe machen means to make a soup, which is what the mother prepares.",
+      "is_correct": true,
+      "text": "macht"
+     },
+     {
+      "explanation": "semantic: schläft means sleeps; a person cannot sleep a soup.",
+      "is_correct": false,
+      "text": "schläft"
+     },
+     {
+      "explanation": "semantic: liest means reads; a soup is food to prepare, not a text to read.",
+      "is_correct": false,
+      "text": "liest"
+     },
+     {
+      "explanation": "semantic: hört means hears or listens to; a soup is not prepared by listening to it.",
+      "is_correct": false,
+      "text": "hört"
+     }
+    ],
+    "sentence_index": 2
+   },
+   "level_4": {
+    "base_form": "machen",
+    "form_label": "Präsens, ich",
+    "options": [
+     {
+      "explanation": "Correct: the ich form of the weak verb machen is mache, with the ending -e.",
+      "is_correct": true,
+      "text": "mache"
+     },
+     {
+      "explanation": "machst is the du form; the speaker is talking about himself or herself, so ich mache is needed.",
+      "is_correct": false,
+      "text": "machst"
+     },
+     {
+      "explanation": "macht is the er, sie or es form, and also the ihr form; the speaker needs the ich form mache.",
+      "is_correct": false,
+      "text": "macht"
+     },
+     {
+      "explanation": "machen is the infinitive and the wir, sie and Sie form; after ich the form is mache.",
+      "is_correct": false,
+      "text": "machen"
+     }
+    ],
+    "sentence_index": 0
+   },
+   "level_6": {
+    "correct_sentence_index": 2,
+    "sentence_index": 2,
+    "wrong_sentences": [
+     {
+      "explanation": "German says eine Entscheidung treffen; eine Entscheidung machen copies English make a decision with the wrong verb.",
+      "text": "Sie hat eine wichtige Entscheidung über ihre Arbeit gemacht."
+     },
+     {
+      "explanation": "German says sich die Zähne putzen; meine Zähne machen copies English do my teeth with the wrong verb.",
+      "text": "Ich mache immer meine Zähne, bevor ich schlafe."
+     },
+     {
+      "explanation": "German uses the verb lächeln, or ein Lächeln zeigen; ein Lächeln machen copies English make a smile.",
+      "text": "Sie macht ein Lächeln, wenn sie mich auf der Straße sieht."
+     }
+    ]
+   },
+   "level_7": {
+    "correct_sentence_indices": [
+     0,
+     2
+    ],
+    "corrected_sentence": "Ich habe die Einkäufe für die ganze Woche schon gemacht.",
+    "error_description": "The past participle of the weak verb machen is gemacht, with ge- and -t, not gemachen; after habe the participle gemacht is required.",
+    "incorrect_sentence": "Ich habe die Einkäufe für die ganze Woche schon gemachen.",
+    "sentence_index": 6
+   },
+   "preposition_selection": {
+    "options": [
+     {
+      "explanation": "Correct: Reis mit Hähnchen is rice with chicken, the dish that will be made for dinner.",
+      "is_correct": true,
+      "text": "mit"
+     },
+     {
+      "explanation": "Reis von Hähnchen is not used for a dish; von marks origin or possession, not an ingredient served with the rice.",
+      "is_correct": false,
+      "text": "von"
+     },
+     {
+      "explanation": "Reis aus Hähnchen would mean rice made out of chicken as a material, which is not the dish.",
+      "is_correct": false,
+      "text": "aus"
+     },
+     {
+      "explanation": "bei Hähnchen would place the rice at or near the chicken; bei does not name an ingredient of a dish.",
+      "is_correct": false,
+      "text": "bei"
+     }
+    ],
+    "sentence": "Für das Abendessen werde ich Reis ___ Hähnchen machen.",
+    "sentence_index": 8
+   },
+   "synonym_antonym_match": {
+    "options": [
+     {
+      "explanation": "Correct: tun means to do, a synonym of machen in the sense of carrying out an action.",
+      "is_correct": true,
+      "text": "tun"
+     },
+     {
+      "explanation": "schlafen means to sleep; it is neither a synonym nor an opposite of machen.",
+      "is_correct": false,
+      "text": "schlafen"
+     },
+     {
+      "explanation": "essen means to eat; it does not mean to do or make, nor the opposite.",
+      "is_correct": false,
+      "text": "essen"
+     },
+     {
+      "explanation": "lesen means to read; it has no synonym or antonym relation to machen.",
+      "is_correct": false,
+      "text": "lesen"
+     }
+    ]
+   }
+  },
+  "B": {
+   "level_1": {
+    "options": [
+     {
+      "explanation": "Correct: this is the headword, /ˈma.xən/, stressed on the first syllable with the ach-Laut /x/.",
+      "is_correct": true,
+      "text": "machen"
+     },
+     {
+      "explanation": "Rachen is /ˈʁa.xən/: it starts with /ʁ/ where machen starts with /m/; Rachen means throat.",
+      "is_correct": false,
+      "text": "Rachen"
+     },
+     {
+      "explanation": "Drachen is /ˈdʁa.xən/: it starts with the cluster /dʁ/ where machen starts with /m/; Drachen means dragon or kite.",
+      "is_correct": false,
+      "text": "Drachen"
+     },
+     {
+      "explanation": "krachen is /ˈkʁa.xən/: it starts with the cluster /kʁ/ where machen starts with /m/; krachen means to crash or bang.",
+      "is_correct": false,
+      "text": "krachen"
+     }
+    ]
+   },
+   "level_3": {
+    "options": [
+     {
+      "explanation": "Correct: ein Bild machen means to make a picture, which the children produce for their teacher.",
+      "is_correct": true,
+      "text": "machen"
+     },
+     {
+      "explanation": "semantic: essen means eat; a picture is something children create, not food they eat.",
+      "is_correct": false,
+      "text": "essen"
+     },
+     {
+      "explanation": "semantic: trinken means drink; a picture is not a liquid and cannot be drunk.",
+      "is_correct": false,
+      "text": "trinken"
+     },
+     {
+      "explanation": "semantic: singen means sing; a picture is made with pencils, not sung.",
+      "is_correct": false,
+      "text": "singen"
+     }
+    ],
+    "sentence_index": 4
+   },
+   "level_4": {
+    "base_form": "machen",
+    "form_label": "Partizip II",
+    "options": [
+     {
+      "explanation": "Correct: gemacht is the past participle of the weak verb machen, used with habe in the Perfekt.",
+      "is_correct": true,
+      "text": "gemacht"
+     },
+     {
+      "explanation": "gemachen is an invented form; the participle is gemacht, with ge- at the front and -t at the end, not the infinitive after ge-.",
+      "is_correct": false,
+      "text": "gemachen"
+     },
+     {
+      "explanation": "machend is the Partizip I, meaning doing or making; after habe the past participle gemacht is required.",
+      "is_correct": false,
+      "text": "machend"
+     },
+     {
+      "explanation": "mache is the present ich form; after habe only the past participle can follow.",
+      "is_correct": false,
+      "text": "mache"
+     }
+    ],
+    "sentence_index": 6
+   },
+   "level_6": {
+    "correct_sentence_index": 9,
+    "sentence_index": 9,
+    "wrong_sentences": [
+     {
+      "explanation": "German says aufpassen, or jemandem Aufmerksamkeit schenken; Aufmerksamkeit machen copies English pay attention with the wrong verb.",
+      "text": "Ich mache im Unterricht Aufmerksamkeit, wenn der Lehrer spricht."
+     },
+     {
+      "explanation": "German says einen Traum haben, or träumen; einen Traum machen copies English have a dream with the wrong verb.",
+      "text": "Letzte Nacht habe ich einen sehr seltsamen Traum von meinem Haus gemacht."
+     },
+     {
+      "explanation": "German says eine Frage stellen; eine Frage machen copies English ask a question with the wrong verb.",
+      "text": "Er macht eine Frage im Unterricht."
+     }
+    ]
+   },
+   "level_7": {
+    "correct_sentence_indices": [
+     1,
+     4
+    ],
+    "corrected_sentence": "Wir machen jeden Morgen Sport im Park.",
+    "error_description": "With wir the present form is machen; macht belongs to er, sie, es or ihr.",
+    "incorrect_sentence": "Wir macht jeden Morgen Sport im Park.",
+    "sentence_index": 3
+   },
+   "preposition_selection": {
+    "options": [
+     {
+      "explanation": "Correct: am Nachmittag is the fixed expression for in the afternoon, an with dem in the dative.",
+      "is_correct": true,
+      "text": "am"
+     },
+     {
+      "explanation": "im Nachmittag is not used for the time of day; im suits seasons and months, as in im Sommer, but the afternoon takes am.",
+      "is_correct": false,
+      "text": "im"
+     },
+     {
+      "explanation": "vom Nachmittag would mean from the afternoon; it cannot mark when the homework is done.",
+      "is_correct": false,
+      "text": "vom"
+     },
+     {
+      "explanation": "beim Nachmittag would mean at or during the afternoon as an activity; it cannot mark the time of day here.",
+      "is_correct": false,
+      "text": "beim"
+     }
+    ],
+    "sentence": "Ich mache meine Hausaufgaben ___ Nachmittag nach der Schule.",
+    "sentence_index": 0
+   },
+   "synonym_antonym_match": {
+    "options": [
+     {
+      "explanation": "Correct: zerstören means to destroy, the opposite of machen in the sense of making or creating something.",
+      "is_correct": true,
+      "text": "zerstören"
+     },
+     {
+      "explanation": "reisen means to travel; it is neither a synonym nor an opposite of machen.",
+      "is_correct": false,
+      "text": "reisen"
+     },
+     {
+      "explanation": "singen means to sing; it does not mean to do or make, nor the opposite.",
+      "is_correct": false,
+      "text": "singen"
+     },
+     {
+      "explanation": "hören means to hear or listen; it has no synonym or antonym relation to machen.",
+      "is_correct": false,
+      "text": "hören"
+     }
+    ]
+   }
+  }
+ }
+}

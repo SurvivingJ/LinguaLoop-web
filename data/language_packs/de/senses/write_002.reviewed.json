@@ -1,0 +1,480 @@
+[
+ {
+  "confidence": 0.96,
+  "example": "Ich bin müde, aber ich gehe mit.",
+  "glosses": {
+   "en": {
+    "simple": "but",
+    "standard": "but — introduces a contrast"
+   }
+  },
+  "lemma": "aber",
+  "lexical": {
+   "clause_type": "coordinating"
+  },
+  "pos": "conjunction",
+  "pronunciation": "/ˈaː.bɐ/",
+  "tl_simple": "Zeigt, dass der zweite Gedanke anders ist oder etwas einschränkt.",
+  "tl_standard": "Nebenordnende Konjunktion, die einen Gegensatz oder eine Einschränkung zum Vorhergehenden ausdrückt."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Anna kommt aus Berlin.",
+  "glosses": {
+   "en": {
+    "simple": "from; out of",
+    "standard": "from; out of — origin or leaving an enclosed place"
+   }
+  },
+  "lemma": "aus",
+  "lexical": {
+   "case": "dative"
+  },
+  "pos": "preposition",
+  "pronunciation": "/aʊs/",
+  "tl_simple": "Zeigt, dass jemand oder etwas einen Ort verlässt oder von dort kommt.",
+  "tl_standard": "Präposition, die den Dativ verlangt und Herkunft von einem Ort, Land oder geschlossenen Raum angibt."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Ich habe ein Fahrrad.",
+  "glosses": {
+   "en": {
+    "simple": "to have",
+    "standard": "to have — own or possess"
+   }
+  },
+  "lemma": "haben",
+  "lexical": {
+   "auxiliary": "haben",
+   "class": "irregular",
+   "imperative_du": "hab",
+   "partizip2": "gehabt",
+   "praeteritum": "hatte",
+   "present_er": "hat",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "verb",
+  "pronunciation": "/ˈhaː.bən/",
+  "tl_simple": "Zeigt, dass eine Person etwas besitzt oder dass etwas zu ihr gehört.",
+  "tl_standard": "Verb, das Besitz oder Zugehörigkeit einer Sache zu einer Person ausdrückt."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Wir fahren nach Berlin.",
+  "glosses": {
+   "en": {
+    "simple": "to",
+    "standard": "to — towards a town, country or home"
+   }
+  },
+  "lemma": "nach",
+  "lexical": {
+   "case": "dative"
+  },
+  "pos": "preposition",
+  "pronunciation": "/naːx/",
+  "tl_simple": "Zeigt das Ziel einer Bewegung oder Richtung, etwa eine Stadt oder ein Land.",
+  "tl_standard": "Präposition mit Dativ, die das Ziel einer Bewegung zu einem Ort ohne Artikel angibt."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Ich bin noch müde.",
+  "glosses": {
+   "en": {
+    "simple": "still",
+    "standard": "still — continuing up to now"
+   }
+  },
+  "lemma": "noch",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/nɔx/",
+  "tl_simple": "Zeigt, dass etwas weiter gilt und nicht vorbei ist.",
+  "tl_standard": "Adverb, das ausdrückt, dass ein Zustand oder Vorgang weiter andauert."
+ },
+ {
+  "confidence": 0.98,
+  "example": "Wir gehen heute in die Schule.",
+  "glosses": {
+   "en": {
+    "simple": "we",
+    "standard": "we — I and at least one other person"
+   }
+  },
+  "lemma": "wir",
+  "lexical": {
+   "forms": {
+    "accusative": "uns",
+    "dative": "uns",
+    "nominative": "wir",
+    "possessive": "unser"
+   }
+  },
+  "pos": "pronoun",
+  "pronunciation": "/viːɐ/",
+  "tl_simple": "Steht für mich und mindestens eine weitere Person zusammen.",
+  "tl_standard": "Personalpronomen der ersten Person Plural im Nominativ."
+ },
+ {
+  "confidence": 0.98,
+  "example": "Kommst du heute mit?",
+  "glosses": {
+   "en": {
+    "simple": "you",
+    "standard": "you — singular and informal"
+   }
+  },
+  "lemma": "du",
+  "lexical": {
+   "forms": {
+    "accusative": "dich",
+    "dative": "dir",
+    "nominative": "du",
+    "possessive": "dein"
+   }
+  },
+  "pos": "pronoun",
+  "pronunciation": "/duː/",
+  "tl_simple": "Spricht eine vertraute Person direkt an, etwa ein Kind oder einen guten Freund.",
+  "tl_standard": "Personalpronomen der zweiten Person Singular für die vertraute Anrede."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Ich habe nur einen Bruder.",
+  "glosses": {
+   "en": {
+    "simple": "only; just",
+    "standard": "only; just — no more than this"
+   }
+  },
+  "lemma": "nur",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/nuːɐ/",
+  "tl_simple": "Beschränkt etwas auf genau das Genannte und nichts anderes.",
+  "tl_standard": "Adverb, das eine Menge, Zahl oder Aussage auf das Genannte beschränkt."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Wenn es regnet, bleiben wir hier.",
+  "glosses": {
+   "en": {
+    "simple": "if; when",
+    "standard": "if; when — condition or repeated or future time"
+   }
+  },
+  "lemma": "wenn",
+  "lexical": {
+   "clause_type": "subordinating",
+   "verb_position": "final"
+  },
+  "pos": "conjunction",
+  "pronunciation": "/vɛn/",
+  "tl_simple": "Leitet einen Fall ein, der vielleicht eintritt oder immer wieder vorkommt.",
+  "tl_standard": "Unterordnende Konjunktion für eine Bedingung oder eine wiederholte beziehungsweise künftige Zeit, mit dem Verb am Satzende."
+ },
+ {
+  "confidence": 0.98,
+  "example": "Trinkst du Tee oder Kaffee?",
+  "glosses": {
+   "en": {
+    "simple": "or",
+    "standard": "or — offers an alternative"
+   }
+  },
+  "lemma": "oder",
+  "lexical": {
+   "clause_type": "coordinating"
+  },
+  "pos": "conjunction",
+  "pronunciation": "/ˈoː.dɐ/",
+  "tl_simple": "Verbindet Möglichkeiten, von denen meist eine gilt.",
+  "tl_standard": "Nebenordnende Konjunktion, die eine Alternative zwischen Möglichkeiten ausdrückt."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Das Kind wird groß.",
+  "glosses": {
+   "en": {
+    "simple": "to become; to get",
+    "standard": "to become; to get — change into a new state"
+   }
+  },
+  "lemma": "werden",
+  "lexical": {
+   "auxiliary": "sein",
+   "class": "irregular",
+   "imperative_du": "werde",
+   "partizip2": "geworden",
+   "praeteritum": "wurde",
+   "present_er": "wird",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "verb",
+  "pronunciation": "/ˈveːɐ.dən/",
+  "tl_simple": "Zeigt, dass jemand oder etwas sich verändert und am Ende anders ist.",
+  "tl_standard": "Verb, das den Übergang in einen neuen Zustand, Beruf oder eine neue Eigenschaft ausdrückt."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Was machst du heute?",
+  "glosses": {
+   "en": {
+    "simple": "what",
+    "standard": "what — asks about a thing or event"
+   }
+  },
+  "lemma": "was",
+  "lexical": {
+   "forms": {
+    "accusative": "was",
+    "nominative": "was"
+   }
+  },
+  "pos": "pronoun",
+  "pronunciation": "/vas/",
+  "tl_simple": "Fragt nach einer Sache oder einem Geschehen.",
+  "tl_standard": "Fragepronomen, das nach einer Sache oder einem Vorgang fragt."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Hier darf man nicht rauchen.",
+  "glosses": {
+   "en": {
+    "simple": "one; people; you",
+    "standard": "one; people; you — people in general"
+   }
+  },
+  "lemma": "man",
+  "lexical": {
+   "forms": {
+    "accusative": "einen",
+    "dative": "einem",
+    "nominative": "man"
+   }
+  },
+  "pos": "pronoun",
+  "pronunciation": "/man/",
+  "tl_simple": "Steht für Leute ganz allgemein, ohne eine bestimmte Person zu meinen.",
+  "tl_standard": "Unbestimmtes Personalpronomen für Menschen allgemein, nur im Nominativ gebraucht."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Die Kinder sitzen um den Tisch.",
+  "glosses": {
+   "en": {
+    "simple": "around",
+    "standard": "around — on all sides of, or round"
+   }
+  },
+  "lemma": "um",
+  "lexical": {
+   "case": "accusative",
+   "contractions": "ums"
+  },
+  "pos": "preposition",
+  "pronunciation": "/ʊm/",
+  "tl_simple": "Zeigt eine Lage oder Bewegung rundherum an einer Person oder Sache.",
+  "tl_standard": "Präposition, die den Akkusativ verlangt und eine Lage oder Bewegung rund um eine Person oder Sache angibt."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Ich kann gut schwimmen.",
+  "glosses": {
+   "en": {
+    "simple": "can; to be able to",
+    "standard": "can; to be able to — ability or possibility"
+   }
+  },
+  "lemma": "können",
+  "lexical": {
+   "auxiliary": "haben",
+   "class": "modal",
+   "partizip2": "gekonnt",
+   "praeteritum": "konnte",
+   "present_er": "kann",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "verb",
+  "pronunciation": "/ˈkœ.nən/",
+  "tl_simple": "Zeigt, dass jemand fähig ist, etwas zu tun, oder dass es möglich ist.",
+  "tl_standard": "Modalverb, das Fähigkeit oder Möglichkeit ausdrückt und mit einem Infinitiv am Satzende steht."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Die Lampe hängt über dem Tisch.",
+  "glosses": {
+   "en": {
+    "simple": "over; above",
+    "standard": "over; above — higher than something, or across it"
+   }
+  },
+  "lemma": "über",
+  "lexical": {
+   "case": "accusative for direction, dative for location"
+  },
+  "pos": "preposition",
+  "pronunciation": "/ˈyː.bɐ/",
+  "tl_simple": "Zeigt, dass etwas höher liegt als etwas anderes oder sich auf dessen andere Seite bewegt.",
+  "tl_standard": "Wechselpräposition für eine Lage oberhalb einer Sache oder eine Bewegung auf ihre andere Seite."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Mein Bruder ist da.",
+  "glosses": {
+   "en": {
+    "simple": "there",
+    "standard": "there — at a known place, or present"
+   }
+  },
+  "lemma": "da",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/daː/",
+  "tl_simple": "Zeigt auf einen Ort, den wir kennen, oder sagt, dass jemand anwesend ist.",
+  "tl_standard": "Adverb, das auf einen bekannten Ort verweist oder die Anwesenheit einer Person angibt."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Wir essen, dann gehen wir.",
+  "glosses": {
+   "en": {
+    "simple": "then",
+    "standard": "then — next, after that"
+   }
+  },
+  "lemma": "dann",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/dan/",
+  "tl_simple": "Zeigt, was als Nächstes geschieht, nach einem ersten Schritt.",
+  "tl_standard": "Adverb, das den zeitlich folgenden Schritt oder Zeitpunkt angibt."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Ich habe schon gegessen.",
+  "glosses": {
+   "en": {
+    "simple": "already",
+    "standard": "already — by now"
+   }
+  },
+  "lemma": "schon",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/ʃoːn/",
+  "tl_simple": "Zeigt, dass etwas bereits geschehen ist.",
+  "tl_standard": "Adverb, das ausdrückt, dass etwas bereits geschehen ist."
+ },
+ {
+  "confidence": 0.98,
+  "example": "Kommst du mit? Ja, gern.",
+  "glosses": {
+   "en": {
+    "simple": "yes",
+    "standard": "yes — affirmative answer"
+   }
+  },
+  "lemma": "ja",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/jaː/",
+  "tl_simple": "Antwortet zustimmend auf eine Frage und meint: Das stimmt.",
+  "tl_standard": "Antwortwort, das eine Frage bejaht oder einer Aussage zustimmt."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Ich möchte mehr Wasser.",
+  "glosses": {
+   "en": {
+    "simple": "more",
+    "standard": "more — a greater amount or number"
+   }
+  },
+  "lemma": "mehr",
+  "lexical": {
+   "comparative_of": "viel",
+   "superlative": "am meisten"
+  },
+  "pos": "adverb",
+  "pronunciation": "/meːɐ/",
+  "tl_simple": "Zeigt eine größere Menge oder Zahl als vorher oder als bei anderen.",
+  "tl_standard": "Komparativ zu viel, der eine größere Menge oder Zahl als eine Vergleichsgröße angibt."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Das Auto steht vor dem Haus.",
+  "glosses": {
+   "en": {
+    "simple": "in front of",
+    "standard": "in front of — at the front side of"
+   }
+  },
+  "lemma": "vor",
+  "lexical": {
+   "case": "accusative for direction, dative for location",
+   "contractions": "vorm"
+  },
+  "pos": "preposition",
+  "pronunciation": "/foːɐ/",
+  "tl_simple": "Zeigt, dass etwas an der Vorderseite von einer Person oder Sache ist oder dorthin kommt.",
+  "tl_standard": "Wechselpräposition für eine Lage an der Vorderseite einer Person oder Sache oder eine Bewegung dorthin."
+ },
+ {
+  "confidence": 0.82,
+  "example": "Hilf mir mal bitte.",
+  "glosses": {
+   "en": {
+    "simple": "just",
+    "standard": "just — softens a request, with no exact equivalent"
+   }
+  },
+  "lemma": "mal",
+  "lexical": {
+   "use": "softening particle in requests"
+  },
+  "pos": "adverb",
+  "pronunciation": "/maːl/",
+  "tl_simple": "Macht eine Bitte oder Aufforderung freundlicher und weniger streng.",
+  "tl_standard": "Abtönungspartikel in Bitten und Aufforderungen, die den Ton freundlicher und unverbindlicher macht."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Wir gehen durch den Park.",
+  "glosses": {
+   "en": {
+    "simple": "through",
+    "standard": "through — from one side to the other"
+   }
+  },
+  "lemma": "durch",
+  "lexical": {
+   "case": "accusative",
+   "contractions": "durchs"
+  },
+  "pos": "preposition",
+  "pronunciation": "/dʊʁç/",
+  "tl_simple": "Zeigt einen Weg, der auf einer Seite beginnt und auf der anderen endet.",
+  "tl_standard": "Präposition mit Akkusativ für einen Weg von einer Seite einer Sache oder eines Raumes zur anderen."
+ },
+ {
+  "confidence": 0.98,
+  "example": "Ich wohne hier.",
+  "glosses": {
+   "en": {
+    "simple": "here",
+    "standard": "here — at this place"
+   }
+  },
+  "lemma": "hier",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/hiːɐ/",
+  "tl_simple": "Zeigt auf den Ort, an dem wir gerade sind.",
+  "tl_standard": "Adverb, das den Ort des Sprechers oder einen nahen, gezeigten Ort angibt."
+ }
+]

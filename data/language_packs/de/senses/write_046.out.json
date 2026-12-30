@@ -1,0 +1,490 @@
+[
+ {
+  "lemma": "Gegend",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈɡeː.ɡənt/",
+  "tl_simple": "Ein Teil von einem Land oder von einer Stadt, zum Beispiel rund um einen See.",
+  "tl_standard": "Ein Gebiet oder Teil einer Landschaft oder eines Ortes mit einer bestimmten Lage.",
+  "example": "Die Gegend um den See ist sehr schön.",
+  "glosses": {
+   "en": {
+    "simple": "area; region",
+    "standard": "area; region — the land around a place"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Gegenden"
+  }
+ },
+ {
+  "lemma": "Holz",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/hɔlts/",
+  "tl_simple": "Das harte Zeug, aus dem ein Baum gemacht ist. Man kann Tische daraus machen.",
+  "tl_standard": "Der feste Stoff aus dem Stamm und den Ästen eines Baumes, der als Material dient.",
+  "example": "Der Tisch ist aus Holz gemacht.",
+  "glosses": {
+   "en": {
+    "simple": "wood; timber",
+    "standard": "wood; timber — hard material from trees"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Hölzer"
+  }
+ },
+ {
+  "lemma": "Kommission",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/kɔ.mɪ.ˈsjoːn/",
+  "tl_simple": "Eine Gruppe von Menschen, die zusammen eine Aufgabe prüfen oder entscheiden soll.",
+  "tl_standard": "Eine Gruppe von Personen, die für eine bestimmte Aufgabe oder Entscheidung eingesetzt wird.",
+  "example": "Die Kommission entscheidet morgen über den Plan.",
+  "glosses": {
+   "en": {
+    "simple": "commission; committee",
+    "standard": "commission; committee — group given a task"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Kommissionen"
+  }
+ },
+ {
+  "lemma": "kriegen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈkʁiː.ɡən/",
+  "tl_simple": "Etwas bekommen, ohne es selbst zu machen. Das Wort sagt man oft im Alltag.",
+  "tl_standard": "Umgangssprachlich für etwas erhalten oder bekommen.",
+  "example": "Ich kriege morgen ein neues Fahrrad.",
+  "glosses": {
+   "en": {
+    "simple": "get; receive",
+    "standard": "get; receive — colloquial, everyday speech"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "kriegte",
+   "partizip2": "gekriegt",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Länge",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈlɛŋ.ə/",
+  "tl_simple": "Wie lang etwas von einem Ende zum anderen ist.",
+  "tl_standard": "Die Ausdehnung einer Sache von einem Ende zum anderen.",
+  "example": "Die Länge des Tisches ist zwei Meter.",
+  "glosses": {
+   "en": {
+    "simple": "length",
+    "standard": "length — how long something is from end to end"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Längen"
+  }
+ },
+ {
+  "lemma": "meistens",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈmaɪs.təns/",
+  "tl_simple": "Fast immer, aber nicht jedes Mal.",
+  "tl_standard": "In der überwiegenden Zahl der Fälle, fast immer.",
+  "example": "Sie kommt meistens mit dem Bus.",
+  "glosses": {
+   "en": {
+    "simple": "mostly; usually",
+    "standard": "mostly; usually — in most cases, almost always"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "passen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈpa.sən/",
+  "tl_simple": "Die Größe oder Form ist genau richtig für jemanden oder etwas.",
+  "tl_standard": "In Größe oder Form genau richtig für eine Person oder Sache sein.",
+  "example": "Die Schuhe passen mir gut.",
+  "glosses": {
+   "en": {
+    "simple": "fit",
+    "standard": "fit — be the right size or shape"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "passte",
+   "partizip2": "gepasst",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Risiko",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈʁiː.zi.ko/",
+  "tl_simple": "Die Gefahr, dass etwas Schlechtes passiert, wenn man etwas tut.",
+  "tl_standard": "Die Möglichkeit eines Schadens oder Verlustes bei einer Handlung oder Entscheidung.",
+  "example": "Das Risiko ist bei diesem Plan groß.",
+  "glosses": {
+   "en": {
+    "simple": "risk",
+    "standard": "risk — chance that something bad may happen"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Risiken"
+  }
+ },
+ {
+  "lemma": "runter",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈʁʊn.tɐ/",
+  "tl_simple": "Von oben nach unten, zum Beispiel die Treppe hinab.",
+  "tl_standard": "Umgangssprachlich für von oben nach unten oder hinunter.",
+  "example": "Der Ball rollt den Berg runter.",
+  "glosses": {
+   "en": {
+    "simple": "down",
+    "standard": "down — colloquial, from above to below"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "sodass",
+  "pos": "conjunction",
+  "confidence": 0.95,
+  "pronunciation": "/zo.ˈdas/",
+  "tl_simple": "Es verbindet einen Grund mit dem, was daraus folgt.",
+  "tl_standard": "Eine Verbindung, die eine Folge aus dem vorher Gesagten einleitet.",
+  "example": "Es regnete stark, sodass wir zu Hause blieben.",
+  "glosses": {
+   "en": {
+    "simple": "so that",
+    "standard": "so that — with the result that"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Sorge",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈzɔʁ.ɡə/",
+  "tl_simple": "Ein ungutes Gefühl, weil man Angst hat, dass etwas Schlechtes passiert.",
+  "tl_standard": "Ein beunruhigendes Gefühl aus Angst vor einem möglichen Schaden oder Problem.",
+  "example": "Sie hat große Sorge um ihre kranke Mutter.",
+  "glosses": {
+   "en": {
+    "simple": "worry; concern",
+    "standard": "worry; concern — anxious feeling about a problem"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Sorgen"
+  }
+ },
+ {
+  "lemma": "Stil",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ʃtiːl/",
+  "tl_simple": "Die besondere Art, wie jemand etwas macht, zum Beispiel beim Malen oder Schreiben.",
+  "tl_standard": "Die kennzeichnende Art der Gestaltung oder des Ausdrucks in Kunst, Sprache oder Verhalten.",
+  "example": "Sein Stil beim Schreiben ist klar und kurz.",
+  "glosses": {
+   "en": {
+    "simple": "style",
+    "standard": "style — characteristic way of making or expressing"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Stile"
+  }
+ },
+ {
+  "lemma": "Stimmung",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈʃtɪ.mʊŋ/",
+  "tl_simple": "Wie sich Menschen fühlen oder wie es sich an einem Ort anfühlt.",
+  "tl_standard": "Die vorherrschende Gefühlslage einer Person oder die Atmosphäre an einem Ort oder in einer Gruppe.",
+  "example": "Die Stimmung auf dem Fest war fröhlich.",
+  "glosses": {
+   "en": {
+    "simple": "mood; atmosphere",
+    "standard": "mood; atmosphere — feeling of a person or place"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Stimmungen"
+  }
+ },
+ {
+  "lemma": "Tatsache",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈtaːt.za.xə/",
+  "tl_simple": "Etwas, das wirklich so ist und das man prüfen kann.",
+  "tl_standard": "Ein Sachverhalt, der wirklich besteht und nachweisbar ist.",
+  "example": "Die Tatsache ist allen bekannt.",
+  "glosses": {
+   "en": {
+    "simple": "fact",
+    "standard": "fact — something true and provable"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Tatsachen"
+  }
+ },
+ {
+  "lemma": "teils",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/taɪls/",
+  "tl_simple": "Nicht ganz, sondern nur zu einem Teil.",
+  "tl_standard": "Zu einem Teil, nicht vollständig.",
+  "example": "Das Zimmer ist teils leer, teils voll.",
+  "glosses": {
+   "en": {
+    "simple": "partly; in part",
+    "standard": "partly; in part — not completely, only in some measure"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "traurig",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈtʁaʊ.ʁɪç/",
+  "tl_simple": "So fühlt man sich, wenn etwas Schlimmes passiert ist und man weinen möchte.",
+  "tl_standard": "Von Kummer oder Schmerz erfüllt und niedergeschlagen.",
+  "example": "Sie ist traurig, weil ihr Hund krank ist.",
+  "glosses": {
+   "en": {
+    "simple": "sad",
+    "standard": "sad — unhappy because something bad happened"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Täter",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈtɛː.tɐ/",
+  "tl_simple": "Ein Mensch, der etwas Verbotenes oder Schlimmes getan hat.",
+  "tl_standard": "Eine Person, die eine Straftat oder eine schädliche Handlung begangen hat.",
+  "example": "Die Polizei sucht den Täter noch.",
+  "glosses": {
+   "en": {
+    "simple": "perpetrator; offender",
+    "standard": "perpetrator; offender — person who committed a crime"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Täter",
+   "feminine": "Täterin"
+  }
+ },
+ {
+  "lemma": "Wein",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/vaɪn/",
+  "tl_simple": "Ein Getränk für Erwachsene, das meist aus Trauben gemacht wird.",
+  "tl_standard": "Ein alkoholisches Getränk, das meist durch Gärung aus Traubensaft entsteht.",
+  "example": "Zum Essen trinkt er ein Glas Wein.",
+  "glosses": {
+   "en": {
+    "simple": "wine",
+    "standard": "wine — alcoholic drink usually made from grapes"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Weine"
+  }
+ },
+ {
+  "lemma": "woher",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/vo.ˈheːɐ/",
+  "tl_simple": "Man fragt damit nach dem Ort, von dem jemand oder etwas kommt.",
+  "tl_standard": "Fragewort nach dem Herkunftsort einer Person oder Sache.",
+  "example": "Woher kommst du?",
+  "glosses": {
+   "en": {
+    "simple": "where from",
+    "standard": "where from — asking about the place of origin"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Zuschauer",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈtsuː.ʃaʊ.ɐ/",
+  "tl_simple": "Ein Mensch, der bei einem Spiel oder einer Aufführung zusieht.",
+  "tl_standard": "Eine Person, die eine Veranstaltung, ein Spiel oder eine Sendung ansieht.",
+  "example": "Viele Zuschauer sahen das Spiel im Stadion.",
+  "glosses": {
+   "en": {
+    "simple": "spectator; viewer",
+    "standard": "spectator; viewer — person watching an event or programme"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Zuschauer",
+   "feminine": "Zuschauerin"
+  }
+ },
+ {
+  "lemma": "Zweck",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/tsvɛk/",
+  "tl_simple": "Das, was man mit etwas erreichen will.",
+  "tl_standard": "Das Ziel, dem eine Handlung oder Sache dienen soll.",
+  "example": "Der Zweck der Übung ist klar.",
+  "glosses": {
+   "en": {
+    "simple": "purpose; aim",
+    "standard": "purpose; aim — what something is meant to achieve"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Zwecke"
+  }
+ },
+ {
+  "lemma": "Bestand",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/bə.ˈʃtant/",
+  "tl_simple": "Alles, was von einer Sache da ist, zum Beispiel Waren in einem Lager.",
+  "tl_standard": "Die vorhandene Menge von Waren, Geld oder anderen Dingen zu einem bestimmten Zeitpunkt.",
+  "example": "Der Bestand an Büchern ist groß.",
+  "glosses": {
+   "en": {
+    "simple": "stock; holdings",
+    "standard": "stock; holdings — amount of goods or assets on hand"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Bestände"
+  }
+ },
+ {
+  "lemma": "Besucher",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/bə.ˈzuː.xɐ/",
+  "tl_simple": "Ein Mensch, der zu einem Ort oder zu anderen Menschen kommt, um dort Zeit zu verbringen.",
+  "tl_standard": "Eine Person, die einen Ort, eine Veranstaltung oder eine andere Person aufsucht.",
+  "example": "Viele Besucher kamen ins Museum.",
+  "glosses": {
+   "en": {
+    "simple": "visitor",
+    "standard": "visitor — person who goes to a place or person"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Besucher",
+   "feminine": "Besucherin"
+  }
+ },
+ {
+  "lemma": "bewegen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/bə.ˈveː.ɡən/",
+  "tl_simple": "Etwas anders stellen oder von einem Ort zum anderen bringen.",
+  "tl_standard": "Die Lage oder den Ort einer Sache oder eines Körperteils verändern.",
+  "example": "Er bewegt den Stuhl ans Fenster.",
+  "glosses": {
+   "en": {
+    "simple": "move",
+    "standard": "move — change the position of something"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "bewegte",
+   "partizip2": "bewegt",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Darstellung",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈdaːɐ.ʃtɛ.lʊŋ/",
+  "tl_simple": "Die Art, wie etwas in einem Bild, Film oder Text gezeigt wird.",
+  "tl_standard": "Die Wiedergabe oder Schilderung einer Sache in Bild, Wort oder Spiel.",
+  "example": "Die Darstellung der Stadt im Film ist schön.",
+  "glosses": {
+   "en": {
+    "simple": "representation; portrayal",
+    "standard": "representation; portrayal — how something is shown or described"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Darstellungen"
+  }
+ }
+]

@@ -1,0 +1,472 @@
+[
+ {
+  "lemma": "hin",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/hɪn/",
+  "tl_simple": "Weg von hier zu einem anderen Ort.",
+  "tl_standard": "Von hier weg zu einem anderen Ort hin gerichtet.",
+  "example": "Wo gehst du hin?",
+  "glosses": {
+   "en": {
+    "simple": "there; to there",
+    "standard": "there; to there — away from the speaker to another place"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "vier",
+  "pos": "numeral",
+  "confidence": 0.95,
+  "pronunciation": "/fiːɐ/",
+  "tl_simple": "Die Zahl nach drei und vor fünf.",
+  "tl_standard": "Kardinalzahl zwischen drei und fünf.",
+  "example": "Vier Kinder spielen im Garten.",
+  "glosses": {
+   "en": {
+    "simple": "four",
+    "standard": "four — the number after three"
+   }
+  },
+  "lexical": {
+   "forms": {
+    "attributive": "vier",
+    "genitive": "vierer"
+   }
+  }
+ },
+ {
+  "lemma": "kurz",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/kʊʁts/",
+  "tl_simple": "Nur wenig Länge oder wenig Zeit habend.",
+  "tl_standard": "Von geringer Länge oder Dauer.",
+  "example": "Der Weg ist kurz.",
+  "glosses": {
+   "en": {
+    "simple": "short; brief",
+    "standard": "short; brief — small in length or duration"
+   }
+  },
+  "lexical": {
+   "comparative": "kürzer",
+   "superlative": "am kürzesten"
+  }
+ },
+ {
+  "lemma": "morgen",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈmɔʁ.ɡən/",
+  "tl_simple": "Am Tag nach heute.",
+  "tl_standard": "Am folgenden Tag, dem Tag nach heute.",
+  "example": "Morgen fahre ich nach Berlin.",
+  "glosses": {
+   "en": {
+    "simple": "tomorrow",
+    "standard": "tomorrow — on the day after today"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "sonst",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/zɔnst/",
+  "tl_simple": "Wenn das nicht so ist, geschieht etwas anderes.",
+  "tl_standard": "Andernfalls, wenn die genannte Bedingung nicht erfüllt ist.",
+  "example": "Beeil dich, sonst kommen wir zu spät.",
+  "glosses": {
+   "en": {
+    "simple": "otherwise",
+    "standard": "otherwise; or else — if that does not happen"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "bekommen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/bə.ˈkɔ.mən/",
+  "tl_simple": "Etwas erhalten, zum Beispiel ein Geschenk oder einen Brief.",
+  "tl_standard": "Etwas erhalten oder erlangen.",
+  "example": "Sie bekommt einen Brief.",
+  "glosses": {
+   "en": {
+    "simple": "get; receive",
+    "standard": "get; receive — come to have or obtain something"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "bekam",
+   "partizip2": "bekommen",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Euro",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈɔʏ.ʁo/",
+  "tl_simple": "Das Geld in vielen Ländern in Europa.",
+  "tl_standard": "Währung vieler europäischer Länder.",
+  "example": "Das Buch kostet zehn Euro.",
+  "glosses": {
+   "en": {
+    "simple": "euro",
+    "standard": "euro — currency used in many European countries"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Euro",
+   "note": "plural also Euros"
+  }
+ },
+ {
+  "lemma": "klein",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/klaɪn/",
+  "tl_simple": "Nur wenig Größe habend, nicht groß.",
+  "tl_standard": "Von geringer Größe oder Ausdehnung.",
+  "example": "Das Zimmer ist klein.",
+  "glosses": {
+   "en": {
+    "simple": "small; little",
+    "standard": "small; little — of little size, not big"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "spielen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈʃpiː.lən/",
+  "tl_simple": "Etwas zum Spaß tun, oft mit anderen oder nach Regeln.",
+  "tl_standard": "Sich zum Vergnügen betätigen, oft mit anderen oder nach Regeln.",
+  "example": "Die Kinder spielen im Garten.",
+  "glosses": {
+   "en": {
+    "simple": "play",
+    "standard": "play — do something for fun, often by rules"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "spielte",
+   "partizip2": "gespielt",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Familie",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/fa.ˈmiː.li.ə/",
+  "tl_simple": "Nahe Verwandte, zum Beispiel Eltern und Kinder.",
+  "tl_standard": "Gruppe naher Verwandter, zum Beispiel Eltern und Kinder.",
+  "example": "Meine Familie ist groß.",
+  "glosses": {
+   "en": {
+    "simple": "family",
+    "standard": "family — close relatives, such as parents and children"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Familien"
+  }
+ },
+ {
+  "lemma": "Haus",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/haʊs/",
+  "tl_simple": "Ein Gebäude, in dem Menschen wohnen.",
+  "tl_standard": "Gebäude, das Menschen als Wohnung dient.",
+  "example": "Das Haus ist alt.",
+  "glosses": {
+   "en": {
+    "simple": "house",
+    "standard": "house — building in which people live"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Häuser"
+  }
+ },
+ {
+  "lemma": "arbeiten",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈaʁ.baɪ.tən/",
+  "tl_simple": "Etwas mit Kraft und Zeit tun, oft für Geld.",
+  "tl_standard": "Eine Tätigkeit ausüben, bei der man Kraft und Zeit einsetzt.",
+  "example": "Sie arbeitet in einem Büro.",
+  "glosses": {
+   "en": {
+    "simple": "work",
+    "standard": "work — carry out a job or activity with effort"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "arbeitete",
+   "partizip2": "gearbeitet",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false,
+   "present_er": "arbeitet"
+  }
+ },
+ {
+  "lemma": "Bild",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/bɪlt/",
+  "tl_simple": "Etwas, das man ansieht und das eine Person, eine Sache oder eine Szene zeigt.",
+  "tl_standard": "Darstellung einer Person, Sache oder Szene zum Ansehen.",
+  "example": "Das Bild hängt an der Wand.",
+  "glosses": {
+   "en": {
+    "simple": "picture; image; photo",
+    "standard": "picture; image; photo — depiction to look at"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Bilder"
+  }
+ },
+ {
+  "lemma": "bleiben",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈblaɪ.bən/",
+  "tl_simple": "An einem Ort oder in einem Zustand sein und nicht weggehen oder sich ändern.",
+  "tl_standard": "An einem Ort oder in einem Zustand verharren und sich nicht entfernen oder ändern.",
+  "example": "Ich bleibe heute hier.",
+  "glosses": {
+   "en": {
+    "simple": "stay; remain",
+    "standard": "stay; remain — continue in a place or state"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "blieb",
+   "partizip2": "geblieben",
+   "auxiliary": "sein",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "eigen",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈaɪ.ɡən/",
+  "tl_simple": "Einem selbst gehörend, nicht einer anderen Person.",
+  "tl_standard": "Einer Person selbst gehörend und nicht anderen.",
+  "example": "Sie hat ein eigenes Zimmer.",
+  "glosses": {
+   "en": {
+    "simple": "own",
+    "standard": "own — belonging to oneself, not to another"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "je",
+  "pos": "preposition",
+  "confidence": 0.9,
+  "pronunciation": "/jeː/",
+  "tl_simple": "Für eine einzelne Person oder Sache gibt es eine bestimmte Menge.",
+  "tl_standard": "Präposition, die eine Menge für jede einzelne Person oder Einheit angibt.",
+  "example": "Die Karten kosten zehn Euro je Person.",
+  "glosses": {
+   "en": {
+    "simple": "per; each",
+    "standard": "per; each — for every single person or unit"
+   }
+  },
+  "lexical": {
+   "case": "accusative"
+  }
+ },
+ {
+  "lemma": "möglich",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈmøːk.lɪç/",
+  "tl_simple": "Es kann geschehen oder man kann es tun.",
+  "tl_standard": "Geschehen oder getan werden könnend, nicht ausgeschlossen.",
+  "example": "Das ist möglich.",
+  "glosses": {
+   "en": {
+    "simple": "possible",
+    "standard": "possible — able to happen or be done"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "weit",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/vaɪt/",
+  "tl_simple": "In großer Entfernung oder über eine große Strecke.",
+  "tl_standard": "In großer Entfernung befindlich oder eine große Strecke umfassend.",
+  "example": "Die Stadt ist weit von hier.",
+  "glosses": {
+   "en": {
+    "simple": "far",
+    "standard": "far — at a great distance away"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "deshalb",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈdɛs.halp/",
+  "tl_simple": "Aus diesem Grund geschieht etwas.",
+  "tl_standard": "Aus dem vorher genannten Grund, als Folge davon.",
+  "example": "Es regnet, deshalb bleibe ich hier.",
+  "glosses": {
+   "en": {
+    "simple": "therefore",
+    "standard": "therefore; that's why — for that reason"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "eben",
+  "pos": "adverb",
+  "confidence": 0.88,
+  "pronunciation": "/ˈeː.bən/",
+  "tl_simple": "Man sagt das, wenn etwas einfach so ist und man nichts ändern kann.",
+  "tl_standard": "Modalpartikel, die ausdrückt, dass etwas einfach so ist und hingenommen werden muss.",
+  "example": "Das ist eben so.",
+  "glosses": {
+   "en": {
+    "simple": "just; simply",
+    "standard": "just; simply — particle of resignation, that is how it is"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "glauben",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈɡlaʊ.bən/",
+  "tl_simple": "Denken, dass etwas wahr ist, auch ohne sicheren Beweis.",
+  "tl_standard": "Etwas für wahr halten, auch ohne sicheren Beweis.",
+  "example": "Ich glaube, dass er kommt.",
+  "glosses": {
+   "en": {
+    "simple": "believe; think",
+    "standard": "believe; think — hold something to be true"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "glaubte",
+   "partizip2": "geglaubt",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Minute",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/mi.ˈnuː.tə/",
+  "tl_simple": "Eine kurze Zeit: sechzig Sekunden.",
+  "tl_standard": "Zeiteinheit von sechzig Sekunden.",
+  "example": "Warte eine Minute, bitte.",
+  "glosses": {
+   "en": {
+    "simple": "minute",
+    "standard": "minute — unit of time of sixty seconds"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Minuten"
+  }
+ },
+ {
+  "lemma": "Polizei",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/po.li.ˈtsaɪ/",
+  "tl_simple": "Die Menschen und die Stelle, die für Sicherheit und Gesetze sorgen.",
+  "tl_standard": "Behörde und ihre Beamten, die für öffentliche Sicherheit und Ordnung sorgen.",
+  "example": "Die Polizei kommt schnell.",
+  "glosses": {
+   "en": {
+    "simple": "police",
+    "standard": "police — authority responsible for safety and order"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die"
+  }
+ },
+ {
+  "lemma": "außerdem",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈaʊ.sɐ.deːm/",
+  "tl_simple": "Noch dazu, zu dem, was man schon gesagt hat.",
+  "tl_standard": "Zusätzlich zu dem bereits Gesagten oder Genannten.",
+  "example": "Er ist müde und außerdem krank.",
+  "glosses": {
+   "en": {
+    "simple": "besides; in addition",
+    "standard": "besides; in addition; moreover — added to what was said"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "leider",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈlaɪ.dɐ/",
+  "tl_simple": "Man sagt das, wenn etwas schade oder nicht gut ist.",
+  "tl_standard": "Adverb, das Bedauern über einen Sachverhalt ausdrückt.",
+  "example": "Leider habe ich keine Zeit.",
+  "glosses": {
+   "en": {
+    "simple": "unfortunately",
+    "standard": "unfortunately — expressing regret about something"
+   }
+  },
+  "lexical": {}
+ }
+]

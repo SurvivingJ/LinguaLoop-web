@@ -1,0 +1,503 @@
+[
+ {
+  "lemma": "Mannschaft",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈman.ʃaft/",
+  "tl_simple": "Das sind Spieler, die zusammen ein Spiel spielen.",
+  "tl_standard": "Gruppe von Spielern, die gemeinsam in einem Sport spielt.",
+  "example": "Unsere Mannschaft hat das Spiel gewonnen.",
+  "glosses": {
+   "en": {
+    "simple": "team",
+    "standard": "team — group of players in a sport"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Mannschaften"
+  }
+ },
+ {
+  "lemma": "Ordnung",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈɔʁt.nʊŋ/",
+  "tl_simple": "Alles liegt an seinem Platz und nichts ist durcheinander.",
+  "tl_standard": "Zustand, in dem alle Dinge an ihrem richtigen Platz sind und nichts durcheinander ist.",
+  "example": "In ihrem Zimmer ist immer Ordnung.",
+  "glosses": {
+   "en": {
+    "simple": "order; tidiness",
+    "standard": "order; tidiness — everything in its proper place"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die"
+  }
+ },
+ {
+  "lemma": "reich",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ʁaɪç/",
+  "tl_simple": "Wer sehr viel Geld hat, ist so.",
+  "tl_standard": "Sehr viel Geld oder Besitz habend.",
+  "example": "Der reiche Mann kauft ein großes Haus.",
+  "glosses": {
+   "en": {
+    "simple": "rich; wealthy",
+    "standard": "rich; wealthy — having a great deal of money"
+   }
+  },
+  "lexical": {
+   "comparative": "reicher",
+   "superlative": "am reichsten"
+  }
+ },
+ {
+  "lemma": "rot",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ʁoːt/",
+  "tl_simple": "So sieht Blut oder eine reife Tomate aus.",
+  "tl_standard": "Von der Farbe des Blutes oder einer reifen Tomate.",
+  "example": "Sie trägt ein rotes Kleid.",
+  "glosses": {
+   "en": {
+    "simple": "red",
+    "standard": "red — the colour of blood or a ripe tomato"
+   }
+  },
+  "lexical": {
+   "comparative": "röter",
+   "superlative": "am rötesten"
+  }
+ },
+ {
+  "lemma": "Samstag",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈzams.taːk/",
+  "tl_simple": "Das ist der Tag nach dem Freitag und vor dem Sonntag.",
+  "tl_standard": "Sechster Tag der Woche, zwischen Freitag und Sonntag.",
+  "example": "Am Samstag gehen wir in den Park.",
+  "glosses": {
+   "en": {
+    "simple": "Saturday",
+    "standard": "Saturday — the day after Friday"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Samstage"
+  }
+ },
+ {
+  "lemma": "Satz",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/zats/",
+  "tl_simple": "Das sind Wörter, die zusammen etwas sagen oder fragen und oft mit einem Punkt enden.",
+  "tl_standard": "Folge von Wörtern, die zusammen eine Aussage, Frage oder Aufforderung bildet.",
+  "example": "Dieser Satz ist sehr kurz.",
+  "glosses": {
+   "en": {
+    "simple": "sentence",
+    "standard": "sentence — a complete unit of words"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Sätze"
+  }
+ },
+ {
+  "lemma": "teilen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈtaɪ.lən/",
+  "tl_simple": "Man hat oder benutzt etwas zusammen mit anderen.",
+  "tl_standard": "Etwas gemeinsam mit anderen haben oder benutzen.",
+  "example": "Wir teilen den Kuchen mit unseren Freunden.",
+  "glosses": {
+   "en": {
+    "simple": "share",
+    "standard": "share — have or use something together with others"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "teilte",
+   "partizip2": "geteilt",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "vermutlich",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/fɛɐ.ˈmuːt.lɪç/",
+  "tl_simple": "Man glaubt, dass etwas so ist, aber man weiß es nicht sicher.",
+  "tl_standard": "Nach der eigenen Einschätzung wahrscheinlich, aber nicht sicher.",
+  "example": "Er kommt vermutlich erst morgen.",
+  "glosses": {
+   "en": {
+    "simple": "probably; presumably",
+    "standard": "probably; presumably — likely, but not certain"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "ändern",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈɛn.dɐn/",
+  "tl_simple": "Man macht etwas anders, als es vorher war.",
+  "tl_standard": "Etwas in einen anderen Zustand bringen oder anders gestalten als zuvor.",
+  "example": "Wir ändern den Plan für morgen.",
+  "glosses": {
+   "en": {
+    "simple": "change; alter",
+    "standard": "change; alter — make something different from before"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "änderte",
+   "partizip2": "geändert",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Aufgabe",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈaʊf.ɡaː.bə/",
+  "tl_simple": "Das ist etwas, das man tun soll oder muss.",
+  "tl_standard": "Etwas, das jemand zu erledigen hat.",
+  "example": "Diese Aufgabe ist nicht schwer.",
+  "glosses": {
+   "en": {
+    "simple": "task; assignment",
+    "standard": "task; assignment — work that someone has to do"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Aufgaben"
+  }
+ },
+ {
+  "lemma": "Chef",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ʃɛf/",
+  "tl_simple": "Das ist die Person, die bei der Arbeit andere leitet und für sie verantwortlich ist.",
+  "tl_standard": "Person, die bei der Arbeit andere leitet und Verantwortung für sie trägt.",
+  "example": "Mein Chef ist heute nicht im Büro.",
+  "glosses": {
+   "en": {
+    "simple": "boss; manager",
+    "standard": "boss; manager — the person in charge at work"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Chefs",
+   "feminine": "Chefin"
+  }
+ },
+ {
+  "lemma": "Dollar",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈdɔ.laʁ/",
+  "tl_simple": "Das ist Geld, mit dem man zum Beispiel in den USA bezahlt.",
+  "tl_standard": "Währungseinheit, die unter anderem in den Vereinigten Staaten verwendet wird.",
+  "example": "Das Buch kostet zehn Dollar.",
+  "glosses": {
+   "en": {
+    "simple": "dollar",
+    "standard": "dollar — unit of money used in the United States"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Dollars"
+  }
+ },
+ {
+  "lemma": "entweder",
+  "pos": "conjunction",
+  "confidence": 0.95,
+  "pronunciation": "/ˈɛnt.veː.dɐ/",
+  "tl_simple": "Man nennt zwei Möglichkeiten und nur eine davon kann stimmen oder geschehen.",
+  "tl_standard": "Leitet die erste von zwei Möglichkeiten ein, von denen nur eine zutrifft oder gewählt wird.",
+  "example": "Entweder kommst du heute oder morgen.",
+  "glosses": {
+   "en": {
+    "simple": "either",
+    "standard": "either — introducing the first of two alternatives"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "freuen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈfʁɔʏ.ən/",
+  "tl_simple": "Man ist froh über etwas Schönes oder wartet gern auf etwas Schönes.",
+  "tl_standard": "Über etwas Schönes froh sein oder gern auf etwas Schönes warten.",
+  "example": "Ich freue mich über dein Geschenk.",
+  "glosses": {
+   "en": {
+    "simple": "be glad; be pleased",
+    "standard": "be glad; be pleased — feel happy about something"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "freute",
+   "partizip2": "gefreut",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": true
+  }
+ },
+ {
+  "lemma": "Lehrer",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈleː.ʁɐ/",
+  "tl_simple": "Das ist eine Person, die Kindern oder anderen Menschen etwas beibringt.",
+  "tl_standard": "Person, die anderen etwas beibringt oder sie unterrichtet.",
+  "example": "Unser Lehrer erklärt alles sehr gut.",
+  "glosses": {
+   "en": {
+    "simple": "teacher",
+    "standard": "teacher — a person who teaches others"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Lehrer",
+   "feminine": "Lehrerin"
+  }
+ },
+ {
+  "lemma": "Runde",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈʁʊn.də/",
+  "tl_simple": "Man läuft oder fährt einmal ganz herum und kommt wieder an den Anfang.",
+  "tl_standard": "Einmaliger Umlauf auf einer Strecke bis zurück zum Ausgangspunkt.",
+  "example": "Er läuft noch eine Runde im Park.",
+  "glosses": {
+   "en": {
+    "simple": "round; lap",
+    "standard": "round; lap — one complete circuit of a course"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Runden"
+  }
+ },
+ {
+  "lemma": "Schluss",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ʃlʊs/",
+  "tl_simple": "Das ist das letzte Stück von etwas, danach kommt nichts mehr.",
+  "tl_standard": "Letzter Teil oder Zeitpunkt von etwas, nach dem es nicht weitergeht.",
+  "example": "Der Schluss des Films war traurig.",
+  "glosses": {
+   "en": {
+    "simple": "end; conclusion",
+    "standard": "end; conclusion — the final part of something"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Schlüsse"
+  }
+ },
+ {
+  "lemma": "Serie",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈzeː.ʁi.ə/",
+  "tl_simple": "Das ist eine Geschichte im Fernsehen mit vielen Teilen.",
+  "tl_standard": "Fernsehsendung in mehreren Folgen.",
+  "example": "Diese Serie hat zehn Folgen.",
+  "glosses": {
+   "en": {
+    "simple": "series",
+    "standard": "series — a television programme in several episodes"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Serien"
+  }
+ },
+ {
+  "lemma": "total",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/to.ˈtaːl/",
+  "tl_simple": "So ist etwas ganz und gar, ohne dass etwas fehlt.",
+  "tl_standard": "Vollständig und in jeder Hinsicht, ohne Einschränkung.",
+  "example": "Das war ein totaler Fehler.",
+  "glosses": {
+   "en": {
+    "simple": "total; complete",
+    "standard": "total; complete — entire, without any exception"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "ähnlich",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈɛːn.lɪç/",
+  "tl_simple": "Zwei Dinge sind fast gleich, aber nicht ganz gleich.",
+  "tl_standard": "In wichtigen Eigenschaften übereinstimmend, ohne völlig gleich zu sein.",
+  "example": "Die beiden Häuser sehen ähnlich aus.",
+  "glosses": {
+   "en": {
+    "simple": "similar",
+    "standard": "similar — alike in important ways, but not identical"
+   }
+  },
+  "lexical": {
+   "comparative": "ähnlicher",
+   "superlative": "am ähnlichsten"
+  }
+ },
+ {
+  "lemma": "Bank",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/baŋk/",
+  "tl_simple": "Dort bringt man sein Geld hin, damit es sicher ist, und holt es später wieder ab.",
+  "tl_standard": "Unternehmen, das Geld für Kunden verwahrt, Kredite vergibt und Zahlungen abwickelt.",
+  "example": "Ich bringe das Geld zur Bank.",
+  "glosses": {
+   "en": {
+    "simple": "bank",
+    "standard": "bank — an institution that keeps and lends money"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Banken"
+  }
+ },
+ {
+  "lemma": "Beitrag",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈbaɪ.tʁaːk/",
+  "tl_simple": "Das ist etwas, das man zu einer gemeinsamen Sache gibt oder tut.",
+  "tl_standard": "Leistung oder Anteil, den jemand zu einer gemeinsamen Sache beisteuert.",
+  "example": "Ihr Beitrag zur Diskussion war wichtig.",
+  "glosses": {
+   "en": {
+    "simple": "contribution",
+    "standard": "contribution — a share given towards a common cause"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Beiträge"
+  }
+ },
+ {
+  "lemma": "entscheiden",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ɛnt.ˈʃaɪ.dən/",
+  "tl_simple": "Man wählt eine Sache und lässt die anderen Möglichkeiten weg.",
+  "tl_standard": "Nach Überlegung eine von mehreren Möglichkeiten wählen und die anderen ausschließen.",
+  "example": "Ich entscheide mich für den blauen Pullover.",
+  "glosses": {
+   "en": {
+    "simple": "decide",
+    "standard": "decide — choose one option over the others"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "entschied",
+   "partizip2": "entschieden",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": true
+  }
+ },
+ {
+  "lemma": "erkennen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ɛɐ.ˈkɛ.nən/",
+  "tl_simple": "Man sieht oder hört eine Person oder Sache und weiß, wer oder was sie ist.",
+  "tl_standard": "Eine Person oder Sache an ihren Merkmalen als die bekannte identifizieren.",
+  "example": "Ich erkenne dich an deiner Stimme.",
+  "glosses": {
+   "en": {
+    "simple": "recognise",
+    "standard": "recognise — identify someone or something known"
+   }
+  },
+  "lexical": {
+   "class": "mixed",
+   "praeteritum": "erkannte",
+   "partizip2": "erkannt",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Freitag",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈfʁaɪ.taːk/",
+  "tl_simple": "Das ist der Tag nach dem Donnerstag und vor dem Samstag.",
+  "tl_standard": "Fünfter Tag der Woche, zwischen Donnerstag und Samstag.",
+  "example": "Am Freitag habe ich frei.",
+  "glosses": {
+   "en": {
+    "simple": "Friday",
+    "standard": "Friday — the day after Thursday"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Freitage"
+  }
+ }
+]

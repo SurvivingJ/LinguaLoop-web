@@ -1,0 +1,107 @@
+{
+ "ok": 13,
+ "fixed": 12,
+ "skipped": 0,
+ "items": {
+  "Ausgang": {
+   "v": "fix",
+   "note": "exit of a place too, not only a building"
+  },
+  "beitragen": {
+   "v": "fix",
+   "note": "contribution need not be positive/shared result; added imperative trag bei"
+  },
+  "bemüht": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Besetzung": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "betreten": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Burger": {
+   "v": "fix",
+   "note": "patty need not be fried meat"
+  },
+  "danken": {
+   "v": "fix",
+   "note": "thanked for more than help, not only by saying"
+  },
+  "dauernd": {
+   "v": "fix",
+   "note": "added repeated/constantly sense to simple"
+  },
+  "Daumen": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "dementsprechend": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Distanz": {
+   "v": "fix",
+   "note": "added figurative distance"
+  },
+  "Entwickler": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Erkrankung": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Erlebnis": {
+   "v": "fix",
+   "note": "need not be special/unforgettable"
+  },
+  "erstens": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Gen": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "größtenteils": {
+   "v": "fix",
+   "note": "not almost completely"
+  },
+  "Hauptbahnhof": {
+   "v": "fix",
+   "note": "main, not necessarily largest"
+  },
+  "Interpretation": {
+   "v": "fix",
+   "note": "interpretation of data/law/situations too"
+  },
+  "keineswegs": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Klavier": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "konsequent": {
+   "v": "fix",
+   "note": "consistent line/logic, not only a decision"
+  },
+  "kräftig": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Maler": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Motorrad": {
+   "v": "fix",
+   "note": "pronunciation: stress on Mo-, long o"
+  }
+ }
+}

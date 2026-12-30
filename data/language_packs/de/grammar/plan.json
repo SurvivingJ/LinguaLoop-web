@@ -1,0 +1,565 @@
+{
+ "batch_size": 100,
+ "categories": [
+  {
+   "key": "verbs",
+   "title": "Verb forms and auxiliaries"
+  },
+  {
+   "key": "noun",
+   "title": "Noun phrase: articles, case and adjective endings"
+  },
+  {
+   "key": "tense",
+   "title": "Tense and time frames"
+  },
+  {
+   "key": "pronouns",
+   "title": "Pronouns and address"
+  },
+  {
+   "key": "mood",
+   "title": "Konjunktiv, passive and hypotheticals"
+  },
+  {
+   "key": "preps",
+   "title": "Prepositions and government"
+  },
+  {
+   "key": "syntax",
+   "title": "Sentence patterns, word order and confusable choices"
+  }
+ ],
+ "language": "de",
+ "themes": [
+  "food and restaurants",
+  "trains, travel and transport",
+  "school, university and study",
+  "office work and appointments",
+  "family and home",
+  "shopping and money",
+  "health and the body",
+  "weather and seasons",
+  "sports and hobbies",
+  "city life and directions",
+  "friends and social plans",
+  "phones, internet and technology",
+  "housing and neighbours",
+  "holidays, festivals and Christmas markets",
+  "pets and nature",
+  "music, films and books",
+  "daily routine",
+  "clothes and appearance",
+  "feelings and opinions",
+  "errands, post, bank and bureaucracy"
+ ],
+ "topics": [
+  {
+   "batches": 3,
+   "cat": "verbs",
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "Choosing the right person form of the Präsens inside a sentence: regular endings (ich mache, du machst, er macht, wir machen, ihr macht, sie machen), the extra -e- after -t and -d stems (du arbeitest, er findet) and the missing -s- after sibilants (du reist, du heißt), -eln and -ern verbs (ich sammle, ich wandere), and the stem changes that hit du and er/sie/es only: e to i or ie (du gibst, er sieht, sie liest, er nimmt, sie spricht, er isst, sie hilft, er trifft, sie vergisst) and a, au and o to ä, äu and ö (er fährt, sie schläft, er läuft, sie trägt, er stößt), against the unchanged wir, ihr and Sie forms (wir fahren, ihr gebt). English-speaker errors targeted: er fahrt and wir fährt for er fährt and wir fahren, a dropped subject pronoun where German needs one (gehe nach Hause for ich gehe nach Hause), and agreement with a noun subject (die Leute sind, meine Schwester wohnt). Left out: sein, haben and werden (sein-haben-werden), the modals (modal-verbs), separable prefixes (separable-inseparable-verbs), reflexives (reflexive-verbs) and isolated paradigm cells (conjugation_form dictionary exercise).",
+   "slug": "present-tense-forms",
+   "title": "Present tense: person endings and stem changes"
+  },
+  {
+   "batches": 2,
+   "cat": "verbs",
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "The three irregular high-frequency verbs and what each is used for: sein (bin, bist, ist, sind, seid) for identity, origin, location, age and state (ich bin Lehrerin, sie ist aus Berlin, wir sind zu Hause, er ist zwanzig), haben (habe, hast, hat, haben, habt) for possession and for the states English puts with to be (ich habe Hunger, Durst, Angst, Zeit, Recht, Glück, Fieber), werden (werde, wirst, wird, werden, werdet) for becoming with a noun or adjective (er wird Arzt, es wird kalt, sie wird müde), and bekommen kept apart from werden, since bekommen means receive and never become (ich bekomme einen Brief). Profession and nationality nouns normally take no article after sein (ich bin Lehrer) unless an adjective is added (ich bin ein guter Lehrer); that article choice is only met here and is owned by articles-nominative. Left out: werden for the future (future-werden) and the passive (passive-werden-von), haben and sein as Perfekt auxiliaries (perfekt-haben-sein), war, hatte and wurde (praeteritum-plusquamperfekt), wäre and hätte (konjunktiv-ii), and mir ist kalt (es-gibt-es-man).",
+   "slug": "sein-haben-werden",
+   "title": "sein, haben and werden in the present"
+  },
+  {
+   "batches": 2,
+   "cat": "noun",
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "The definite and indefinite article as subject and after sein, bleiben and werden: der, die, das and plural die (der Mann, die Frau, das Kind, die Kinder), ein, eine, ein with no plural form, das ist and das sind for pointing things out (das ist mein Bruder, das sind meine Eltern), dieser and diese in the nominative, capitalisation of every noun (das Essen against essen), and where German drops the article and English keeps one or the reverse: professions and nationalities (sie ist Ärztin), mass nouns and indefinite plurals (ich trinke Wasser, sie liest Bücher), languages (ich spreche Deutsch), most country and city names against die Schweiz, die Türkei and die USA, and set phrases (zu Hause, nach Hause, bei der Arbeit). Choosing the gender of a noun met on its own is the article_match dictionary exercise and learning it with its plural is gender-and-plurals; kein is negation-nicht-kein, the accusative and dative forms are accusative-case and dative-case, and es gibt with the accusative is es-gibt-es-man.",
+   "slug": "articles-nominative",
+   "title": "der, die, das and ein, eine in the nominative"
+  },
+  {
+   "batches": 1,
+   "cat": "noun",
+   "mix": {
+    "cloze": 60,
+    "order": 5,
+    "rewrite": 10,
+    "judge": 25
+   },
+   "scope": "Treating der, die or das plus the plural as part of the word, and using the cues that work: suffixes that fix gender (-ung, -heit, -keit, -schaft, -ion and -tät feminine, -chen and -lein neuter, -er for people masculine, -ismus masculine), endings that only suggest it (-e usually feminine, but der Name, der Käse, das Ende; -er often masculine, but das Fenster, die Mutter), meaning groups (days, months and seasons masculine, trees and flowers mostly feminine), the exceptions learners regularise (das Mädchen, der Löffel, die Gabel, das Messer, die Butter), compounds taking the gender and plural of the last element (die Haustür, der Handschuh, das Krankenhaus), and the plural classes -e, -er, -s, -n and -en, umlaut alone, umlaut with -e or -er, and no change (die Tage, die Kinder, die Autos, die Frauen, die Mütter, die Bücher, die Lehrer), always with die. Errors targeted: guessing from the English word, making every -e noun feminine, and inventing plurals such as die Kinders. Left out: case forms of the article (accusative-case, dative-case, genitive-case), adjective endings (adjective-endings) and the isolated noun-by-noun drill (article_match dictionary exercise).",
+   "slug": "gender-and-plurals",
+   "title": "Learning gender and plural with the noun"
+  },
+  {
+   "batches": 2,
+   "cat": "pronouns",
+   "mix": {
+    "cloze": 45,
+    "order": 5,
+    "rewrite": 30,
+    "judge": 20
+   },
+   "scope": "Choosing du for friends, family, children and fellow students, ihr for more than one of them, and Sie, always capitalised with third-person plural verb forms, for strangers, officials, customers and older people, then keeping every dependent form in that register: verb (hast du, habt ihr, haben Sie), pronouns (ich rufe dich, euch, Sie an; ich helfe dir, euch, Ihnen), possessive (dein, euer, Ihr Buch), imperative (komm, kommt, kommen Sie; setz dich, setzen Sie sich) and the greeting and title that go with each (hallo, Anna against guten Tag, Frau Berger; Herr und Frau with the surname, never with the first name alone in formal address). Rewrite items turn a du sentence into Sie and back; judge items carry one mixed-register slip (kommen Sie herein, hast du Zeit). Left out: the imperative as a form (imperative), polite Konjunktiv II requests (konjunktiv-ii), generic du and man (es-gibt-es-man) and pronoun case as such (personal-pronouns-by-case).",
+   "slug": "du-sie-address",
+   "title": "du, ihr or Sie: keeping one register through the sentence"
+  },
+  {
+   "batches": 3,
+   "cat": "syntax",
+   "mix": {
+    "cloze": 25,
+    "order": 50,
+    "rewrite": 10,
+    "judge": 15
+   },
+   "scope": "The finite verb as the second element of a main clause, whatever comes first: subject first (ich gehe heute ins Kino), time, place or object first with the subject pushed behind the verb (heute gehe ich ins Kino, in Berlin wohne ich seit einem Jahr, den Film kenne ich schon), a whole phrase counting as one element (am nächsten Morgen fuhr er nach Hause), and the rest of the verb closing the bracket at the end (gestern habe ich lange gearbeitet, morgen muss ich früh aufstehen). The target error is English order after a fronted adverbial: heute ich gehe. Coordinating und, aber, oder, denn and sondern do not invert and do not send the verb to the end (ich bleibe zu Hause, denn ich bin müde, against weil in subordinate-clauses-verb-final); deshalb, darum, dann and danach do invert. Left out: questions (questions), subordinate verb-final order (subordinate-clauses-verb-final), order inside the Mittelfeld (mittelfeld-word-order) and the forms inside the bracket (modal-verbs, separable-inseparable-verbs, perfekt-haben-sein).",
+   "slug": "verb-second-inversion",
+   "title": "Verb second: inversion after a fronted time or place"
+  },
+  {
+   "batches": 2,
+   "cat": "syntax",
+   "mix": {
+    "cloze": 45,
+    "order": 35,
+    "rewrite": 5,
+    "judge": 15
+   },
+   "scope": "Yes-or-no questions with the finite verb first and no do (kommst du mit, hast du Zeit, muss ich das machen), separable prefix and infinitive still at the end (stehst du morgen früh auf), W-questions with the verb second (wo wohnst du, wann kommt der Zug, warum lachst du), choosing the W-word: wer, wen and wem by the role in the clause, was, wo against wohin and woher, wann, wie, wie viel against wie viele, welcher and welche against was für ein, wessen at level three, and the preposition standing in front of the question word, never stranded at the end (mit wem sprichst du, wofür ist das, never wen sprichst du mit), which hands over to da-wo-compounds for things. Short answers ja, nein and doch after a negative question (kommst du nicht mit? doch), and nicht wahr as a tag. Left out: indirect questions with ob and verb-final order (subordinate-clauses-verb-final), wann against wenn and als (wenn-wann-als), clock-time answers (time-expressions) and formal address inside the question (du-sie-address).",
+   "slug": "questions",
+   "title": "Questions: W-words, verb first and doch"
+  },
+  {
+   "batches": 2,
+   "cat": "syntax",
+   "mix": {
+    "cloze": 55,
+    "order": 20,
+    "rewrite": 10,
+    "judge": 15
+   },
+   "scope": "kein where the positive sentence has ein or no article (ich habe kein Geld, keine Zeit, keine Kinder, das ist kein Problem) against nicht for the verb, an adjective, an adverb, a definite noun phrase or a prepositional phrase (ich komme nicht, das ist nicht richtig, nicht heute, nicht der Mann dort, nicht in Berlin), kein declining like ein (keinen Bruder, keinem Kind, keiner Frau), the place of nicht before the adjective, participle, infinitive or separable prefix it negates (ich habe ihn nicht gesehen, er steht nicht auf) and after a definite object (ich kenne den Mann nicht), noch nicht, nicht mehr, gar nicht and gar kein, nie, niemand, nichts and nirgendwo with no second nicht (ich sehe niemanden, never ich sehe nicht niemanden), auch nicht and ich auch nicht, and sondern after a negated first half (nicht heute, sondern morgen). Errors targeted: nicht ein and kein with a definite noun, and English double negation. Left out: nicht müssen against nicht dürfen (modal-verbs), negative imperatives as forms (imperative) and fine Mittelfeld placement beyond the cases above (mittelfeld-word-order).",
+   "slug": "negation-nicht-kein",
+   "title": "Negation: nicht or kein"
+  },
+  {
+   "batches": 3,
+   "cat": "noun",
+   "mix": {
+    "cloze": 60,
+    "order": 15,
+    "rewrite": 10,
+    "judge": 15
+   },
+   "scope": "Marking the direct object: only the masculine changes (der to den, ein to einen, kein to keinen, mein to meinen, dieser to diesen) while die, das and the plural stay as they are, which is why gender has to be known before case can be shown. Verbs with a plain accusative where English has a preposition (ich warte auf den Bus is government, but ich frage den Lehrer, ich rufe meine Mutter an, ich bezahle die Rechnung, ich suche meinen Schlüssel, ich brauche Hilfe), es gibt with the accusative at the edge of the topic, accusative of time and measure (jeden Tag, den ganzen Sommer, einen Meter lang), and at level three a fronted accusative with the subject after the verb, told apart from the subject by den alone (den Mann sieht die Frau). Errors targeted: den for every object, einem after a transitive verb, and helping with the accusative (ich helfe dich), which belongs to dative-case. Left out: accusative prepositions (prepositions-accusative), direction with two-way prepositions (two-way-prepositions), object pronouns (personal-pronouns-by-case) and verb government as vocabulary (verb-preposition-government, government_match dictionary exercise).",
+   "slug": "accusative-case",
+   "title": "The accusative: den, einen and the direct object"
+  },
+  {
+   "batches": 3,
+   "cat": "noun",
+   "mix": {
+    "cloze": 60,
+    "order": 15,
+    "rewrite": 10,
+    "judge": 15
+   },
+   "scope": "The recipient and the person affected: dem, der, dem and plural den with -n added to the noun where it can take one (dem Mann, der Frau, dem Kind, den Kindern, den Frauen, but den Autos), einem, einer, einem, keinem and meinem following the same pattern, two-object verbs (ich gebe dem Kind das Buch, sie schreibt ihrer Mutter einen Brief, er zeigt uns die Stadt), and the verbs that take a dative person where English has a direct object or a preposition: helfen, danken, antworten, glauben, folgen, gehören, gefallen, passen, fehlen, schmecken, wehtun, gratulieren (ich helfe meiner Schwester, das Buch gehört mir, der Film gefällt uns). The dative of the body and of feeling (mir tut der Kopf weh, mir ist kalt is finished in es-gibt-es-man) and dative after adjectives (das ist mir zu teuer). Errors targeted: ich helfe dich, ich gebe das Buch zu dem Kind on the English to pattern, and a missing plural -n. Left out: dative prepositions (prepositions-dative), location with two-way prepositions (two-way-prepositions), pronoun forms and their order (personal-pronouns-by-case, mittelfeld-word-order) and the genitive (genitive-case).",
+   "slug": "dative-case",
+   "title": "The dative: dem, der, den and the recipient"
+  },
+  {
+   "batches": 2,
+   "cat": "pronouns",
+   "mix": {
+    "cloze": 60,
+    "order": 15,
+    "rewrite": 10,
+    "judge": 15
+   },
+   "scope": "The whole set in the three everyday cases: ich, mich, mir; du, dich, dir; er, ihn, ihm; sie, sie, ihr; es, es, ihm; wir, uns, uns; ihr, euch, euch; sie and Sie, sie and Sie, ihnen and Ihnen, chosen by the verb or preposition governing them (ich sehe ihn, ich helfe ihm, für mich, mit dir, ohne uns). The pronoun copies the gender of the noun it replaces, not the sex or animacy of the thing, so der Tisch becomes er, die Lampe sie and das Kind es, where English says it for all three. Preposition plus pronoun for people (ich warte auf ihn, ich spreche mit ihr) against da-compounds for things, which are da-wo-compounds. Errors targeted: mir for mich after für and ohne, ihn for ihm after helfen, and es for every inanimate noun. Left out: reflexive sich (reflexive-verbs), possessives (possessives), relative der and den (relative-clauses) and the order of two pronouns in the Mittelfeld (mittelfeld-word-order).",
+   "slug": "personal-pronouns-by-case",
+   "title": "Personal pronouns by case: mich or mir, ihn or ihm"
+  },
+  {
+   "batches": 2,
+   "cat": "noun",
+   "mix": {
+    "cloze": 60,
+    "order": 10,
+    "rewrite": 10,
+    "judge": 20
+   },
+   "scope": "The stem chosen by the owner and the ending by the thing owned: mein, dein, sein, ihr, sein, unser, euer, ihr and formal Ihr, declining like ein and kein (mein Bruder, meinen Bruder, meinem Bruder, meine Schwester, meiner Schwester, meine Bücher, meinen Kindern), euer losing its second e before an ending (eure Wohnung, euren Eltern), sein for a masculine or neuter owner and ihr for a feminine or plural owner, with the ambiguity that creates (Anna und ihr Bruder against Anna und sein Bruder), no article in front of a possessive, and kein treated as the negative member of the same family. The target error is agreeing the ending with the owner instead of the noun, on the English his and her pattern. dieser, jeder and welcher as der-words with the fuller endings are met here only to be told apart and are owned by adjective-endings; possessive pronouns standing alone (das ist meiner) and the genitive of possession (genitive-case) are left out, as is Ihr as a choice of register (du-sie-address).",
+   "slug": "possessives",
+   "title": "Possessives: mein, dein, sein, ihr, unser, euer"
+  },
+  {
+   "batches": 3,
+   "cat": "verbs",
+   "mix": {
+    "cloze": 55,
+    "order": 20,
+    "rewrite": 10,
+    "judge": 15
+   },
+   "scope": "Forms and meanings together: können, müssen, dürfen, sollen, wollen, mögen and möchten with the changed singular stem and no -t on er (ich kann, du kannst, er kann, wir können; ich muss, er muss; ich will, er will; ich möchte), the main verb as a bare infinitive at the end of the clause (ich muss heute lange arbeiten), and the contrasts English merges: nicht müssen for need not against nicht dürfen for must not, dürfen for permission, sollen for an instruction or advice coming from someone else, wollen for intention, möchten for a polite wish against mögen for liking, können for ability and possibility against wissen for a fact and kennen for a person or place. Modal with no infinitive where the verb of movement is understood (ich muss nach Hause, sie kann Deutsch). Left out: the bracket with a separable or reflexive infinitive and double infinitives in the Perfekt (infinitive-bracket-lassen, perfekt-haben-sein), past forms konnte and musste (praeteritum-plusquamperfekt), könnte and müsste (konjunktiv-ii) and lassen (infinitive-bracket-lassen).",
+   "slug": "modal-verbs",
+   "title": "Modal verbs: können, müssen, dürfen, sollen, wollen, möchten"
+  },
+  {
+   "batches": 3,
+   "cat": "verbs",
+   "mix": {
+    "cloze": 45,
+    "order": 30,
+    "rewrite": 10,
+    "judge": 15
+   },
+   "scope": "Verbs whose prefix splits off to the end of a main clause (ich stehe um sieben auf, der Zug kommt um acht an, wir kaufen am Samstag ein, sie ruft mich morgen an, er macht die Tür zu) against verbs that never split (ich verstehe das nicht, sie bekommt einen Brief, wir erklären die Regel, er bezahlt die Rechnung), the inseparable prefixes be-, ge-, er-, ver-, zer-, ent-, emp- and miss-, the participle with ge- inside a separable verb and no ge- at all in an inseparable one (aufgestanden, eingekauft against verstanden, bekommen, erklärt), the zu-infinitive with zu inside (aufzustehen, einzukaufen), the prefix rejoined when the verb goes to the end of a subordinate clause (weil ich früh aufstehe), and at level three the doublets where stress and meaning change together (übersetzen as ferry across against translate, umfahren as knock down against drive round). Errors targeted: dropping the prefix and changing the meaning (ich stehe um sieben), and splitting an inseparable verb. Left out: the Perfekt auxiliary (perfekt-haben-sein), imperative forms (imperative), government of the prefixed verb (verb-preposition-government) and the isolated principal parts (conjugation_form dictionary exercise).",
+   "slug": "separable-inseparable-verbs",
+   "title": "Separable and inseparable prefix verbs"
+  },
+  {
+   "batches": 2,
+   "cat": "verbs",
+   "mix": {
+    "cloze": 55,
+    "order": 20,
+    "rewrite": 10,
+    "judge": 15
+   },
+   "scope": "The reflexive pronoun matched to the subject (ich freue mich, du freust dich, er freut sich, wir freuen uns, ihr freut euch, sie freuen sich), accusative against dative reflexive where a second object follows (ich wasche mich against ich wasche mir die Hände, ich stelle mich vor against ich stelle mir das vor), verbs that are reflexive in German and not in English (sich freuen, sich ärgern, sich erinnern, sich beeilen, sich setzen, sich hinlegen, sich ausruhen, sich treffen, sich verabschieden, sich interessieren für), transitive against reflexive pairs (ich setze das Kind auf den Stuhl, ich setze mich; sie legt das Buch auf den Tisch, sie legt sich ins Bett), reciprocal use with a plural subject (wir treffen uns morgen, sie kennen sich seit Jahren, einander at level three), and the Perfekt always with haben (ich habe mich gefreut, never ich bin mich gefreut). Errors targeted: sich for every person, and a reflexive pronoun added to an ordinary transitive verb on the English myself pattern. Left out: the preposition a reflexive verb governs (verb-preposition-government), reflexive imperatives as forms (imperative) and pronoun placement beyond the subject (mittelfeld-word-order).",
+   "slug": "reflexive-verbs",
+   "title": "Reflexive verbs: sich freuen, sich waschen, sich setzen"
+  },
+  {
+   "batches": 2,
+   "cat": "verbs",
+   "mix": {
+    "cloze": 50,
+    "order": 20,
+    "rewrite": 15,
+    "judge": 15
+   },
+   "scope": "Giving instructions to du, ihr, Sie and wir: the du form from the stem with optional -e (komm, mach, arbeite, öffne, warte), the e-to-i stem change kept but the umlaut dropped (nimm, gib, sprich, lies, iss against fahr, schlaf, lauf), ihr identical to the present (kommt, arbeitet, nehmt), Sie as infinitive plus Sie (kommen Sie, nehmen Sie), wir and lass uns for suggestions (gehen wir, lass uns gehen), the irregular sei, hab and werde, separable prefix at the end (steh auf, ruf mich an, kommen Sie herein), reflexive pronoun in its place (setz dich, setzen Sie sich, beeilt euch), bitte softening the order in either position, and negation with nicht in the same frame (komm nicht zu spät). Errors targeted: fähr langsam, kommen du, and a Sie verb with a du pronoun. Left out: choosing du or Sie in the first place (du-sie-address), written instructions with the bare infinitive, and Konjunktiv II as the politer alternative (konjunktiv-ii).",
+   "slug": "imperative",
+   "title": "Imperative: komm, kommt, kommen Sie"
+  },
+  {
+   "batches": 2,
+   "cat": "preps",
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "The prepositions that always take the accusative: durch, für, gegen, ohne and um, with wider and entlang (the noun before it: den Fluss entlang) at level three, and the contractions fürs, ums and durchs. Choosing between them by the relation, not by the English word: für for the recipient and the purpose (ein Geschenk für dich, für die Arbeit), ohne with no article where English has any (ohne Geld, ohne mich), durch for going through and for the means (durch den Park, durch Zufall), gegen for against, towards and approximate time (gegen die Wand, gegen acht Uhr, ein Mittel gegen Kopfschmerzen), um for round, at a clock time and for a difference (um den Tisch, um acht, um zehn Euro teurer). Errors targeted: für mir, ohne einem, and warten für on the English wait for pattern, which is verb-preposition-government. Left out: dative prepositions (prepositions-dative), the nine two-way prepositions (two-way-prepositions), genitive prepositions (genitive-case) and clock time as a system (time-expressions).",
+   "slug": "prepositions-accusative",
+   "title": "Accusative prepositions: durch, für, gegen, ohne, um"
+  },
+  {
+   "batches": 2,
+   "cat": "preps",
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "The prepositions that always take the dative: aus, bei, mit, nach, seit, von and zu, with außer, gegenüber and ab at level three, and the contractions beim, vom, zum and zur. The choices English does not prepare for: nach with cities, countries and home as a direction (nach Berlin, nach Hause) against zu with people and places as a destination (zu meiner Schwester, zum Arzt, zur Schule) and zu Hause for being there, aus for origin out of a place or material (aus der Schweiz, aus Holz) against von for from a person, possession and the starting point of a span (von Maria, das Buch von meinem Vater, von Montag bis Freitag), bei for at someone's place or at work (bei Anna, bei der Arbeit, beim Essen), mit for transport (mit dem Bus, mit dem Fahrrad, but zu Fuß), and seit with the present tense for something still going on (ich wohne seit einem Jahr hier), finished in time-expressions. Errors targeted: mit dich, zu Hause gehen, and nach meiner Schwester. Left out: accusative prepositions (prepositions-accusative), two-way prepositions (two-way-prepositions) and the agent von in the passive (passive-werden-von).",
+   "slug": "prepositions-dative",
+   "title": "Dative prepositions: aus, bei, mit, nach, seit, von, zu"
+  },
+  {
+   "batches": 3,
+   "cat": "preps",
+   "mix": {
+    "cloze": 55,
+    "order": 20,
+    "rewrite": 10,
+    "judge": 15
+   },
+   "scope": "an, auf, hinter, in, neben, über, unter, vor and zwischen with the accusative for direction towards a new place and the dative for location where something already is: ich lege das Buch auf den Tisch against das Buch liegt auf dem Tisch, sie geht in die Schule against sie ist in der Schule, er hängt das Bild an die Wand against das Bild hängt an der Wand, wir fahren ans Meer against wir sind am Meer, with the contractions im, ins, am, ans and aufs. The verb pairs that force the choice, legen, stellen, setzen and hängen as actions against liegen, stehen, sitzen and hängen as states, are met here and finished in confused-verbs. Abstract uses that are fixed in the accusative (über ein Thema sprechen, an einen Freund denken, auf den Bus warten) are pointed to verb-preposition-government and not retested here, and vor for time (vor einem Jahr, vor dem Essen) is time-expressions. Errors targeted: in der Schule gehen for going to school, and the dative after a verb of putting. Left out: the always-accusative and always-dative sets (prepositions-accusative, prepositions-dative) and da-compounds built on these prepositions (da-wo-compounds).",
+   "slug": "two-way-prepositions",
+   "title": "Two-way prepositions: wohin with accusative, wo with dative"
+  },
+  {
+   "batches": 2,
+   "cat": "syntax",
+   "mix": {
+    "cloze": 55,
+    "order": 20,
+    "rewrite": 10,
+    "judge": 15
+   },
+   "scope": "es where English has there or a dummy it: es gibt with the accusative for existence (es gibt einen Park in der Nähe, es gibt keine Karten mehr, gab es früher hier ein Kino), against das ist for identifying something and da ist for pointing at where it is; weather, time and noise (es regnet, es schneit, es ist spät, es ist acht Uhr); es geht mir gut, es tut mir leid, es gefällt mir with the thing as the real subject, mir ist kalt, warm, schlecht and langweilig against ich bin kalt, which means cold to the touch; es as a placeholder that lets the real subject follow the verb (es kommen viele Leute, es wurde viel gelacht); and man with a third-person singular verb for people in general (man sagt, hier darf man nicht parken, man muss sich anmelden), its accusative einen and dative einem at level three, and generic du as the spoken alternative. Errors targeted: ich bin kalt, es gibt with a nominative masculine, and man with a plural verb. Left out: the accusative as a case (accusative-case), gefallen as a dative verb (dative-case) and the impersonal passive as a construction (passive-werden-von).",
+   "slug": "es-gibt-es-man",
+   "title": "es gibt, es constructions and man"
+  },
+  {
+   "batches": 3,
+   "cat": "tense",
+   "mix": {
+    "cloze": 55,
+    "order": 20,
+    "rewrite": 10,
+    "judge": 15
+   },
+   "scope": "The spoken past as a bracket, auxiliary second and participle last: weak participles in ge- and -t (gemacht, gearbeitet, gekauft), strong participles in ge- and -en with a changed stem (gegangen, gesehen, genommen, geschrieben, getrunken), mixed verbs (gebracht, gedacht, gewusst), no ge- after an inseparable prefix or in -ieren verbs (verstanden, bekommen, studiert, telefoniert), ge- inside a separable verb (aufgestanden, eingekauft). haben as the default, with transitive and reflexive verbs (ich habe das Buch gelesen, ich habe mich gefreut), sein with movement to a destination, change of state and sein, bleiben and werden themselves (ich bin nach Hause gegangen, sie ist Lehrerin geworden, wir sind zu Hause geblieben, was ist passiert), and verbs that take both by use (ich bin nach Berlin gefahren against ich habe das Auto gefahren, er ist geschwommen against er hat eine Stunde geschwommen). At level three the modal double infinitive (ich habe gehen müssen). Errors targeted: ich habe gegangen, ich bin mich gefreut, and the participle placed after the object on the English pattern. Left out: Präteritum and Plusquamperfekt (praeteritum-plusquamperfekt), the isolated auxiliary choice (auxiliary_choice dictionary exercise) and passive participles (passive-werden-von).",
+   "slug": "perfekt-haben-sein",
+   "title": "Perfekt: participle forms and haben or sein"
+  },
+  {
+   "batches": 2,
+   "cat": "tense",
+   "mix": {
+    "cloze": 60,
+    "order": 10,
+    "rewrite": 10,
+    "judge": 20
+   },
+   "scope": "The written past and the forms speech keeps: war, hatte and wurde, the modals without umlaut (konnte, musste, durfte, wollte, sollte, mochte), es gab, weak verbs in -te (machte, arbeitete, kaufte), strong verbs with a changed stem and no ending in ich and er (ging, kam, sah, gab, nahm, schrieb, fuhr, stand, lag, saß), and the choice itself: Präteritum for narrative, news and stories, Perfekt for conversation, with war, hatte, the modals and gab es normal in speech where a weak Präteritum sounds bookish. The Plusquamperfekt folded in as the past before the past, hatte plus participle and war plus participle (ich hatte schon gegessen, sie war schon gegangen), with nachdem taking the Plusquamperfekt and the main clause following in Präteritum or Perfekt (nachdem er gegessen hatte, ging er nach Hause), and bevor and als in the same frame. Errors targeted: ich war gegangen for a simple past event, and konnte with an umlaut. Left out: the Perfekt itself (perfekt-haben-sein), wäre and hätte as Konjunktiv II (konjunktiv-ii) and wenn against als (wenn-wann-als).",
+   "slug": "praeteritum-plusquamperfekt",
+   "title": "Präteritum and Plusquamperfekt: war, hatte, konnte, ging"
+  },
+  {
+   "batches": 3,
+   "cat": "syntax",
+   "mix": {
+    "cloze": 35,
+    "order": 45,
+    "rewrite": 10,
+    "judge": 10
+   },
+   "scope": "Sending the finite verb to the end after weil, dass, wenn, als, obwohl, während, bis, seitdem, damit, bevor, nachdem, ob and an indirect W-word, with the comma that German always writes: ich bleibe zu Hause, weil ich müde bin; ich weiß, dass er morgen kommt; ich weiß nicht, ob sie Zeit hat; ich frage mich, wann der Zug kommt. The whole verb cluster at the end in its German order: separable prefix rejoined (weil ich früh aufstehe), participle before its auxiliary (dass er das Buch gelesen hat), infinitive before the modal (wenn ich morgen arbeiten muss), and the main clause inverting when the subordinate clause comes first (weil ich müde bin, bleibe ich zu Hause). denn with main-clause order against weil with verb-final order, and deshalb and darum inverting in a main clause, for the same reason. Errors targeted: weil ich bin müde, dass er kommt morgen, and a missing comma. Left out: wenn against wann and als as a choice of word (wenn-wann-als), relative clauses (relative-clauses), damit against um zu (zu-infinitive) and reported speech (konjunktiv-i-reported-speech).",
+   "slug": "subordinate-clauses-verb-final",
+   "title": "Subordinate clauses: verb final after weil, dass, wenn, obwohl"
+  },
+  {
+   "batches": 1,
+   "cat": "syntax",
+   "mix": {
+    "cloze": 60,
+    "order": 15,
+    "rewrite": 10,
+    "judge": 15
+   },
+   "scope": "Three words English covers with when and if: wann only in a question, direct or indirect (wann kommt der Zug, ich weiß nicht, wann er kommt), wenn for a condition and for repeated or future time (wenn ich Zeit habe, komme ich; immer wenn es regnet, bleibe ich zu Hause; wenn du morgen kommst, bring Brot mit), with dann in the main clause, als for one finished event in the past (als ich ein Kind war, als wir in Berlin ankamen, jedes Mal, wenn against damals, als), als in comparisons (größer als, mehr als, anders als) against wie for equality (so groß wie), and als ob and als wenn pointing to konjunktiv-ii. All three send the verb to the end except in a direct wann question, which is questions; the verb-final machinery itself is subordinate-clauses-verb-final. Errors targeted: als ich morgen komme, wann ich Zeit habe, komme ich, and größer wie in standard writing. Left out: wenn-clauses with Konjunktiv II (konjunktiv-ii) and clock and calendar time (time-expressions).",
+   "slug": "wenn-wann-als",
+   "title": "wenn, wann or als"
+  },
+  {
+   "batches": 1,
+   "cat": "tense",
+   "mix": {
+    "cloze": 55,
+    "order": 20,
+    "rewrite": 10,
+    "judge": 15
+   },
+   "scope": "werden plus infinitive at the end of the clause (ich werde morgen arbeiten, sie wird dich anrufen, wir werden sehen), set against the present with a time word, which is what German normally uses for a plan or a timetable (morgen fahre ich nach Hamburg, der Zug kommt um acht an, nächsten Sommer machen wir Urlaub), so the werden form is kept for a prediction, a promise and a present assumption (es wird morgen regnen, ich werde dir helfen, er wird wohl krank sein, das wird schon stimmen), and at level three Futur II for something completed by a future point or assumed to be complete (bis morgen werde ich das gelesen haben, er wird schon angekommen sein). The target error is wollen for the English will of a plain future (ich will morgen arbeiten where no wanting is meant), and the infinitive left next to werde. Left out: werden as become (sein-haben-werden), werden in the passive (passive-werden-von), würde (konjunktiv-ii) and time adverbials themselves (time-expressions).",
+   "slug": "future-werden",
+   "title": "Future: werden plus infinitive, and the present for plans"
+  },
+  {
+   "batches": 2,
+   "cat": "tense",
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "The preposition fixed by the size of the time unit: um with clock time (um acht Uhr), am with days and parts of the day (am Montag, am Morgen, am Wochenende), im with months and seasons (im Januar, im Sommer), in with a span from now (in einer Woche, in zehn Minuten), vor for ago and before (vor einer Stunde, vor dem Essen, vor drei Jahren), seit with the dative and the present tense for a state still holding (ich lerne seit einem Jahr Deutsch, seit Januar), bis and von bis for a span (bis morgen, von Montag bis Freitag, bis zum Wochenende), für for a planned duration (für eine Woche, für einen Monat), accusative of duration (den ganzen Tag, jeden Morgen), the clock itself with halb counting to the next hour (halb acht is half past seven), Viertel vor and Viertel nach, kurz vor and kurz nach, dates with the ordinal (am dritten Mai), and heute Morgen, gestern Abend with the capital. Numbers are written as words. Errors targeted: am acht Uhr, seit einem Jahr with the Perfekt, and halb acht read as half past eight. Left out: the prepositions as case governors (prepositions-accusative, prepositions-dative), wenn and als (wenn-wann-als) and the future form (future-werden).",
+   "slug": "time-expressions",
+   "title": "Time: um, am, im, seit, vor, bis and the clock"
+  },
+  {
+   "batches": 3,
+   "cat": "noun",
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "The ending on an adjective in front of a noun, decided by what stands in front of the adjective: weak after der, die, das, dieser, jeder and welcher (der gute Mann, die gute Frau, das gute Kind, den guten Mann, dem guten Mann, die guten Bücher), mixed after ein, kein and the possessives (ein guter Mann, eine gute Frau, ein gutes Kind, einen guten Mann, einem guten Mann, meine guten Bücher), strong with no article at all (guter Wein, frische Milch, kaltes Wasser, gute Bücher, mit kaltem Wasser, bei schönem Wetter), the dative plural in -en throughout (mit den guten Freunden, mit guten Freunden), and no ending at all in the predicate or as an adverb (der Mann ist gut, sie singt gut), where English learners add one. The signal ending is carried once, by the article or by the adjective, which is why ein guter and der gute differ. Errors targeted: ein gute Mann, der guter Mann, and an ending after ist. Left out: comparative and superlative forms, whose endings follow the same tables (comparison), possessive stems (possessives), article case as such (accusative-case, dative-case, genitive-case) and nominalised adjectives beyond das Gute.",
+   "slug": "adjective-endings",
+   "title": "Adjective endings: weak, mixed and strong"
+  },
+  {
+   "batches": 2,
+   "cat": "noun",
+   "mix": {
+    "cloze": 55,
+    "order": 15,
+    "rewrite": 10,
+    "judge": 20
+   },
+   "scope": "Comparative in -er and superlative with am and -sten: schnell, schneller, am schnellsten, the umlaut in short common adjectives (alt, älter, am ältesten; groß, größer; jung, jünger; warm, wärmer) against no umlaut in longer ones (interessanter), the extra -e- after -d, -t and sibilants (am ältesten, am kürzesten), the irregular set gut, besser, am besten; viel, mehr, am meisten; gern, lieber, am liebsten; hoch, höher, am höchsten; nah, näher, am nächsten; groß, größer, am größten, als after a comparative and wie after so, genauso and nicht so (größer als ich, so groß wie du, nicht so teuer wie das andere), immer with a comparative (immer besser), viel and etwas in front of a comparative (viel größer), je and desto at level three, and the declined comparative and superlative in front of a noun (der bessere Weg, die größte Stadt, mein ältester Bruder), whose endings are adjective-endings. Errors targeted: mehr gut, am meisten gut, größer wie, and als mich for als ich in standard writing. Left out: als for past time (wenn-wann-als) and quantity words such as viel and wenig as determiners.",
+   "slug": "comparison",
+   "title": "Comparison: größer als, am größten, so groß wie"
+  },
+  {
+   "batches": 2,
+   "cat": "noun",
+   "mix": {
+    "cloze": 60,
+    "order": 10,
+    "rewrite": 10,
+    "judge": 20
+   },
+   "scope": "Possession and belonging in writing: des, der, des and plural der, eines, einer, eines and meines, meiner, meines, with -(e)s on a masculine or neuter noun (das Auto meines Vaters, die Tür des Hauses, der Anfang des Films, die Namen der Kinder), no ending on a feminine or plural noun, a name with -s and no article (Annas Buch, die Straßen Berlins), the genitive standing after the noun it belongs to, and von with the dative as the spoken alternative, kept apart from the written standard (das Auto von meinem Vater in speech, never das Auto von mein Vater). The genitive prepositions wegen, trotz, während, statt, innerhalb, außerhalb and aufgrund (wegen des Wetters, trotz des Regens, während des Essens), with the dative variants heard in speech recognised but not used as the key, and at level three the few verbs and adjectives that govern the genitive (sich einer Sache bewusst sein, gedenken). Errors targeted: des Mann without the noun ending, and wegen dem Wetter in a formal sentence. Left out: dessen and deren in relative clauses (relative-clauses), possessives (possessives) and da-compounds with wegen (da-wo-compounds).",
+   "slug": "genitive-case",
+   "title": "The genitive: des, der, noun -s and genitive prepositions"
+  },
+  {
+   "batches": 2,
+   "cat": "preps",
+   "mix": {
+    "cloze": 60,
+    "order": 15,
+    "rewrite": 10,
+    "judge": 15
+   },
+   "scope": "da plus preposition for a thing or an idea already mentioned (darauf, darüber, davon, damit, dafür, dagegen, danach) and wo plus preposition to ask about one (worauf, worüber, wovon, womit, wofür), with the -r- inserted before a vowel-initial preposition, and the line that decides the topic: a person keeps preposition plus pronoun (ich warte auf ihn, ich spreche mit ihr, ich denke an dich) while a thing takes the compound (ich warte darauf, ich spreche darüber, ich denke daran). The da-compound pointing forward to a clause or infinitive that follows (ich freue mich darauf, dich zu sehen; er ist stolz darauf, dass er es geschafft hat), hier-compounds at level three (hiermit, hierfür), and fixed uses such as dabei sein and davon ausgehen. Errors targeted: ich warte auf es, and a compound used for a person. Left out: which preposition the verb governs in the first place (verb-preposition-government, government_match dictionary exercise), W-words without a preposition (questions) and relative wo (relative-clauses).",
+   "slug": "da-wo-compounds",
+   "title": "da- and wo-compounds: darauf, davon, worauf, wovon"
+  },
+  {
+   "batches": 3,
+   "cat": "preps",
+   "mix": {
+    "cloze": 65,
+    "order": 10,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "The preposition and case a verb, adjective or noun governs, learned as one unit and chosen in a full sentence: warten auf, denken an, sich freuen auf and über, sich interessieren für, sprechen über and mit, sich erinnern an, Angst haben vor, träumen von, sich beschäftigen mit, abhängen von, bitten um, danken für, sich kümmern um, sich gewöhnen an, stolz auf, zufrieden mit, interessiert an, abhängig von, bereit zu, Lust auf and Zeit für, with the case fixed even where the preposition is a two-way one (auf den Bus warten, an einen Freund denken, über das Wetter sprechen, vor dem Hund Angst haben). The meaning split where one verb takes two (sich freuen auf for something coming, sich freuen über for something already here; denken an against nachdenken über), and the bare accusative or dative where English has a preposition (jemanden fragen, jemandem helfen, jemandem antworten). Errors targeted are the English calques: warten für, träumen über, stolz von. Left out: the da- and wo-compound that replaces the phrase (da-wo-compounds), the isolated pairing drill (government_match dictionary exercise) and reflexive pronoun choice (reflexive-verbs).",
+   "slug": "verb-preposition-government",
+   "title": "Verb and adjective government: warten auf, träumen von, stolz auf"
+  },
+  {
+   "batches": 3,
+   "cat": "pronouns",
+   "mix": {
+    "cloze": 45,
+    "order": 25,
+    "rewrite": 20,
+    "judge": 10
+   },
+   "scope": "A relative pronoun that copies the gender and number of its antecedent and takes its case from its own clause, with the verb at the end: der Mann, der dort steht; die Frau, die ich kenne; das Buch, das auf dem Tisch liegt; den Mann, den ich gestern gesehen habe; die Frau, der ich geholfen habe; die Kinder, denen wir das Buch gegeben haben. dessen and deren for whose, agreeing with the antecedent and not with the thing owned (die Frau, deren Sohn hier wohnt; der Mann, dessen Auto kaputt ist), a preposition in front of the pronoun and never stranded (das Haus, in dem wir wohnen; die Freundin, mit der ich spreche; der Bus, auf den ich warte), wo for a place (die Stadt, wo ich geboren bin), was after alles, etwas, nichts and a nominalised superlative (alles, was ich weiß; das Beste, was es gibt), and wer and wen generalising at level three. Rewrite items join two sentences into one. Errors targeted: dropping the pronoun on the English pattern (der Mann ich kenne), and the nominative used for every role. Left out: verb-final order as a general rule (subordinate-clauses-verb-final) and the genitive as a case (genitive-case).",
+   "slug": "relative-clauses",
+   "title": "Relative clauses: der, die, das, dessen, deren and wo"
+  },
+  {
+   "batches": 2,
+   "cat": "syntax",
+   "mix": {
+    "cloze": 45,
+    "order": 30,
+    "rewrite": 15,
+    "judge": 10
+   },
+   "scope": "zu in front of an infinitive, inside a separable verb (einzukaufen, aufzustehen, anzurufen) and after the infinitive phrase it belongs to (nach Hause zu gehen, das Buch zu lesen, mit dem Bus zu fahren): after verbs that take it (versuchen, vergessen, hoffen, beginnen, aufhören, sich freuen, Lust haben), after es ist with an adjective (es ist wichtig, pünktlich zu kommen; es ist schwer, das zu verstehen), and the three conjunction-like frames um zu for purpose, ohne zu for without doing and statt or anstatt zu for instead of doing, all three requiring the same subject in both halves (ich gehe in die Stadt, um Brot zu kaufen; er ging weg, ohne etwas zu sagen; statt zu arbeiten, spielte er). damit with a different subject against um zu with the same one (ich erkläre es langsam, damit du es verstehst). Errors targeted: um ich Brot kaufe, zu at the front of the phrase, and zu after a modal verb. Left out: bare infinitives after modals, lassen and verbs of perception (infinitive-bracket-lassen), the da-compound that announces the infinitive (da-wo-compounds) and subordinate clauses with damit (subordinate-clauses-verb-final).",
+   "slug": "zu-infinitive",
+   "title": "zu-infinitive: um zu, ohne zu, statt zu"
+  },
+  {
+   "batches": 2,
+   "cat": "syntax",
+   "mix": {
+    "cloze": 40,
+    "order": 35,
+    "rewrite": 15,
+    "judge": 10
+   },
+   "scope": "A bare infinitive closing the bracket with no zu: after the modals (ich muss morgen arbeiten), after werden (future-werden) and after lassen, sehen, hören, gehen, kommen, bleiben and helfen (ich sehe ihn kommen, ich gehe einkaufen, sie bleibt sitzen). lassen in its three uses: let or allow (lass mich gehen, lassen Sie mich erklären), have something done (ich lasse das Auto reparieren, sie lässt sich die Haare schneiden) and leave or stop (lass das, lass den Schlüssel zu Hause), with the reflexive dative in sich etwas machen lassen. Clusters at the end of a subordinate clause and in the Perfekt, where the modal itself stays an infinitive (weil ich gehen musste, ich habe gehen müssen, er hat das Auto reparieren lassen), and nicht brauchen zu at level three. Errors targeted: zu after a modal or after lassen, and the infinitive left beside the finite verb instead of at the end. Left out: modal forms and meanings (modal-verbs), zu-infinitive frames (zu-infinitive) and the imperative lass as a form (imperative).",
+   "slug": "infinitive-bracket-lassen",
+   "title": "The infinitive bracket: modals, lassen and verbs of perception"
+  },
+  {
+   "batches": 3,
+   "cat": "syntax",
+   "mix": {
+    "cloze": 20,
+    "order": 55,
+    "rewrite": 10,
+    "judge": 15
+   },
+   "scope": "The neutral order of what sits between the finite verb and the end of the bracket: time before manner before place, TeKaMoLo with cause in second place (ich fahre morgen mit dem Zug nach Berlin, er arbeitet heute wegen des Wetters zu Hause), a pronoun object before a noun object (ich gebe ihm das Buch, ich gebe es meinem Bruder), accusative pronoun before dative pronoun where both are pronouns (ich gebe es ihm, sie zeigt ihn ihr), dative noun before accusative noun (ich gebe dem Kind den Ball), a definite object before an indefinite one, the reflexive pronoun close behind the finite verb (ich freue mich heute sehr darüber), and nicht in front of the element it negates rather than after the verb. Order items accept a marked alternative only where it is genuinely neutral, so the key is the order a speaker would choose with no emphasis. Errors targeted: English subject-verb-object-adverb order carried across (ich gebe das Buch ihm gestern), and ihm es for es ihm. Left out: verb second and inversion (verb-second-inversion), verb-final subordinate order (subordinate-clauses-verb-final), nicht against kein (negation-nicht-kein) and pronoun case (personal-pronouns-by-case).",
+   "slug": "mittelfeld-word-order",
+   "title": "Mittelfeld order: TeKaMoLo and the order of pronouns"
+  },
+  {
+   "batches": 3,
+   "cat": "mood",
+   "mix": {
+    "cloze": 50,
+    "order": 15,
+    "rewrite": 20,
+    "judge": 15
+   },
+   "scope": "würde plus infinitive for most verbs (ich würde gern kommen, was würdest du machen) against the one-word forms German prefers for sein, haben, the modals and a few common verbs (wäre, hätte, könnte, müsste, dürfte, sollte, wollte, gäbe, wüsste, täte), polite requests and wishes (könnten Sie mir helfen, ich hätte gern einen Kaffee, ich möchte, wäre es möglich), unreal conditions with wenn and the Konjunktiv II in both halves (wenn ich Zeit hätte, würde ich kommen; wenn ich du wäre, würde ich das nicht machen), the unreal past with hätte or wäre plus participle (wenn ich das gewusst hätte, wäre ich zu Hause geblieben; ich hätte dir geholfen), als ob, an deiner Stelle, beinahe and fast with the Konjunktiv II, and wishes with wenn doch. Errors targeted: würde inside the wenn clause where a one-word form belongs (wenn ich würde Zeit haben), ich würde gern einen Kaffee haben for ich hätte gern, and the indicative in an unreal condition. Left out: real conditions with wenn (wenn-wann-als), reported speech (konjunktiv-i-reported-speech) and polite address as a choice of register (du-sie-address).",
+   "slug": "konjunktiv-ii",
+   "title": "Konjunktiv II: würde, wäre, hätte, könnte"
+  },
+  {
+   "batches": 1,
+   "cat": "mood",
+   "mix": {
+    "cloze": 55,
+    "order": 10,
+    "rewrite": 20,
+    "judge": 15
+   },
+   "scope": "Reporting what someone said in writing, with er sei, er habe, er komme, er könne and the plural sie seien, sie hätten, the Konjunktiv II stepping in where the Konjunktiv I would look like the indicative (sie hätten for sie haben, wir wären, ich hätte), dass present or dropped with the verb moving accordingly (er sagt, dass er keine Zeit habe; er sagt, er habe keine Zeit), reported questions with ob and a W-word (sie fragt, ob er komme), reported commands with sollen or mögen (er sagt, ich solle warten), the past reported with sei or habe plus participle (er sei gestern angekommen, sie habe das Buch gelesen), and set uses outside reporting (man nehme, es lebe). The register point is the topic: spoken German reports with the indicative and dass, newspapers and formal writing with Konjunktiv I, so items are framed as written reports. Errors targeted: wäre used for a plain report with no unreality, and a Konjunktiv I form identical to the indicative left unreplaced. Left out: hypotheticals and polite requests (konjunktiv-ii) and verb-final order as a general rule (subordinate-clauses-verb-final).",
+   "slug": "konjunktiv-i-reported-speech",
+   "title": "Konjunktiv I and reported speech"
+  },
+  {
+   "batches": 2,
+   "cat": "mood",
+   "mix": {
+    "cloze": 45,
+    "order": 15,
+    "rewrite": 25,
+    "judge": 15
+   },
+   "scope": "werden plus Partizip II for a process (das Haus wird gebaut, die Tür wird um acht geschlossen, der Brief wurde gestern geschrieben) against sein plus participle for the resulting state (das Haus ist gebaut, die Tür ist geschlossen), which English covers with one be; the agent with von and the dative and the means with durch and the accusative (das Buch wurde von einer Frau geschrieben, die Stadt wurde durch ein Erdbeben zerstört); the Perfekt passive with worden, never geworden (das Haus ist gebaut worden); the passive with a modal (das muss heute gemacht werden, das kann repariert werden); only an accusative object becoming the subject, so a dative stays dative (mir wird geholfen, den Kindern wird ein Buch vorgelesen); and the impersonal passive with es or with the place first (es wird getanzt, hier wird nicht geraucht), with man as the active alternative. Rewrite items turn active into passive and back. Errors targeted: ist gebaut for a process still going on, and von dem Mann as an accusative. Left out: werden as become and for the future (sein-haben-werden, future-werden), participle formation (perfekt-haben-sein) and man as a subject in its own right (es-gibt-es-man).",
+   "slug": "passive-werden-von",
+   "title": "Passive: werden plus participle, von plus dative"
+  },
+  {
+   "batches": 2,
+   "cat": "syntax",
+   "mix": {
+    "cloze": 70,
+    "order": 5,
+    "rewrite": 5,
+    "judge": 20
+   },
+   "scope": "Pairs and triples that share one English verb, chosen by what follows or by whether something is being moved: kennen for a person, place or work against wissen for a fact or a clause against können for a skill (ich kenne ihn, ich weiß, dass er kommt, ich kann schwimmen); the position and putting pairs liegen and legen, sitzen and setzen, stehen and stellen, hängen and hängen, with the case each one forces (das Buch liegt auf dem Tisch, ich lege es auf den Tisch); gehen, fahren and laufen by means of transport, bringen, holen and mitbringen by direction, leihen, ausleihen and sich leihen for lend and borrow, lernen against studieren, sehen against schauen and zuschauen, hören against zuhören, fragen against bitten, werden against bekommen, heißen against nennen, kennenlernen against treffen for meet, and machen against tun. All options are correctly conjugated, so only the lexical choice is tested. Left out: two-way preposition case as a system (two-way-prepositions), reflexive sich setzen as a form (reflexive-verbs), modal meanings (modal-verbs) and false friends as vocabulary (false_friends dictionary exercise).",
+   "slug": "confused-verbs",
+   "title": "Verb pairs English merges: kennen or wissen, liegen or legen"
+  }
+ ]
+}

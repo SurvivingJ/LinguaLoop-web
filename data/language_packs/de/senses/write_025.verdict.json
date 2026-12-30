@@ -1,0 +1,107 @@
+{
+ "ok": 10,
+ "fixed": 15,
+ "skipped": 0,
+ "items": {
+  "stimmen": {
+   "v": "ok",
+   "note": ""
+  },
+  "Wochenende": {
+   "v": "fix",
+   "note": "simple/standard added merely-typical time off / end of the working week"
+  },
+  "dran": {
+   "v": "fix",
+   "note": "gloss next did not give the turn sense"
+  },
+  "durchaus": {
+   "v": "fix",
+   "note": "definitions/gloss required certainty; durchaus möglich is only quite possible"
+  },
+  "fallen": {
+   "v": "fix",
+   "note": "simple required speed and not being held; standard required uncontrolled"
+  },
+  "inzwischen": {
+   "v": "fix",
+   "note": "by-now example/definition was joined to meanwhile; kept meanwhile"
+  },
+  "komplett": {
+   "v": "ok",
+   "note": ""
+  },
+  "niemals": {
+   "v": "ok",
+   "note": ""
+  },
+  "Schritt": {
+   "v": "fix",
+   "note": "simple required foot in front of the other walking; standard joined stride length"
+  },
+  "Unterstützung": {
+   "v": "fix",
+   "note": "simple required being unable to manage alone"
+  },
+  "Verfügung": {
+   "v": "ok",
+   "note": ""
+  },
+  "verlassen": {
+   "v": "fix",
+   "note": "standard required leaving for good or a long time, contradicting the example"
+  },
+  "wenige": {
+   "v": "fix",
+   "note": "forms summary omitted wenig/wenige split"
+  },
+  "wählen": {
+   "v": "fix",
+   "note": "simple required taking the thing one likes most"
+  },
+  "Angebot": {
+   "v": "fix",
+   "note": "simple allowed only having/buying; example was odd for an offer"
+  },
+  "Bett": {
+   "v": "fix",
+   "note": "simple/gloss required sleeping at night; resting excluded"
+  },
+  "erneut": {
+   "v": "ok",
+   "note": ""
+  },
+  "Gefahr": {
+   "v": "fix",
+   "note": "simple/gloss allowed only harm to a person"
+  },
+  "Linie": {
+   "v": "fix",
+   "note": "simple required bus/tram always running the same way through a city"
+  },
+  "Natur": {
+   "v": "ok",
+   "note": ""
+  },
+  "Schuld": {
+   "v": "fix",
+   "note": "simple required having done something bad; mistakes/accidents excluded"
+  },
+  "Wahrheit": {
+   "v": "ok",
+   "note": ""
+  },
+  "hey": {
+   "v": "ok",
+   "note": ""
+  },
+  "knapp": {
+   "v": "ok",
+   "note": ""
+  },
+  "live": {
+   "v": "ok",
+   "note": ""
+  }
+ }
+}

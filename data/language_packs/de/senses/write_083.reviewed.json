@@ -1,0 +1,506 @@
+[
+ {
+  "lemma": "wenden",
+  "pos": "verb",
+  "confidence": 0.9,
+  "pronunciation": "/ˈvɛn.dən/",
+  "tl_simple": "Etwas in eine andere Richtung drehen.",
+  "tl_standard": "Etwas in eine andere Richtung drehen oder kehren.",
+  "example": "Er wendet das Fleisch in der Pfanne.",
+  "glosses": {
+   "en": {
+    "simple": "to turn",
+    "standard": "to turn — to move something round to face another way"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "wendete",
+   "partizip2": "gewendet",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "abgeben",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈap.ɡeː.bən/",
+  "tl_simple": "Etwas einer anderen Person geben, damit sie es bekommt oder behält.",
+  "tl_standard": "Etwas an eine andere Person oder Stelle übergeben.",
+  "example": "Bitte geben Sie den Zettel ab.",
+  "glosses": {
+   "en": {
+    "simple": "to hand in",
+    "standard": "to hand in; to hand over — to give something to someone"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "gab ab",
+   "partizip2": "abgegeben",
+   "auxiliary": "haben",
+   "separable": true,
+   "reflexive": false,
+   "prefix": "ab",
+   "present_er": "gibt ab",
+   "imperative_du": "gib ab"
+  }
+ },
+ {
+  "lemma": "Arschloch",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈaʁʃ.lɔx/",
+  "tl_simple": "Ein sehr unfreundliches Schimpfwort für einen Menschen, den man gar nicht leiden kann.",
+  "tl_standard": "Vulgäres Schimpfwort für eine Person, die man stark ablehnt.",
+  "example": "Er nannte den Fahrer ein Arschloch.",
+  "glosses": {
+   "en": {
+    "simple": "arsehole",
+    "standard": "arsehole — a very rude insult for a person"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Arschlöcher"
+  }
+ },
+ {
+  "lemma": "bedroht",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/bə.ˈdʁoːt/",
+  "tl_simple": "In Gefahr, weil jemand oder etwas Schaden bringen kann.",
+  "tl_standard": "Einer Gefahr oder einem möglichen Schaden ausgesetzt.",
+  "example": "Diese Tiere sind stark bedroht.",
+  "glosses": {
+   "en": {
+    "simple": "threatened; endangered",
+    "standard": "threatened; endangered — in danger of harm"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "berufen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/bə.ˈʁuː.fən/",
+  "tl_simple": "Jemanden offiziell für eine wichtige Aufgabe oder Stelle auswählen.",
+  "tl_standard": "Jemanden offiziell in ein Amt oder eine wichtige Stellung einsetzen.",
+  "example": "Sie wurde zur Leiterin berufen.",
+  "glosses": {
+   "en": {
+    "simple": "to appoint",
+    "standard": "to appoint — to officially choose someone for a post"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "berief",
+   "partizip2": "berufen",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Bewertung",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/bə.ˈveːɐ.tʊŋ/",
+  "tl_simple": "Man sagt oder schreibt, wie gut oder schlecht man etwas findet.",
+  "tl_standard": "Einschätzung der Qualität oder des Werts einer Sache nach bestimmten Maßstäben.",
+  "example": "Die Bewertung des Films war gut.",
+  "glosses": {
+   "en": {
+    "simple": "evaluation; rating",
+    "standard": "evaluation; rating — a judgement of quality or value"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Bewertungen"
+  }
+ },
+ {
+  "lemma": "Bischof",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈbɪ.ʃɔf/",
+  "tl_simple": "Ein hoher Leiter in der Kirche, der für viele Gemeinden zuständig ist.",
+  "tl_standard": "Person mit hohem Amt in der christlichen Kirche und Verantwortung für ein Gebiet.",
+  "example": "Der Bischof besuchte die Gemeinde.",
+  "glosses": {
+   "en": {
+    "simple": "bishop",
+    "standard": "bishop — a senior leader in the Christian church"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Bischöfe",
+   "feminine": "Bischöfin"
+  }
+ },
+ {
+  "lemma": "Chaos",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈkaː.ɔs/",
+  "tl_simple": "Ein großes Durcheinander, in dem nichts klar geordnet ist.",
+  "tl_standard": "Völlige Unordnung ohne erkennbare Ordnung oder Übersicht.",
+  "example": "In seinem Zimmer herrscht Chaos.",
+  "glosses": {
+   "en": {
+    "simple": "chaos",
+    "standard": "chaos — complete disorder and confusion"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das"
+  }
+ },
+ {
+  "lemma": "Dichter",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈdɪç.tɐ/",
+  "tl_simple": "Ein Mensch, der Gedichte oder andere literarische Texte schreibt.",
+  "tl_standard": "Person, die Gedichte oder literarische Werke verfasst.",
+  "example": "Der Dichter schrieb über das Meer.",
+  "glosses": {
+   "en": {
+    "simple": "poet; writer",
+    "standard": "poet; writer — a person who writes poems or literature"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Dichter",
+   "feminine": "Dichterin"
+  }
+ },
+ {
+  "lemma": "erlauben",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ɛɐ.ˈlaʊ.bən/",
+  "tl_simple": "Sagen, dass jemand etwas tun darf.",
+  "tl_standard": "Jemandem gestatten, etwas zu tun.",
+  "example": "Die Eltern erlauben den Ausflug.",
+  "glosses": {
+   "en": {
+    "simple": "to allow",
+    "standard": "to allow; to permit — to say someone may do something"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "erlaubte",
+   "partizip2": "erlaubt",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Ersatz",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ɛɐ.ˈzats/",
+  "tl_simple": "Etwas oder jemand, das oder der an die Stelle von etwas anderem kommt.",
+  "tl_standard": "Person oder Sache, die an die Stelle einer anderen tritt.",
+  "example": "Wir brauchen Ersatz für den kranken Koch.",
+  "glosses": {
+   "en": {
+    "simple": "replacement; substitute",
+    "standard": "replacement; substitute — someone or something taking another's place"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der"
+  }
+ },
+ {
+  "lemma": "Erweiterung",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ɛɐ.ˈvaɪ.tə.ʁʊŋ/",
+  "tl_simple": "Wenn etwas größer wird oder neue Teile dazukommen.",
+  "tl_standard": "Vergrößerung oder Ergänzung von etwas um neue Teile oder Bereiche.",
+  "example": "Die Erweiterung des Hauses dauert lange.",
+  "glosses": {
+   "en": {
+    "simple": "extension; expansion",
+    "standard": "extension; expansion — making something larger or adding to it"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Erweiterungen"
+  }
+ },
+ {
+  "lemma": "Feind",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/faɪnt/",
+  "tl_simple": "Ein Mensch oder eine Gruppe, die gegen einen ist.",
+  "tl_standard": "Person oder Gruppe, die jemandem feindlich gegenübersteht.",
+  "example": "Die beiden Länder waren lange Feinde.",
+  "glosses": {
+   "en": {
+    "simple": "enemy",
+    "standard": "enemy — a person or group opposed to you"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Feinde",
+   "feminine": "Feindin"
+  }
+ },
+ {
+  "lemma": "Flügel",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈflyː.ɡəl/",
+  "tl_simple": "Der Teil am Körper eines Vogels oder Insekts oder an einem Flugzeug, mit dem es fliegt.",
+  "tl_standard": "Körperteil von Vögeln und Insekten oder Teil eines Flugzeugs, der zum Fliegen dient.",
+  "example": "Der Vogel bewegt seine Flügel.",
+  "glosses": {
+   "en": {
+    "simple": "wing",
+    "standard": "wing — part of a bird, insect or aircraft used for flying"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Flügel"
+  }
+ },
+ {
+  "lemma": "Gebrauch",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ɡə.ˈbʁaʊx/",
+  "tl_simple": "Wenn man etwas benutzt, um damit etwas zu tun.",
+  "tl_standard": "Verwendung einer Sache zu einem bestimmten Zweck.",
+  "example": "Der Gebrauch des Geräts ist einfach.",
+  "glosses": {
+   "en": {
+    "simple": "use",
+    "standard": "use — using something for a purpose"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der"
+  }
+ },
+ {
+  "lemma": "Haufen",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈhaʊ.fən/",
+  "tl_simple": "Viele Dinge, die übereinander oder eng beieinander liegen.",
+  "tl_standard": "Menge von Dingen, die übereinander oder dicht beieinander liegen.",
+  "example": "Ein Haufen Blätter liegt im Garten.",
+  "glosses": {
+   "en": {
+    "simple": "heap; pile",
+    "standard": "heap; pile — things lying on top of each other"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Haufen"
+  }
+ },
+ {
+  "lemma": "Haushalt",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈhaʊs.halt/",
+  "tl_simple": "Ein Mensch oder mehrere Menschen, die in einer Wohnung leben.",
+  "tl_standard": "Eine Person oder mehrere Personen in einer gemeinsamen Wohnung.",
+  "example": "In ihrem Haushalt leben vier Personen.",
+  "glosses": {
+   "en": {
+    "simple": "household",
+    "standard": "household — the people living together in a home"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Haushalte"
+  }
+ },
+ {
+  "lemma": "Herrschaft",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈhɛʁ.ʃaft/",
+  "tl_simple": "Wenn ein Mensch oder eine Gruppe die Macht über andere hat und bestimmt.",
+  "tl_standard": "Ausübung von Macht und Kontrolle über Menschen oder ein Gebiet.",
+  "example": "Seine Herrschaft dauerte viele Jahre.",
+  "glosses": {
+   "en": {
+    "simple": "rule; domination",
+    "standard": "rule; domination — power and control over people or land"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die"
+  }
+ },
+ {
+  "lemma": "hierfür",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/hiːɐ.ˈfyːɐ/",
+  "tl_simple": "Für diese Sache, von der man gerade spricht.",
+  "tl_standard": "Für diese genannte Sache oder diesen Zweck.",
+  "example": "Hierfür brauchst du einen Stift.",
+  "glosses": {
+   "en": {
+    "simple": "for this",
+    "standard": "for this; for it — for the thing just mentioned"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Kindheit",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈkɪnt.haɪt/",
+  "tl_simple": "Die Zeit im Leben, in der man noch ein Kind ist.",
+  "tl_standard": "Lebensabschnitt, in dem ein Mensch noch ein Kind ist.",
+  "example": "Ihre Kindheit war sehr glücklich.",
+  "glosses": {
+   "en": {
+    "simple": "childhood",
+    "standard": "childhood — the time of life when someone is a child"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die"
+  }
+ },
+ {
+  "lemma": "Knie",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/kniː/",
+  "tl_simple": "Die Stelle in der Mitte des Beins, an der man es biegen kann.",
+  "tl_standard": "Gelenk in der Mitte des Beins zwischen Ober- und Unterschenkel.",
+  "example": "Mein Knie tut beim Laufen weh.",
+  "glosses": {
+   "en": {
+    "simple": "knee",
+    "standard": "knee — the joint in the middle of the leg"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Knie"
+  }
+ },
+ {
+  "lemma": "Kontext",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈkɔn.tɛkst/",
+  "tl_simple": "Alles um ein Wort oder ein Ereignis herum, das hilft, es richtig zu verstehen.",
+  "tl_standard": "Zusammenhang, in dem etwas steht und aus dem es verstanden wird.",
+  "example": "Im Kontext wird der Satz klar.",
+  "glosses": {
+   "en": {
+    "simple": "context",
+    "standard": "context — the surrounding situation that explains meaning"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Kontexte"
+  }
+ },
+ {
+  "lemma": "Krebs",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/kʁeːps/",
+  "tl_simple": "Eine schwere Krankheit, bei der kranke Zellen im Körper immer weiter wachsen.",
+  "tl_standard": "Schwere Krankheit, bei der sich kranke Zellen unkontrolliert vermehren.",
+  "example": "Er hat Krebs und wird behandelt.",
+  "glosses": {
+   "en": {
+    "simple": "cancer",
+    "standard": "cancer — a serious illness of uncontrolled cell growth"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der"
+  }
+ },
+ {
+  "lemma": "Leidenschaft",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈlaɪ.dən.ʃaft/",
+  "tl_simple": "Ein sehr starkes Gefühl für einen Menschen oder eine Sache, die man über alles liebt.",
+  "tl_standard": "Sehr starkes Gefühl der Begeisterung oder Liebe zu einem Menschen oder einer Sache.",
+  "example": "Musik ist ihre große Leidenschaft.",
+  "glosses": {
+   "en": {
+    "simple": "passion",
+    "standard": "passion — a very strong love or enthusiasm for something"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Leidenschaften"
+  }
+ },
+ {
+  "lemma": "Master",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈmaːs.tɐ/",
+  "tl_simple": "Ein hoher Abschluss an der Universität, den man nach dem ersten Studium machen kann.",
+  "tl_standard": "Akademischer Grad, der nach einem ersten Studium an einer Hochschule erworben wird.",
+  "example": "Sie macht gerade ihren Master.",
+  "glosses": {
+   "en": {
+    "simple": "master's degree",
+    "standard": "master's degree — a postgraduate university qualification"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Master"
+  }
+ }
+]
