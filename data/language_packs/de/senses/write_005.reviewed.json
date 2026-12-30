@@ -1,0 +1,479 @@
+[
+ {
+  "confidence": 0.96,
+  "example": "Mein Bruder wohnt dort.",
+  "glosses": {
+   "en": {
+    "simple": "there",
+    "standard": "there — at that place, not here"
+   }
+  },
+  "lemma": "dort",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/dɔʁt/",
+  "tl_simple": "Zeigt auf einen anderen Ort als hier.",
+  "tl_standard": "Adverb für einen gezeigten oder genannten Ort, nicht hier."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Ich komme gerade von der Arbeit.",
+  "glosses": {
+   "en": {
+    "simple": "just now; right now",
+    "standard": "just now; right now — at this very moment"
+   }
+  },
+  "lemma": "gerade",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/ɡə.ˈʁaː.də/",
+  "tl_simple": "Zeigt, dass etwas in diesem Augenblick geschieht oder eben geschehen ist.",
+  "tl_standard": "Adverb, das ausdrückt, dass etwas genau jetzt geschieht oder soeben geschehen ist."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Das ist mein neues Fahrrad.",
+  "glosses": {
+   "en": {
+    "simple": "new",
+    "standard": "new — recently begun, known or unused"
+   }
+  },
+  "lemma": "neu",
+  "lexical": {},
+  "pos": "adjective",
+  "pronunciation": "/nɔʏ/",
+  "tl_simple": "Zeigt, dass etwas erst seit kurzer Zeit da ist oder noch nicht benutzt wurde.",
+  "tl_standard": "Eigenschaftswort für etwas, das erst seit kurzer Zeit besteht, bekannt ist oder noch unbenutzt ist."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Er ist nicht müde, sondern krank.",
+  "glosses": {
+   "en": {
+    "simple": "but rather; but instead",
+    "standard": "but rather; but instead — correcting a preceding negative"
+   }
+  },
+  "lemma": "sondern",
+  "lexical": {
+   "clause_type": "coordinating",
+   "use": "after a negative"
+  },
+  "pos": "conjunction",
+  "pronunciation": "/ˈzɔn.dɐn/",
+  "tl_simple": "Korrigiert eine verneinte Aussage und nennt stattdessen das Richtige.",
+  "tl_standard": "Nebenordnende Konjunktion nach einer Verneinung, die das Zutreffende an die Stelle des Verneinten setzt."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Der Film beginnt erst um acht Uhr.",
+  "glosses": {
+   "en": {
+    "simple": "not until; only",
+    "standard": "not until; only — no earlier than the stated time"
+   }
+  },
+  "lemma": "erst",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/eːɐst/",
+  "tl_simple": "Zeigt, dass etwas nicht früher als zu einem bestimmten Zeitpunkt geschieht.",
+  "tl_standard": "Adverb, das ausdrückt, dass etwas nicht vor einem genannten Zeitpunkt geschieht."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Das ist mein erstes Buch.",
+  "glosses": {
+   "en": {
+    "simple": "first",
+    "standard": "first — at the beginning of a series"
+   }
+  },
+  "lemma": "erste",
+  "lexical": {
+   "forms": {
+    "feminine": "erste",
+    "masculine": "erster",
+    "neuter": "erstes",
+    "plural": "erste"
+   },
+   "ordinal": true
+  },
+  "pos": "adjective",
+  "pronunciation": "/ˈeːɐs.tə/",
+  "tl_simple": "Steht am Anfang einer Reihe, vor allen anderen.",
+  "tl_standard": "Ordnungszahlwort für die Person oder Sache am Anfang einer Reihe."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Lass mich bitte gehen.",
+  "glosses": {
+   "en": {
+    "simple": "to let; to allow",
+    "standard": "to let; to allow — permit someone to do something"
+   }
+  },
+  "lemma": "lassen",
+  "lexical": {
+   "auxiliary": "haben",
+   "class": "strong",
+   "imperative_du": "lass",
+   "partizip2": "gelassen",
+   "praeteritum": "ließ",
+   "present_er": "lässt",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "verb",
+  "pronunciation": "/ˈla.sən/",
+  "tl_simple": "Zeigt, dass jemand einer anderen Person etwas erlaubt oder sie nicht hindert.",
+  "tl_standard": "Verb, das ausdrückt, dass jemand eine Handlung erlaubt oder nicht verhindert."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Warum kommst du nicht?",
+  "glosses": {
+   "en": {
+    "simple": "why",
+    "standard": "why — for what reason"
+   }
+  },
+  "lemma": "warum",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/va.ˈʁʊm/",
+  "tl_simple": "Fragt nach dem Grund für etwas.",
+  "tl_standard": "Fragewort, das nach dem Grund oder der Ursache für etwas fragt."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Ich weiß die Antwort.",
+  "glosses": {
+   "en": {
+    "simple": "to know",
+    "standard": "to know — know a fact, not be acquainted with"
+   }
+  },
+  "lemma": "wissen",
+  "lexical": {
+   "auxiliary": "haben",
+   "class": "irregular",
+   "imperative_du": "wisse",
+   "partizip2": "gewusst",
+   "praeteritum": "wusste",
+   "present_er": "weiß",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "verb",
+  "pronunciation": "/ˈvɪ.sən/",
+  "tl_simple": "Zeigt, dass jemand eine Tatsache im Kopf hat und sicher sagen kann.",
+  "tl_standard": "Verb, das Kenntnis einer Tatsache ausdrückt, im Gegensatz zur Bekanntschaft mit einer Person oder einem Ort."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Wir gehen weiter.",
+  "glosses": {
+   "en": {
+    "simple": "further; on; onward",
+    "standard": "further; on; onward — continuing onward"
+   }
+  },
+  "lemma": "weiter",
+  "lexical": {
+   "comparative_of": "weit"
+  },
+  "pos": "adverb",
+  "pronunciation": "/ˈvaɪ.tɐ/",
+  "tl_simple": "Zeigt die Fortsetzung einer Bewegung oder Handlung.",
+  "tl_standard": "Adverb, das die Fortsetzung einer Bewegung oder Handlung angibt."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Das ist wirklich gut.",
+  "glosses": {
+   "en": {
+    "simple": "really",
+    "standard": "really — truly, in fact"
+   }
+  },
+  "lemma": "wirklich",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/ˈvɪʁk.lɪç/",
+  "tl_simple": "Betont, dass etwas wahr ist und nicht nur so scheint.",
+  "tl_standard": "Adverb, das betont, dass etwas tatsächlich zutrifft und nicht nur den Anschein hat."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Der Mann arbeitet hier.",
+  "glosses": {
+   "en": {
+    "simple": "man",
+    "standard": "man — an adult male person"
+   }
+  },
+  "lemma": "Mann",
+  "lexical": {
+   "article": "der",
+   "feminine": "Frau",
+   "gender": "m",
+   "plural": "Männer"
+  },
+  "pos": "noun",
+  "pronunciation": "/man/",
+  "tl_simple": "Ist ein erwachsener Mensch, kein Junge mehr und keine Frau.",
+  "tl_standard": "Männliches Hauptwort für eine erwachsene männliche Person."
+ },
+ {
+  "confidence": 0.88,
+  "example": "Er kommt wohl morgen.",
+  "glosses": {
+   "en": {
+    "simple": "probably",
+    "standard": "probably — likely, but not certain"
+   }
+  },
+  "lemma": "wohl",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/voːl/",
+  "tl_simple": "Zeigt, dass etwas wahrscheinlich wahr ist, aber nicht sicher.",
+  "tl_standard": "Adverb, das eine Vermutung ausdrückt, dass etwas wahrscheinlich zutrifft."
+ },
+ {
+  "confidence": 0.98,
+  "example": "Ich habe drei Bücher.",
+  "glosses": {
+   "en": {
+    "simple": "three",
+    "standard": "three — the number after two"
+   }
+  },
+  "lemma": "drei",
+  "lexical": {
+   "forms": {
+    "accusative": "drei",
+    "dative": "dreien",
+    "genitive": "dreier",
+    "nominative": "drei"
+   }
+  },
+  "pos": "numeral",
+  "pronunciation": "/dʁaɪ/",
+  "tl_simple": "Ist die Zahl nach zwei und vor vier.",
+  "tl_standard": "Grundzahl für eine Menge zwischen zwei und vier."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Vielleicht kommt Anna heute.",
+  "glosses": {
+   "en": {
+    "simple": "maybe; perhaps",
+    "standard": "maybe; perhaps — possibly, but not certainly"
+   }
+  },
+  "lemma": "vielleicht",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/fi.ˈlaɪçt/",
+  "tl_simple": "Zeigt, dass etwas möglich ist, aber nicht sicher.",
+  "tl_standard": "Adverb, das ausdrückt, dass etwas möglich, aber nicht gewiss ist."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Ich nehme Brot und dazu Käse.",
+  "glosses": {
+   "en": {
+    "simple": "in addition; with it",
+    "standard": "in addition; with it — added to something already mentioned"
+   }
+  },
+  "lemma": "dazu",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/da.ˈtsuː/",
+  "tl_simple": "Zeigt, dass noch etwas zu einer Sache hinzukommt.",
+  "tl_standard": "Adverb, das ausdrückt, dass etwas zusätzlich zu einer genannten Sache kommt."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Hilf mir bitte.",
+  "glosses": {
+   "en": {
+    "simple": "please",
+    "standard": "please — makes a request polite"
+   }
+  },
+  "lemma": "bitte",
+  "lexical": {},
+  "pos": "interjection",
+  "pronunciation": "/ˈbɪ.tə/",
+  "tl_simple": "Macht eine Aufforderung freundlich und höflich.",
+  "tl_standard": "Höflichkeitswort, das eine Aufforderung freundlich macht."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Ich sehe einen Vogel.",
+  "glosses": {
+   "en": {
+    "simple": "to see",
+    "standard": "to see — perceive with the eyes"
+   }
+  },
+  "lemma": "sehen",
+  "lexical": {
+   "auxiliary": "haben",
+   "class": "strong",
+   "imperative_du": "sieh",
+   "partizip2": "gesehen",
+   "praeteritum": "sah",
+   "present_er": "sieht",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "verb",
+  "pronunciation": "/ˈzeː.ən/",
+  "tl_simple": "Zeigt, dass jemand etwas mit den Augen wahrnimmt.",
+  "tl_standard": "Verb, das die Wahrnehmung einer Person oder Sache mit den Augen ausdrückt."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Anna sowie Tom kommen heute.",
+  "glosses": {
+   "en": {
+    "simple": "as well as; and also",
+    "standard": "as well as; and also — adding a further person or thing"
+   }
+  },
+  "lemma": "sowie",
+  "lexical": {
+   "clause_type": "coordinating"
+  },
+  "pos": "conjunction",
+  "pronunciation": "/zo.ˈviː/",
+  "tl_simple": "Verbindet Personen oder Dinge und meint: alle zusammen.",
+  "tl_standard": "Nebenordnende Konjunktion, die eine zusätzliche Person oder Sache an eine Aufzählung anschließt."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Ein Tag hat vierundzwanzig Stunden.",
+  "glosses": {
+   "en": {
+    "simple": "day",
+    "standard": "day — a period of twenty-four hours"
+   }
+  },
+  "lemma": "Tag",
+  "lexical": {
+   "article": "der",
+   "gender": "m",
+   "plural": "Tage"
+  },
+  "pos": "noun",
+  "pronunciation": "/taːk/",
+  "tl_simple": "Ist ein Zeitraum von vierundzwanzig Stunden.",
+  "tl_standard": "Männliches Hauptwort für einen Zeitraum von vierundzwanzig Stunden."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Ich brauche Geld dafür.",
+  "glosses": {
+   "en": {
+    "simple": "for it; for that",
+    "standard": "for it; for that — intended for a mentioned thing or purpose"
+   }
+  },
+  "lemma": "dafür",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/da.ˈfyːɐ/",
+  "tl_simple": "Zeigt, dass etwas für eine bestimmte Sache bestimmt ist oder ihr nützt.",
+  "tl_standard": "Adverb, das ausdrückt, dass etwas für eine genannte Sache bestimmt ist oder ihr dient."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Anna sagt die Wahrheit.",
+  "glosses": {
+   "en": {
+    "simple": "to say; to tell",
+    "standard": "to say; to tell — express something in words"
+   }
+  },
+  "lemma": "sagen",
+  "lexical": {
+   "auxiliary": "haben",
+   "class": "weak",
+   "partizip2": "gesagt",
+   "praeteritum": "sagte",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "verb",
+  "pronunciation": "/ˈzaː.ɡən/",
+  "tl_simple": "Zeigt, dass jemand Wörter spricht und anderen etwas mitteilt.",
+  "tl_standard": "Verb, das ausdrückt, dass jemand etwas in Worten mitteilt."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Der Mann steht an der Tür.",
+  "glosses": {
+   "en": {
+    "simple": "to stand",
+    "standard": "to stand — be upright on one's feet"
+   }
+  },
+  "lemma": "stehen",
+  "lexical": {
+   "auxiliary": "haben",
+   "class": "strong",
+   "imperative_du": "steh",
+   "partizip2": "gestanden",
+   "praeteritum": "stand",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "verb",
+  "pronunciation": "/ˈʃteː.ən/",
+  "tl_simple": "Zeigt, dass eine Person auf den Füßen ist oder eine Sache aufrecht ruht.",
+  "tl_standard": "Verb, das ausdrückt, dass eine Person aufrecht auf den Füßen ist oder eine Sache aufrecht ruht."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Während des Essens sprechen wir.",
+  "glosses": {
+   "en": {
+    "simple": "during",
+    "standard": "during — in the course of a period"
+   }
+  },
+  "lemma": "während",
+  "lexical": {
+   "case": "genitive"
+  },
+  "pos": "preposition",
+  "pronunciation": "/ˈvɛː.ʁənt/",
+  "tl_simple": "Zeigt die Zeitspanne, in der etwas anderes geschieht.",
+  "tl_standard": "Präposition mit Genitiv, die den Zeitraum angibt, in dem etwas geschieht."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Er ist bereits hier.",
+  "glosses": {
+   "en": {
+    "simple": "already",
+    "standard": "already — formal word for by now"
+   }
+  },
+  "lemma": "bereits",
+  "lexical": {
+   "register": "formal"
+  },
+  "pos": "adverb",
+  "pronunciation": "/bə.ˈʁaɪts/",
+  "tl_simple": "Zeigt in förmlicher Sprache, dass etwas schon geschehen ist.",
+  "tl_standard": "Förmliches Adverb, das ausdrückt, dass etwas schon geschehen ist."
+ }
+]

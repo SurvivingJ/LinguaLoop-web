@@ -1,0 +1,498 @@
+[
+ {
+  "lemma": "sogar",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/zo.ˈɡaːɐ/",
+  "tl_simple": "Es zeigt, dass etwas mehr oder stärker ist, als man erwartet.",
+  "tl_standard": "Verstärkung, die etwas Unerwartetes oder Überraschendes hervorhebt.",
+  "example": "Sogar Kinder verstehen das.",
+  "glosses": {
+   "en": {
+    "simple": "even",
+    "standard": "even — highlighting something unexpected"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "zwar",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/tsvaːɐ/",
+  "tl_simple": "Man gibt zu, dass etwas stimmt, auch wenn danach oft ein Aber kommt.",
+  "tl_standard": "Einräumung, der meist ein Gegensatz mit aber folgt.",
+  "example": "Er ist zwar müde, aber er arbeitet weiter.",
+  "glosses": {
+   "en": {
+    "simple": "admittedly; indeed",
+    "standard": "admittedly; indeed — conceding a point before a contrast"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "allerdings",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈal.lɐ.dɪŋs/",
+  "tl_simple": "Es zeigt einen Gegensatz oder eine Einschränkung zu dem, was man gesagt hat.",
+  "tl_standard": "Adverb, das einen Gegensatz oder eine Einschränkung zum vorher Gesagten ausdrückt.",
+  "example": "Das Wetter ist schön, allerdings ist es kalt.",
+  "glosses": {
+   "en": {
+    "simple": "however; though",
+    "standard": "however; though — marking a contrast or reservation"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Art",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/aːɐt/",
+  "tl_simple": "Eine Gruppe von Dingen oder Lebewesen mit gleichen Merkmalen.",
+  "tl_standard": "Gruppe von Lebewesen oder Dingen mit gemeinsamen Merkmalen.",
+  "example": "Diese Art von Musik mag ich.",
+  "glosses": {
+   "en": {
+    "simple": "kind; type; sort",
+    "standard": "kind; type; sort — a category with shared features"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Arten"
+  }
+ },
+ {
+  "lemma": "schnell",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ʃnɛl/",
+  "tl_simple": "In kurzer Zeit oder mit viel Tempo.",
+  "tl_standard": "Mit hoher Geschwindigkeit oder in kurzer Zeit geschehend.",
+  "example": "Der Zug ist schnell.",
+  "glosses": {
+   "en": {
+    "simple": "fast; quick",
+    "standard": "fast; quick — moving or done in little time"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "dürfen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈdʏʁ.fən/",
+  "tl_simple": "Es ist erlaubt, etwas zu tun.",
+  "tl_standard": "Die Erlaubnis haben, etwas zu tun.",
+  "example": "Du darfst hier spielen.",
+  "glosses": {
+   "en": {
+    "simple": "may; be allowed to",
+    "standard": "may; be allowed to — have permission to do something"
+   }
+  },
+  "lexical": {
+   "class": "modal",
+   "praeteritum": "durfte",
+   "partizip2": "gedurft",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false,
+   "present_er": "darf"
+  }
+ },
+ {
+  "lemma": "jemand",
+  "pos": "pronoun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈjeː.mant/",
+  "tl_simple": "Eine Person, aber man sagt nicht genau, wer.",
+  "tl_standard": "Unbestimmte Person, deren Identität nicht genannt wird.",
+  "example": "Jemand wartet an der Tür.",
+  "glosses": {
+   "en": {
+    "simple": "someone; somebody",
+    "standard": "someone; somebody — an unspecified person"
+   }
+  },
+  "lexical": {
+   "forms": {
+    "nominative": "jemand",
+    "accusative": "jemanden",
+    "dative": "jemandem"
+   }
+  }
+ },
+ {
+  "lemma": "später",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈʃpɛː.tɐ/",
+  "tl_simple": "Nach einer anderen Zeit, nicht zur gleichen Zeit.",
+  "tl_standard": "Zu einem Zeitpunkt nach einem früheren Zeitpunkt.",
+  "example": "Ich komme später zurück.",
+  "glosses": {
+   "en": {
+    "simple": "later",
+    "standard": "later — at a time after another time"
+   }
+  },
+  "lexical": {
+   "note": "comparative of spät"
+  }
+ },
+ {
+  "lemma": "gern",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ɡɛʁn/",
+  "tl_simple": "Mit Freude.",
+  "tl_standard": "Mit Freude oder bereitwillig.",
+  "example": "Ich lese gern Bücher.",
+  "glosses": {
+   "en": {
+    "simple": "gladly",
+    "standard": "gladly; with pleasure — used to say you like doing something"
+   }
+  },
+  "lexical": {
+   "comparative": "lieber",
+   "superlative": "am liebsten"
+  }
+ },
+ {
+  "lemma": "möchten",
+  "pos": "verb",
+  "confidence": 0.9,
+  "pronunciation": "/ˈmœç.tən/",
+  "tl_simple": "Man sagt das, wenn man etwas haben oder tun will.",
+  "tl_standard": "Form, mit der man einen Wunsch oder eine Bitte ausdrückt.",
+  "example": "Ich möchte ein Glas Wasser.",
+  "glosses": {
+   "en": {
+    "simple": "would like",
+    "standard": "would like — expressing a wish or a request"
+   }
+  },
+  "lexical": {
+   "class": "modal",
+   "separable": false,
+   "reflexive": false,
+   "present_er": "möchte",
+   "forms": {
+    "ich": "möchte",
+    "du": "möchtest",
+    "er_sie_es": "möchte",
+    "wir_sie_Sie": "möchten",
+    "ihr": "möchtet"
+   },
+   "note": "Konjunktiv II of mögen; no praeteritum or partizip2 in this use"
+  }
+ },
+ {
+  "lemma": "Seite",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈzaɪ.tə/",
+  "tl_simple": "Eine Fläche in einem Buch oder Heft, oft mit Text, Bildern oder einer Zahl.",
+  "tl_standard": "Eine der beiden Flächen eines Blattes in einem Buch oder Heft.",
+  "example": "Die Seite ist leer.",
+  "glosses": {
+   "en": {
+    "simple": "page",
+    "standard": "page — one side of a leaf in a book"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Seiten"
+  }
+ },
+ {
+  "lemma": "Spiel",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ʃpiːl/",
+  "tl_simple": "Etwas, das man zum Spaß oder im Wettkampf nach Regeln tut.",
+  "tl_standard": "Tätigkeit nach Regeln zum Vergnügen oder im Wettkampf.",
+  "example": "Das Spiel beginnt um acht.",
+  "glosses": {
+   "en": {
+    "simple": "game; match",
+    "standard": "game; match — activity played by rules for fun or competition"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Spiele"
+  }
+ },
+ {
+  "lemma": "wenig",
+  "pos": "determiner",
+  "confidence": 0.95,
+  "pronunciation": "/ˈveː.nɪç/",
+  "tl_simple": "Nur eine kleine Menge oder Zahl, nicht viel.",
+  "tl_standard": "Nur in kleiner Menge oder Anzahl vorhanden.",
+  "example": "Er hat wenig Zeit.",
+  "glosses": {
+   "en": {
+    "simple": "little; few",
+    "standard": "little; few — only a small amount or number"
+   }
+  },
+  "lexical": {
+   "forms": {
+    "uninflected": "wenig",
+    "plural": "wenige"
+   },
+   "comparative": "weniger",
+   "superlative": "am wenigsten"
+  }
+ },
+ {
+  "lemma": "heißen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈhaɪ.sən/",
+  "tl_simple": "Einen bestimmten Namen haben.",
+  "tl_standard": "Einen bestimmten Namen tragen oder genannt werden.",
+  "example": "Ich heiße Anna.",
+  "glosses": {
+   "en": {
+    "simple": "be called",
+    "standard": "be called — have a particular name"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "hieß",
+   "partizip2": "geheißen",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false,
+   "present_er": "heißt"
+  }
+ },
+ {
+  "lemma": "Liebe",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈliː.bə/",
+  "tl_simple": "Ein Gefühl, wenn man einen Menschen oder eine Sache sehr gern hat.",
+  "tl_standard": "Gefühl der Zuneigung zu einer Person oder Sache.",
+  "example": "Ihre Liebe ist sehr stark.",
+  "glosses": {
+   "en": {
+    "simple": "love",
+    "standard": "love — feeling of affection"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die"
+  }
+ },
+ {
+  "lemma": "oft",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ɔft/",
+  "tl_simple": "Viele Male, immer wieder.",
+  "tl_standard": "Häufig, immer wieder.",
+  "example": "Sie liest oft abends.",
+  "glosses": {
+   "en": {
+    "simple": "often",
+    "standard": "often — many times, frequently"
+   }
+  },
+  "lexical": {
+   "comparative": "öfter",
+   "superlative": "am öftesten"
+  }
+ },
+ {
+  "lemma": "fragen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈfʁaː.ɡən/",
+  "tl_simple": "Etwas sagen, wenn man etwas wissen will.",
+  "tl_standard": "Eine Frage an jemanden richten.",
+  "example": "Ich frage dich etwas.",
+  "glosses": {
+   "en": {
+    "simple": "ask",
+    "standard": "ask — put a question to get an answer"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "fragte",
+   "partizip2": "gefragt",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Land",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/lant/",
+  "tl_simple": "Ein Gebiet mit eigenen Grenzen und einer eigenen Regierung.",
+  "tl_standard": "Staatliches Gebiet mit Grenzen und eigener Regierung.",
+  "example": "Frankreich ist ein großes Land.",
+  "glosses": {
+   "en": {
+    "simple": "country",
+    "standard": "country — territory with borders and its own government"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Länder"
+  }
+ },
+ {
+  "lemma": "neben",
+  "pos": "preposition",
+  "confidence": 0.95,
+  "pronunciation": "/ˈneː.bən/",
+  "tl_simple": "An der Seite von einer Person oder Sache.",
+  "tl_standard": "Präposition, die eine Lage oder Richtung an der Seite von etwas ausdrückt.",
+  "example": "Der Stuhl steht neben dem Tisch.",
+  "glosses": {
+   "en": {
+    "simple": "next to; beside",
+    "standard": "next to; beside — at the side of something"
+   }
+  },
+  "lexical": {
+   "case": "accusative (direction) / dative (location)"
+  }
+ },
+ {
+  "lemma": "statt",
+  "pos": "preposition",
+  "confidence": 0.95,
+  "pronunciation": "/ʃtat/",
+  "tl_simple": "An der Stelle von einer anderen Person oder Sache.",
+  "tl_standard": "Präposition, die ausdrückt, dass etwas an die Stelle von etwas anderem tritt.",
+  "example": "Statt eines Autos nimmt er den Bus.",
+  "glosses": {
+   "en": {
+    "simple": "instead of",
+    "standard": "instead of — in place of something else"
+   }
+  },
+  "lexical": {
+   "case": "genitive"
+  }
+ },
+ {
+  "lemma": "Platz",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/plats/",
+  "tl_simple": "Ein Ort oder Sitz, wo eine Person oder Sache sein kann.",
+  "tl_standard": "Bestimmter Ort oder Sitzplatz für eine Person oder Sache.",
+  "example": "Ist dieser Platz frei?",
+  "glosses": {
+   "en": {
+    "simple": "place; seat",
+    "standard": "place; seat — a spot or seat"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Plätze"
+  }
+ },
+ {
+  "lemma": "besonders",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/bə.ˈzɔn.dɐs/",
+  "tl_simple": "Mehr als andere oder mehr als normal.",
+  "tl_standard": "In höherem Maß als andere oder als üblich.",
+  "example": "Das ist besonders wichtig.",
+  "glosses": {
+   "en": {
+    "simple": "especially; particularly",
+    "standard": "especially; particularly — more than others or usual"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Geschichte",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ɡə.ˈʃɪç.tə/",
+  "tl_simple": "Alles, was früher geschehen ist, und das Wissen darüber.",
+  "tl_standard": "Geschehen der Vergangenheit und die Wissenschaft, die es erforscht.",
+  "example": "Er lernt viel über Geschichte.",
+  "glosses": {
+   "en": {
+    "simple": "history",
+    "standard": "history — past events and the study of them"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die"
+  }
+ },
+ {
+  "lemma": "nehmen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈneː.mən/",
+  "tl_simple": "Etwas greifen und zu sich bringen.",
+  "tl_standard": "Etwas ergreifen und an sich oder mit sich bringen.",
+  "example": "Sie nimmt ein Buch aus dem Regal.",
+  "glosses": {
+   "en": {
+    "simple": "take",
+    "standard": "take — grasp and bring something to oneself"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "nahm",
+   "partizip2": "genommen",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false,
+   "present_er": "nimmt",
+   "imperative_du": "nimm"
+  }
+ },
+ {
+  "lemma": "darüber",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/da.ˈʁyː.bɐ/",
+  "tl_simple": "Es geht um eine Sache, die schon genannt wurde.",
+  "tl_standard": "Pronominaladverb, das sich auf eine vorher genannte Sache bezieht.",
+  "example": "Wir sprechen darüber.",
+  "glosses": {
+   "en": {
+    "simple": "about it; about that",
+    "standard": "about it; about that — concerning a thing mentioned"
+   }
+  },
+  "lexical": {}
+ }
+]

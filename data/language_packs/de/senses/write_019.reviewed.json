@@ -1,0 +1,479 @@
+[
+ {
+  "lemma": "Wohnung",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈvoː.nʊŋ/",
+  "tl_simple": "Menschen leben dort in einem oder mehreren Zimmern in einem Gebäude.",
+  "tl_standard": "Abgeschlossene Einheit von Räumen in einem Gebäude zum Wohnen.",
+  "example": "Unsere Wohnung hat drei Zimmer.",
+  "glosses": {
+   "en": {
+    "simple": "flat; apartment",
+    "standard": "flat; apartment — rooms in a building where someone lives"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Wohnungen"
+  }
+ },
+ {
+  "lemma": "Zahl",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/tsaːl/",
+  "tl_simple": "Du benutzt sie beim Zählen, zum Beispiel fünf oder zwanzig.",
+  "tl_standard": "Zeichen oder Wert, mit dem man Mengen und Reihenfolgen angibt.",
+  "example": "Die Zahl auf dem Schild ist rot.",
+  "glosses": {
+   "en": {
+    "simple": "number; figure",
+    "standard": "number; figure — a value used for counting or ordering"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Zahlen"
+  }
+ },
+ {
+  "lemma": "zehn",
+  "pos": "numeral",
+  "confidence": 0.95,
+  "pronunciation": "/tseːn/",
+  "tl_simple": "Das ist die Zahl nach neun und vor elf.",
+  "tl_standard": "Zahl zwischen neun und elf.",
+  "example": "Wir haben zehn Finger an den Händen.",
+  "glosses": {
+   "en": {
+    "simple": "ten",
+    "standard": "ten — the number between nine and eleven"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "kennen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈkɛ.nən/",
+  "tl_simple": "Eine Person oder ein Ort ist dir nicht fremd. Du weißt, wer oder wo es ist.",
+  "tl_standard": "Mit einer Person oder einem Ort vertraut sein.",
+  "example": "Ich kenne Anna seit vielen Jahren.",
+  "glosses": {
+   "en": {
+    "simple": "know; be familiar with",
+    "standard": "know — to be familiar with a person or place"
+   }
+  },
+  "lexical": {
+   "class": "mixed",
+   "praeteritum": "kannte",
+   "partizip2": "gekannt",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Kunst",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/kʊnst/",
+  "tl_simple": "Menschen schaffen Bilder, Musik, Geschichten oder andere Werke.",
+  "tl_standard": "Schöpferisches Gestalten in Bildern, Musik, Literatur oder anderen Formen.",
+  "example": "Sie interessiert sich sehr für Kunst.",
+  "glosses": {
+   "en": {
+    "simple": "art",
+    "standard": "art — creative work such as painting or music"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Künste"
+  }
+ },
+ {
+  "lemma": "Mitarbeiter",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈmɪt.aʁ.baɪ.tɐ/",
+  "tl_simple": "Das ist ein Mensch, der für eine Firma, eine Organisation oder ein Projekt arbeitet.",
+  "tl_standard": "Person, die für ein Unternehmen, eine Organisation oder ein Projekt arbeitet.",
+  "example": "Jeder Mitarbeiter bekommt einen Schlüssel.",
+  "glosses": {
+   "en": {
+    "simple": "employee; staff member",
+    "standard": "employee; staff member — a person who works for an organisation"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Mitarbeiter",
+   "feminine": "Mitarbeiterin"
+  }
+ },
+ {
+  "lemma": "sorgen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈzɔʁ.ɡən/",
+  "tl_simple": "Du kümmerst dich um eine Person oder Sache, damit alles gut ist oder da ist, was nötig ist.",
+  "tl_standard": "Für das Wohl einer Person oder für etwas Nötiges Verantwortung übernehmen.",
+  "example": "Sie sorgt für ihre alte Mutter.",
+  "glosses": {
+   "en": {
+    "simple": "take care of; provide for",
+    "standard": "take care of; provide for — to look after the needs of someone"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "sorgte",
+   "partizip2": "gesorgt",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Sprache",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈʃpʁaː.xə/",
+  "tl_simple": "Menschen verständigen sich damit, zum Beispiel auf Deutsch oder Englisch.",
+  "tl_standard": "System von Zeichen und Regeln, mit dem Menschen sich verständigen.",
+  "example": "Deutsch ist eine schwere Sprache.",
+  "glosses": {
+   "en": {
+    "simple": "language",
+    "standard": "language — words and rules people use to communicate"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Sprachen"
+  }
+ },
+ {
+  "lemma": "Weise",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈvaɪ.zə/",
+  "tl_simple": "Das ist die Art, wie du etwas tust.",
+  "tl_standard": "Bestimmte Art, in der etwas getan wird oder geschieht.",
+  "example": "Er arbeitet auf eine ruhige Weise.",
+  "glosses": {
+   "en": {
+    "simple": "way; manner",
+    "standard": "way; manner — the method by which something is done"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Weisen"
+  }
+ },
+ {
+  "lemma": "zumindest",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/tsu.ˈmɪn.dəst/",
+  "tl_simple": "Nicht weniger als das, und vielleicht sogar mehr.",
+  "tl_standard": "Wort, das eine untere Grenze oder ein Minimum angibt.",
+  "example": "Du brauchst zumindest einen Stift.",
+  "glosses": {
+   "en": {
+    "simple": "at least",
+    "standard": "at least — not less than a stated amount"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "übrigens",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈyː.bʁɪ.ɡəns/",
+  "tl_simple": "Du sagst damit noch etwas Neues, das dir gerade einfällt.",
+  "tl_standard": "Wort, das eine zusätzliche Bemerkung am Rande einleitet.",
+  "example": "Übrigens, Anna kommt heute auch.",
+  "glosses": {
+   "en": {
+    "simple": "by the way; incidentally",
+    "standard": "by the way; incidentally — introducing an extra remark"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Bad",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/baːt/",
+  "tl_simple": "In diesem Zimmer wäschst du dich. Dort stehen oft eine Dusche und ein Waschbecken.",
+  "tl_standard": "Raum in einer Wohnung zum Waschen oder Baden.",
+  "example": "Das Bad ist neben der Küche.",
+  "glosses": {
+   "en": {
+    "simple": "bathroom",
+    "standard": "bathroom — a room for washing and bathing"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Bäder"
+  }
+ },
+ {
+  "lemma": "Band",
+  "pos": "noun",
+  "confidence": 0.85,
+  "pronunciation": "/bɛnt/",
+  "tl_simple": "Mehrere Menschen machen zusammen Musik, oft mit Gitarren und einem Schlagzeug.",
+  "tl_standard": "Gruppe von Musikerinnen und Musikern, die gemeinsam Musik machen.",
+  "example": "Die Band spielt heute Abend im Park.",
+  "glosses": {
+   "en": {
+    "simple": "band",
+    "standard": "band — a group of musicians playing together"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Bands"
+  }
+ },
+ {
+  "lemma": "Chance",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈʃɑ̃ː.sə/",
+  "tl_simple": "Das ist eine gute Möglichkeit, etwas zu erreichen.",
+  "tl_standard": "Günstige Möglichkeit, etwas zu erreichen oder zu gewinnen.",
+  "example": "Das ist deine große Chance.",
+  "glosses": {
+   "en": {
+    "simple": "chance; opportunity",
+    "standard": "chance; opportunity — a favourable possibility of success"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Chancen"
+  }
+ },
+ {
+  "lemma": "Fehler",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈfeː.lɐ/",
+  "tl_simple": "Etwas ist falsch oder nicht richtig gemacht.",
+  "tl_standard": "Etwas Falsches in einer Handlung, Arbeit oder Sache.",
+  "example": "In dem Text ist ein Fehler.",
+  "glosses": {
+   "en": {
+    "simple": "mistake; error",
+    "standard": "mistake; error — something wrong in work or action"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Fehler"
+  }
+ },
+ {
+  "lemma": "hallo",
+  "pos": "interjection",
+  "confidence": 0.95,
+  "pronunciation": "/ha.ˈloː/",
+  "tl_simple": "Du sagst das, um eine Person freundlich zu begrüßen.",
+  "tl_standard": "Grußwort zur Begrüßung einer Person.",
+  "example": "Hallo, schön dich zu sehen!",
+  "glosses": {
+   "en": {
+    "simple": "hello; hi",
+    "standard": "hello; hi — a greeting when meeting someone"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "hinaus",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/hɪ.ˈnaʊs/",
+  "tl_simple": "Etwas geht von innen nach draußen, weg von der Person, die spricht.",
+  "tl_standard": "Wort für eine Bewegung von innen nach außen, vom Sprecher weg.",
+  "example": "Er geht langsam hinaus.",
+  "glosses": {
+   "en": {
+    "simple": "out",
+    "standard": "out — away from inside and from the speaker"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "langsam",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈlaŋ.zaːm/",
+  "tl_simple": "Etwas braucht viel Zeit und geht nicht schnell.",
+  "tl_standard": "Mit geringer Geschwindigkeit oder in gemächlichem Tempo.",
+  "example": "Er ist ein langsamer Läufer.",
+  "glosses": {
+   "en": {
+    "simple": "slow",
+    "standard": "slow — moving or happening at low speed"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Menge",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈmɛŋ.ə/",
+  "tl_simple": "Das sagt, wie viel von einer Sache da ist.",
+  "tl_standard": "Bestimmte Quantität einer Sache oder Anzahl von Dingen.",
+  "example": "Die Menge an Wasser reicht nicht.",
+  "glosses": {
+   "en": {
+    "simple": "amount; quantity",
+    "standard": "amount; quantity — how much of something there is"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Mengen"
+  }
+ },
+ {
+  "lemma": "Meter",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈmeː.tɐ/",
+  "tl_simple": "Damit misst du, wie lang etwas ist.",
+  "tl_standard": "Einheit der Länge, die hundert Zentimetern entspricht.",
+  "example": "Der Tisch ist zwei Meter lang.",
+  "glosses": {
+   "en": {
+    "simple": "metre",
+    "standard": "metre — a unit for measuring length"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Meter"
+  }
+ },
+ {
+  "lemma": "mindestens",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈmɪn.dəs.təns/",
+  "tl_simple": "Es sind nicht weniger, und es können auch mehr sein.",
+  "tl_standard": "Wort, das eine kleinste zulässige Zahl oder Menge angibt.",
+  "example": "Wir brauchen mindestens zehn Stühle.",
+  "glosses": {
+   "en": {
+    "simple": "at least",
+    "standard": "at least — no fewer or less than a stated amount"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "selber",
+  "pos": "pronoun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈzɛl.bɐ/",
+  "tl_simple": "Du betonst damit, dass eine Person etwas allein oder persönlich tut.",
+  "tl_standard": "Wort, das die handelnde Person selbst betont und unverändert bleibt.",
+  "example": "Ich mache das lieber selber.",
+  "glosses": {
+   "en": {
+    "simple": "oneself",
+    "standard": "oneself — emphasising the person who does something"
+   }
+  },
+  "lexical": {
+   "invariable": true
+  }
+ },
+ {
+  "lemma": "Sicherheit",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈzɪ.çə.haɪt/",
+  "tl_simple": "Niemand ist in Gefahr und nichts Schlimmes kann leicht geschehen.",
+  "tl_standard": "Zustand, in dem keine Gefahr oder Bedrohung besteht.",
+  "example": "Die Sicherheit der Kinder ist wichtig.",
+  "glosses": {
+   "en": {
+    "simple": "safety; security",
+    "standard": "safety; security — being free from danger or threat"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die"
+  }
+ },
+ {
+  "lemma": "Spieler",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈʃpiː.lɐ/",
+  "tl_simple": "Das ist ein Mensch, der bei einem Spiel oder Sport mitmacht.",
+  "tl_standard": "Person, die an einem Spiel oder Wettkampf teilnimmt.",
+  "example": "Jeder Spieler bekommt eine Karte.",
+  "glosses": {
+   "en": {
+    "simple": "player",
+    "standard": "player — a person taking part in a game or sport"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Spieler",
+   "feminine": "Spielerin"
+  }
+ },
+ {
+  "lemma": "drauf",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/draʊf/",
+  "tl_simple": "Etwas ist oben auf einer Sache oder kommt dorthin.",
+  "tl_standard": "Umgangssprachliche Kurzform, die eine Lage auf oder eine Bewegung auf eine genannte Sache nennt.",
+  "example": "Leg das Buch einfach drauf.",
+  "glosses": {
+   "en": {
+    "simple": "on it; on top",
+    "standard": "on it; on top — colloquial, on the thing mentioned"
+   }
+  },
+  "lexical": {
+   "register": "colloquial"
+  }
+ }
+]

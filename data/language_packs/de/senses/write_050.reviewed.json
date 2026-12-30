@@ -1,0 +1,486 @@
+[
+ {
+  "lemma": "werfen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈvɛʁ.fən/",
+  "tl_simple": "Etwas mit Schwung durch die Luft bewegen.",
+  "tl_standard": "Etwas mit Schwung durch die Luft schleudern.",
+  "example": "Er wirft den Ball zu seinem Freund.",
+  "glosses": {
+   "en": {
+    "simple": "throw",
+    "standard": "throw — send something through the air"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "warf",
+   "partizip2": "geworfen",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false,
+   "present_er": "wirft",
+   "imperative_du": "wirf"
+  }
+ },
+ {
+  "lemma": "weshalb",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/vɛs.ˈhalp/",
+  "tl_simple": "Man fragt damit nach dem Grund für etwas.",
+  "tl_standard": "Fragewort nach dem Grund oder der Ursache.",
+  "example": "Weshalb bist du so spät gekommen?",
+  "glosses": {
+   "en": {
+    "simple": "why",
+    "standard": "why — asking for the reason"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Beschreibung",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/bə.ˈʃʁaɪ.bʊŋ/",
+  "tl_simple": "Worte, die etwas genau darstellen, damit man es sich vorstellen oder finden kann.",
+  "tl_standard": "Eine Darstellung einer Sache, eines Vorgangs oder eines Weges in Worten.",
+  "example": "Die Beschreibung des Weges ist klar.",
+  "glosses": {
+   "en": {
+    "simple": "description",
+    "standard": "description — words telling what something is like"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Beschreibungen"
+  }
+ },
+ {
+  "lemma": "Charakter",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ka.ˈʁak.tɐ/",
+  "tl_simple": "Die Art, wie ein Mensch ist, zum Beispiel freundlich oder mutig.",
+  "tl_standard": "Die Gesamtheit der persönlichen Eigenschaften und Wesenszüge eines Menschen.",
+  "example": "Sie hat einen starken Charakter.",
+  "glosses": {
+   "en": {
+    "simple": "character",
+    "standard": "character — a person's nature and traits"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Charaktere"
+  }
+ },
+ {
+  "lemma": "daneben",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/da.ˈneː.bən/",
+  "tl_simple": "Gleich an der Seite von etwas oder jemandem.",
+  "tl_standard": "Unmittelbar an der Seite einer genannten Sache oder Person.",
+  "example": "Er stellt die Tasche daneben.",
+  "glosses": {
+   "en": {
+    "simple": "next to it; beside it",
+    "standard": "next to it; beside it — immediately at the side"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "desto",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈdɛs.to/",
+  "tl_simple": "Mit je zeigt es, wie eine Sache mit einer anderen zusammen stärker oder schwächer wird.",
+  "tl_standard": "Teil der Verbindung mit je, die ein gleichlaufendes Verhältnis zweier Vergleichsformen ausdrückt.",
+  "example": "Je mehr ich übe, desto besser werde ich.",
+  "glosses": {
+   "en": {
+    "simple": "the",
+    "standard": "the — used with a comparative in paired comparisons"
+   }
+  },
+  "lexical": {
+   "note": "used in the pattern je ... desto with comparatives"
+  }
+ },
+ {
+  "lemma": "dringend",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ˈdʁɪŋ.ənt/",
+  "tl_simple": "So wichtig, dass man sich sofort darum kümmern muss.",
+  "tl_standard": "Keinen Aufschub duldend.",
+  "example": "Das ist eine dringende Nachricht.",
+  "glosses": {
+   "en": {
+    "simple": "urgent",
+    "standard": "urgent — needing immediate action"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "einstellen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈaɪn.ʃtɛ.lən/",
+  "tl_simple": "Einen Menschen neu als Arbeiter in eine Firma aufnehmen.",
+  "tl_standard": "Eine Person als Arbeitnehmer in einem Unternehmen beschäftigen.",
+  "example": "Die Firma stellt neue Leute ein.",
+  "glosses": {
+   "en": {
+    "simple": "hire; employ",
+    "standard": "hire; employ — take someone on as an employee"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "stellte ein",
+   "partizip2": "eingestellt",
+   "auxiliary": "haben",
+   "separable": true,
+   "reflexive": false,
+   "prefix": "ein"
+  }
+ },
+ {
+  "lemma": "Gang",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ɡaŋ/",
+  "tl_simple": "Ein langer, schmaler Raum in einem Gebäude, durch den man zu anderen Räumen geht.",
+  "tl_standard": "Ein langer, schmaler Durchgangsraum in einem Gebäude.",
+  "example": "Der Gang führt zu den Zimmern.",
+  "glosses": {
+   "en": {
+    "simple": "corridor; hallway",
+    "standard": "corridor; hallway — long narrow passage in a building"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Gänge"
+  }
+ },
+ {
+  "lemma": "gebraucht",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ɡə.ˈbʁaʊxt/",
+  "tl_simple": "Nicht neu, weil es schon jemand benutzt hat.",
+  "tl_standard": "Bereits benutzt und nicht mehr neu.",
+  "example": "Er kauft ein gebrauchtes Fahrrad.",
+  "glosses": {
+   "en": {
+    "simple": "used; second-hand",
+    "standard": "used; second-hand — already owned or used before"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "gefährlich",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ɡə.ˈfɛːɐ.lɪç/",
+  "tl_simple": "So, dass jemand verletzt werden oder etwas Schlimmes passieren kann.",
+  "tl_standard": "Mit einer Gefahr für Leben, Gesundheit oder Sicherheit verbunden.",
+  "example": "Die Straße ist für Kinder gefährlich.",
+  "glosses": {
+   "en": {
+    "simple": "dangerous",
+    "standard": "dangerous — able to cause harm"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Gerät",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ɡə.ˈʁɛːt/",
+  "tl_simple": "Ein Ding oder eine Maschine, die man für einen bestimmten Zweck benutzt.",
+  "tl_standard": "Ein technisches Hilfsmittel oder eine Maschine für einen bestimmten Zweck.",
+  "example": "Das Gerät ist leicht zu bedienen.",
+  "glosses": {
+   "en": {
+    "simple": "device; appliance",
+    "standard": "device; appliance — machine or tool for a purpose"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Geräte"
+  }
+ },
+ {
+  "lemma": "gewiss",
+  "pos": "determiner",
+  "confidence": 0.95,
+  "pronunciation": "/ɡə.ˈvɪs/",
+  "tl_simple": "Ein bestimmter, den man nicht genauer nennt.",
+  "tl_standard": "Ein bestimmter, aber nicht näher bezeichneter.",
+  "example": "Ein gewisser Herr wartet draußen.",
+  "glosses": {
+   "en": {
+    "simple": "certain",
+    "standard": "certain — particular but not named exactly"
+   }
+  },
+  "lexical": {
+   "forms": {
+    "masculine": "gewisser",
+    "feminine": "gewisse",
+    "neuter": "gewisses"
+   }
+  }
+ },
+ {
+  "lemma": "Hamburger",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈham.bʊʁ.ɡɐ/",
+  "tl_simple": "Ein Mensch, der aus der Stadt Hamburg kommt oder dort wohnt.",
+  "tl_standard": "Ein Einwohner der Stadt Hamburg oder eine Person von dort.",
+  "example": "Er ist ein Hamburger und lebt am Hafen.",
+  "glosses": {
+   "en": {
+    "simple": "person from Hamburg",
+    "standard": "person from Hamburg — someone who lives in or comes from that city"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Hamburger",
+   "feminine": "Hamburgerin"
+  }
+ },
+ {
+  "lemma": "leer",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/leːɐ/",
+  "tl_simple": "So, dass nichts oder niemand darin oder darauf ist.",
+  "tl_standard": "Keinen Inhalt enthaltend oder unbesetzt.",
+  "example": "Das Glas ist leer.",
+  "glosses": {
+   "en": {
+    "simple": "empty",
+    "standard": "empty — with nothing or nobody in or on it"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Realität",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ʁe.a.li.ˈtɛːt/",
+  "tl_simple": "Alles, was wirklich da ist und wirklich passiert.",
+  "tl_standard": "Die Wirklichkeit im Gegensatz zu Vorstellung oder Wunsch.",
+  "example": "In der Realität ist es anders.",
+  "glosses": {
+   "en": {
+    "simple": "reality",
+    "standard": "reality — what actually exists or happens"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Realitäten"
+  }
+ },
+ {
+  "lemma": "Republik",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ʁe.pu.ˈbliːk/",
+  "tl_simple": "Ein Land ohne König, dessen Oberhaupt nicht durch Geburt bestimmt wird.",
+  "tl_standard": "Ein Staat ohne Monarchie, dessen Oberhaupt in der Regel gewählt wird.",
+  "example": "Frankreich ist eine Republik.",
+  "glosses": {
+   "en": {
+    "simple": "republic",
+    "standard": "republic — state without a monarch, usually with an elected head"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Republiken"
+  }
+ },
+ {
+  "lemma": "retten",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈʁɛ.tən/",
+  "tl_simple": "Jemanden oder etwas aus einer Gefahr holen.",
+  "tl_standard": "Jemanden oder etwas aus einer Gefahr befreien.",
+  "example": "Sie rettet das Kind aus dem Wasser.",
+  "glosses": {
+   "en": {
+    "simple": "rescue; save",
+    "standard": "rescue; save — bring someone or something out of danger"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "rettete",
+   "partizip2": "gerettet",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "stattdessen",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ʃtat.ˈdɛ.sən/",
+  "tl_simple": "Anstelle von etwas anderem, das man nicht tut oder nimmt.",
+  "tl_standard": "An der Stelle einer anderen Sache oder Handlung.",
+  "example": "Sie bleibt zu Hause und liest stattdessen ein Buch.",
+  "glosses": {
+   "en": {
+    "simple": "instead",
+    "standard": "instead — in place of something else"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "steigen",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈʃtaɪ.ɡən/",
+  "tl_simple": "Sich nach oben bewegen oder höher werden.",
+  "tl_standard": "Sich nach oben bewegen oder an Höhe oder Wert zunehmen.",
+  "example": "Wir steigen auf den Berg.",
+  "glosses": {
+   "en": {
+    "simple": "climb; rise",
+    "standard": "climb; rise — move up or increase"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "stieg",
+   "partizip2": "gestiegen",
+   "auxiliary": "sein",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Termin",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/tɛʁ.ˈmiːn/",
+  "tl_simple": "Eine feste Zeit, zu der man jemanden trifft oder etwas tun muss.",
+  "tl_standard": "Ein festgelegter Zeitpunkt für ein Treffen, eine Prüfung oder eine Aufgabe.",
+  "example": "Mein Termin ist morgen um zehn Uhr.",
+  "glosses": {
+   "en": {
+    "simple": "appointment",
+    "standard": "appointment — fixed time to meet or do something"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Termine"
+  }
+ },
+ {
+  "lemma": "Tipp",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/tɪp/",
+  "tl_simple": "Ein Rat, der einem bei etwas hilft.",
+  "tl_standard": "Ein hilfreicher Rat oder Hinweis für ein Vorgehen.",
+  "example": "Danke für deinen guten Tipp.",
+  "glosses": {
+   "en": {
+    "simple": "tip; hint",
+    "standard": "tip; hint — helpful piece of advice"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Tipps"
+  }
+ },
+ {
+  "lemma": "verboten",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/fɛɐ.ˈboː.tən/",
+  "tl_simple": "So, dass man es nicht tun darf, weil eine Regel es sagt.",
+  "tl_standard": "Durch eine Regel oder ein Gesetz nicht erlaubt.",
+  "example": "Rauchen ist hier verboten.",
+  "glosses": {
+   "en": {
+    "simple": "forbidden",
+    "standard": "forbidden — not allowed by a rule or law"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Witz",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/vɪts/",
+  "tl_simple": "Etwas Lustiges zum Lachen, oft eine kurze Geschichte oder ein Satz.",
+  "tl_standard": "Eine kurze Erzählung oder Bemerkung mit einer überraschenden, lustigen Pointe.",
+  "example": "Er erzählt einen lustigen Witz.",
+  "glosses": {
+   "en": {
+    "simple": "joke",
+    "standard": "joke — short funny story or remark"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Witze"
+  }
+ },
+ {
+  "lemma": "Zugang",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈtsuː.ɡaŋ/",
+  "tl_simple": "Der Weg oder die Möglichkeit, in einen Ort hineinzukommen oder etwas zu benutzen.",
+  "tl_standard": "Die Möglichkeit oder der Weg, einen Ort zu betreten oder etwas zu nutzen.",
+  "example": "Der Zugang zum Garten ist offen.",
+  "glosses": {
+   "en": {
+    "simple": "access; entrance",
+    "standard": "access; entrance — way or right to enter or use"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Zugänge"
+  }
+ }
+]

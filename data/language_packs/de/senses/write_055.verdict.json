@@ -1,0 +1,107 @@
+{
+ "ok": 5,
+ "fixed": 20,
+ "skipped": 0,
+ "items": {
+  "Mission": {
+   "v": "fix",
+   "note": "removed importance/other-place/group requirements"
+  },
+  "Nachmittag": {
+   "v": "fix",
+   "note": "midday, not lunch meal"
+  },
+  "null": {
+   "v": "fix",
+   "note": "removed nothing-is-there narrowing (zero degrees/value)"
+  },
+  "Pass": {
+   "v": "fix",
+   "note": "broadened beyond little book/need"
+  },
+  "Pflicht": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Ruf": {
+   "v": "fix",
+   "note": "removed many-people/public requirement"
+  },
+  "rufen": {
+   "v": "fix",
+   "note": "broadened beyond calling a name"
+  },
+  "singen": {
+   "v": "fix",
+   "note": "removed words/song requirement"
+  },
+  "Zeug": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Zeuge": {
+   "v": "fix",
+   "note": "broadened beyond seeing and being able to report"
+  },
+  "anscheinend": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Bar": {
+   "v": "fix",
+   "note": "removed evening/friends typicality"
+  },
+  "Beweis": {
+   "v": "fix",
+   "note": "evidence need not conclusively prove or identify a doer"
+  },
+  "breit": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Droge": {
+   "v": "fix",
+   "note": "removed strong-effect requirement"
+  },
+  "enden": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "ersetzen": {
+   "v": "fix",
+   "note": "broadened beyond new-for-old thing"
+  },
+  "Geschenk": {
+   "v": "fix",
+   "note": "removed making-happy purpose"
+  },
+  "großartig": {
+   "v": "fix",
+   "note": "removed impression-on-everyone requirement"
+  },
+  "Kommunikation": {
+   "v": "fix",
+   "note": "removed mutual-understanding requirement"
+  },
+  "lauten": {
+   "v": "fix",
+   "note": "example punctuation for quoted wording"
+  },
+  "Leser": {
+   "v": "fix",
+   "note": "broadened beyond book/paper/text list"
+  },
+  "Manager": {
+   "v": "fix",
+   "note": "removed important-plans awkwardness; broadened scope"
+  },
+  "Mühe": {
+   "v": "fix",
+   "note": "removed hard/much-strength requirement"
+  },
+  "Rang": {
+   "v": "fix",
+   "note": "broadened beyond person at work"
+  }
+ }
+}

@@ -1,0 +1,471 @@
+[
+ {
+  "lemma": "deutsch",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/dɔʏtʃ/",
+  "tl_simple": "So nennt man Menschen und Dinge, die zu dem Land mit der Hauptstadt Berlin oder zu seiner Sprache gehören.",
+  "tl_standard": "Zu Deutschland, seiner Sprache oder seiner Kultur gehörend.",
+  "example": "Sie liest ein deutsches Buch.",
+  "glosses": {
+   "en": {
+    "simple": "German",
+    "standard": "German — relating to the country, language or culture"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Ende",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈɛn.də/",
+  "tl_simple": "Der letzte Teil von etwas, danach kommt nichts mehr.",
+  "tl_standard": "Letzter Teil oder Zeitpunkt von etwas, nach dem es nicht weitergeht.",
+  "example": "Das Ende des Films ist traurig.",
+  "glosses": {
+   "en": {
+    "simple": "end",
+    "standard": "end; ending — the final part of something"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Enden"
+  }
+ },
+ {
+  "lemma": "nie",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/niː/",
+  "tl_simple": "Zu keiner Zeit, an keinem Tag.",
+  "tl_standard": "Zu keiner Zeit und unter keinen Umständen.",
+  "example": "Er kommt nie zu spät.",
+  "glosses": {
+   "en": {
+    "simple": "never",
+    "standard": "never — at no time, on no occasion"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Uhr",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/uːɐ/",
+  "tl_simple": "Ein Gerät, das zeigt, wie spät es ist.",
+  "tl_standard": "Gerät zur Anzeige der Tageszeit.",
+  "example": "Meine Uhr ist neu und sehr klein.",
+  "glosses": {
+   "en": {
+    "simple": "clock; watch",
+    "standard": "clock; watch — device that shows the time"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Uhren"
+  }
+ },
+ {
+  "lemma": "Weg",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/veːk/",
+  "tl_simple": "Eine Strecke, auf der man von einem Ort zu einem anderen kommt.",
+  "tl_standard": "Strecke oder Pfad, auf dem man sich von einem Ort zu einem anderen bewegt.",
+  "example": "Der Weg durch den Wald ist lang.",
+  "glosses": {
+   "en": {
+    "simple": "way; path; route",
+    "standard": "way; path; route — course taken to reach a place"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Wege"
+  }
+ },
+ {
+  "lemma": "wegen",
+  "pos": "preposition",
+  "confidence": 0.95,
+  "pronunciation": "/ˈveː.ɡən/",
+  "tl_simple": "Man benutzt es, wenn man den Grund für etwas nennt, zum Beispiel den Regen, wenn ein Spiel ausfällt.",
+  "tl_standard": "Präposition, die den Grund oder die Ursache einer Handlung oder eines Zustands angibt.",
+  "example": "Wegen des Regens fällt das Spiel aus.",
+  "glosses": {
+   "en": {
+    "simple": "because of",
+    "standard": "because of; due to — giving the reason for something"
+   }
+  },
+  "lexical": {
+   "case": "genitive"
+  }
+ },
+ {
+  "lemma": "einmal",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈaɪn.maːl/",
+  "tl_simple": "Etwas geschieht ein einziges Mal.",
+  "tl_standard": "Nur ein einziges Mal, nicht öfter.",
+  "example": "Ich war einmal in Berlin.",
+  "glosses": {
+   "en": {
+    "simple": "once",
+    "standard": "once; one time — on a single occasion only"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Frau",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/fʁaʊ/",
+  "tl_simple": "Ein erwachsener Mensch, der kein Mann ist.",
+  "tl_standard": "Erwachsene weibliche Person.",
+  "example": "Die Frau liest ein Buch.",
+  "glosses": {
+   "en": {
+    "simple": "woman",
+    "standard": "woman — an adult female person"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Frauen"
+  }
+ },
+ {
+  "lemma": "Stadt",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ʃtat/",
+  "tl_simple": "Ein Ort mit Häusern und Straßen, in dem Menschen zusammen wohnen.",
+  "tl_standard": "Ortschaft mit eigener Verwaltung, in der Menschen in Häusern und Straßen zusammenleben.",
+  "example": "Die Stadt ist groß und laut.",
+  "glosses": {
+   "en": {
+    "simple": "city; town",
+    "standard": "city; town — large place where many people live"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Städte"
+  }
+ },
+ {
+  "lemma": "Welt",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/vɛlt/",
+  "tl_simple": "Alles um uns herum: alle Länder, Menschen, Tiere und Dinge auf der Erde.",
+  "tl_standard": "Gesamtheit aller Länder, Lebewesen und Dinge auf der Erde.",
+  "example": "Die Welt ist groß und schön.",
+  "glosses": {
+   "en": {
+    "simple": "world",
+    "standard": "world — the earth and everything on it"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Welten"
+  }
+ },
+ {
+  "lemma": "genau",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ɡə.ˈnaʊ/",
+  "tl_simple": "Ganz richtig oder ganz passend, ohne kleinen Unterschied.",
+  "tl_standard": "Völlig übereinstimmend mit einem Wert, einer Angabe oder der Wirklichkeit.",
+  "example": "Die Antwort ist genau richtig.",
+  "glosses": {
+   "en": {
+    "simple": "exactly",
+    "standard": "exactly; precisely — with no difference at all"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "danke",
+  "pos": "interjection",
+  "confidence": 0.95,
+  "pronunciation": "/ˈdaŋ.kə/",
+  "tl_simple": "Das sagt man, wenn jemand nett war oder einem etwas gegeben hat.",
+  "tl_standard": "Ausruf, mit dem man sich für etwas bedankt.",
+  "example": "Danke für deine Hilfe!",
+  "glosses": {
+   "en": {
+    "simple": "thank you; thanks",
+    "standard": "thank you; thanks — said to show gratitude"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "gar",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ɡaːɐ/",
+  "tl_simple": "Es macht eine Verneinung noch stärker, zum Beispiel bei nicht oder kein.",
+  "tl_standard": "Verstärkung einer Verneinung, die ausdrückt, dass etwas in keiner Weise zutrifft.",
+  "example": "Das ist gar nicht schwer.",
+  "glosses": {
+   "en": {
+    "simple": "at all",
+    "standard": "at all — strengthening a negation such as not or none"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Leute",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈlɔʏ.tə/",
+  "tl_simple": "Mehrere Menschen.",
+  "tl_standard": "Mehrere Personen.",
+  "example": "Viele Leute warten am Bahnhof.",
+  "glosses": {
+   "en": {
+    "simple": "people",
+    "standard": "people — several persons together"
+   }
+  },
+  "lexical": {
+   "article": "die",
+   "plural_only": true
+  }
+ },
+ {
+  "lemma": "unser",
+  "pos": "determiner",
+  "confidence": 0.95,
+  "pronunciation": "/ˈʊn.zɐ/",
+  "tl_simple": "Das zeigt, dass etwas mir und anderen zusammen gehört.",
+  "tl_standard": "Possessivartikel der ersten Person Plural, der Zugehörigkeit zu einer Gruppe mit dem Sprecher ausdrückt.",
+  "example": "Unser Haus ist klein.",
+  "glosses": {
+   "en": {
+    "simple": "our",
+    "standard": "our — belonging to us, the speaker and others"
+   }
+  },
+  "lexical": {
+   "forms": {
+    "masculine": "unser",
+    "feminine": "unsere",
+    "neuter": "unser",
+    "plural": "unsere"
+   },
+   "note": "ein-word endings"
+  }
+ },
+ {
+  "lemma": "etwa",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈɛt.va/",
+  "tl_simple": "Nicht ganz genau, aber nahe bei einer Zahl oder Zeit.",
+  "tl_standard": "Ungefähr, nicht genau, aber nahe an einem Wert oder Zeitpunkt.",
+  "example": "Die Fahrt dauert etwa eine Stunde.",
+  "glosses": {
+   "en": {
+    "simple": "about; approximately",
+    "standard": "about; approximately — close to a number or time"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "jeder",
+  "pos": "determiner",
+  "confidence": 0.95,
+  "pronunciation": "/ˈjeː.dɐ/",
+  "tl_simple": "Alle einzelnen Menschen oder Dinge, ohne eine Ausnahme.",
+  "tl_standard": "Jede einzelne Person oder Sache einer Gruppe ohne Ausnahme.",
+  "example": "Jeder Tag ist anders.",
+  "glosses": {
+   "en": {
+    "simple": "each; every",
+    "standard": "each; every — every single one without exception"
+   }
+  },
+  "lexical": {
+   "forms": {
+    "masculine": "jeder",
+    "feminine": "jede",
+    "neuter": "jedes"
+   },
+   "note": "der-word endings; singular only"
+  }
+ },
+ {
+  "lemma": "natürlich",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/na.ˈtyːɐ.lɪç/",
+  "tl_simple": "Das ist klar und man muss es nicht extra sagen.",
+  "tl_standard": "Selbstverständlich, wie zu erwarten und ohne Zweifel.",
+  "example": "Natürlich helfe ich dir.",
+  "glosses": {
+   "en": {
+    "simple": "of course",
+    "standard": "of course — as is to be expected"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Recht",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ʁɛçt/",
+  "tl_simple": "Etwas, das man tun oder bekommen darf, weil eine Regel es erlaubt.",
+  "tl_standard": "Anspruch oder Befugnis, die einer Person durch Gesetz oder Regel zusteht.",
+  "example": "Jedes Kind hat ein Recht auf Bildung.",
+  "glosses": {
+   "en": {
+    "simple": "right",
+    "standard": "right; entitlement — something one is allowed by law"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Rechte"
+  }
+ },
+ {
+  "lemma": "finden",
+  "pos": "verb",
+  "confidence": 0.95,
+  "pronunciation": "/ˈfɪn.dən/",
+  "tl_simple": "Etwas entdecken, zum Beispiel etwas Verlorenes oder etwas Neues.",
+  "tl_standard": "Etwas entdecken, sei es gesucht, verloren oder zufällig bemerkt.",
+  "example": "Sie findet einen alten Brief im Schrank.",
+  "glosses": {
+   "en": {
+    "simple": "find",
+    "standard": "find — discover something sought or lost"
+   }
+  },
+  "lexical": {
+   "class": "strong",
+   "praeteritum": "fand",
+   "partizip2": "gefunden",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Kind",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/kɪnt/",
+  "tl_simple": "Ein junger Mensch, der noch nicht erwachsen ist.",
+  "tl_standard": "Junger Mensch vor dem Erwachsenenalter.",
+  "example": "Das Kind spielt im Garten.",
+  "glosses": {
+   "en": {
+    "simple": "child",
+    "standard": "child — a young person, not yet an adult"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Kinder"
+  }
+ },
+ {
+  "lemma": "Geld",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ɡɛlt/",
+  "tl_simple": "Man benutzt es, um Dinge zu kaufen und zu bezahlen.",
+  "tl_standard": "Allgemein anerkanntes Zahlungsmittel zum Kauf von Waren und Diensten.",
+  "example": "Er hat wenig Geld in der Tasche.",
+  "glosses": {
+   "en": {
+    "simple": "money",
+    "standard": "money — what is used to buy and pay for things"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das"
+  }
+ },
+ {
+  "lemma": "gleich",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/ɡlaɪç/",
+  "tl_simple": "Zwei Dinge sind ohne Unterschied oder haben denselben Wert.",
+  "tl_standard": "Ohne Unterschied in Art, Größe oder Wert übereinstimmend.",
+  "example": "Beide Antworten sind gleich.",
+  "glosses": {
+   "en": {
+    "simple": "same; equal",
+    "standard": "same; equal — with no difference between them"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "lang",
+  "pos": "adjective",
+  "confidence": 0.95,
+  "pronunciation": "/laŋ/",
+  "tl_simple": "Von einem Ende zum anderen ist es weit.",
+  "tl_standard": "Eine große Ausdehnung von einem Ende zum anderen habend.",
+  "example": "Der Weg ist sehr lang.",
+  "glosses": {
+   "en": {
+    "simple": "long",
+    "standard": "long — great in length from end to end"
+   }
+  },
+  "lexical": {
+   "comparative": "länger",
+   "superlative": "am längsten"
+  }
+ },
+ {
+  "lemma": "Teil",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/taɪl/",
+  "tl_simple": "Ein Stück von einem größeren Ganzen.",
+  "tl_standard": "Einzelnes Stück, das mit anderen ein größeres Ganzes bildet.",
+  "example": "Das ist ein Teil von meinem Plan.",
+  "glosses": {
+   "en": {
+    "simple": "part",
+    "standard": "part; portion — one piece of a larger whole"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Teile"
+  }
+ }
+]

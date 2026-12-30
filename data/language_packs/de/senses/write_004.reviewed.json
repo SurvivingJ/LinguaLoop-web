@@ -1,0 +1,500 @@
+[
+ {
+  "confidence": 0.92,
+  "example": "Ich bleibe hier, denn es regnet.",
+  "glosses": {
+   "en": {
+    "simple": "because; for",
+    "standard": "because; for — gives the reason, verb stays second"
+   }
+  },
+  "lemma": "denn",
+  "lexical": {
+   "clause_type": "coordinating",
+   "verb_position": "second"
+  },
+  "pos": "conjunction",
+  "pronunciation": "/dɛn/",
+  "tl_simple": "Erklärt den Grund für etwas im Satz davor.",
+  "tl_standard": "Nebenordnende Konjunktion, die eine Begründung für die vorhergehende Aussage gibt."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Das ist mein Buch.",
+  "glosses": {
+   "en": {
+    "simple": "my",
+    "standard": "my — belonging to me"
+   }
+  },
+  "lemma": "mein",
+  "lexical": {
+   "forms": {
+    "accusative": "meinen (masculine), meine (feminine and plural), mein (neuter)",
+    "dative": "meinem (masculine and neuter), meiner (feminine), meinen (plural)",
+    "genitive": "meines (masculine and neuter), meiner (feminine and plural)",
+    "nominative": "mein (masculine and neuter), meine (feminine and plural)"
+   }
+  },
+  "pos": "determiner",
+  "pronunciation": "/maɪn/",
+  "tl_simple": "Zeigt, dass etwas zu mir gehört.",
+  "tl_standard": "Possessivartikel der ersten Person Singular, der Zugehörigkeit zum Sprecher ausdrückt."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Ich lerne viel, damit ich gut spreche.",
+  "glosses": {
+   "en": {
+    "simple": "so that",
+    "standard": "so that — in order that, with the verb at the end"
+   }
+  },
+  "lemma": "damit",
+  "lexical": {
+   "clause_type": "subordinating",
+   "verb_position": "final"
+  },
+  "pos": "conjunction",
+  "pronunciation": "/da.ˈmɪt/",
+  "tl_simple": "Zeigt den Zweck einer Handlung, also das Ziel, das jemand erreichen will.",
+  "tl_standard": "Unterordnende Konjunktion, die den Zweck einer Handlung angibt und das Verb ans Satzende stellt."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Ich will heute schwimmen.",
+  "glosses": {
+   "en": {
+    "simple": "to want to",
+    "standard": "to want to — wish or intention"
+   }
+  },
+  "lemma": "wollen",
+  "lexical": {
+   "auxiliary": "haben",
+   "class": "modal",
+   "partizip2": "gewollt",
+   "praeteritum": "wollte",
+   "present_er": "will",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "verb",
+  "pronunciation": "/ˈvɔ.lən/",
+  "tl_simple": "Zeigt einen Wunsch oder eine Absicht.",
+  "tl_standard": "Modalverb, das einen Wunsch oder eine Absicht ausdrückt und mit einem Infinitiv am Satzende steht."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Die Aufgabe ist einfach.",
+  "glosses": {
+   "en": {
+    "simple": "simple; easy",
+    "standard": "simple; easy — not difficult to do or understand"
+   }
+  },
+  "lemma": "einfach",
+  "lexical": {},
+  "pos": "adjective",
+  "pronunciation": "/ˈaɪn.fax/",
+  "tl_simple": "Zeigt, dass etwas leicht zu tun oder leicht zu verstehen ist.",
+  "tl_standard": "Eigenschaftswort für etwas, das ohne große Mühe zu tun oder zu verstehen ist."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Ich trinke Kaffee ohne Zucker.",
+  "glosses": {
+   "en": {
+    "simple": "without",
+    "standard": "without — lacking or not having"
+   }
+  },
+  "lemma": "ohne",
+  "lexical": {
+   "case": "accusative"
+  },
+  "pos": "preposition",
+  "pronunciation": "/ˈoː.nə/",
+  "tl_simple": "Zeigt, dass eine Person oder Sache fehlt oder nicht dabei ist.",
+  "tl_standard": "Präposition mit Akkusativ, die das Fehlen oder die Abwesenheit einer Person oder Sache ausdrückt."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Ich bleibe hier, weil es regnet.",
+  "glosses": {
+   "en": {
+    "simple": "because",
+    "standard": "because — gives the reason, verb at the end"
+   }
+  },
+  "lemma": "weil",
+  "lexical": {
+   "clause_type": "subordinating",
+   "verb_position": "final"
+  },
+  "pos": "conjunction",
+  "pronunciation": "/vaɪl/",
+  "tl_simple": "Nennt den Grund für etwas.",
+  "tl_standard": "Unterordnende Konjunktion, die den Grund für eine Aussage angibt und das Verb ans Satzende stellt."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Ich sehe etwas im Garten.",
+  "glosses": {
+   "en": {
+    "simple": "something",
+    "standard": "something — an unnamed thing"
+   }
+  },
+  "lemma": "etwas",
+  "lexical": {
+   "forms": {
+    "accusative": "etwas",
+    "nominative": "etwas"
+   }
+  },
+  "pos": "pronoun",
+  "pronunciation": "/ˈɛt.vas/",
+  "tl_simple": "Steht für eine Sache oder ein Geschehen, das wir nicht genau nennen.",
+  "tl_standard": "Unbestimmtes Pronomen für eine nicht näher bezeichnete Sache oder ein Geschehen."
+ },
+ {
+  "confidence": 0.98,
+  "example": "Ich habe zwei Brüder.",
+  "glosses": {
+   "en": {
+    "simple": "two",
+    "standard": "two — the number after one"
+   }
+  },
+  "lemma": "zwei",
+  "lexical": {
+   "forms": {
+    "accusative": "zwei",
+    "dative": "zweien",
+    "genitive": "zweier",
+    "nominative": "zwei"
+   }
+  },
+  "pos": "numeral",
+  "pronunciation": "/tsvaɪ/",
+  "tl_simple": "Ist die Zahl nach eins und vor drei.",
+  "tl_standard": "Grundzahl zwischen eins und drei."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Ich wohne seit einem Jahr hier.",
+  "glosses": {
+   "en": {
+    "simple": "since; for",
+    "standard": "since; for — from a past point up to now"
+   }
+  },
+  "lemma": "seit",
+  "lexical": {
+   "case": "dative"
+  },
+  "pos": "preposition",
+  "pronunciation": "/zaɪt/",
+  "tl_simple": "Zeigt, dass etwas in der Vergangenheit begonnen hat und bis jetzt weitergeht.",
+  "tl_standard": "Präposition mit Dativ für einen Zeitraum, der in der Vergangenheit beginnt und bis zur Gegenwart dauert."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Du sollst heute lernen.",
+  "glosses": {
+   "en": {
+    "simple": "should; to be supposed to",
+    "standard": "should; to be supposed to — expected or instructed by someone else"
+   }
+  },
+  "lemma": "sollen",
+  "lexical": {
+   "auxiliary": "haben",
+   "class": "modal",
+   "partizip2": "gesollt",
+   "praeteritum": "sollte",
+   "present_er": "soll",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "verb",
+  "pronunciation": "/ˈzɔ.lən/",
+  "tl_simple": "Zeigt, dass eine andere Person etwas von jemandem erwartet oder verlangt.",
+  "tl_standard": "Modalverb, das eine Erwartung, Anweisung oder Verpflichtung von außen ausdrückt."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Ich mache das selbst.",
+  "glosses": {
+   "en": {
+    "simple": "oneself; myself; himself; herself",
+    "standard": "oneself; myself; himself; herself — in person, for emphasis"
+   }
+  },
+  "lemma": "selbst",
+  "lexical": {
+   "invariable": true
+  },
+  "pos": "pronoun",
+  "pronunciation": "/zɛlpst/",
+  "tl_simple": "Betont, dass gerade diese Person gemeint ist und keine andere.",
+  "tl_standard": "Betonendes Pronomen, das eine Person persönlich und keine andere hervorhebt."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Wo wohnst du?",
+  "glosses": {
+   "en": {
+    "simple": "where",
+    "standard": "where — at what place"
+   }
+  },
+  "lemma": "wo",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/voː/",
+  "tl_simple": "Fragt nach dem Ort, an dem jemand oder etwas ist.",
+  "tl_standard": "Fragewort, das nach dem Ort einer Person oder Sache fragt."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Jeder Mensch braucht Schlaf.",
+  "glosses": {
+   "en": {
+    "simple": "person; human being",
+    "standard": "person; human being — a member of humankind"
+   }
+  },
+  "lemma": "Mensch",
+  "lexical": {
+   "article": "der",
+   "gender": "m",
+   "genitive_sg": "Menschen",
+   "plural": "Menschen"
+  },
+  "pos": "noun",
+  "pronunciation": "/mɛnʃ/",
+  "tl_simple": "Ist ein Lebewesen wie du und ich.",
+  "tl_standard": "Männliches Hauptwort, das eine Person als Lebewesen bezeichnet."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Heute ist ein schöner Tag.",
+  "glosses": {
+   "en": {
+    "simple": "today",
+    "standard": "today — on this present day"
+   }
+  },
+  "lemma": "heute",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/ˈhɔʏ.tə/",
+  "tl_simple": "Meint den Tag, an dem wir gerade leben.",
+  "tl_standard": "Adverb, das den gegenwärtigen Tag bezeichnet."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Anna kommt heute zu uns.",
+  "glosses": {
+   "en": {
+    "simple": "to come",
+    "standard": "to come — move towards a place or arrive"
+   }
+  },
+  "lemma": "kommen",
+  "lexical": {
+   "auxiliary": "sein",
+   "class": "strong",
+   "imperative_du": "komm",
+   "partizip2": "gekommen",
+   "praeteritum": "kam",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "verb",
+  "pronunciation": "/ˈkɔ.mən/",
+  "tl_simple": "Zeigt, dass sich jemand auf ein Ziel zu bewegt oder dort eintrifft.",
+  "tl_standard": "Verb für eine Bewegung zu einem Ziel hin oder für das Eintreffen an einem Ort."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Ich sehe nichts.",
+  "glosses": {
+   "en": {
+    "simple": "nothing",
+    "standard": "nothing — not a single thing"
+   }
+  },
+  "lemma": "nichts",
+  "lexical": {
+   "forms": {
+    "accusative": "nichts",
+    "nominative": "nichts"
+   }
+  },
+  "pos": "pronoun",
+  "pronunciation": "/nɪçts/",
+  "tl_simple": "Meint: keine einzige Sache.",
+  "tl_standard": "Unbestimmtes Pronomen, das das völlige Fehlen einer Sache bezeichnet."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Nun gehen wir los.",
+  "glosses": {
+   "en": {
+    "simple": "now",
+    "standard": "now — at this point, slightly formal"
+   }
+  },
+  "lemma": "nun",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/nuːn/",
+  "tl_simple": "Zeigt den jetzigen Augenblick.",
+  "tl_standard": "Adverb, das den gegenwärtigen Zeitpunkt angibt."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Meine Großmutter lebt noch.",
+  "glosses": {
+   "en": {
+    "simple": "to live",
+    "standard": "to live — be alive"
+   }
+  },
+  "lemma": "leben",
+  "lexical": {
+   "auxiliary": "haben",
+   "class": "weak",
+   "partizip2": "gelebt",
+   "praeteritum": "lebte",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "verb",
+  "pronunciation": "/ˈleː.bən/",
+  "tl_simple": "Zeigt, dass ein Mensch, ein Tier oder eine Pflanze nicht tot ist.",
+  "tl_standard": "Verb, das ausdrückt, dass ein Mensch, ein Tier oder eine Pflanze nicht tot ist."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Wer ist das?",
+  "glosses": {
+   "en": {
+    "simple": "who",
+    "standard": "who — asks about a person"
+   }
+  },
+  "lemma": "wer",
+  "lexical": {
+   "forms": {
+    "accusative": "wen",
+    "dative": "wem",
+    "genitive": "wessen",
+    "nominative": "wer"
+   }
+  },
+  "pos": "pronoun",
+  "pronunciation": "/veːɐ/",
+  "tl_simple": "Fragt nach einer Person.",
+  "tl_standard": "Fragepronomen, das nach einer Person fragt."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Ich nehme das andere Buch.",
+  "glosses": {
+   "en": {
+    "simple": "other; different",
+    "standard": "other; different — not the same one as before"
+   }
+  },
+  "lemma": "andere",
+  "lexical": {
+   "forms": {
+    "feminine": "andere",
+    "masculine": "anderer",
+    "neuter": "anderes",
+    "plural": "andere"
+   }
+  },
+  "pos": "adjective",
+  "pronunciation": "/ˈan.də.ʁə/",
+  "tl_simple": "Meint eine Person oder Sache, die nicht dieselbe ist wie die erste.",
+  "tl_standard": "Eigenschaftswort für eine Person oder Sache, die von einer genannten verschieden ist."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Ein Jahr hat zwölf Monate.",
+  "glosses": {
+   "en": {
+    "simple": "year",
+    "standard": "year — a period of twelve months"
+   }
+  },
+  "lemma": "Jahr",
+  "lexical": {
+   "article": "das",
+   "gender": "n",
+   "plural": "Jahre"
+  },
+  "pos": "noun",
+  "pronunciation": "/jaːɐ/",
+  "tl_simple": "Ist eine lange Zeit von zwölf Monaten.",
+  "tl_standard": "Sächliches Hauptwort für einen Zeitraum von zwölf Monaten."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Ich weiß nicht, ob er kommt.",
+  "glosses": {
+   "en": {
+    "simple": "whether; if",
+    "standard": "whether; if — introduces an indirect yes-or-no question"
+   }
+  },
+  "lemma": "ob",
+  "lexical": {
+   "clause_type": "subordinating",
+   "verb_position": "final"
+  },
+  "pos": "conjunction",
+  "pronunciation": "/ɔp/",
+  "tl_simple": "Leitet eine offene Frage ein, auf die man mit Ja oder Nein antworten kann.",
+  "tl_standard": "Unterordnende Konjunktion, die eine indirekte Entscheidungsfrage mit dem Verb am Satzende einleitet."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Das Kind sitzt zwischen Anna und Tom.",
+  "glosses": {
+   "en": {
+    "simple": "between; among",
+    "standard": "between; among — in the space separating people or things"
+   }
+  },
+  "lemma": "zwischen",
+  "lexical": {
+   "case": "accusative for direction, dative for location"
+  },
+  "pos": "preposition",
+  "pronunciation": "/ˈtsvɪ.ʃən/",
+  "tl_simple": "Zeigt eine Lage in der Mitte von Personen oder Sachen.",
+  "tl_standard": "Wechselpräposition für eine Lage oder Bewegung in dem Raum zwischen Personen oder Sachen."
+ },
+ {
+  "confidence": 0.85,
+  "example": "Er hört Musik und arbeitet dabei.",
+  "glosses": {
+   "en": {
+    "simple": "at the same time; while doing so",
+    "standard": "at the same time; while doing so — accompanying another action"
+   }
+  },
+  "lemma": "dabei",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/da.ˈbaɪ/",
+  "tl_simple": "Zeigt, dass etwas zur gleichen Zeit wie eine andere Handlung geschieht.",
+  "tl_standard": "Adverb, das ausdrückt, dass eine Handlung eine andere gleichzeitig begleitet."
+ }
+]

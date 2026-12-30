@@ -1,0 +1,488 @@
+[
+ {
+  "confidence": 0.96,
+  "example": "Die Stadt ist zehn Kilometer entfernt.",
+  "glosses": {
+   "en": {
+    "simple": "kilometre",
+    "standard": "kilometre — a distance of one thousand metres"
+   }
+  },
+  "lemma": "Kilometer",
+  "lexical": {
+   "article": "der",
+   "gender": "m",
+   "plural": "Kilometer"
+  },
+  "pos": "noun",
+  "pronunciation": "/ki.lo.ˈmeː.tɐ/",
+  "tl_simple": "Eine Strecke von tausend Metern.",
+  "tl_standard": "Längenmaß von tausend Metern."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Das Zimmer ist relativ groß.",
+  "glosses": {
+   "en": {
+    "simple": "relatively; fairly",
+    "standard": "relatively; fairly — to a certain degree, in comparison"
+   }
+  },
+  "lemma": "relativ",
+  "lexical": {},
+  "pos": "adjective",
+  "pronunciation": "/ˈʁeː.la.tiːf/",
+  "tl_simple": "Ziemlich, aber nicht ganz und nicht für alle gleich.",
+  "tl_standard": "Im Vergleich zu anderem oder nur in gewissem Maß zutreffend."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Er ist Schweizer und lebt in Zürich.",
+  "glosses": {
+   "en": {
+    "simple": "Swiss person",
+    "standard": "Swiss person — person from Switzerland"
+   }
+  },
+  "lemma": "Schweizer",
+  "lexical": {
+   "article": "der",
+   "feminine": "Schweizerin",
+   "gender": "m",
+   "plural": "Schweizer"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈʃvaɪ.tsɐ/",
+  "tl_simple": "Ein Mensch, der aus der Schweiz kommt.",
+  "tl_standard": "Person mit Herkunft oder Staatsangehörigkeit der Schweiz."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Die Show beginnt um acht Uhr.",
+  "glosses": {
+   "en": {
+    "simple": "show",
+    "standard": "show — entertainment programme on television or stage"
+   }
+  },
+  "lemma": "Show",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Shows"
+  },
+  "pos": "noun",
+  "pronunciation": "/ʃoː/",
+  "tl_simple": "Eine Sendung oder ein Auftritt mit Musik, Gästen und Unterhaltung.",
+  "tl_standard": "Unterhaltungssendung oder Bühnenprogramm mit Musik, Gästen und Moderation."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Es ist schon spät, wir gehen nach Hause.",
+  "glosses": {
+   "en": {
+    "simple": "late",
+    "standard": "late — after the expected or usual time"
+   }
+  },
+  "lemma": "spät",
+  "lexical": {
+   "comparative": "später",
+   "superlative": "am spätesten"
+  },
+  "pos": "adjective",
+  "pronunciation": "/ʃpɛːt/",
+  "tl_simple": "Die Zeit ist schon weit fortgeschritten, oder etwas kommt nach der geplanten Zeit.",
+  "tl_standard": "Nach dem erwarteten oder üblichen Zeitpunkt liegend."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Die alte Frau ist friedlich gestorben.",
+  "glosses": {
+   "en": {
+    "simple": "to die",
+    "standard": "to die — to stop living"
+   }
+  },
+  "lemma": "sterben",
+  "lexical": {
+   "auxiliary": "sein",
+   "class": "strong",
+   "imperative_du": "stirb",
+   "partizip2": "gestorben",
+   "praeteritum": "starb",
+   "present_er": "stirbt",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "verb",
+  "pronunciation": "/ˈʃtɛʁ.bən/",
+  "tl_simple": "Ein Mensch oder ein Tier lebt nicht mehr.",
+  "tl_standard": "Aufhören zu leben."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Sie ist stets freundlich zu allen.",
+  "glosses": {
+   "en": {
+    "simple": "always; constantly",
+    "standard": "always; constantly — at all times, without exception"
+   }
+  },
+  "lemma": "stets",
+  "lexical": {
+   "invariable": true
+  },
+  "pos": "adverb",
+  "pronunciation": "/ʃteːts/",
+  "tl_simple": "Immer und zu jeder Zeit, ohne Ausnahme.",
+  "tl_standard": "Zu jeder Zeit und ohne Ausnahme."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Der Trainer lobt seine Mannschaft.",
+  "glosses": {
+   "en": {
+    "simple": "coach; trainer",
+    "standard": "coach; trainer — person who trains athletes or a team"
+   }
+  },
+  "lemma": "Trainer",
+  "lexical": {
+   "article": "der",
+   "feminine": "Trainerin",
+   "gender": "m",
+   "plural": "Trainer"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈtʁeː.nɐ/",
+  "tl_simple": "Ein Mensch, der Sportler üben lässt und sie auf Wettkämpfe vorbereitet.",
+  "tl_standard": "Person, die Sportler oder eine Mannschaft trainiert und betreut."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Das ist die neue Version der App.",
+  "glosses": {
+   "en": {
+    "simple": "version",
+    "standard": "version — one particular form of something or a text"
+   }
+  },
+  "lemma": "Version",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Versionen"
+  },
+  "pos": "noun",
+  "pronunciation": "/vɛʁ.ˈzjoːn/",
+  "tl_simple": "Eine von mehreren Formen, in denen es eine Sache oder einen Text gibt.",
+  "tl_standard": "Bestimmte Fassung oder Ausführung einer Sache, eines Textes oder Programms."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Wir gehen im Wald spazieren.",
+  "glosses": {
+   "en": {
+    "simple": "forest; wood",
+    "standard": "forest; wood — large area covered with trees"
+   }
+  },
+  "lemma": "Wald",
+  "lexical": {
+   "article": "der",
+   "gender": "m",
+   "plural": "Wälder"
+  },
+  "pos": "noun",
+  "pronunciation": "/valt/",
+  "tl_simple": "Ein großes Gebiet mit vielen Bäumen.",
+  "tl_standard": "Großes Gebiet, das dicht mit Bäumen bewachsen ist."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Nach ihrem Abschluss sucht sie eine Stelle.",
+  "glosses": {
+   "en": {
+    "simple": "qualification; degree",
+    "standard": "qualification; degree — completion of a course with a certificate"
+   }
+  },
+  "lemma": "Abschluss",
+  "lexical": {
+   "article": "der",
+   "gender": "m",
+   "plural": "Abschlüsse"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈap.ʃlʊs/",
+  "tl_simple": "Das Ende von einer Ausbildung, mit einer Prüfung und einem Zeugnis.",
+  "tl_standard": "Beendigung einer Ausbildung oder eines Studiums mit Prüfung und Zeugnis."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Vertrauen ist die Basis unserer Arbeit.",
+  "glosses": {
+   "en": {
+    "simple": "base; basis",
+    "standard": "base; basis — foundation on which something rests"
+   }
+  },
+  "lemma": "Basis",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Basen"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈbaː.zɪs/",
+  "tl_simple": "Das, worauf etwas steht oder wovon man ausgeht.",
+  "tl_standard": "Grundlage, auf der etwas aufgebaut ist oder von der man ausgeht."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Ich bin heute den ganzen Tag beschäftigt.",
+  "glosses": {
+   "en": {
+    "simple": "busy; occupied",
+    "standard": "busy; occupied — having a lot to do, with no free time"
+   }
+  },
+  "lemma": "beschäftigt",
+  "lexical": {},
+  "pos": "adjective",
+  "pronunciation": "/bə.ˈʃɛf.tɪçt/",
+  "tl_simple": "Man hat gerade viel zu tun und keine freie Zeit.",
+  "tl_standard": "Gerade mit einer Tätigkeit befasst und ohne freie Zeit."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Der Weg dahin ist nicht weit.",
+  "glosses": {
+   "en": {
+    "simple": "there; to that place",
+    "standard": "there; to that place — to the place just mentioned"
+   }
+  },
+  "lemma": "dahin",
+  "lexical": {
+   "invariable": true
+  },
+  "pos": "adverb",
+  "pronunciation": "/da.ˈhɪn/",
+  "tl_simple": "Zu dem Ort, von dem man gerade spricht.",
+  "tl_standard": "An den genannten oder gezeigten Ort."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Was ist das für ein Ding?",
+  "glosses": {
+   "en": {
+    "simple": "thing",
+    "standard": "thing — an object, often not named more exactly"
+   }
+  },
+  "lemma": "Ding",
+  "lexical": {
+   "article": "das",
+   "gender": "n",
+   "plural": "Dinge"
+  },
+  "pos": "noun",
+  "pronunciation": "/dɪŋ/",
+  "tl_simple": "Eine Sache, die man oft nicht genauer nennen will oder kann.",
+  "tl_standard": "Gegenstand oder Sache, oft ohne genauere Bezeichnung."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Wir hatten ein langes Gespräch.",
+  "glosses": {
+   "en": {
+    "simple": "conversation; talk",
+    "standard": "conversation; talk — spoken exchange between people"
+   }
+  },
+  "lemma": "Gespräch",
+  "lexical": {
+   "article": "das",
+   "gender": "n",
+   "plural": "Gespräche"
+  },
+  "pos": "noun",
+  "pronunciation": "/ɡə.ˈʃpʁɛːç/",
+  "tl_simple": "Menschen reden miteinander und hören einander zu.",
+  "tl_standard": "Mündlicher Austausch zwischen zwei oder mehr Personen."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Das Buch ist wirklich interessant.",
+  "glosses": {
+   "en": {
+    "simple": "interesting",
+    "standard": "interesting — attracting attention and arousing curiosity"
+   }
+  },
+  "lemma": "interessant",
+  "lexical": {},
+  "pos": "adjective",
+  "pronunciation": "/ɪn.te.ʁɛ.ˈsant/",
+  "tl_simple": "Es weckt Neugier, und man möchte mehr darüber wissen.",
+  "tl_standard": "Die Aufmerksamkeit und Neugier weckend."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Mein Schlüssel liegt irgendwo hier.",
+  "glosses": {
+   "en": {
+    "simple": "somewhere",
+    "standard": "somewhere — at an unspecified place"
+   }
+  },
+  "lemma": "irgendwo",
+  "lexical": {
+   "invariable": true
+  },
+  "pos": "adverb",
+  "pronunciation": "/ˈɪʁ.ɡənt.voː/",
+  "tl_simple": "An einem Ort, den man nicht genau kennt oder nennt.",
+  "tl_standard": "An einem unbestimmten, nicht näher bezeichneten Ort."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Ich habe deine Nachricht gelesen.",
+  "glosses": {
+   "en": {
+    "simple": "message",
+    "standard": "message — piece of information sent to someone"
+   }
+  },
+  "lemma": "Nachricht",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Nachrichten"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈnaːx.ʁɪçt/",
+  "tl_simple": "Eine Mitteilung, die man jemandem schickt oder von jemandem bekommt.",
+  "tl_standard": "Mitteilung einer Information an eine Person oder die Öffentlichkeit."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Ist das wirklich nötig?",
+  "glosses": {
+   "en": {
+    "simple": "necessary",
+    "standard": "necessary — needed for a purpose, not dispensable"
+   }
+  },
+  "lemma": "nötig",
+  "lexical": {},
+  "pos": "adjective",
+  "pronunciation": "/ˈnøː.tɪç/",
+  "tl_simple": "Man braucht es unbedingt, sonst geht etwas nicht.",
+  "tl_standard": "Für einen Zweck erforderlich und nicht entbehrlich."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Mein Partner kocht heute Abend.",
+  "glosses": {
+   "en": {
+    "simple": "partner",
+    "standard": "partner — person one lives with or works closely with"
+   }
+  },
+  "lemma": "Partner",
+  "lexical": {
+   "article": "der",
+   "feminine": "Partnerin",
+   "gender": "m",
+   "plural": "Partner"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈpaʁt.nɐ/",
+  "tl_simple": "Ein Mensch, mit dem man zusammenlebt oder eng zusammenarbeitet.",
+  "tl_standard": "Person, mit der man in einer Beziehung lebt oder eng zusammenarbeitet."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Die Party fängt um neun an.",
+  "glosses": {
+   "en": {
+    "simple": "party",
+    "standard": "party — social celebration with guests, music and drinks"
+   }
+  },
+  "lemma": "Party",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Partys"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈpaʁ.ti/",
+  "tl_simple": "Ein Fest mit Freunden, Musik und Getränken.",
+  "tl_standard": "Gesellige Feier mit Gästen, Musik und Getränken."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Die Qualität des Essens ist sehr gut.",
+  "glosses": {
+   "en": {
+    "simple": "quality",
+    "standard": "quality — how good or bad something is made"
+   }
+  },
+  "lemma": "Qualität",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Qualitäten"
+  },
+  "pos": "noun",
+  "pronunciation": "/kva.li.ˈtɛːt/",
+  "tl_simple": "Wie gut oder schlecht eine Sache gemacht ist.",
+  "tl_standard": "Beschaffenheit und Güte einer Sache oder Leistung."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Der Richter hört beide Seiten an.",
+  "glosses": {
+   "en": {
+    "simple": "judge",
+    "standard": "judge — person who decides cases in a court of law"
+   }
+  },
+  "lemma": "Richter",
+  "lexical": {
+   "article": "der",
+   "feminine": "Richterin",
+   "gender": "m",
+   "plural": "Richter"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈʁɪç.tɐ/",
+  "tl_simple": "Ein Mensch, der in einem Verfahren entscheidet, was nach dem Gesetz gilt.",
+  "tl_standard": "Person, die an einem Gericht Recht spricht und Urteile fällt."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Der Sturm hat großen Schaden verursacht.",
+  "glosses": {
+   "en": {
+    "simple": "damage; harm",
+    "standard": "damage; harm — loss or injury caused to someone or something"
+   }
+  },
+  "lemma": "Schaden",
+  "lexical": {
+   "article": "der",
+   "gender": "m",
+   "plural": "Schäden"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈʃaː.dən/",
+  "tl_simple": "Etwas ist kaputt gegangen oder jemand hat einen Nachteil erlitten.",
+  "tl_standard": "Beeinträchtigung oder Verlust, der einer Person oder Sache entsteht."
+ }
+]

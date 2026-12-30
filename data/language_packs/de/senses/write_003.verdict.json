@@ -1,0 +1,107 @@
+{
+ "ok": 13,
+ "fixed": 12,
+ "skipped": 0,
+ "items": {
+  "bis": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "doch": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "ihr (pronoun)": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "immer": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "jetzt": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "dieser": {
+   "v": "fix",
+   "note": "Breadth: dieser need not be near; it can point to the one just meant."
+  },
+  "wieder": {
+   "v": "fix",
+   "note": "Breadth: again also covers return to an earlier state (wieder gesund/da)."
+  },
+  "kein": {
+   "v": "fix",
+   "note": "Breadth: kein also negates uncountables/states (kein Geld, keine Zeit), not only single items."
+  },
+  "alle": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "sehr": {
+   "v": "fix",
+   "note": "Breadth: sehr intensifies feelings as well as properties."
+  },
+  "müssen": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "unter": {
+   "v": "fix",
+   "note": "Standard wording: direction is movement to under, not darunter (location)."
+  },
+  "gut": {
+   "v": "fix",
+   "note": "Breadth: good is positive evaluation generally; list is now examples."
+  },
+  "geben": {
+   "v": "fix",
+   "note": "Breadth: giving is not only handing over or gifting."
+  },
+  "ihr (determiner)": {
+   "v": "fix",
+   "note": "Breadth: possessive belonging includes family/relations, not only ownership."
+  },
+  "gegen": {
+   "v": "fix",
+   "note": "Breadth: against also covers acting against something, not only two opposing sides."
+  },
+  "sein": {
+   "v": "fix",
+   "note": "Breadth: possessive belonging includes family/relations, not only ownership."
+  },
+  "alles": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "also": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "gehen": {
+   "v": "fix",
+   "note": "Sense alignment: standard broadened beyond on-foot sense taught in simple/gloss."
+  },
+  "viel": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "Zeit": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "ab": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "ganz": {
+   "v": "ok",
+   "note": "Checked against hint; no change needed."
+  },
+  "machen": {
+   "v": "fix",
+   "note": "Lexical: present_er only where stem changes; macht is regular."
+  }
+ }
+}

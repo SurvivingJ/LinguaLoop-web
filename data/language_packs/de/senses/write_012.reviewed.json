@@ -1,0 +1,471 @@
+[
+ {
+  "confidence": 0.94,
+  "example": "Der nächste Zug fährt bald ab.",
+  "glosses": {
+   "en": {
+    "simple": "next; nearest",
+    "standard": "next; nearest — following immediately or closest in space"
+   }
+  },
+  "lemma": "nächste",
+  "lexical": {
+   "forms": "der nächste, die nächste, das nächste",
+   "superlative_of": "nah"
+  },
+  "pos": "adjective",
+  "pronunciation": "/ˈnɛːç.stə/",
+  "tl_simple": "Das kommt gleich nach dem, was jetzt ist, oder ist am wenigsten weit weg.",
+  "tl_standard": "Unmittelbar folgend oder räumlich am nächsten gelegen."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Damals wohnten wir in Berlin.",
+  "glosses": {
+   "en": {
+    "simple": "back then; at that time",
+    "standard": "back then; at that time — at a past time being talked about"
+   }
+  },
+  "lemma": "damals",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/ˈdaː.mals/",
+  "tl_simple": "Das war zu einer Zeit in der Vergangenheit, von der man gerade spricht.",
+  "tl_standard": "Adverb, das auf einen bestimmten Zeitpunkt in der Vergangenheit verweist."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Endlich ist der Bus da!",
+  "glosses": {
+   "en": {
+    "simple": "finally; at last",
+    "standard": "finally; at last — after waiting for something"
+   }
+  },
+  "lemma": "endlich",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/ˈɛnt.lɪç/",
+  "tl_simple": "Etwas passiert nach einer Zeit des Wartens doch noch.",
+  "tl_standard": "Adverb, das ausdrückt, dass etwas nach einer Zeit des Wartens eintritt."
+ },
+ {
+  "confidence": 0.98,
+  "example": "Wir haben fünf Äpfel gekauft.",
+  "glosses": {
+   "en": {
+    "simple": "five",
+    "standard": "five — the number after four"
+   }
+  },
+  "lemma": "fünf",
+  "lexical": {
+   "ordinal": "fünfte"
+  },
+  "pos": "numeral",
+  "pronunciation": "/fʏnf/",
+  "tl_simple": "Das ist die Zahl nach vier und vor sechs.",
+  "tl_standard": "Kardinalzahl zwischen vier und sechs."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Die Fahrkarte gilt den ganzen Tag.",
+  "glosses": {
+   "en": {
+    "simple": "to be valid; to apply",
+    "standard": "to be valid; to apply — be in force and usable"
+   }
+  },
+  "lemma": "gelten",
+  "lexical": {
+   "auxiliary": "haben",
+   "class": "strong",
+   "partizip2": "gegolten",
+   "praeteritum": "galt",
+   "present_er": "gilt",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "verb",
+  "pronunciation": "/ˈɡɛl.tən/",
+  "tl_simple": "Eine Sache zählt noch, zum Beispiel eine Regel, ein Preis oder ein Ticket.",
+  "tl_standard": "Als wirksam und anwendbar anerkannt sein, etwa eine Regel oder ein Ausweis."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Jede Person bekommt ein Ticket.",
+  "glosses": {
+   "en": {
+    "simple": "person",
+    "standard": "person — an individual human being"
+   }
+  },
+  "lemma": "Person",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Personen"
+  },
+  "pos": "noun",
+  "pronunciation": "/pɛʁ.ˈzoːn/",
+  "tl_simple": "Das ist ein einzelner Mensch.",
+  "tl_standard": "Einzelner Mensch als Individuum."
+ },
+ {
+  "confidence": 0.88,
+  "example": "Die Aufgabe ist wirklich schwer.",
+  "glosses": {
+   "en": {
+    "simple": "difficult; hard",
+    "standard": "difficult; hard — needing much effort to do"
+   }
+  },
+  "lemma": "schwer",
+  "lexical": {
+   "comparative": "schwerer",
+   "superlative": "am schwersten"
+  },
+  "pos": "adjective",
+  "pronunciation": "/ʃveːɐ/",
+  "tl_simple": "Etwas ist nicht leicht zu tun oder zu verstehen und braucht viel Mühe.",
+  "tl_standard": "Große Mühe oder Anstrengung erfordernd und nicht leicht zu bewältigen."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Gesundheit ist sehr wichtig.",
+  "glosses": {
+   "en": {
+    "simple": "important",
+    "standard": "important — of great significance"
+   }
+  },
+  "lemma": "wichtig",
+  "lexical": {
+   "comparative": "wichtiger",
+   "superlative": "am wichtigsten"
+  },
+  "pos": "adjective",
+  "pronunciation": "/ˈvɪç.tɪç/",
+  "tl_simple": "Etwas bedeutet viel.",
+  "tl_standard": "Von großer Bedeutung."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Mir ist das Wetter heute egal.",
+  "glosses": {
+   "en": {
+    "simple": "doesn't matter; all the same",
+    "standard": "all the same — making no difference to someone"
+   }
+  },
+  "lemma": "egal",
+  "lexical": {
+   "predicative_only": true
+  },
+  "pos": "adjective",
+  "pronunciation": "/e.ˈɡaːl/",
+  "tl_simple": "Es macht keinen Unterschied, was man wählt oder was passiert.",
+  "tl_standard": "Ohne Bedeutung für jemanden, sodass eine Wahl oder ein Geschehen keinen Unterschied macht."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Die Gesellschaft verändert sich schnell.",
+  "glosses": {
+   "en": {
+    "simple": "society",
+    "standard": "society — all the people living together in a community"
+   }
+  },
+  "lemma": "Gesellschaft",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Gesellschaften"
+  },
+  "pos": "noun",
+  "pronunciation": "/ɡə.ˈzɛl.ʃaft/",
+  "tl_simple": "Das sind alle Menschen, die zusammen in einem Land oder einer Gruppe leben.",
+  "tl_standard": "Gesamtheit der Menschen, die in einem Staat oder einer Gemeinschaft zusammenleben."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Der Baum ist sehr hoch.",
+  "glosses": {
+   "en": {
+    "simple": "high; tall",
+    "standard": "high; tall — extending far upwards"
+   }
+  },
+  "lemma": "hoch",
+  "lexical": {
+   "attributive": "hohe",
+   "comparative": "höher",
+   "superlative": "am höchsten"
+  },
+  "pos": "adjective",
+  "pronunciation": "/hoːx/",
+  "tl_simple": "Etwas reicht weit nach oben oder ist weit oben.",
+  "tl_standard": "Von großer Ausdehnung nach oben oder weit oben gelegen."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Er ist stark und trägt die Kiste allein.",
+  "glosses": {
+   "en": {
+    "simple": "strong",
+    "standard": "strong — having much physical power"
+   }
+  },
+  "lemma": "stark",
+  "lexical": {
+   "comparative": "stärker",
+   "superlative": "am stärksten"
+  },
+  "pos": "adjective",
+  "pronunciation": "/ʃtaʁk/",
+  "tl_simple": "Jemand oder etwas hat viel Kraft.",
+  "tl_standard": "Viel körperliche Kraft oder große Wirkung habend."
+ },
+ {
+  "confidence": 0.95,
+  "example": "In ihrem Alter läuft sie noch jeden Tag.",
+  "glosses": {
+   "en": {
+    "simple": "age",
+    "standard": "age — how long someone or something has existed"
+   }
+  },
+  "lemma": "Alter",
+  "lexical": {
+   "article": "das",
+   "gender": "n"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈal.tɐ/",
+  "tl_simple": "Das sagt, wie viele Jahre ein Mensch, ein Tier oder eine Sache schon da ist.",
+  "tl_standard": "Anzahl der Jahre, die ein Mensch, ein Tier oder eine Sache schon besteht."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Am Anfang war alles neu für sie.",
+  "glosses": {
+   "en": {
+    "simple": "beginning; start",
+    "standard": "beginning; start — the first part of something"
+   }
+  },
+  "lemma": "Anfang",
+  "lexical": {
+   "article": "der",
+   "gender": "m",
+   "plural": "Anfänge"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈan.faŋ/",
+  "tl_simple": "Das ist der erste Teil von etwas, bevor der Rest kommt.",
+  "tl_standard": "Erster Teil oder Beginn eines Zeitraums, Vorgangs oder Werks."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Die Bank ist gegenüber dem Bahnhof.",
+  "glosses": {
+   "en": {
+    "simple": "opposite; across from",
+    "standard": "opposite; across from — on the other side, facing something"
+   }
+  },
+  "lemma": "gegenüber",
+  "lexical": {
+   "case": "dative"
+  },
+  "pos": "preposition",
+  "pronunciation": "/ɡeː.ɡən.ˈyː.bɐ/",
+  "tl_simple": "Etwas ist auf der anderen Seite von etwas anderem.",
+  "tl_standard": "Präposition für eine Lage auf der anderen Seite von etwas."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Die Bücher stehen oben im Regal.",
+  "glosses": {
+   "en": {
+    "simple": "above; upstairs; at the top",
+    "standard": "above; at the top — in a higher place"
+   }
+  },
+  "lemma": "oben",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/ˈoː.bən/",
+  "tl_simple": "Etwas ist an einem hohen Platz oder über anderen Dingen.",
+  "tl_standard": "Adverb für eine Lage an höherer Stelle oder im oberen Bereich."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Die Fahrt dauert rund eine Stunde.",
+  "glosses": {
+   "en": {
+    "simple": "around; approximately",
+    "standard": "around; approximately — roughly, not exactly"
+   }
+  },
+  "lemma": "rund",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/ʁʊnt/",
+  "tl_simple": "Eine Zahl ist nur ungefähr gemeint, nicht ganz genau.",
+  "tl_standard": "Adverb, das eine Zahl oder Menge als ungefähr angibt."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Unsere Straße ist sehr ruhig.",
+  "glosses": {
+   "en": {
+    "simple": "street; road",
+    "standard": "street; road — a way for traffic in or between places"
+   }
+  },
+  "lemma": "Straße",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Straßen"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈʃtʁaː.sə/",
+  "tl_simple": "Das ist ein Weg in einer Stadt oder zwischen Orten, auf dem man geht oder fährt.",
+  "tl_standard": "Weg für den Verkehr in Orten oder zwischen ihnen."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Sie ist eine bekannte Sängerin.",
+  "glosses": {
+   "en": {
+    "simple": "well-known; famous",
+    "standard": "well-known; famous — known by many people"
+   }
+  },
+  "lemma": "bekannt",
+  "lexical": {
+   "comparative": "bekannter",
+   "superlative": "am bekanntesten"
+  },
+  "pos": "adjective",
+  "pronunciation": "/bə.ˈkant/",
+  "tl_simple": "Viele Menschen kennen diese Person oder Sache.",
+  "tl_standard": "Von vielen Menschen gekannt."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Bisher war das Wetter gut.",
+  "glosses": {
+   "en": {
+    "simple": "so far; until now",
+    "standard": "so far; until now — up to the present moment"
+   }
+  },
+  "lemma": "bisher",
+  "lexical": {},
+  "pos": "adverb",
+  "pronunciation": "/bɪs.ˈheːɐ/",
+  "tl_simple": "Von früher bis zu diesem Moment ist etwas so gewesen.",
+  "tl_standard": "Adverb für den Zeitraum von einem früheren Zeitpunkt bis jetzt."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Meine Eltern wohnen in Hamburg.",
+  "glosses": {
+   "en": {
+    "simple": "parents",
+    "standard": "parents — the people who have or raise a child as their own"
+   }
+  },
+  "lemma": "Eltern",
+  "lexical": {
+   "article": "die",
+   "number": "plural"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈɛl.tɐn/",
+  "tl_simple": "Das sind die Menschen, die ein Kind geboren haben oder es als ihr Kind großziehen.",
+  "tl_standard": "Menschen, die ein Kind geboren haben oder es als ihr Kind großziehen."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Sie betet jeden Abend zu Gott.",
+  "glosses": {
+   "en": {
+    "simple": "God; god",
+    "standard": "God; god — a higher being worshipped in religion"
+   }
+  },
+  "lemma": "Gott",
+  "lexical": {
+   "article": "der",
+   "gender": "m",
+   "plural": "Götter"
+  },
+  "pos": "noun",
+  "pronunciation": "/ɡɔt/",
+  "tl_simple": "Das ist ein höheres Wesen, an das Menschen in einer Religion glauben.",
+  "tl_standard": "Höheres Wesen, das in einer Religion verehrt wird."
+ },
+ {
+  "confidence": 0.88,
+  "example": "Hier ist heute viel los.",
+  "glosses": {
+   "en": {
+    "simple": "happening; going on",
+    "standard": "happening; going on — taking place at a place now"
+   }
+  },
+  "lemma": "los",
+  "lexical": {
+   "predicative_only": true
+  },
+  "pos": "adjective",
+  "pronunciation": "/loːs/",
+  "tl_simple": "Etwas passiert gerade an einem Ort.",
+  "tl_standard": "Gerade stattfindend oder in Gang seiend."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Meine Mutter kocht sehr gut.",
+  "glosses": {
+   "en": {
+    "simple": "mother",
+    "standard": "mother — a woman who has or raises a child"
+   }
+  },
+  "lemma": "Mutter",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Mütter"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈmʊ.tɐ/",
+  "tl_simple": "Das ist die Frau, die ein Kind geboren hat oder es wie ihr eigenes großzieht.",
+  "tl_standard": "Frau, die ein Kind geboren hat oder als Elternteil aufzieht."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Sie hat ein blaues Auge.",
+  "glosses": {
+   "en": {
+    "simple": "eye",
+    "standard": "eye — the organ in the face used for seeing"
+   }
+  },
+  "lemma": "Auge",
+  "lexical": {
+   "article": "das",
+   "gender": "n",
+   "plural": "Augen"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈaʊ.ɡə/",
+  "tl_simple": "Es sitzt im Gesicht und ist zum Sehen da.",
+  "tl_standard": "Sinnesorgan im Gesicht, das zum Sehen dient."
+ }
+]

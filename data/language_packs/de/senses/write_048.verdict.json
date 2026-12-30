@@ -1,0 +1,107 @@
+{
+ "ok": 12,
+ "fixed": 13,
+ "skipped": 0,
+ "items": {
+  "Abstand": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "angeblich": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "ansonsten": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Antrag": {
+   "v": "fix",
+   "note": "application need not be paper or a letter"
+  },
+  "Anwendung": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Baum": {
+   "v": "fix",
+   "note": "tree need not be large, thick-trunked or leafy"
+  },
+  "behalten": {
+   "v": "fix",
+   "note": "keeping is not only physical possession"
+  },
+  "Berg": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "bislang": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Bühne": {
+   "v": "fix",
+   "note": "stage need not be raised, in a theatre, or for actors only"
+  },
+  "Fischer": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Haar": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "komisch": {
+   "v": "fix",
+   "note": "odd need not be hard to understand"
+  },
+  "mehrfach": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Parlament": {
+   "v": "fix",
+   "note": "parliament can be regional; members not all elected"
+  },
+  "praktisch": {
+   "v": "fix",
+   "note": "practical is not only for everyday life"
+  },
+  "privat": {
+   "v": "fix",
+   "note": "private is not only for self or family"
+  },
+  "Respekt": {
+   "v": "fix",
+   "note": "respect also for things; behaviour is not the feeling"
+  },
+  "Schuh": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Steuer": {
+   "v": "fix",
+   "note": "taxes also go to a municipality; church tax exists"
+  },
+  "zwölf": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Analyse": {
+   "v": "fix",
+   "note": "analysis need not aim at understanding"
+  },
+  "andererseits": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Aufnahme": {
+   "v": "fix",
+   "note": "fixed relative pronoun agreeing only with Ton"
+  },
+  "Auftritt": {
+   "v": "fix",
+   "note": "appearance is not only an artist playing/singing"
+  }
+ }
+}

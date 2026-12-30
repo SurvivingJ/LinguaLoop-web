@@ -1,0 +1,472 @@
+[
+ {
+  "lemma": "wiederum",
+  "pos": "adverb",
+  "confidence": 0.88,
+  "pronunciation": "/ˈviː.də.ʁʊm/",
+  "tl_simple": "Etwas geschieht noch einmal, wie schon vorher.",
+  "tl_standard": "Erneut oder ein weiteres Mal.",
+  "example": "Sie fragte wiederum nach dem Weg.",
+  "glosses": {
+   "en": {
+    "simple": "again; in turn",
+    "standard": "again; in turn — once more, as before"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "zugleich",
+  "pos": "adverb",
+  "confidence": 0.95,
+  "pronunciation": "/tsu.ˈɡlaɪç/",
+  "tl_simple": "Zwei Dinge geschehen zur selben Zeit.",
+  "tl_standard": "Zur gleichen Zeit; gleichzeitig.",
+  "example": "Er lachte und weinte zugleich.",
+  "glosses": {
+   "en": {
+    "simple": "at the same time",
+    "standard": "at the same time — happening together, not one after another"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Album",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈal.bʊm/",
+  "tl_simple": "Darin sammelt man Fotos, oder es ist eine Sammlung von Liedern.",
+  "tl_standard": "Sammlung von Fotos in einem Buch oder von Musikstücken auf einem Tonträger.",
+  "example": "Ihr neues Album hat zehn Lieder.",
+  "glosses": {
+   "en": {
+    "simple": "album",
+    "standard": "album — collection of photos or of music tracks"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Alben"
+  }
+ },
+ {
+  "lemma": "allgemein",
+  "pos": "adjective",
+  "confidence": 0.93,
+  "pronunciation": "/ˈal.ɡə.maɪn/",
+  "tl_simple": "Es gilt für alle oder für fast alles, nicht nur für einen Fall.",
+  "tl_standard": "Für alle oder die meisten geltend, nicht auf einen Einzelfall beschränkt.",
+  "example": "Das ist eine allgemeine Regel.",
+  "glosses": {
+   "en": {
+    "simple": "general",
+    "standard": "general — applying to all or most, not one case"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Demokratie",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/de.mo.kʁa.ˈtiː/",
+  "tl_simple": "Die Menschen in einem Land wählen selbst, wer sie regiert.",
+  "tl_standard": "Staatsform, in der die Bürger durch Wahlen über die Regierung bestimmen.",
+  "example": "In einer Demokratie wählen die Bürger ihre Regierung.",
+  "glosses": {
+   "en": {
+    "simple": "democracy",
+    "standard": "democracy — system where citizens elect their government"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Demokratien"
+  }
+ },
+ {
+  "lemma": "erinnern",
+  "pos": "verb",
+  "confidence": 0.93,
+  "pronunciation": "/ɛɐ.ˈɪ.nɐn/",
+  "tl_simple": "Man denkt an etwas, das früher war, und weiß es noch.",
+  "tl_standard": "Etwas Vergangenes im Gedächtnis behalten und daran denken.",
+  "example": "Ich erinnere mich an den schönen Tag.",
+  "glosses": {
+   "en": {
+    "simple": "remember",
+    "standard": "remember — keep something past in mind and think of it"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "erinnerte",
+   "partizip2": "erinnert",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": true
+  }
+ },
+ {
+  "lemma": "extrem",
+  "pos": "adjective",
+  "confidence": 0.93,
+  "pronunciation": "/ɛks.ˈtʁeːm/",
+  "tl_simple": "Es ist viel mehr als normal, zum Beispiel sehr, sehr kalt.",
+  "tl_standard": "In höchstem Maße ausgeprägt, weit über das Übliche hinaus.",
+  "example": "Heute ist es extrem kalt.",
+  "glosses": {
+   "en": {
+    "simple": "extreme; extremely",
+    "standard": "extreme; extremely — far beyond what is usual"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Flughafen",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/ˈfluːk.haː.fən/",
+  "tl_simple": "Dort starten und landen Flugzeuge und Menschen reisen ab.",
+  "tl_standard": "Anlage, an der Flugzeuge starten und landen und Reisende abgefertigt werden.",
+  "example": "Der Flughafen liegt weit von der Stadt entfernt.",
+  "glosses": {
+   "en": {
+    "simple": "airport",
+    "standard": "airport — place where aircraft take off and land"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Flughäfen"
+  }
+ },
+ {
+  "lemma": "grün",
+  "pos": "adjective",
+  "confidence": 0.98,
+  "pronunciation": "/ɡʁyːn/",
+  "tl_simple": "So sehen Blätter und Gras aus.",
+  "tl_standard": "Von der Farbe der Blätter und des Grases.",
+  "example": "Das Gras im Garten ist grün.",
+  "glosses": {
+   "en": {
+    "simple": "green",
+    "standard": "green — the colour of leaves and grass"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "kostenlos",
+  "pos": "adjective",
+  "confidence": 0.97,
+  "pronunciation": "/ˈkɔs.tən.loːs/",
+  "tl_simple": "Man muss dafür kein Geld geben.",
+  "tl_standard": "Ohne Bezahlung zu bekommen oder zu nutzen.",
+  "example": "Der Eintritt ist heute kostenlos.",
+  "glosses": {
+   "en": {
+    "simple": "free of charge",
+    "standard": "free of charge — costing no money"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Krankenhaus",
+  "pos": "noun",
+  "confidence": 0.98,
+  "pronunciation": "/ˈkʁaŋ.kən.haʊs/",
+  "tl_simple": "Dort helfen Ärzte und Pfleger kranken oder verletzten Menschen.",
+  "tl_standard": "Einrichtung, in der kranke oder verletzte Menschen behandelt und gepflegt werden.",
+  "example": "Er liegt nach dem Unfall im Krankenhaus.",
+  "glosses": {
+   "en": {
+    "simple": "hospital",
+    "standard": "hospital — place where sick or injured people are treated"
+   }
+  },
+  "lexical": {
+   "gender": "n",
+   "article": "das",
+   "plural": "Krankenhäuser"
+  }
+ },
+ {
+  "lemma": "Link",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/lɪŋk/",
+  "tl_simple": "Darauf klickt man im Internet und kommt auf eine andere Seite.",
+  "tl_standard": "Verweis im Internet, der beim Anklicken zu einer anderen Seite führt.",
+  "example": "Klick auf den Link, dann siehst du die Seite.",
+  "glosses": {
+   "en": {
+    "simple": "link",
+    "standard": "link — clickable reference leading to another page online"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Links"
+  }
+ },
+ {
+  "lemma": "längst",
+  "pos": "adverb",
+  "confidence": 0.93,
+  "pronunciation": "/lɛŋst/",
+  "tl_simple": "Etwas ist schon vor langer Zeit geschehen.",
+  "tl_standard": "Schon vor langer Zeit; seit Langem.",
+  "example": "Der Zug ist längst weg.",
+  "glosses": {
+   "en": {
+    "simple": "long since",
+    "standard": "long since — already a long time ago"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Mund",
+  "pos": "noun",
+  "confidence": 0.97,
+  "pronunciation": "/mʊnt/",
+  "tl_simple": "Damit isst und spricht man, er ist im Gesicht.",
+  "tl_standard": "Öffnung im Gesicht, mit der man isst und spricht.",
+  "example": "Er öffnet den Mund und lacht.",
+  "glosses": {
+   "en": {
+    "simple": "mouth",
+    "standard": "mouth — opening in the face for eating and speaking"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Münder"
+  }
+ },
+ {
+  "lemma": "Osten",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/ˈɔs.tən/",
+  "tl_simple": "Dort geht morgens die Sonne auf.",
+  "tl_standard": "Himmelsrichtung, in der die Sonne aufgeht.",
+  "example": "Die Sonne geht im Osten auf.",
+  "glosses": {
+   "en": {
+    "simple": "east",
+    "standard": "east — direction where the sun rises"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der"
+  }
+ },
+ {
+  "lemma": "positiv",
+  "pos": "adjective",
+  "confidence": 0.93,
+  "pronunciation": "/ˈpoː.zi.tiːf/",
+  "tl_simple": "Es ist gut oder man sieht die gute Seite von etwas.",
+  "tl_standard": "Gut bewertet oder die gute Seite betonend.",
+  "example": "Sie hat eine positive Einstellung zum Leben.",
+  "glosses": {
+   "en": {
+    "simple": "positive",
+    "standard": "positive — good, or emphasising the good side"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "schützen",
+  "pos": "verb",
+  "confidence": 0.97,
+  "pronunciation": "/ˈʃʏ.tsən/",
+  "tl_simple": "Man passt auf jemanden auf, damit ihm nichts Schlechtes passiert.",
+  "tl_standard": "Vor Schaden oder Gefahr bewahren.",
+  "example": "Die Mauer schützt das Haus vor dem Wind.",
+  "glosses": {
+   "en": {
+    "simple": "protect",
+    "standard": "protect — keep someone or something safe from harm"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "schützte",
+   "partizip2": "geschützt",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "tot",
+  "pos": "adjective",
+  "confidence": 0.97,
+  "pronunciation": "/toːt/",
+  "tl_simple": "Ein Mensch oder Tier lebt nicht mehr.",
+  "tl_standard": "Nicht mehr lebend.",
+  "example": "Die Pflanze ist tot, sie braucht Wasser.",
+  "glosses": {
+   "en": {
+    "simple": "dead",
+    "standard": "dead — no longer alive"
+   }
+  },
+  "lexical": {}
+ },
+ {
+  "lemma": "Verkehr",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/fɛɐ.ˈkeːɐ/",
+  "tl_simple": "Viele Autos, Busse und Fahrräder fahren auf den Straßen.",
+  "tl_standard": "Bewegung von Fahrzeugen und Menschen auf Straßen und Wegen.",
+  "example": "Morgens ist der Verkehr in der Stadt stark.",
+  "glosses": {
+   "en": {
+    "simple": "traffic",
+    "standard": "traffic — vehicles and people moving on roads"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der"
+  }
+ },
+ {
+  "lemma": "Verlag",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/fɛɐ.ˈlaːk/",
+  "tl_simple": "Diese Firma macht Bücher und verkauft sie.",
+  "tl_standard": "Unternehmen, das Bücher oder andere Schriften herausgibt und verkauft.",
+  "example": "Der Verlag bringt das Buch im Herbst heraus.",
+  "glosses": {
+   "en": {
+    "simple": "publisher; publishing house",
+    "standard": "publisher; publishing house — company that produces and sells books"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Verlage"
+  }
+ },
+ {
+  "lemma": "wirken",
+  "pos": "verb",
+  "confidence": 0.9,
+  "pronunciation": "/ˈvɪʁ.kən/",
+  "tl_simple": "Etwas hat eine Folge oder verändert etwas.",
+  "tl_standard": "Eine Wirkung ausüben oder eine Veränderung hervorrufen.",
+  "example": "Die Medizin wirkt schnell gegen den Schmerz.",
+  "glosses": {
+   "en": {
+    "simple": "have an effect; work",
+    "standard": "have an effect; work — produce a result or change"
+   }
+  },
+  "lexical": {
+   "class": "weak",
+   "praeteritum": "wirkte",
+   "partizip2": "gewirkt",
+   "auxiliary": "haben",
+   "separable": false,
+   "reflexive": false
+  }
+ },
+ {
+  "lemma": "Anschluss",
+  "pos": "noun",
+  "confidence": 0.93,
+  "pronunciation": "/ˈan.ʃlʊs/",
+  "tl_simple": "Damit fährt man nach dem Umsteigen weiter, zum Beispiel mit dem nächsten Zug.",
+  "tl_standard": "Verbindung zu einem weiterführenden Zug nach dem Umsteigen.",
+  "example": "Unser Anschluss fährt in zehn Minuten ab.",
+  "glosses": {
+   "en": {
+    "simple": "connection",
+    "standard": "connection — onward train after changing"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Anschlüsse"
+  }
+ },
+ {
+  "lemma": "Anspruch",
+  "pos": "noun",
+  "confidence": 0.92,
+  "pronunciation": "/ˈan.ʃpʁʊx/",
+  "tl_simple": "Man darf etwas bekommen, weil es einem zusteht.",
+  "tl_standard": "Recht, etwas zu fordern oder zu erhalten.",
+  "example": "Jedes Kind hat Anspruch auf Bildung.",
+  "glosses": {
+   "en": {
+    "simple": "claim; entitlement",
+    "standard": "claim; entitlement — right to demand or receive something"
+   }
+  },
+  "lexical": {
+   "gender": "m",
+   "article": "der",
+   "plural": "Ansprüche"
+  }
+ },
+ {
+  "lemma": "arm",
+  "pos": "adjective",
+  "confidence": 0.97,
+  "pronunciation": "/aʁm/",
+  "tl_simple": "Jemand hat sehr wenig Geld und kann sich wenig kaufen.",
+  "tl_standard": "Wenig Geld oder Besitz habend.",
+  "example": "Die Familie ist arm und braucht Hilfe.",
+  "glosses": {
+   "en": {
+    "simple": "poor",
+    "standard": "poor — having very little money or property"
+   }
+  },
+  "lexical": {
+   "comparative": "ärmer",
+   "superlative": "am ärmsten"
+  }
+ },
+ {
+  "lemma": "Armee",
+  "pos": "noun",
+  "confidence": 0.95,
+  "pronunciation": "/aʁ.ˈmeː/",
+  "tl_simple": "Das sind die Soldaten eines Landes zusammen.",
+  "tl_standard": "Gesamtheit der Soldaten eines Staates.",
+  "example": "Die Armee des Landes ist klein.",
+  "glosses": {
+   "en": {
+    "simple": "army",
+    "standard": "army — all the soldiers of a country together"
+   }
+  },
+  "lexical": {
+   "gender": "f",
+   "article": "die",
+   "plural": "Armeen"
+  }
+ }
+]

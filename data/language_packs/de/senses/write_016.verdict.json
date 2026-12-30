@@ -1,0 +1,107 @@
+{
+ "ok": 14,
+ "fixed": 11,
+ "skipped": 0,
+ "items": {
+  "wann": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "wieso": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "aufgrund": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "innerhalb": {
+   "v": "fix",
+   "note": "breadth: events do not 'liegen'; space/time without that restriction"
+  },
+  "insgesamt": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Klasse": {
+   "v": "fix",
+   "note": "breadth: a school class need not be children or share the same teachers"
+  },
+  "ok": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Preis": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "rein": {
+   "v": "fix",
+   "note": "breadth: not only a person entering a room towards the speaker (also hinein, into a vehicle/container)"
+  },
+  "Rolle": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Tod": {
+   "v": "fix",
+   "note": "breadth: not only humans/animals"
+  },
+  "völlig": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "zudem": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "ach": {
+   "v": "fix",
+   "note": "breadth: also regret/pain/longing, not only surprise/understanding"
+  },
+  "außer": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "gestern": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "irgendwie": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "Kirche": {
+   "v": "fix",
+   "note": "breadth: singing is merely typical"
+  },
+  "meist": {
+   "v": "fix",
+   "note": "breadth: meist is more than half, not 'almost always'"
+  },
+  "März": {
+   "v": "fix",
+   "note": "breadth: March is not spring everywhere / not throughout"
+  },
+  "na": {
+   "v": "fix",
+   "note": "breadth: covers greeting/address use in the example"
+  },
+  "trotz": {
+   "v": "fix",
+   "note": "breadth: the obstacle need not be a reason (trotz des Regens)"
+  },
+  "vergessen": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "vorbei": {
+   "v": "ok",
+   "note": "ok"
+  },
+  "zahlen": {
+   "v": "fix",
+   "note": "breadth: also paying a debt/person, not only goods or work"
+  }
+ }
+}

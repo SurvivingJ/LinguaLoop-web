@@ -1,0 +1,107 @@
+{
+ "ok": 14,
+ "fixed": 11,
+ "skipped": 0,
+ "items": {
+  "erstmal": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "Größe": {
+   "v": "fix",
+   "note": "breadth: size not only length/width/height"
+  },
+  "Hintergrund": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "immerhin": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "Karte": {
+   "v": "fix",
+   "note": "sent-card sense; removed showing/ID-card joining"
+  },
+  "Lust": {
+   "v": "fix",
+   "note": "breadth: anticipatory joy not required"
+  },
+  "Meister": {
+   "v": "fix",
+   "note": "breadth: champion need not be best or beat everyone"
+  },
+  "regeln": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "sobald": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "solange": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "Sonne": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "Volk": {
+   "v": "fix",
+   "note": "people-of-a-country sense; removed ethnic-origin joining"
+  },
+  "Website": {
+   "v": "fix",
+   "note": "breadth: connected pages; device not required"
+  },
+  "Arsch": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "außerhalb": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "bestehen": {
+   "v": "fix",
+   "note": "breadth: passing need not be a good result"
+  },
+  "Grenze": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "Handy": {
+   "v": "fix",
+   "note": "breadth: small size/messaging merely typical"
+  },
+  "Kaffee": {
+   "v": "fix",
+   "note": "breadth: coffee need not be hot or drunk in morning"
+  },
+  "Kontakt": {
+   "v": "fix",
+   "note": "breadth: meeting counts; staying in touch not required"
+  },
+  "Laden": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "lustig": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "Mittel": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "perfekt": {
+   "v": "ok",
+   "note": "checked; no change"
+  },
+  "Position": {
+   "v": "fix",
+   "note": "place sense only; removed rank joining, example aligned"
+  }
+ }
+}

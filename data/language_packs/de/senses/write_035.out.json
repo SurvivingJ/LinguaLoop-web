@@ -1,0 +1,480 @@
+[
+ {
+  "confidence": 0.92,
+  "example": "Sie ist eine entschiedene Gegnerin des Plans.",
+  "glosses": {
+   "en": {
+    "simple": "determined; resolute",
+    "standard": "determined; resolute — firm and not easily swayed"
+   }
+  },
+  "lemma": "entschieden",
+  "lexical": {},
+  "pos": "adjective",
+  "pronunciation": "/ɛnt.ˈʃiː.dən/",
+  "tl_simple": "Man weiß genau, was man will, und ändert seine Meinung nicht leicht.",
+  "tl_standard": "Fest entschlossen und ohne Zögern in Meinung oder Handeln."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Heute fehlen zwei Schüler in der Klasse.",
+  "glosses": {
+   "en": {
+    "simple": "to be missing; to be absent",
+    "standard": "to be missing; to be absent — not to be present where expected"
+   }
+  },
+  "lemma": "fehlen",
+  "lexical": {
+   "auxiliary": "haben",
+   "class": "weak",
+   "partizip2": "gefehlt",
+   "praeteritum": "fehlte",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "verb",
+  "pronunciation": "/ˈfeː.lən/",
+  "tl_simple": "Ein Mensch oder eine Sache ist nicht da, wo er oder sie sein sollte.",
+  "tl_standard": "Nicht vorhanden oder nicht anwesend sein, obwohl erwartet."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Er ist schon seit gestern fort.",
+  "glosses": {
+   "en": {
+    "simple": "away; gone",
+    "standard": "away; gone — no longer here, somewhere else"
+   }
+  },
+  "lemma": "fort",
+  "lexical": {
+   "invariable": true
+  },
+  "pos": "adverb",
+  "pronunciation": "/fɔʁt/",
+  "tl_simple": "Nicht mehr hier, sondern weg an einem anderen Ort.",
+  "tl_standard": "Nicht mehr anwesend oder vorhanden, sondern entfernt."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Der Künstler stellt seine Bilder aus.",
+  "glosses": {
+   "en": {
+    "simple": "artist",
+    "standard": "artist — person who creates art, music or literature"
+   }
+  },
+  "lemma": "Künstler",
+  "lexical": {
+   "article": "der",
+   "feminine": "Künstlerin",
+   "gender": "m",
+   "plural": "Künstler"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈkʏnst.lɐ/",
+  "tl_simple": "Ein Mensch, der Bilder malt, Musik macht oder andere Werke schafft.",
+  "tl_standard": "Person, die Werke der bildenden Kunst, Musik oder Literatur schafft."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Sie interessiert sich für deutsche Literatur.",
+  "glosses": {
+   "en": {
+    "simple": "literature",
+    "standard": "literature — written works, especially fiction and poetry"
+   }
+  },
+  "lemma": "Literatur",
+  "lexical": {
+   "article": "die",
+   "gender": "f"
+  },
+  "pos": "noun",
+  "pronunciation": "/li.te.ʁa.ˈtuːɐ/",
+  "tl_simple": "Alle Bücher und Texte, die Menschen als Kunst geschrieben haben.",
+  "tl_standard": "Gesamtheit der schriftlichen Werke, besonders der Dichtung und Erzählkunst."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Die Kinder spielen miteinander im Garten.",
+  "glosses": {
+   "en": {
+    "simple": "with each other; together",
+    "standard": "with each other; together — jointly with other people"
+   }
+  },
+  "lemma": "miteinander",
+  "lexical": {
+   "invariable": true
+  },
+  "pos": "adverb",
+  "pronunciation": "/mɪt.aɪ.ˈnan.dɐ/",
+  "tl_simple": "Zusammen mit den anderen, nicht allein.",
+  "tl_standard": "Gemeinsam mit anderen Personen oder im gegenseitigen Umgang."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Die Organisation hilft Menschen in Not.",
+  "glosses": {
+   "en": {
+    "simple": "organisation",
+    "standard": "organisation — group working together for a shared purpose"
+   }
+  },
+  "lemma": "Organisation",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Organisationen"
+  },
+  "pos": "noun",
+  "pronunciation": "/ɔʁ.ɡa.ni.za.ˈtsjoːn/",
+  "tl_simple": "Eine Gruppe von Menschen, die für ein gemeinsames Ziel zusammenarbeitet.",
+  "tl_standard": "Zusammenschluss von Personen zur Verfolgung gemeinsamer Ziele mit festen Strukturen."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Was ist gestern hier passiert?",
+  "glosses": {
+   "en": {
+    "simple": "to happen",
+    "standard": "to happen — to occur, often unexpectedly"
+   }
+  },
+  "lemma": "passieren",
+  "lexical": {
+   "auxiliary": "sein",
+   "class": "weak",
+   "partizip2": "passiert",
+   "praeteritum": "passierte",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "verb",
+  "pronunciation": "/pa.ˈsiː.ʁən/",
+  "tl_simple": "Etwas geschieht, oft ohne dass man es geplant hat.",
+  "tl_standard": "Sich ereignen oder geschehen, oft unerwartet."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Wir trennen den Müll nach Sorten.",
+  "glosses": {
+   "en": {
+    "simple": "to separate; to divide",
+    "standard": "to separate; to divide — to split something into parts"
+   }
+  },
+  "lemma": "trennen",
+  "lexical": {
+   "auxiliary": "haben",
+   "class": "weak",
+   "partizip2": "getrennt",
+   "praeteritum": "trennte",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "verb",
+  "pronunciation": "/ˈtʁɛ.nən/",
+  "tl_simple": "Man macht aus einer Sache zwei Teile oder bringt Dinge auseinander.",
+  "tl_standard": "Etwas in Teile zerlegen oder Verbundenes voneinander lösen."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Schade, dass du nicht kommen kannst!",
+  "glosses": {
+   "en": {
+    "simple": "what a pity!",
+    "standard": "what a pity! — said to express regret about something"
+   }
+  },
+  "lemma": "schade",
+  "lexical": {
+   "invariable": true
+  },
+  "pos": "interjection",
+  "pronunciation": "/ˈʃaː.də/",
+  "tl_simple": "Das sagt man, wenn man etwas traurig oder ärgerlich findet, weil es nicht klappt.",
+  "tl_standard": "Ausruf des Bedauerns über etwas Unerfreuliches oder Verpasstes."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Der Unfall war wirklich schlimm.",
+  "glosses": {
+   "en": {
+    "simple": "bad; serious; terrible",
+    "standard": "bad; serious; terrible — very unpleasant or with grave consequences"
+   }
+  },
+  "lemma": "schlimm",
+  "lexical": {},
+  "pos": "adjective",
+  "pronunciation": "/ʃlɪm/",
+  "tl_simple": "Sehr schlecht oder ernst, sodass man sich Sorgen machen muss.",
+  "tl_standard": "Von übler Art oder mit schwerwiegenden Folgen verbunden."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Die Umgebung des Hauses ist sehr ruhig.",
+  "glosses": {
+   "en": {
+    "simple": "surroundings; environment",
+    "standard": "surroundings; environment — area and conditions around a place"
+   }
+  },
+  "lemma": "Umgebung",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Umgebungen"
+  },
+  "pos": "noun",
+  "pronunciation": "/ʊm.ˈɡeː.bʊŋ/",
+  "tl_simple": "Alles rund um einen Ort oder einen Menschen herum.",
+  "tl_standard": "Gebiet oder Verhältnisse rund um einen Ort oder eine Person."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Sie ist für das Projekt verantwortlich.",
+  "glosses": {
+   "en": {
+    "simple": "responsible",
+    "standard": "responsible — in charge of a task and answerable for it"
+   }
+  },
+  "lemma": "verantwortlich",
+  "lexical": {},
+  "pos": "adjective",
+  "pronunciation": "/fɛɐ̯.ˈant.vɔʁt.lɪç/",
+  "tl_simple": "Man muss sich um eine Aufgabe kümmern und dafür geradestehen.",
+  "tl_standard": "Für eine Aufgabe oder Person zuständig und dafür rechenschaftspflichtig."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Das Lied ist weltweit bekannt.",
+  "glosses": {
+   "en": {
+    "simple": "worldwide",
+    "standard": "worldwide — in or affecting all countries of the world"
+   }
+  },
+  "lemma": "weltweit",
+  "lexical": {},
+  "pos": "adjective",
+  "pronunciation": "/ˈvɛlt.vaɪt/",
+  "tl_simple": "Überall auf der Erde, in allen Ländern.",
+  "tl_standard": "Die ganze Erde oder alle Länder betreffend."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Ich bin mit meiner Arbeit zufrieden.",
+  "glosses": {
+   "en": {
+    "simple": "satisfied; content",
+    "standard": "satisfied; content — pleased with how things are"
+   }
+  },
+  "lemma": "zufrieden",
+  "lexical": {},
+  "pos": "adjective",
+  "pronunciation": "/tsu.ˈfʁiː.dən/",
+  "tl_simple": "Man ist mit etwas einverstanden und wünscht sich nichts anderes.",
+  "tl_standard": "Mit den Umständen oder einem Ergebnis einverstanden und ohne weitere Wünsche."
+ },
+ {
+  "confidence": 0.95,
+  "example": "Die Zusammenarbeit im Team läuft gut.",
+  "glosses": {
+   "en": {
+    "simple": "cooperation; collaboration",
+    "standard": "cooperation; collaboration — working together on a shared task"
+   }
+  },
+  "lemma": "Zusammenarbeit",
+  "lexical": {
+   "article": "die",
+   "gender": "f"
+  },
+  "pos": "noun",
+  "pronunciation": "/tsu.ˈza.mən.aʁ.baɪt/",
+  "tl_simple": "Menschen arbeiten gemeinsam an einer Aufgabe und helfen einander.",
+  "tl_standard": "Gemeinsames Arbeiten mehrerer Personen an einer Aufgabe oder einem Ziel."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Mein Geburtstag ist im Mai.",
+  "glosses": {
+   "en": {
+    "simple": "birthday",
+    "standard": "birthday — yearly anniversary of the day someone was born"
+   }
+  },
+  "lemma": "Geburtstag",
+  "lexical": {
+   "article": "der",
+   "gender": "m",
+   "plural": "Geburtstage"
+  },
+  "pos": "noun",
+  "pronunciation": "/ɡə.ˈbʊʁts.taːk/",
+  "tl_simple": "Der Tag im Jahr, an dem man auf die Welt gekommen ist und den man oft feiert.",
+  "tl_standard": "Jährlich wiederkehrender Tag der Geburt einer Person."
+ },
+ {
+  "confidence": 0.94,
+  "example": "Hell ist der Gegensatz von dunkel.",
+  "glosses": {
+   "en": {
+    "simple": "opposite; contrast",
+    "standard": "opposite; contrast — complete difference between two things"
+   }
+  },
+  "lemma": "Gegensatz",
+  "lexical": {
+   "article": "der",
+   "gender": "m",
+   "plural": "Gegensätze"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈɡeː.ɡən.zats/",
+  "tl_simple": "Etwas ist genau anders als eine andere Sache, wie hell und dunkel.",
+  "tl_standard": "Völlige Verschiedenheit oder entgegengesetzte Beschaffenheit zweier Dinge."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Grundsätzlich bin ich mit dem Plan einverstanden.",
+  "glosses": {
+   "en": {
+    "simple": "in principle; as a rule",
+    "standard": "in principle; as a rule — generally true, allowing exceptions"
+   }
+  },
+  "lemma": "grundsätzlich",
+  "lexical": {},
+  "pos": "adjective",
+  "pronunciation": "/ˈɡʁʊnt.zɛts.lɪç/",
+  "tl_simple": "Im Großen und Ganzen ja, auch wenn es Ausnahmen geben kann.",
+  "tl_standard": "Dem Grundsatz nach geltend, von Ausnahmen abgesehen."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Die Insel liegt mitten im Meer.",
+  "glosses": {
+   "en": {
+    "simple": "island",
+    "standard": "island — piece of land surrounded by water"
+   }
+  },
+  "lemma": "Insel",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Inseln"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈɪn.zəl/",
+  "tl_simple": "Ein Stück Land, das überall von Wasser umgeben ist.",
+  "tl_standard": "Landfläche, die vollständig von Wasser umgeben ist."
+ },
+ {
+  "confidence": 0.9,
+  "example": "Das Netz ist heute sehr langsam.",
+  "glosses": {
+   "en": {
+    "simple": "network; internet",
+    "standard": "network; internet — connected computers exchanging data"
+   }
+  },
+  "lemma": "Netz",
+  "lexical": {
+   "article": "das",
+   "gender": "n",
+   "plural": "Netze"
+  },
+  "pos": "noun",
+  "pronunciation": "/nɛts/",
+  "tl_simple": "Viele Computer, die miteinander verbunden sind und Daten austauschen.",
+  "tl_standard": "Verbund von Computern oder Geräten zum Austausch von Daten."
+ },
+ {
+  "confidence": 0.96,
+  "example": "Das ist ein ganz normaler Tag.",
+  "glosses": {
+   "en": {
+    "simple": "normal",
+    "standard": "normal — usual and as expected"
+   }
+  },
+  "lemma": "normal",
+  "lexical": {},
+  "pos": "adjective",
+  "pronunciation": "/nɔʁ.ˈmaːl/",
+  "tl_simple": "So, wie es üblich ist und wie man es erwartet.",
+  "tl_standard": "Der üblichen Beschaffenheit oder Erwartung entsprechend."
+ },
+ {
+  "confidence": 0.93,
+  "example": "Das Lernen ist ein langer Prozess.",
+  "glosses": {
+   "en": {
+    "simple": "process",
+    "standard": "process — development proceeding step by step over time"
+   }
+  },
+  "lemma": "Prozess",
+  "lexical": {
+   "article": "der",
+   "gender": "m",
+   "plural": "Prozesse"
+  },
+  "pos": "noun",
+  "pronunciation": "/pʁo.ˈtsɛs/",
+  "tl_simple": "Etwas entwickelt sich Schritt für Schritt über eine gewisse Zeit.",
+  "tl_standard": "Ablauf oder Entwicklung in aufeinanderfolgenden Schritten über einen Zeitraum."
+ },
+ {
+  "confidence": 0.97,
+  "example": "Meine Schwester wohnt in Hamburg.",
+  "glosses": {
+   "en": {
+    "simple": "sister",
+    "standard": "sister — female sibling with the same parents"
+   }
+  },
+  "lemma": "Schwester",
+  "lexical": {
+   "article": "die",
+   "gender": "f",
+   "plural": "Schwestern"
+  },
+  "pos": "noun",
+  "pronunciation": "/ˈʃvɛs.tɐ/",
+  "tl_simple": "Ein Mädchen oder eine Frau, die dieselben Eltern hat wie man selbst.",
+  "tl_standard": "Weibliches Geschwisterkind mit denselben Eltern."
+ },
+ {
+  "confidence": 0.92,
+  "example": "Sie vertritt ihre Firma auf der Messe.",
+  "glosses": {
+   "en": {
+    "simple": "to represent",
+    "standard": "to represent — to speak and act on behalf of others"
+   }
+  },
+  "lemma": "vertreten",
+  "lexical": {
+   "auxiliary": "haben",
+   "class": "strong",
+   "partizip2": "vertreten",
+   "praeteritum": "vertrat",
+   "present_er": "vertritt",
+   "reflexive": false,
+   "separable": false
+  },
+  "pos": "verb",
+  "pronunciation": "/fɛɐ̯.ˈtʁeː.tən/",
+  "tl_simple": "Man spricht und handelt für eine Gruppe oder einen Menschen und zeigt ihre Meinung.",
+  "tl_standard": "Für eine Person oder Gruppe sprechen, handeln und ihre Interessen wahrnehmen."
+ }
+]

@@ -1,0 +1,107 @@
+{
+ "ok": 8,
+ "fixed": 17,
+ "skipped": 0,
+ "items": {
+  "Zeitung": {
+   "v": "fix",
+   "note": "simple required large paper sheets with today's news; online/weekly papers excluded"
+  },
+  "zuvor": {
+   "v": "ok",
+   "note": ""
+  },
+  "Ahnung": {
+   "v": "ok",
+   "note": ""
+  },
+  "Bürger": {
+   "v": "fix",
+   "note": "example replaced (voting mention)"
+  },
+  "eins": {
+   "v": "fix",
+   "note": "standard definition was garbled"
+  },
+  "Erfahrung": {
+   "v": "fix",
+   "note": "simple required doing something often; standard required practice"
+  },
+  "erklären": {
+   "v": "ok",
+   "note": ""
+  },
+  "Grad": {
+   "v": "fix",
+   "note": "plural Grade is not the temperature-unit form after numbers"
+  },
+  "indem": {
+   "v": "ok",
+   "note": ""
+  },
+  "Kampf": {
+   "v": "fix",
+   "note": "definitions/gloss required a violent contest; struggle against a problem excluded"
+  },
+  "Kraft": {
+   "v": "fix",
+   "note": "simple allowed only lifting heavy things or moving something"
+  },
+  "Projekt": {
+   "v": "fix",
+   "note": "simple required a large plan worked on together; standard added long duration"
+  },
+  "Präsident": {
+   "v": "fix",
+   "note": "simple allowed only country/club and called him most important person"
+  },
+  "Sport": {
+   "v": "fix",
+   "note": "simple required moving a lot; standard required fixed rules"
+  },
+  "Tat": {
+   "v": "fix",
+   "note": "standard added merely-typical visible effect"
+  },
+  "Zimmer": {
+   "v": "fix",
+   "note": "simple allowed only a flat; gloss likewise"
+  },
+  "zuerst": {
+   "v": "fix",
+   "note": "gloss at first was a second sense beside first"
+  },
+  "alleine": {
+   "v": "fix",
+   "note": "standard required no help, not just no company"
+  },
+  "Druck": {
+   "v": "fix",
+   "note": "figurative strain was joined to physical pressure; example is physical"
+  },
+  "entfernt": {
+   "v": "ok",
+   "note": ""
+  },
+  "genauso": {
+   "v": "ok",
+   "note": ""
+  },
+  "lediglich": {
+   "v": "ok",
+   "note": ""
+  },
+  "Liste": {
+   "v": "fix",
+   "note": "list need not be many items written on a sheet"
+  },
+  "schauen": {
+   "v": "fix",
+   "note": "standard required considering, not just looking"
+  },
+  "soweit": {
+   "v": "ok",
+   "note": ""
+  }
+ }
+}

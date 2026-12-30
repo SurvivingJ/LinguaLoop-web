@@ -1,0 +1,107 @@
+{
+ "ok": 6,
+ "fixed": 19,
+ "skipped": 0,
+ "items": {
+  "Club": {
+   "v": "fix",
+   "note": "Dropped regular-meetings requirement"
+  },
+  "draußen": {
+   "v": "fix",
+   "note": "Dropped fresh-air requirement"
+  },
+  "Einfluss": {
+   "v": "ok",
+   "note": "checked against hint; breadth, gloss, IPA and lexical correct"
+  },
+  "fühlen": {
+   "v": "fix",
+   "note": "States beyond good/bad allowed"
+  },
+  "Gebiet": {
+   "v": "fix",
+   "note": "Dropped own-borders requirement"
+  },
+  "Gericht": {
+   "v": "fix",
+   "note": "Civil cases allowed, not only law-breaking"
+  },
+  "Himmel": {
+   "v": "fix",
+   "note": "Dropped clouds/sun requirements"
+  },
+  "irgendwas": {
+   "v": "ok",
+   "note": "checked against hint; breadth, gloss, IPA and lexical correct"
+  },
+  "Jahrhundert": {
+   "v": "ok",
+   "note": "checked against hint; breadth, gloss, IPA and lexical correct"
+  },
+  "Jugend": {
+   "v": "ok",
+   "note": "checked against hint; breadth, gloss, IPA and lexical correct"
+  },
+  "möglichst": {
+   "v": "fix",
+   "note": "Glosses now match as-...-as-possible breadth"
+  },
+  "persönlich": {
+   "v": "fix",
+   "note": "Not only oneself; a particular person allowed"
+  },
+  "schlafen": {
+   "v": "fix",
+   "note": "Dropped lying-in-bed and closed-eyes requirements"
+  },
+  "Teilnehmer": {
+   "v": "fix",
+   "note": "Broadened beyond listed event types"
+  },
+  "tief": {
+   "v": "ok",
+   "note": "checked against hint; breadth, gloss, IPA and lexical correct"
+  },
+  "verbunden": {
+   "v": "fix",
+   "note": "Dropped firmness requirement; people allowed"
+  },
+  "willkommen": {
+   "v": "fix",
+   "note": "Not only an arriving guest"
+  },
+  "antworten": {
+   "v": "fix",
+   "note": "Replies to statements allowed, not only questions"
+  },
+  "bauen": {
+   "v": "fix",
+   "note": "Broadened beyond buildings/structures"
+  },
+  "bieten": {
+   "v": "ok",
+   "note": "checked against hint; breadth, gloss, IPA and lexical correct"
+  },
+  "Energie": {
+   "v": "fix",
+   "note": "Listed uses marked as examples"
+  },
+  "Fuß": {
+   "v": "fix",
+   "note": "Dropped standing/walking function requirement"
+  },
+  "geboren": {
+   "v": "fix",
+   "note": "Not only a baby as subject"
+  },
+  "Hoffnung": {
+   "v": "fix",
+   "note": "Dropped belief-it-will-happen requirement"
+  },
+  "holen": {
+   "v": "fix",
+   "note": "Dropped bring-back-to-start requirement"
+  }
+ }
+}
