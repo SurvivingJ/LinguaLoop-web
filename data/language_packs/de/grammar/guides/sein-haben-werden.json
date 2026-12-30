@@ -1,0 +1,269 @@
+{
+ "topic": "sein-haben-werden",
+ "summary": "Three irregular verbs do the work English gives to be and have. Sein (bin, bist, ist, sind, seid) says who, what, where and how old someone is; haben (habe, hast, hat, haben, habt) owns things and carries states like Hunger and Angst; werden (werde, wirst, wird, werden, werdet) means become, never receive: that is bekommen.",
+ "subs": [
+  {
+   "key": "sein-present",
+   "label": "sein: bin, bist, ist, sind, seid",
+   "focus": "The present forms of sein for identity, origin, location and state: ich bin, du bist, er/sie/es ist, wir sind, ihr seid, sie/Sie sind. Formal Sie takes sind, like they. Typical errors: ich ist, du ist, ihr sind, Sie bist, and a dropped subject pronoun where German needs one."
+  },
+  {
+   "key": "haben-possession",
+   "label": "haben: habe, hast, hat, haben, habt",
+   "focus": "The present forms of haben for possession, with an accusative object: ich habe, du hast, er/sie/es hat, wir haben, ihr habt, sie/Sie haben. The b of haben drops in hast and hat. Typical errors: du habst, er habt, ihr haben, and sein used for owning something."
+  },
+  {
+   "key": "haben-states",
+   "label": "Hunger, Durst, Angst, Recht haben",
+   "focus": "Haben plus a noun where English says to be plus an adjective: Hunger, Durst, Angst, Zeit, Recht, Glück and Fieber haben. These nouns are capitalised and take no article in the plain phrase (ich habe Hunger, sie hat Angst, wir haben keine Zeit). Typical errors: ich bin Hunger, sie ist Angst, du bist Recht."
+  },
+  {
+   "key": "werden-become",
+   "label": "werden: become, with noun or adjective",
+   "focus": "Werden for becoming: ich werde, du wirst, er/sie/es wird, wir werden, ihr werdet, sie/Sie werden. It takes a bare profession noun (er wird Arzt) or an adjective (es wird kalt, sie wird müde). Typical errors: du werdest, er werdet, and ist kept where a change is meant (es ist langsam kalt)."
+  },
+  {
+   "key": "bekommen-receive",
+   "label": "bekommen is receive, not become",
+   "focus": "Bekommen means receive or get something: ich bekomme einen Brief, sie bekommt Geld. It never means become; becoming a doctor is Arzt werden. Typical errors: er bekommt Arzt, ich werde einen Brief, both from the English lookalike become."
+  },
+  {
+   "key": "age-profession",
+   "label": "Age and profession: er ist zwanzig, sie ist Ärztin",
+   "focus": "Age takes sein, not haben: er ist zwanzig (Jahre alt), wie alt bist du. A profession or nationality after sein or werden normally takes no article (ich bin Lehrer, sie wird Ärztin); add an adjective and the article returns (ich bin ein guter Lehrer). Typical errors: er hat zwanzig Jahre alt, ich bin ein Lehrer as the plain statement."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "sein-present",
+   "rule": "Sein is fully irregular; learn the six forms as a set. It says who or what someone is, where they are from, where they are, and what state they are in.",
+   "pattern": "ich bin | du bist | er/sie/es ist | wir sind | ihr seid | sie/Sie sind",
+   "examples": [
+    {
+     "tl": "Ich bin aus Hamburg und wohne jetzt in München.",
+     "en": "I am from Hamburg and live in Munich now."
+    },
+    {
+     "tl": "Wo bist du heute Abend?",
+     "en": "Where are you this evening?"
+    },
+    {
+     "tl": "Wir sind schon am Bahnhof.",
+     "en": "We are already at the station."
+    },
+    {
+     "tl": "Sind Sie neu hier im Büro?",
+     "en": "Are you new here in the office?"
+    }
+   ],
+   "note": "Formal Sie uses sind, the they form, and is always capitalised. Ihr seid is the only seid form; ihr sind is a common slip."
+  },
+  {
+   "sub": "haben-possession",
+   "rule": "Haben says what someone owns or has with them. The object is accusative, so ein becomes einen before a masculine noun. Hast and hat lose the b.",
+   "pattern": "ich habe | du hast | er/sie/es hat | wir haben | ihr habt | sie/Sie haben",
+   "examples": [
+    {
+     "tl": "Ich habe ein neues Fahrrad.",
+     "en": "I have a new bicycle."
+    },
+    {
+     "tl": "Hast du einen Bruder?",
+     "en": "Do you have a brother?"
+    },
+    {
+     "tl": "Habt ihr schon die Fahrkarten?",
+     "en": "Do you already have the tickets?"
+    },
+    {
+     "tl": "Die Nachbarn haben einen großen Garten.",
+     "en": "The neighbours have a big garden."
+    }
+   ],
+   "note": "Du habst and er habt do not exist: the stem shortens to ha- before -st and -t."
+  },
+  {
+   "sub": "haben-states",
+   "rule": "Where English says to be hungry, thirsty, afraid, right or lucky, German has a noun and uses haben: Hunger, Durst, Angst, Recht, Glück, Zeit, Fieber haben.",
+   "pattern": "haben + Hunger / Durst / Angst / Zeit / Recht / Glück / Fieber",
+   "examples": [
+    {
+     "tl": "Ich habe großen Hunger.",
+     "en": "I am very hungry."
+    },
+    {
+     "tl": "Sie hat Angst vor dem großen Hund.",
+     "en": "She is afraid of the big dog."
+    },
+    {
+     "tl": "Du hast Recht, der Zug ist zu spät.",
+     "en": "You are right, the train is late."
+    },
+    {
+     "tl": "Wir haben heute leider keine Zeit.",
+     "en": "Unfortunately we have no time today."
+    }
+   ],
+   "note": "The state word is a noun, so it is capitalised and can take an adjective: großen Hunger, große Angst. Keine Zeit is the usual negative."
+  },
+  {
+   "sub": "werden-become",
+   "rule": "Werden means become or get, with a profession noun or an adjective. Du wirst and er wird change the stem vowel; the other forms are regular.",
+   "pattern": "ich werde | du wirst | er/sie/es wird | wir werden | ihr werdet | sie/Sie werden",
+   "examples": [
+    {
+     "tl": "Mein Bruder wird Arzt.",
+     "en": "My brother is becoming a doctor."
+    },
+    {
+     "tl": "Es wird langsam kalt hier draußen.",
+     "en": "It is slowly getting cold out here."
+    },
+    {
+     "tl": "Du wirst langsam müde, oder?",
+     "en": "You are getting tired, aren't you?"
+    },
+    {
+     "tl": "Ihr werdet immer besser im Fußball.",
+     "en": "You are getting better and better at football."
+    }
+   ],
+   "note": "Langsam or immer with an adjective usually signals the change, so werden, not sein: es wird langsam kalt."
+  },
+  {
+   "sub": "bekommen-receive",
+   "rule": "Bekommen means receive or get a thing; it is a regular verb. Becoming something is werden, however much bekommen looks like become.",
+   "pattern": "bekommen + thing received | werden + profession / adjective",
+   "examples": [
+    {
+     "tl": "Ich bekomme heute einen Brief von meiner Schwester.",
+     "en": "I am receiving a letter from my sister today."
+    },
+    {
+     "tl": "Sie bekommt jeden Monat Geld von ihren Eltern.",
+     "en": "She receives money from her parents every month."
+    },
+    {
+     "tl": "Er wird Lehrer, nicht Arzt.",
+     "en": "He is becoming a teacher, not a doctor."
+    }
+   ],
+   "note": "Test it with the object: a letter, money or a table can be bekommen; a profession or an adjective needs werden."
+  },
+  {
+   "sub": "age-profession",
+   "rule": "Age is stated with sein: er ist zwanzig, optionally Jahre alt. A plain profession or nationality after sein or werden takes no article.",
+   "pattern": "sein + number (Jahre alt) | sein/werden + profession, no article",
+   "examples": [
+    {
+     "tl": "Mein Bruder ist zwanzig Jahre alt.",
+     "en": "My brother is twenty years old."
+    },
+    {
+     "tl": "Wie alt bist du?",
+     "en": "How old are you?"
+    },
+    {
+     "tl": "Meine Mutter ist Ärztin in einem Krankenhaus.",
+     "en": "My mother is a doctor in a hospital."
+    },
+    {
+     "tl": "Sie wird Lehrerin an einer Schule in Hamburg.",
+     "en": "She is becoming a teacher at a school in Hamburg."
+    }
+   ],
+   "note": "Haben for age is the Romance pattern (French, Spanish, Italian), not German."
+  },
+  {
+   "sub": "age-profession",
+   "rule": "Once an adjective describes the profession, the indefinite article comes back, in the nominative: ein guter Lehrer, eine gute Ärztin.",
+   "pattern": "sein + ein/eine + adjective + profession",
+   "examples": [
+    {
+     "tl": "Er ist ein guter Lehrer und sehr geduldig.",
+     "en": "He is a good teacher and very patient."
+    },
+    {
+     "tl": "Ich bin Lehrer, aber mein Bruder ist ein guter Lehrer.",
+     "en": "I am a teacher, but my brother is a good teacher."
+    }
+   ],
+   "note": "The article choice in full belongs to the articles topic; here just meet the pair: no article plain, article with an adjective."
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Ich bin Hunger nach dem langen Lauf.",
+   "right": {
+    "tl": "Ich habe Hunger nach dem langen Lauf.",
+    "en": "I am hungry after the long run."
+   },
+   "why": "Hunger is a noun you have in German, however English phrases it: ich habe Hunger."
+  },
+  {
+   "wrong": "Mein Bruder hat zwanzig Jahre alt.",
+   "right": {
+    "tl": "Mein Bruder ist zwanzig Jahre alt.",
+    "en": "My brother is twenty years old."
+   },
+   "why": "Age takes sein in German; haben for age is the French and Spanish pattern."
+  },
+  {
+   "wrong": "Er bekommt Arzt nach dem Studium.",
+   "right": {
+    "tl": "Er wird Arzt nach dem Studium.",
+    "en": "He is becoming a doctor after his studies."
+   },
+   "why": "Bekommen means receive a thing. Becoming a doctor is Arzt werden."
+  },
+  {
+   "wrong": "Du habst einen Bruder in Berlin.",
+   "right": {
+    "tl": "Du hast einen Bruder in Berlin.",
+    "en": "You have a brother in Berlin."
+   },
+   "why": "Hast and hat drop the b of haben: du hast, er hat."
+  },
+  {
+   "wrong": "Ihr sind zu spät für den Zug.",
+   "right": {
+    "tl": "Ihr seid zu spät für den Zug.",
+    "en": "You are late for the train."
+   },
+   "why": "Ihr takes seid; sind belongs to wir and to sie/Sie."
+  },
+  {
+   "wrong": "Die Leute ist schon am Bahnhof.",
+   "right": {
+    "tl": "Die Leute sind schon am Bahnhof.",
+    "en": "The people are already at the station."
+   },
+   "why": "Die Leute is plural, so the verb is sind, not ist."
+  },
+  {
+   "wrong": "Sie ist Angst vor dem großen Hund.",
+   "right": {
+    "tl": "Sie hat Angst vor dem großen Hund.",
+    "en": "She is afraid of the big dog."
+   },
+   "why": "Angst is a noun with haben: sie hat Angst, like Hunger and Durst."
+  },
+  {
+   "wrong": "Es ist langsam kalt hier draußen.",
+   "right": {
+    "tl": "Es wird langsam kalt hier draußen.",
+    "en": "It is slowly getting cold out here."
+   },
+   "why": "Langsam marks a change, and change is werden: es wird kalt. Ist would state a fact, not a change."
+  }
+ ],
+ "cheat": [
+  "sein: ich bin, du bist, er ist, wir sind, ihr seid, sie/Sie sind.",
+  "haben: ich habe, du hast, er hat, wir haben, ihr habt, sie/Sie haben.",
+  "werden: ich werde, du wirst, er wird, wir werden, ihr werdet, sie/Sie werden.",
+  "Hunger, Durst, Angst, Zeit, Recht, Glück, Fieber: haben, not sein.",
+  "Age and profession take sein with no article: er ist zwanzig, sie ist Ärztin.",
+  "With an adjective the article returns: er ist ein guter Lehrer.",
+  "Bekommen is receive a thing; become is werden."
+ ]
+}

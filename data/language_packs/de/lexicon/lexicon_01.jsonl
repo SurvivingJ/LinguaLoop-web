@@ -1,0 +1,500 @@
+{"lemma": "die", "pos": "determiner", "level": "A1", "zipf": 7.48, "hint": "the (definite article, feminine nominative singular / plural)", "rank": 1}
+{"lemma": "der", "pos": "determiner", "level": "A1", "zipf": 7.46, "hint": "the (definite article, masculine nominative)", "rank": 2}
+{"lemma": "und", "pos": "conjunction", "level": "A1", "zipf": 7.42, "hint": "and", "rank": 3}
+{"lemma": "in", "pos": "preposition", "level": "A1", "zipf": 7.24, "hint": "in, into, at", "rank": 4}
+{"lemma": "das", "pos": "determiner", "level": "A1", "zipf": 7.16, "hint": "the (definite article, neuter nominative/accusative)", "rank": 5}
+{"lemma": "ich", "pos": "pronoun", "level": "A1", "zipf": 7.08, "hint": "I", "rank": 6}
+{"lemma": "sein", "pos": "verb", "level": "A1", "zipf": 7.08, "hint": "to be", "rank": 7}
+{"lemma": "nicht", "pos": "adverb", "level": "A1", "zipf": 7.01, "hint": "not", "rank": 8}
+{"lemma": "zu", "pos": "preposition", "level": "A1", "zipf": 7.01, "hint": "to, at; too", "rank": 9}
+{"lemma": "den", "drop": true, "reason": "inflected form of der/die/das (masculine accusative / dative plural)"}
+{"lemma": "von", "pos": "preposition", "level": "A1", "zipf": 6.99, "hint": "from, of, by", "rank": 11}
+{"lemma": "mit", "pos": "preposition", "level": "A1", "zipf": 6.98, "hint": "with; by (transport)", "rank": 12}
+{"lemma": "es", "pos": "pronoun", "level": "A1", "zipf": 6.94, "hint": "it", "rank": 13}
+{"lemma": "ein", "pos": "determiner", "level": "A1", "zipf": 6.91, "hint": "a, an (indefinite article); one", "rank": 14}
+{"lemma": "auf", "pos": "preposition", "level": "A1", "zipf": 6.89, "hint": "on, onto; at, in", "rank": 15}
+{"lemma": "für", "pos": "preposition", "level": "A1", "zipf": 6.88, "hint": "for", "rank": 16}
+{"lemma": "im", "drop": true, "reason": "contraction of in + dem"}
+{"lemma": "sie", "pos": "pronoun", "level": "A1", "zipf": 6.82, "hint": "she; they (capitalised Sie = you, formal)", "rank": 18}
+{"lemma": "eine", "drop": true, "reason": "inflected form of ein (feminine nominative/accusative)"}
+{"lemma": "sich", "pos": "pronoun", "level": "A1", "zipf": 6.79, "hint": "oneself, himself/herself/themselves (reflexive)", "rank": 20}
+{"lemma": "auch", "pos": "adverb", "level": "A1", "zipf": 6.78, "hint": "also, too", "rank": 21}
+{"lemma": "dem", "drop": true, "reason": "inflected form of der/das (dative)"}
+{"lemma": "des", "drop": true, "reason": "inflected form of der/das (genitive)"}
+{"lemma": "als", "pos": "conjunction", "level": "A1", "zipf": 6.71, "hint": "as, than; when (in the past)", "rank": 24}
+{"lemma": "er", "pos": "pronoun", "level": "A1", "zipf": 6.71, "hint": "he", "rank": 25}
+{"lemma": "an", "pos": "preposition", "level": "A1", "zipf": 6.69, "hint": "at, on, to", "rank": 26}
+{"lemma": "dass", "pos": "conjunction", "level": "A1", "zipf": 6.69, "hint": "that (introducing a clause)", "rank": 27}
+{"lemma": "so", "pos": "adverb", "level": "A1", "zipf": 6.69, "hint": "so, like this; as ... as", "rank": 28}
+{"lemma": "bei", "pos": "preposition", "level": "A1", "zipf": 6.66, "hint": "at, near, with (at someone's place)", "rank": 29}
+{"lemma": "wie", "pos": "adverb", "level": "A1", "zipf": 6.65, "hint": "how; as, like", "rank": 30}
+{"lemma": "aber", "pos": "conjunction", "level": "A1", "zipf": 6.63, "hint": "but", "rank": 31}
+{"lemma": "aus", "pos": "preposition", "level": "A1", "zipf": 6.6, "hint": "from, out of", "rank": 32}
+{"lemma": "haben", "pos": "verb", "level": "A1", "zipf": 6.6, "hint": "to have", "rank": 33}
+{"lemma": "sind", "drop": true, "reason": "inflected form of sein (present plural)"}
+{"lemma": "nach", "pos": "preposition", "level": "A1", "zipf": 6.56, "hint": "after; to (a place); according to", "rank": 35}
+{"lemma": "noch", "pos": "adverb", "level": "A1", "zipf": 6.55, "hint": "still, yet; another", "rank": 36}
+{"lemma": "wir", "pos": "pronoun", "level": "A1", "zipf": 6.54, "hint": "we", "rank": 37}
+{"lemma": "du", "pos": "pronoun", "level": "A1", "zipf": 6.53, "hint": "you (singular, informal)", "rank": 38}
+{"lemma": "war", "drop": true, "reason": "past-tense form of sein"}
+{"lemma": "nur", "pos": "adverb", "level": "A1", "zipf": 6.52, "hint": "only, just", "rank": 40}
+{"lemma": "wenn", "pos": "conjunction", "level": "A1", "zipf": 6.51, "hint": "if, when", "rank": 41}
+{"lemma": "oder", "pos": "conjunction", "level": "A1", "zipf": 6.5, "hint": "or", "rank": 42}
+{"lemma": "werden", "pos": "verb", "level": "A1", "zipf": 6.5, "hint": "to become; will (future/passive auxiliary)", "rank": 43}
+{"lemma": "was", "pos": "pronoun", "level": "A1", "zipf": 6.49, "hint": "what", "rank": 44}
+{"lemma": "werden", "drop": true, "reason": "duplicate form of werden, already kept at rank 43"}
+{"lemma": "einen", "drop": true, "reason": "inflected form of ein (masculine accusative)"}
+{"lemma": "am", "drop": true, "reason": "contraction of an + dem"}
+{"lemma": "man", "pos": "pronoun", "level": "A1", "zipf": 6.46, "hint": "one, people, you (indefinite pronoun)", "rank": 48}
+{"lemma": "um", "pos": "preposition", "level": "A1", "zipf": 6.46, "hint": "around; at (time); for", "rank": 49}
+{"lemma": "haben", "drop": true, "reason": "duplicate form of haben, already kept at rank 33"}
+{"lemma": "einer", "drop": true, "reason": "inflected form of ein"}
+{"lemma": "zum", "drop": true, "reason": "contraction of zu + dem"}
+{"lemma": "können", "pos": "verb", "level": "A1", "zipf": 6.4, "hint": "can, to be able to", "rank": 53}
+{"lemma": "über", "pos": "preposition", "level": "A1", "zipf": 6.39, "hint": "over, above; about; across", "rank": 54}
+{"lemma": "da", "pos": "adverb", "level": "A1", "zipf": 6.37, "hint": "there; then", "rank": 55}
+{"lemma": "dann", "pos": "adverb", "level": "A1", "zipf": 6.35, "hint": "then", "rank": 56}
+{"lemma": "einem", "drop": true, "reason": "inflected form of ein (dative)"}
+{"lemma": "schon", "pos": "adverb", "level": "A1", "zipf": 6.34, "hint": "already; yet", "rank": 58}
+{"lemma": "habe", "drop": true, "reason": "inflected form of haben"}
+{"lemma": "ja", "pos": "adverb", "level": "A1", "zipf": 6.33, "hint": "yes", "rank": 60}
+{"lemma": "mehr", "pos": "adverb", "level": "A1", "zipf": 6.33, "hint": "more", "rank": 61}
+{"lemma": "mir", "drop": true, "reason": "inflected form of ich (dative)"}
+{"lemma": "sein", "drop": true, "reason": "duplicate form of sein, already kept at rank 7"}
+{"lemma": "vor", "pos": "preposition", "level": "A1", "zipf": 6.31, "hint": "before, in front of; ago", "rank": 64}
+{"lemma": "mal", "pos": "adverb", "level": "A2", "zipf": 6.28, "hint": "once; just (softening particle in requests)", "rank": 65}
+{"lemma": "zur", "drop": true, "reason": "contraction of zu + der"}
+{"lemma": "durch", "pos": "preposition", "level": "A1", "zipf": 6.26, "hint": "through, by", "rank": 67}
+{"lemma": "hier", "pos": "adverb", "level": "A1", "zipf": 6.26, "hint": "here", "rank": 68}
+{"lemma": "mich", "drop": true, "reason": "inflected form of ich (accusative)"}
+{"lemma": "bis", "pos": "preposition", "level": "A1", "zipf": 6.23, "hint": "until, up to", "rank": 70}
+{"lemma": "doch", "pos": "adverb", "level": "A2", "zipf": 6.22, "hint": "yet, after all; yes (contradicting a negative)", "rank": 71}
+{"lemma": "ihr", "pos": "pronoun", "level": "A1", "zipf": 6.22, "hint": "you (plural, informal)", "rank": 72}
+{"lemma": "immer", "pos": "adverb", "level": "A1", "zipf": 6.21, "hint": "always", "rank": 73}
+{"lemma": "jetzt", "pos": "adverb", "level": "A1", "zipf": 6.21, "hint": "now", "rank": 74}
+{"lemma": "dieser", "pos": "determiner", "level": "A1", "zipf": 6.2, "hint": "this, these (demonstrative)", "rank": 75}
+{"lemma": "wurde", "drop": true, "reason": "past-tense form of werden"}
+{"lemma": "wieder", "pos": "adverb", "level": "A1", "zipf": 6.18, "hint": "again", "rank": 77}
+{"lemma": "kein", "pos": "determiner", "level": "A1", "zipf": 6.16, "hint": "no, not any, not a", "rank": 78}
+{"lemma": "alle", "pos": "determiner", "level": "A1", "zipf": 6.15, "hint": "all", "rank": 79}
+{"lemma": "sehr", "pos": "adverb", "level": "A1", "zipf": 6.14, "hint": "very", "rank": 80}
+{"lemma": "können", "drop": true, "reason": "duplicate form of können, already kept at rank 53"}
+{"lemma": "müssen", "pos": "verb", "level": "A1", "zipf": 6.12, "hint": "must, to have to", "rank": 82}
+{"lemma": "uns", "drop": true, "reason": "inflected form of wir (accusative/dative)"}
+{"lemma": "bin", "drop": true, "reason": "inflected form of sein"}
+{"lemma": "unter", "pos": "preposition", "level": "A1", "zipf": 6.1, "hint": "under, below; among", "rank": 85}
+{"lemma": "vom", "drop": true, "reason": "contraction of von + dem"}
+{"lemma": "gut", "pos": "adjective", "level": "A1", "zipf": 6.09, "hint": "good", "rank": 87}
+{"lemma": "geben", "pos": "verb", "level": "A1", "zipf": 6.06, "hint": "to give; es gibt = there is/are", "rank": 88}
+{"lemma": "hatte", "drop": true, "reason": "past-tense form of haben"}
+{"lemma": "ihr", "pos": "determiner", "level": "A1", "zipf": 6.06, "hint": "her, their (possessive determiner)", "rank": 90}
+{"lemma": "dieser", "drop": true, "reason": "inflected form of dieser, already kept at rank 75"}
+{"lemma": "gegen", "pos": "preposition", "level": "A2", "zipf": 6.03, "hint": "against; around (time)", "rank": 92}
+{"lemma": "sein", "pos": "determiner", "level": "A1", "zipf": 6.03, "hint": "his, its (possessive determiner)", "rank": 93}
+{"lemma": "alles", "pos": "pronoun", "level": "A1", "zipf": 6.02, "hint": "everything", "rank": 94}
+{"lemma": "also", "pos": "adverb", "level": "A2", "zipf": 6.0, "hint": "so, therefore; well then", "rank": 95}
+{"lemma": "gehen", "pos": "verb", "level": "A1", "zipf": 6.0, "hint": "to go, walk; to be (how things are going)", "rank": 96}
+{"lemma": "viel", "pos": "determiner", "level": "A1", "zipf": 6.0, "hint": "much, many", "rank": 97}
+{"lemma": "Zeit", "pos": "noun", "level": "A1", "zipf": 5.99, "hint": "time; period", "rank": 98}
+{"lemma": "ab", "pos": "preposition", "level": "A2", "zipf": 5.98, "hint": "from, starting at (time/place)", "rank": 99}
+{"lemma": "ganz", "pos": "adjective", "level": "A1", "zipf": 5.98, "hint": "whole, entire; quite", "rank": 100}
+{"lemma": "machen", "pos": "verb", "level": "A1", "zipf": 5.98, "hint": "to do, make", "rank": 101}
+{"lemma": "denn", "pos": "conjunction", "level": "A2", "zipf": 5.97, "hint": "because, for; (particle in questions)", "rank": 102}
+{"lemma": "mein", "pos": "determiner", "level": "A1", "zipf": 5.97, "hint": "my (possessive determiner)", "rank": 103}
+{"lemma": "damit", "pos": "conjunction", "level": "A2", "zipf": 5.96, "hint": "so that, in order that; with it", "rank": 104}
+{"lemma": "dir", "drop": true, "reason": "inflected form of du (dative)"}
+{"lemma": "wollen", "pos": "verb", "level": "A1", "zipf": 5.96, "hint": "to want to", "rank": 106}
+{"lemma": "einfach", "pos": "adjective", "level": "A1", "zipf": 5.95, "hint": "simple, easy; simply, just", "rank": 107}
+{"lemma": "ohne", "pos": "preposition", "level": "A1", "zipf": 5.95, "hint": "without", "rank": 108}
+{"lemma": "weil", "pos": "conjunction", "level": "A1", "zipf": 5.95, "hint": "because", "rank": 109}
+{"lemma": "beim", "drop": true, "reason": "contraction of bei + dem"}
+{"lemma": "etwas", "pos": "pronoun", "level": "A1", "zipf": 5.94, "hint": "something; a little", "rank": 111}
+{"lemma": "waren", "drop": true, "reason": "past-tense form of sein (plural)"}
+{"lemma": "zwei", "pos": "numeral", "level": "A1", "zipf": 5.94, "hint": "two", "rank": 113}
+{"lemma": "mein", "drop": true, "reason": "duplicate form of mein, already kept at rank 103"}
+{"lemma": "eines", "drop": true, "reason": "inflected form of ein (genitive/neuter)"}
+{"lemma": "kein", "drop": true, "reason": "duplicate form of kein, already kept at rank 78"}
+{"lemma": "seit", "pos": "preposition", "level": "A2", "zipf": 5.91, "hint": "since, for (duration up to now)", "rank": 117}
+{"lemma": "sollen", "pos": "verb", "level": "A2", "zipf": 5.91, "hint": "should, ought to; to be supposed to", "rank": 118}
+{"lemma": "selbst", "pos": "pronoun", "level": "A2", "zipf": 5.9, "hint": "oneself, himself/herself; even", "rank": 119}
+{"lemma": "wo", "pos": "adverb", "level": "A1", "zipf": 5.9, "hint": "where", "rank": 120}
+{"lemma": "dich", "drop": true, "reason": "inflected form of du (accusative)"}
+{"lemma": "Mensch", "pos": "noun", "level": "A1", "zipf": 5.89, "hint": "person, human being", "rank": 122}
+{"lemma": "hab", "drop": true, "reason": "colloquial shortened form of habe (haben)"}
+{"lemma": "heute", "pos": "adverb", "level": "A1", "zipf": 5.88, "hint": "today", "rank": 124}
+{"lemma": "kommen", "pos": "verb", "level": "A1", "zipf": 5.88, "hint": "to come", "rank": 125}
+{"lemma": "nichts", "pos": "pronoun", "level": "A1", "zipf": 5.88, "hint": "nothing", "rank": 126}
+{"lemma": "nun", "pos": "adverb", "level": "A2", "zipf": 5.88, "hint": "now; well then", "rank": 127}
+{"lemma": "würde", "drop": true, "reason": "subjunctive form of werden"}
+{"lemma": "leben", "pos": "verb", "level": "A1", "zipf": 5.86, "hint": "to live", "rank": 129}
+{"lemma": "wer", "pos": "pronoun", "level": "A1", "zipf": 5.86, "hint": "who", "rank": 130}
+{"lemma": "macht", "drop": true, "reason": "inflected form of machen"}
+{"lemma": "andere", "pos": "adjective", "level": "A1", "zipf": 5.84, "hint": "other, different; others", "rank": 132}
+{"lemma": "deutschland", "drop": true, "reason": "proper name (country)"}
+{"lemma": "ihm", "drop": true, "reason": "inflected form of er/es (dative)"}
+{"lemma": "Jahr", "pos": "noun", "level": "A1", "zipf": 5.84, "hint": "year", "rank": 135}
+{"lemma": "ob", "pos": "conjunction", "level": "A2", "zipf": 5.84, "hint": "whether, if", "rank": 136}
+{"lemma": "ihn", "drop": true, "reason": "inflected form of er (accusative)"}
+{"lemma": "jahren", "drop": true, "reason": "inflected form of Jahr (dative plural)"}
+{"lemma": "seiner", "drop": true, "reason": "inflected form of sein (possessive determiner)"}
+{"lemma": "viele", "drop": true, "reason": "inflected form of viel (plural)"}
+{"lemma": "zwischen", "pos": "preposition", "level": "A2", "zipf": 5.83, "hint": "between, among", "rank": 141}
+{"lemma": "jahre", "drop": true, "reason": "plural form of Jahr"}
+{"lemma": "wäre", "drop": true, "reason": "subjunctive form of sein"}
+{"lemma": "diesem", "drop": true, "reason": "inflected form of dieser (dative)"}
+{"lemma": "dieses", "drop": true, "reason": "inflected form of dieser (genitive/neuter)"}
+{"lemma": "wurden", "drop": true, "reason": "past-tense form of werden (plural)"}
+{"lemma": "dabei", "pos": "adverb", "level": "A2", "zipf": 5.8, "hint": "at the same time; present, there; in the process", "rank": 147}
+{"lemma": "a", "drop": true, "reason": "single letter / foreign fragment, not a German word"}
+{"lemma": "dort", "pos": "adverb", "level": "A1", "zipf": 5.78, "hint": "there, over there", "rank": 149}
+{"lemma": "müssen", "drop": true, "reason": "duplicate form of müssen, already kept at rank 82"}
+{"lemma": "gerade", "pos": "adverb", "level": "A2", "zipf": 5.77, "hint": "just now, right now; straight", "rank": 151}
+{"lemma": "neu", "pos": "adjective", "level": "A1", "zipf": 5.77, "hint": "new", "rank": 152}
+{"lemma": "sondern", "pos": "conjunction", "level": "A2", "zipf": 5.77, "hint": "but rather, but instead (after a negative)", "rank": 153}
+{"lemma": "erst", "pos": "adverb", "level": "A2", "zipf": 5.76, "hint": "only, just; not until", "rank": 154}
+{"lemma": "erste", "pos": "adjective", "level": "A1", "zipf": 5.76, "hint": "first (ordinal)", "rank": 155}
+{"lemma": "ihrer", "drop": true, "reason": "inflected form of ihr (possessive determiner)"}
+{"lemma": "lassen", "pos": "verb", "level": "A2", "zipf": 5.76, "hint": "to let, allow; to leave; to have something done", "rank": 157}
+{"lemma": "sollte", "drop": true, "reason": "subjunctive/past form of sollen"}
+{"lemma": "andere", "drop": true, "reason": "duplicate form of andere, already kept at rank 132"}
+{"lemma": "hast", "drop": true, "reason": "inflected form of haben"}
+{"lemma": "warum", "pos": "adverb", "level": "A1", "zipf": 5.75, "hint": "why", "rank": 161}
+{"lemma": "wissen", "pos": "verb", "level": "A1", "zipf": 5.75, "hint": "to know (a fact)", "rank": 162}
+{"lemma": "weiter", "pos": "adverb", "level": "A2", "zipf": 5.75, "hint": "further, on, onward", "rank": 163}
+{"lemma": "wirklich", "pos": "adverb", "level": "A2", "zipf": 5.75, "hint": "really; real, actual", "rank": 164}
+{"lemma": "ihnen", "drop": true, "reason": "inflected form of sie (dative plural; capitalised Ihnen = formal you)"}
+{"lemma": "ihren", "drop": true, "reason": "inflected form of ihr (possessive determiner)"}
+{"lemma": "s", "drop": true, "reason": "single letter / abbreviation fragment"}
+{"lemma": "Mann", "pos": "noun", "level": "A1", "zipf": 5.73, "hint": "man; husband", "rank": 168}
+{"lemma": "wohl", "pos": "adverb", "level": "A2", "zipf": 5.73, "hint": "probably; well, comfortably", "rank": 169}
+{"lemma": "drei", "pos": "numeral", "level": "A1", "zipf": 5.72, "hint": "three", "rank": 170}
+{"lemma": "seinen", "drop": true, "reason": "inflected form of sein (possessive determiner)"}
+{"lemma": "vielleicht", "pos": "adverb", "level": "A1", "zipf": 5.72, "hint": "maybe, perhaps", "rank": 172}
+{"lemma": "dazu", "pos": "adverb", "level": "A2", "zipf": 5.71, "hint": "in addition; to that, for that purpose", "rank": 173}
+{"lemma": "diesen", "drop": true, "reason": "inflected form of dieser"}
+{"lemma": "euch", "drop": true, "reason": "inflected form of ihr (accusative/dative plural)"}
+{"lemma": "kommen", "drop": true, "reason": "duplicate form of kommen, already kept at rank 125"}
+{"lemma": "wollen", "drop": true, "reason": "duplicate form of wollen, already kept at rank 106"}
+{"lemma": "bitte", "pos": "interjection", "level": "A1", "zipf": 5.7, "hint": "please; you're welcome, here you are", "rank": 178}
+{"lemma": "hätte", "drop": true, "reason": "subjunctive form of haben"}
+{"lemma": "sei", "drop": true, "reason": "subjunctive/imperative form of sein"}
+{"lemma": "könnte", "drop": true, "reason": "subjunctive form of können"}
+{"lemma": "sehen", "pos": "verb", "level": "A1", "zipf": 5.69, "hint": "to see; to watch", "rank": 182}
+{"lemma": "sowie", "pos": "conjunction", "level": "B1", "zipf": 5.69, "hint": "as well as, and also; as soon as", "rank": 183}
+{"lemma": "Tag", "pos": "noun", "level": "A1", "zipf": 5.69, "hint": "day", "rank": 184}
+{"lemma": "berlin", "drop": true, "reason": "proper name (city)"}
+{"lemma": "dafür", "pos": "adverb", "level": "A2", "zipf": 5.68, "hint": "for it/that; in favour of it", "rank": 186}
+{"lemma": "ins", "drop": true, "reason": "contraction of in + das"}
+{"lemma": "sagen", "pos": "verb", "level": "A1", "zipf": 5.68, "hint": "to say, tell", "rank": 188}
+{"lemma": "stehen", "pos": "verb", "level": "A1", "zipf": 5.68, "hint": "to stand; to be written, be located", "rank": 189}
+{"lemma": "während", "pos": "preposition", "level": "B1", "zipf": 5.68, "hint": "during (also conjunction: while)", "rank": 190}
+{"lemma": "bereits", "pos": "adverb", "level": "B1", "zipf": 5.67, "hint": "already (formal)", "rank": 191}
+{"lemma": "deutsch", "pos": "adjective", "level": "A1", "zipf": 5.67, "hint": "German", "rank": 192}
+{"lemma": "Ende", "pos": "noun", "level": "A1", "zipf": 5.67, "hint": "end", "rank": 193}
+{"lemma": "nie", "pos": "adverb", "level": "A1", "zipf": 5.67, "hint": "never", "rank": 194}
+{"lemma": "Uhr", "pos": "noun", "level": "A1", "zipf": 5.67, "hint": "clock, watch; o'clock", "rank": 195}
+{"lemma": "Weg", "pos": "noun", "level": "A1", "zipf": 5.67, "hint": "way, path, route", "rank": 196}
+{"lemma": "wegen", "pos": "preposition", "level": "B1", "zipf": 5.67, "hint": "because of", "rank": 197}
+{"lemma": "besser", "drop": true, "reason": "comparative form of gut"}
+{"lemma": "einmal", "pos": "adverb", "level": "A1", "zipf": 5.66, "hint": "once, one time", "rank": 199}
+{"lemma": "Frau", "pos": "noun", "level": "A1", "zipf": 5.66, "hint": "woman; wife; Mrs/Ms", "rank": 200}
+{"lemma": "Stadt", "pos": "noun", "level": "A1", "zipf": 5.66, "hint": "city, town", "rank": 201}
+{"lemma": "Welt", "pos": "noun", "level": "A2", "zipf": 5.66, "hint": "world", "rank": 202}
+{"lemma": "d", "drop": true, "reason": "single letter / abbreviation fragment"}
+{"lemma": "gehen", "drop": true, "reason": "duplicate form of gehen, already kept at rank 96"}
+{"lemma": "gemacht", "drop": true, "reason": "past participle of machen"}
+{"lemma": "genau", "pos": "adverb", "level": "A2", "zipf": 5.65, "hint": "exactly; exact, precise", "rank": 206}
+{"lemma": "danke", "pos": "interjection", "level": "A1", "zipf": 5.64, "hint": "thank you, thanks", "rank": 207}
+{"lemma": "gar", "pos": "adverb", "level": "B1", "zipf": 5.64, "hint": "at all, even (gar nicht = not at all)", "rank": 208}
+{"lemma": "konnte", "drop": true, "reason": "past-tense form of können"}
+{"lemma": "Leute", "pos": "noun", "level": "A1", "zipf": 5.63, "hint": "people", "rank": 210}
+{"lemma": "neuen", "drop": true, "reason": "inflected form of neu"}
+{"lemma": "seinem", "drop": true, "reason": "inflected form of sein (possessive determiner, dative)"}
+{"lemma": "unser", "pos": "determiner", "level": "A1", "zipf": 5.63, "hint": "our (possessive determiner)", "rank": 213}
+{"lemma": "dies", "drop": true, "reason": "short inflected form of dieser (neuter)"}
+{"lemma": "etwa", "pos": "adverb", "level": "A2", "zipf": 5.62, "hint": "about, approximately; perhaps", "rank": 215}
+{"lemma": "jeder", "pos": "determiner", "level": "A2", "zipf": 5.62, "hint": "each, every; everyone", "rank": 216}
+{"lemma": "natürlich", "pos": "adverb", "level": "A2", "zipf": 5.62, "hint": "of course; naturally", "rank": 217}
+{"lemma": "the", "drop": true, "reason": "English word in the frequency list, not German"}
+{"lemma": "bist", "drop": true, "reason": "inflected form of sein"}
+{"lemma": "gute", "drop": true, "reason": "inflected form of gut"}
+{"lemma": "Recht", "pos": "noun", "level": "B1", "zipf": 5.61, "hint": "right, law; justice", "rank": 221}
+{"lemma": "finden", "pos": "verb", "level": "A1", "zipf": 5.6, "hint": "to find; to think, consider (opinion)", "rank": 222}
+{"lemma": "geben", "drop": true, "reason": "duplicate form of geben, already kept at rank 88"}
+{"lemma": "Kind", "pos": "noun", "level": "A1", "zipf": 5.6, "hint": "child", "rank": 224}
+{"lemma": "m", "drop": true, "reason": "single letter / abbreviation fragment"}
+{"lemma": "werde", "drop": true, "reason": "inflected form of werden"}
+{"lemma": "Geld", "pos": "noun", "level": "A1", "zipf": 5.59, "hint": "money", "rank": 227}
+{"lemma": "gleich", "pos": "adjective", "level": "A2", "zipf": 5.59, "hint": "same, equal; right away", "rank": 228}
+{"lemma": "keinen", "drop": true, "reason": "inflected form of kein"}
+{"lemma": "lang", "pos": "adjective", "level": "A1", "zipf": 5.59, "hint": "long; for a long time", "rank": 230}
+{"lemma": "sagt", "drop": true, "reason": "inflected form of sagen"}
+{"lemma": "Teil", "pos": "noun", "level": "A2", "zipf": 5.59, "hint": "part, piece", "rank": 232}
+{"lemma": "allem", "drop": true, "reason": "inflected form of alle (dative)"}
+{"lemma": "beide", "pos": "determiner", "level": "A2", "zipf": 5.58, "hint": "both", "rank": 234}
+{"lemma": "davon", "pos": "adverb", "level": "A2", "zipf": 5.58, "hint": "of/from it, about it; away from it", "rank": 235}
+{"lemma": "eigentlich", "pos": "adverb", "level": "B1", "zipf": 5.58, "hint": "actually, really; actual", "rank": 236}
+{"lemma": "fast", "pos": "adverb", "level": "A2", "zipf": 5.58, "hint": "almost, nearly", "rank": 237}
+{"lemma": "richtig", "pos": "adjective", "level": "A1", "zipf": 5.58, "hint": "right, correct, proper", "rank": 238}
+{"lemma": "tun", "pos": "verb", "level": "A2", "zipf": 5.58, "hint": "to do", "rank": 239}
+{"lemma": "Arbeit", "pos": "noun", "level": "A1", "zipf": 5.57, "hint": "work, job", "rank": 240}
+{"lemma": "de", "drop": true, "reason": "foreign fragment, not a German word"}
+{"lemma": "denen", "drop": true, "reason": "inflected form of der/die/das (dative plural, demonstrative/relative)"}
+{"lemma": "deutsche", "drop": true, "reason": "inflected form of deutsch"}
+{"lemma": "erste", "drop": true, "reason": "duplicate form of erste, already kept at rank 155"}
+{"lemma": "Frage", "pos": "noun", "level": "A1", "zipf": 5.57, "hint": "question", "rank": 245}
+{"lemma": "meiner", "drop": true, "reason": "inflected form of mein (possessive determiner)"}
+{"lemma": "sieht", "drop": true, "reason": "inflected form of sehen"}
+{"lemma": "zurück", "pos": "adverb", "level": "A1", "zipf": 5.57, "hint": "back, backwards", "rank": 248}
+{"lemma": "dein", "pos": "determiner", "level": "A1", "zipf": 5.56, "hint": "your (singular informal, possessive determiner)", "rank": 249}
+{"lemma": "jedoch", "pos": "adverb", "level": "B1", "zipf": 5.56, "hint": "however, though", "rank": 250}
+{"lemma": "klar", "pos": "adjective", "level": "A2", "zipf": 5.56, "hint": "clear; of course, sure", "rank": 251}
+{"lemma": "Paar", "pos": "noun", "level": "A2", "zipf": 5.56, "hint": "pair; ein paar = a few, a couple", "rank": 252}
+{"lemma": "groß", "pos": "adjective", "level": "A1", "zipf": 5.55, "hint": "big, large, tall", "rank": 253}
+{"lemma": "grossen", "drop": true, "reason": "inflected form of groß"}
+{"lemma": "liegen", "pos": "verb", "level": "A1", "zipf": 5.55, "hint": "to lie, be located", "rank": 255}
+{"lemma": "welcher", "pos": "determiner", "level": "A1", "zipf": 5.55, "hint": "which, what (also relative pronoun)", "rank": 256}
+{"lemma": "wissen", "drop": true, "reason": "duplicate form of wissen, already kept at rank 162"}
+{"lemma": "zusammen", "pos": "adverb", "level": "A1", "zipf": 5.55, "hint": "together", "rank": 258}
+{"lemma": "einige", "pos": "determiner", "level": "A2", "zipf": 5.54, "hint": "some, several, a few", "rank": 259}
+{"lemma": "Fall", "pos": "noun", "level": "A2", "zipf": 5.54, "hint": "case, instance; fall", "rank": 260}
+{"lemma": "gab", "drop": true, "reason": "past-tense form of geben"}
+{"lemma": "i", "drop": true, "reason": "single letter / foreign fragment"}
+{"lemma": "kannst", "drop": true, "reason": "inflected form of können"}
+{"lemma": "sicher", "pos": "adjective", "level": "A2", "zipf": 5.54, "hint": "sure, certain; safe, secure", "rank": 264}
+{"lemma": "e", "drop": true, "reason": "single letter / abbreviation fragment"}
+{"lemma": "frauen", "drop": true, "reason": "plural form of Frau"}
+{"lemma": "ihrem", "drop": true, "reason": "inflected form of ihr (possessive determiner, dative)"}
+{"lemma": "kam", "drop": true, "reason": "past-tense form of kommen"}
+{"lemma": "allen", "drop": true, "reason": "inflected form of alle"}
+{"lemma": "darauf", "pos": "adverb", "level": "A2", "zipf": 5.52, "hint": "on it/that; after that", "rank": 270}
+{"lemma": "hatten", "drop": true, "reason": "past-tense form of haben (plural)"}
+{"lemma": "letzte", "pos": "adjective", "level": "A2", "zipf": 5.52, "hint": "last, final", "rank": 272}
+{"lemma": "meinen", "pos": "verb", "level": "B1", "zipf": 5.52, "hint": "to mean, think, be of the opinion", "rank": 273}
+{"lemma": "nein", "pos": "adverb", "level": "A1", "zipf": 5.52, "hint": "no", "rank": 274}
+{"lemma": "schön", "pos": "adjective", "level": "A1", "zipf": 5.52, "hint": "beautiful, nice, lovely", "rank": 275}
+{"lemma": "sogar", "pos": "adverb", "level": "B1", "zipf": 5.52, "hint": "even (emphasis)", "rank": 276}
+{"lemma": "vielen", "drop": true, "reason": "inflected form of viel (dative plural)"}
+{"lemma": "worden", "drop": true, "reason": "past participle form of werden"}
+{"lemma": "zwar", "pos": "adverb", "level": "B1", "zipf": 5.52, "hint": "indeed, admittedly (zwar ... aber = although ... but)", "rank": 279}
+{"lemma": "allerdings", "pos": "adverb", "level": "B1", "zipf": 5.51, "hint": "however, though; admittedly", "rank": 280}
+{"lemma": "Art", "pos": "noun", "level": "B1", "zipf": 5.51, "hint": "kind, type; way, manner", "rank": 281}
+{"lemma": "schnell", "pos": "adjective", "level": "A1", "zipf": 5.51, "hint": "fast, quick", "rank": 282}
+{"lemma": "sollen", "drop": true, "reason": "duplicate form of sollen, already kept at rank 118"}
+{"lemma": "u", "drop": true, "reason": "single letter / abbreviation fragment"}
+{"lemma": "dürfen", "pos": "verb", "level": "A2", "zipf": 5.5, "hint": "may, to be allowed to", "rank": 285}
+{"lemma": "jeden", "drop": true, "reason": "inflected form of jeder"}
+{"lemma": "jemand", "pos": "pronoun", "level": "A2", "zipf": 5.5, "hint": "someone, somebody", "rank": 287}
+{"lemma": "später", "pos": "adverb", "level": "A2", "zipf": 5.5, "hint": "later", "rank": 288}
+{"lemma": "stehen", "drop": true, "reason": "duplicate form of stehen, already kept at rank 189"}
+{"lemma": "wollte", "drop": true, "reason": "past-tense form of wollen"}
+{"lemma": "ganze", "drop": true, "reason": "inflected form of ganz"}
+{"lemma": "gern", "pos": "adverb", "level": "A1", "zipf": 5.49, "hint": "gladly, with pleasure; to like doing something", "rank": 292}
+{"lemma": "möchten", "pos": "verb", "level": "A1", "zipf": 5.49, "hint": "would like", "rank": 293}
+{"lemma": "Seite", "pos": "noun", "level": "A2", "zipf": 5.49, "hint": "page; side", "rank": 294}
+{"lemma": "Spiel", "pos": "noun", "level": "A2", "zipf": 5.49, "hint": "game, match, play", "rank": 295}
+{"lemma": "weitere", "drop": true, "reason": "inflected form of weiter (further/additional)"}
+{"lemma": "wenig", "pos": "determiner", "level": "A1", "zipf": 5.49, "hint": "little, few", "rank": 297}
+{"lemma": "b", "drop": true, "reason": "single letter / abbreviation fragment"}
+{"lemma": "heißen", "pos": "verb", "level": "A1", "zipf": 5.48, "hint": "to be called; to mean", "rank": 299}
+{"lemma": "Liebe", "pos": "noun", "level": "A2", "zipf": 5.48, "hint": "love", "rank": 300}
+{"lemma": "oft", "pos": "adverb", "level": "A1", "zipf": 5.48, "hint": "often", "rank": 301}
+{"lemma": "sagte", "drop": true, "reason": "past-tense form of sagen"}
+{"lemma": "fragen", "pos": "verb", "level": "A1", "zipf": 5.47, "hint": "to ask", "rank": 303}
+{"lemma": "Land", "pos": "noun", "level": "A1", "zipf": 5.47, "hint": "country; land, countryside; federal state", "rank": 304}
+{"lemma": "neben", "pos": "preposition", "level": "A2", "zipf": 5.47, "hint": "next to, beside; in addition to", "rank": 305}
+{"lemma": "statt", "pos": "preposition", "level": "B1", "zipf": 5.47, "hint": "instead of", "rank": 306}
+{"lemma": "dein", "drop": true, "reason": "duplicate form of dein, already kept at rank 249"}
+{"lemma": "gehört", "drop": true, "reason": "past participle of hören (also inflected form of gehören)"}
+{"lemma": "lässt", "drop": true, "reason": "inflected form of lassen"}
+{"lemma": "Platz", "pos": "noun", "level": "A1", "zipf": 5.46, "hint": "place, seat; square; space, room", "rank": 310}
+{"lemma": "besonders", "pos": "adverb", "level": "A2", "zipf": 5.45, "hint": "especially, particularly", "rank": 311}
+{"lemma": "Geschichte", "pos": "noun", "level": "A2", "zipf": 5.45, "hint": "history; story", "rank": 312}
+{"lemma": "ne", "drop": true, "reason": "colloquial fragment (shortened eine / nein)"}
+{"lemma": "nehmen", "pos": "verb", "level": "A1", "zipf": 5.45, "hint": "to take", "rank": 314}
+{"lemma": "of", "drop": true, "reason": "English word in the frequency list, not German"}
+{"lemma": "darüber", "pos": "adverb", "level": "A2", "zipf": 5.44, "hint": "about it/that; over/above it", "rank": 316}
+{"lemma": "deren", "drop": true, "reason": "inflected form of der/die/das (genitive plural, demonstrative/relative)"}
+{"lemma": "hin", "pos": "adverb", "level": "A2", "zipf": 5.44, "hint": "there, towards there; down, along", "rank": 318}
+{"lemma": "vier", "pos": "numeral", "level": "A1", "zipf": 5.44, "hint": "four", "rank": 319}
+{"lemma": "gesagt", "drop": true, "reason": "past participle of sagen"}
+{"lemma": "guten", "drop": true, "reason": "inflected form of gut"}
+{"lemma": "kurz", "pos": "adjective", "level": "A1", "zipf": 5.43, "hint": "short, brief", "rank": 322}
+{"lemma": "meinem", "drop": true, "reason": "inflected form of mein (possessive determiner, dative)"}
+{"lemma": "morgen", "pos": "adverb", "level": "A1", "zipf": 5.43, "hint": "tomorrow", "rank": 324}
+{"lemma": "sonst", "pos": "adverb", "level": "A2", "zipf": 5.43, "hint": "otherwise; else, usually", "rank": 325}
+{"lemma": "unser", "drop": true, "reason": "duplicate form of unser, already kept at rank 213"}
+{"lemma": "bekommen", "pos": "verb", "level": "A2", "zipf": 5.42, "hint": "to get, receive", "rank": 327}
+{"lemma": "bzw", "drop": true, "reason": "abbreviation of beziehungsweise"}
+{"lemma": "Euro", "pos": "noun", "level": "A1", "zipf": 5.42, "hint": "euro (currency)", "rank": 329}
+{"lemma": "gesehen", "drop": true, "reason": "past participle of sehen"}
+{"lemma": "klein", "pos": "adjective", "level": "A1", "zipf": 5.42, "hint": "small, little", "rank": 331}
+{"lemma": "spielen", "pos": "verb", "level": "A1", "zipf": 5.42, "hint": "to play", "rank": 332}
+{"lemma": "weniger", "drop": true, "reason": "comparative form of wenig"}
+{"lemma": "c", "drop": true, "reason": "single letter / abbreviation fragment"}
+{"lemma": "Familie", "pos": "noun", "level": "A1", "zipf": 5.41, "hint": "family", "rank": 335}
+{"lemma": "ging", "drop": true, "reason": "past-tense form of gehen"}
+{"lemma": "Haus", "pos": "noun", "level": "A1", "zipf": 5.41, "hint": "house, home", "rank": 337}
+{"lemma": "sollten", "drop": true, "reason": "subjunctive/past form of sollen (plural)"}
+{"lemma": "arbeiten", "pos": "verb", "level": "A1", "zipf": 5.4, "hint": "to work", "rank": 339}
+{"lemma": "Bild", "pos": "noun", "level": "A2", "zipf": 5.4, "hint": "picture, image, photo", "rank": 340}
+{"lemma": "bleiben", "pos": "verb", "level": "A1", "zipf": 5.4, "hint": "to stay, remain", "rank": 341}
+{"lemma": "eigen", "pos": "adjective", "level": "A2", "zipf": 5.4, "hint": "own (one's own)", "rank": 342}
+{"lemma": "je", "pos": "preposition", "level": "B1", "zipf": 5.4, "hint": "per, each; depending on (je nach); ever", "rank": 343}
+{"lemma": "möglich", "pos": "adjective", "level": "A2", "zipf": 5.4, "hint": "possible", "rank": 344}
+{"lemma": "n", "drop": true, "reason": "single letter / abbreviation fragment"}
+{"lemma": "weit", "pos": "adjective", "level": "A2", "zipf": 5.4, "hint": "far, wide", "rank": 346}
+{"lemma": "deshalb", "pos": "adverb", "level": "A2", "zipf": 5.39, "hint": "therefore, that's why", "rank": 347}
+{"lemma": "eben", "pos": "adverb", "level": "B1", "zipf": 5.39, "hint": "just, exactly; simply (particle)", "rank": 348}
+{"lemma": "gewesen", "drop": true, "reason": "past participle of sein"}
+{"lemma": "glauben", "pos": "verb", "level": "A2", "zipf": 5.39, "hint": "to believe, think", "rank": 350}
+{"lemma": "Minute", "pos": "noun", "level": "A1", "zipf": 5.39, "hint": "minute", "rank": 351}
+{"lemma": "Polizei", "pos": "noun", "level": "A2", "zipf": 5.39, "hint": "police", "rank": 352}
+{"lemma": "außerdem", "pos": "adverb", "level": "B1", "zipf": 5.38, "hint": "besides, in addition, moreover", "rank": 353}
+{"lemma": "beide", "drop": true, "reason": "duplicate form of beide, already kept at rank 234"}
+{"lemma": "findet", "drop": true, "reason": "inflected form of finden"}
+{"lemma": "ganzen", "drop": true, "reason": "inflected form of ganz"}
+{"lemma": "leider", "pos": "adverb", "level": "A2", "zipf": 5.38, "hint": "unfortunately", "rank": 357}
+{"lemma": "musste", "drop": true, "reason": "past-tense form of müssen"}
+{"lemma": "online", "pos": "adjective", "level": "A2", "zipf": 5.38, "hint": "online", "rank": 359}
+{"lemma": "stellen", "pos": "verb", "level": "A2", "zipf": 5.38, "hint": "to put, place (upright); to set; to ask (a question)", "rank": 360}
+{"lemma": "tage", "drop": true, "reason": "plural form of Tag"}
+{"lemma": "Unternehmen", "pos": "noun", "level": "B1", "zipf": 5.38, "hint": "company, business, enterprise", "rank": 362}
+{"lemma": "Woche", "pos": "noun", "level": "A1", "zipf": 5.38, "hint": "week", "rank": 363}
+{"lemma": "würden", "drop": true, "reason": "subjunctive form of werden (plural)"}
+{"lemma": "besten", "drop": true, "reason": "superlative form of gut"}
+{"lemma": "bleiben", "drop": true, "reason": "duplicate form of bleiben, already kept at rank 341"}
+{"lemma": "daher", "pos": "adverb", "level": "B1", "zipf": 5.37, "hint": "therefore; from there", "rank": 367}
+{"lemma": "Grund", "pos": "noun", "level": "B1", "zipf": 5.37, "hint": "reason, cause; ground, bottom", "rank": 368}
+{"lemma": "kaum", "pos": "adverb", "level": "B1", "zipf": 5.37, "hint": "hardly, barely, scarcely", "rank": 369}
+{"lemma": "Name", "pos": "noun", "level": "A1", "zipf": 5.37, "hint": "name", "rank": 370}
+{"lemma": "Problem", "pos": "noun", "level": "A2", "zipf": 5.37, "hint": "problem", "rank": 371}
+{"lemma": "daran", "pos": "adverb", "level": "A2", "zipf": 5.36, "hint": "on/at it; of it (denken an = think of)", "rank": 372}
+{"lemma": "halt", "pos": "adverb", "level": "B1", "zipf": 5.36, "hint": "just, simply (particle)", "rank": 373}
+{"lemma": "Nacht", "pos": "noun", "level": "A1", "zipf": 5.36, "hint": "night", "rank": 374}
+{"lemma": "neu", "drop": true, "reason": "duplicate form of neu, already kept at rank 152"}
+{"lemma": "stand", "drop": true, "reason": "past-tense form of stehen"}
+{"lemma": "Stunde", "pos": "noun", "level": "A1", "zipf": 5.36, "hint": "hour; lesson, class", "rank": 377}
+{"lemma": "Thema", "pos": "noun", "level": "A2", "zipf": 5.36, "hint": "topic, subject, theme", "rank": 378}
+{"lemma": "Beispiel", "pos": "noun", "level": "A2", "zipf": 5.35, "hint": "example; zum Beispiel = for example", "rank": 379}
+{"lemma": "genug", "pos": "adverb", "level": "A2", "zipf": 5.35, "hint": "enough", "rank": 380}
+{"lemma": "allein", "pos": "adverb", "level": "A2", "zipf": 5.34, "hint": "alone; only, solely", "rank": 381}
+{"lemma": "dessen", "drop": true, "reason": "inflected form of der/das (genitive, demonstrative/relative)"}
+{"lemma": "direkt", "pos": "adjective", "level": "A2", "zipf": 5.34, "hint": "direct; directly", "rank": 383}
+{"lemma": "echt", "pos": "adjective", "level": "B1", "zipf": 5.34, "hint": "real, genuine; really", "rank": 384}
+{"lemma": "halten", "pos": "verb", "level": "A2", "zipf": 5.34, "hint": "to hold, keep; to stop; to think of (halten von)", "rank": 385}
+{"lemma": "kleinen", "drop": true, "reason": "inflected form of klein"}
+{"lemma": "Schule", "pos": "noun", "level": "A1", "zipf": 5.34, "hint": "school", "rank": 387}
+{"lemma": "solch", "pos": "determiner", "level": "B1", "zipf": 5.34, "hint": "such", "rank": 388}
+{"lemma": "zeigen", "pos": "verb", "level": "A2", "zipf": 5.34, "hint": "to show, point", "rank": 389}
+{"lemma": "überhaupt", "pos": "adverb", "level": "B1", "zipf": 5.34, "hint": "at all; in general, anyway", "rank": 390}
+{"lemma": "anders", "pos": "adverb", "level": "A2", "zipf": 5.33, "hint": "different, differently, otherwise", "rank": 391}
+{"lemma": "essen", "pos": "verb", "level": "A1", "zipf": 5.33, "hint": "to eat", "rank": 392}
+{"lemma": "lang", "drop": true, "reason": "duplicate form of lang, already kept at rank 230"}
+{"lemma": "usa", "drop": true, "reason": "proper name / abbreviation (country)"}
+{"lemma": "Abend", "pos": "noun", "level": "A1", "zipf": 5.32, "hint": "evening", "rank": 395}
+{"lemma": "dank", "pos": "preposition", "level": "B1", "zipf": 5.32, "hint": "thanks to", "rank": 396}
+{"lemma": "ebenfalls", "pos": "adverb", "level": "B1", "zipf": 5.32, "hint": "also, likewise, as well", "rank": 397}
+{"lemma": "eher", "pos": "adverb", "level": "B1", "zipf": 5.32, "hint": "rather, sooner; more likely", "rank": 398}
+{"lemma": "h", "drop": true, "reason": "single letter / abbreviation fragment"}
+{"lemma": "hinter", "pos": "preposition", "level": "A2", "zipf": 5.32, "hint": "behind", "rank": 400}
+{"lemma": "mögen", "pos": "verb", "level": "A1", "zipf": 5.32, "hint": "to like", "rank": 401}
+{"lemma": "Musik", "pos": "noun", "level": "A1", "zipf": 5.32, "hint": "music", "rank": 402}
+{"lemma": "münchen", "drop": true, "reason": "proper name (city)"}
+{"lemma": "pro", "pos": "preposition", "level": "A2", "zipf": 5.32, "hint": "per, for each; in favour of", "rank": 404}
+{"lemma": "Wasser", "pos": "noun", "level": "A1", "zipf": 5.32, "hint": "water", "rank": 405}
+{"lemma": "alt", "pos": "adjective", "level": "A1", "zipf": 5.31, "hint": "old", "rank": 406}
+{"lemma": "bald", "pos": "adverb", "level": "A2", "zipf": 5.31, "hint": "soon", "rank": 407}
+{"lemma": "erhalten", "pos": "verb", "level": "B1", "zipf": 5.31, "hint": "to receive, get; to preserve, maintain", "rank": 408}
+{"lemma": "Junge", "pos": "noun", "level": "A2", "zipf": 5.31, "hint": "boy, lad", "rank": 409}
+{"lemma": "lieber", "pos": "adverb", "level": "A2", "zipf": 5.31, "hint": "rather, preferably (to prefer)", "rank": 410}
+{"lemma": "nachdem", "pos": "conjunction", "level": "B1", "zipf": 5.31, "hint": "after (subordinate conjunction)", "rank": 411}
+{"lemma": "Ort", "pos": "noun", "level": "A2", "zipf": 5.31, "hint": "place, location, town", "rank": 412}
+{"lemma": "sofort", "pos": "adverb", "level": "A2", "zipf": 5.31, "hint": "immediately, right away", "rank": 413}
+{"lemma": "zweite", "pos": "adjective", "level": "A1", "zipf": 5.31, "hint": "second (ordinal)", "rank": 414}
+{"lemma": "aller", "drop": true, "reason": "inflected form of alle (genitive/plural)"}
+{"lemma": "Auto", "pos": "noun", "level": "A1", "zipf": 5.3, "hint": "car", "rank": 416}
+{"lemma": "bringen", "pos": "verb", "level": "A1", "zipf": 5.3, "hint": "to bring, take", "rank": 417}
+{"lemma": "danach", "pos": "adverb", "level": "A2", "zipf": 5.3, "hint": "after that, afterwards", "rank": 418}
+{"lemma": "deutlich", "pos": "adjective", "level": "B1", "zipf": 5.3, "hint": "clear, distinct, significant", "rank": 419}
+{"lemma": "dr", "drop": true, "reason": "abbreviation (title Doktor)"}
+{"lemma": "finde", "drop": true, "reason": "inflected form of finden"}
+{"lemma": "Hand", "pos": "noun", "level": "A1", "zipf": 5.3, "hint": "hand", "rank": 422}
+{"lemma": "jede", "drop": true, "reason": "inflected form of jeder"}
+{"lemma": "Kopf", "pos": "noun", "level": "A1", "zipf": 5.3, "hint": "head", "rank": 424}
+{"lemma": "männer", "drop": true, "reason": "plural form of Mann"}
+{"lemma": "nächste", "pos": "adjective", "level": "A2", "zipf": 5.3, "hint": "next, nearest", "rank": 426}
+{"lemma": "unserer", "drop": true, "reason": "inflected form of unser (possessive determiner)"}
+{"lemma": "us", "drop": true, "reason": "English word / abbreviation, not German"}
+{"lemma": "damals", "pos": "adverb", "level": "B1", "zipf": 5.29, "hint": "back then, at that time", "rank": 429}
+{"lemma": "endlich", "pos": "adverb", "level": "A2", "zipf": 5.29, "hint": "finally, at last", "rank": 430}
+{"lemma": "eu", "drop": true, "reason": "abbreviation of Europäische Union (proper name)"}
+{"lemma": "fünf", "pos": "numeral", "level": "A1", "zipf": 5.29, "hint": "five", "rank": 432}
+{"lemma": "gefunden", "drop": true, "reason": "past participle of finden"}
+{"lemma": "gelten", "pos": "verb", "level": "B1", "zipf": 5.29, "hint": "to be valid, apply; to be considered", "rank": 434}
+{"lemma": "Person", "pos": "noun", "level": "A1", "zipf": 5.29, "hint": "person", "rank": 435}
+{"lemma": "schwer", "pos": "adjective", "level": "A1", "zipf": 5.29, "hint": "heavy; difficult, hard", "rank": 436}
+{"lemma": "wichtig", "pos": "adjective", "level": "A2", "zipf": 5.29, "hint": "important", "rank": 437}
+{"lemma": "zeigen", "drop": true, "reason": "duplicate form of zeigen, already kept at rank 389"}
+{"lemma": "egal", "pos": "adjective", "level": "B1", "zipf": 5.28, "hint": "doesn't matter, all the same", "rank": 439}
+{"lemma": "Gesellschaft", "pos": "noun", "level": "B1", "zipf": 5.28, "hint": "society; company", "rank": 440}
+{"lemma": "hoch", "pos": "adjective", "level": "A2", "zipf": 5.28, "hint": "high, tall", "rank": 441}
+{"lemma": "letzte", "drop": true, "reason": "duplicate form of letzte, already kept at rank 272"}
+{"lemma": "r", "drop": true, "reason": "single letter / abbreviation fragment"}
+{"lemma": "stark", "pos": "adjective", "level": "A2", "zipf": 5.28, "hint": "strong; heavily, very", "rank": 444}
+{"lemma": "Alter", "pos": "noun", "level": "A2", "zipf": 5.27, "hint": "age", "rank": 445}
+{"lemma": "Anfang", "pos": "noun", "level": "A2", "zipf": 5.27, "hint": "beginning, start", "rank": 446}
+{"lemma": "gegenüber", "pos": "preposition", "level": "B1", "zipf": 5.27, "hint": "opposite, across from; towards, compared with", "rank": 447}
+{"lemma": "kind", "drop": true, "reason": "duplicate form of Kind, already kept at rank 224"}
+{"lemma": "oben", "pos": "adverb", "level": "A2", "zipf": 5.27, "hint": "above, upstairs, at the top", "rank": 449}
+{"lemma": "rund", "pos": "adverb", "level": "B1", "zipf": 5.27, "hint": "around, approximately; round", "rank": 450}
+{"lemma": "spd", "drop": true, "reason": "abbreviation (political party, proper name)"}
+{"lemma": "Straße", "pos": "noun", "level": "A1", "zipf": 5.27, "hint": "street, road", "rank": 452}
+{"lemma": "bekannt", "pos": "adjective", "level": "A2", "zipf": 5.26, "hint": "well-known, famous; familiar", "rank": 453}
+{"lemma": "bisher", "pos": "adverb", "level": "B1", "zipf": 5.26, "hint": "so far, until now", "rank": 454}
+{"lemma": "Eltern", "pos": "noun", "level": "A1", "zipf": 5.26, "hint": "parents", "rank": 455}
+{"lemma": "europa", "drop": true, "reason": "proper name (continent)"}
+{"lemma": "Gott", "pos": "noun", "level": "A2", "zipf": 5.26, "hint": "God, god", "rank": 457}
+{"lemma": "hätten", "drop": true, "reason": "subjunctive form of haben (plural)"}
+{"lemma": "los", "pos": "adjective", "level": "A2", "zipf": 5.26, "hint": "loose, free; happening (was ist los? = what's wrong?)", "rank": 459}
+{"lemma": "Mutter", "pos": "noun", "level": "A1", "zipf": 5.26, "hint": "mother", "rank": 460}
+{"lemma": "wochen", "drop": true, "reason": "plural form of Woche"}
+{"lemma": "Auge", "pos": "noun", "level": "A1", "zipf": 5.25, "hint": "eye", "rank": 462}
+{"lemma": "beste", "drop": true, "reason": "superlative form of gut (inflected)"}
+{"lemma": "brauchen", "pos": "verb", "level": "A1", "zipf": 5.25, "hint": "to need", "rank": 464}
+{"lemma": "denken", "pos": "verb", "level": "A2", "zipf": 5.25, "hint": "to think", "rank": 465}
+{"lemma": "Gruppe", "pos": "noun", "level": "A2", "zipf": 5.25, "hint": "group", "rank": 466}
+{"lemma": "her", "pos": "adverb", "level": "A2", "zipf": 5.25, "hint": "here, towards here; ago (lange her)", "rank": 467}
+{"lemma": "is", "drop": true, "reason": "English word / fragment, not German"}
+{"lemma": "meisten", "drop": true, "reason": "superlative form of viel (most)"}
+{"lemma": "Million", "pos": "noun", "level": "A2", "zipf": 5.25, "hint": "million", "rank": 470}
+{"lemma": "schreiben", "pos": "verb", "level": "A1", "zipf": 5.25, "hint": "to write", "rank": 471}
+{"lemma": "treffen", "pos": "verb", "level": "A2", "zipf": 5.25, "hint": "to meet; to hit", "rank": 472}
+{"lemma": "trotzdem", "pos": "adverb", "level": "B1", "zipf": 5.25, "hint": "nevertheless, despite that, anyway", "rank": 473}
+{"lemma": "Artikel", "pos": "noun", "level": "A2", "zipf": 5.24, "hint": "article (text, grammar); item, product", "rank": 474}
+{"lemma": "bestimmt", "pos": "adverb", "level": "B1", "zipf": 5.24, "hint": "certainly, definitely; certain, specific", "rank": 475}
+{"lemma": "deutsch", "drop": true, "reason": "duplicate form of deutsch, already kept at rank 192"}
+{"lemma": "Folge", "pos": "noun", "level": "B1", "zipf": 5.24, "hint": "consequence, result; episode, series; sequence", "rank": 477}
+{"lemma": "Glück", "pos": "noun", "level": "A2", "zipf": 5.24, "hint": "luck, happiness, good fortune", "rank": 478}
+{"lemma": "Herr", "pos": "noun", "level": "A1", "zipf": 5.24, "hint": "Mr, sir, gentleman, man", "rank": 479}
+{"lemma": "Hilfe", "pos": "noun", "level": "A2", "zipf": 5.24, "hint": "help, assistance", "rank": 480}
+{"lemma": "leicht", "pos": "adjective", "level": "A1", "zipf": 5.24, "hint": "light (weight); easy", "rank": 481}
+{"lemma": "mehrere", "pos": "determiner", "level": "B1", "zipf": 5.24, "hint": "several, multiple", "rank": 482}
+{"lemma": "niemand", "pos": "pronoun", "level": "A2", "zipf": 5.24, "hint": "nobody, no one", "rank": 483}
+{"lemma": "Politik", "pos": "noun", "level": "B1", "zipf": 5.24, "hint": "politics; policy", "rank": 484}
+{"lemma": "Sache", "pos": "noun", "level": "A2", "zipf": 5.24, "hint": "thing, matter, affair", "rank": 485}
+{"lemma": "scheinen", "pos": "verb", "level": "B1", "zipf": 5.24, "hint": "to seem, appear; to shine", "rank": 486}
+{"lemma": "zunächst", "pos": "adverb", "level": "B1", "zipf": 5.24, "hint": "first of all, for now, initially", "rank": 487}
+{"lemma": "alte", "drop": true, "reason": "inflected form of alt"}
+{"lemma": "bayern", "drop": true, "reason": "proper name (federal state)"}
+{"lemma": "bisschen", "pos": "determiner", "level": "A1", "zipf": 5.23, "hint": "a little, a bit (ein bisschen)", "rank": 490}
+{"lemma": "denken", "drop": true, "reason": "duplicate form of denken, already kept at rank 465"}
+{"lemma": "fand", "drop": true, "reason": "past-tense form of finden"}
+{"lemma": "Film", "pos": "noun", "level": "A1", "zipf": 5.23, "hint": "film, movie", "rank": 493}
+{"lemma": "Internet", "pos": "noun", "level": "A1", "zipf": 5.23, "hint": "internet", "rank": 494}
+{"lemma": "laut", "pos": "preposition", "level": "B1", "zipf": 5.23, "hint": "according to", "rank": 495}
+{"lemma": "lesen", "pos": "verb", "level": "A1", "zipf": 5.23, "hint": "to read", "rank": 496}
+{"lemma": "oh", "pos": "interjection", "level": "A2", "zipf": 5.23, "hint": "oh", "rank": 497}
+{"lemma": "personen", "drop": true, "reason": "plural form of Person"}
+{"lemma": "Regierung", "pos": "noun", "level": "B1", "zipf": 5.23, "hint": "government", "rank": 499}
+{"lemma": "Richtung", "pos": "noun", "level": "A2", "zipf": 5.23, "hint": "direction", "rank": 500}

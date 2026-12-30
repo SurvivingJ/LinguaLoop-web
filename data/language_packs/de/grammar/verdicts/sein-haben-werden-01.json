@@ -1,0 +1,32 @@
+{
+ "flagged": 0,
+ "fixed": 6,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "sein-haben-werden-01-005": {
+   "v": "fix",
+   "note": "why called ihr 'the one person form'; reworded to ihr takes seid."
+  },
+  "sein-haben-werden-01-014": {
+   "v": "fix",
+   "note": "sentence-initial Sie can be they/formal you, so distractor haben was also correct; replaced with habt."
+  },
+  "sein-haben-werden-01-019": {
+   "v": "fix",
+   "note": "es ist langsam kalt is defensible (cold by now), competing with wird; rebuilt as von Tag zu Tag kälter, which forces werden."
+  },
+  "sein-haben-werden-01-021": {
+   "v": "fix",
+   "note": "du bist langsam müde is idiomatic and competed with wirst; changed to immer müder, which needs werden."
+  },
+  "sein-haben-werden-01-022": {
+   "v": "fix",
+   "note": "wir sind langsam müde is idiomatic and competed with werden; changed to immer müder."
+  },
+  "sein-haben-werden-01-026": {
+   "v": "fix",
+   "note": "sentence-initial Sie can be they, so distractor bekommen was also correct; replaced with bekommst."
+  }
+ }
+}

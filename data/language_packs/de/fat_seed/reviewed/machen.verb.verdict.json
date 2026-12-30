@@ -1,0 +1,13 @@
+{
+ "doc": "machen.verb.json",
+ "fatal": 1,
+ "minor": 3,
+ "notes": [
+  "Fatal: A level_6 wrong sentence 'Gestern habe ich einen Fehler in der Mathematikprüfung gemacht' is correct German (einen Fehler machen is idiomatic, unlike Spanish cometer un error), so it was not a wrong sentence at all; replaced with ein Lächeln machen, where German uses lächeln or ein Lächeln zeigen.",
+  "Minor: B preposition_selection distractor 'zum' was only doubtfully wrong before Nachmittag (a deadline reading is marginally available); replaced with 'beim', which cannot mark the time of day.",
+  "Minor: core sentence 7 'Mein Bruder macht viel Lärm in der Küche' was correct but duplicated the plain object pattern; replaced with the dative-experiencer collocation Spaß machen ('Das neue Spiel macht uns allen viel Spaß'), alongside Sport machen in sentence 3.",
+  "Minor: B level_1 distractors Drachen and krachen differ from machen in the whole onset cluster (/dʁ/, /kʁ/ against /m/) rather than one segment; kept, because the -achen set (lachen, wachen, Sachen, Rachen) cannot field a second independent set of three one-segment neighbours, and the explanations state the true onsets.",
+  "All other items solved clean: core sentences natural in the do/make sense at full breadth (Hausaufgaben, Sport machen, Bild, Dinge zu machen, Einkäufe gemacht, Spaß machen, Reis machen, Brot machen), weak conjugation machte/gemacht with haben, verb-second main clauses and verb-final Perfekt, future and zu-infinitive brackets; level_3/level_4 only the marked option fits; remaining level_6 wrong sentences are genuine calques (eine Entscheidung, die Zähne, Aufmerksamkeit, einen Traum, eine Frage machen) and not correct in another sense, with the right verb named; level_7 single machen errors (gemachen, wir macht) with natural corrections; tun/zerstören relations correct with no distractor relation; A/B shared distractors 0%."
+ ],
+ "verdict": "fixed"
+}
