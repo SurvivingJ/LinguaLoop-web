@@ -1,0 +1,162 @@
+{
+ "topic": "reported-speech",
+ "summary": "When you report words with a past verb, the tenses usually step back: tengo hambre becomes dijo que tenía hambre, he comido becomes había comido, iré becomes iría. An order turns into que plus the imperfect subjunctive: me dijo que esperara. People, times and places shift as well: mañana is al día siguiente, aquí is allí.",
+ "subs": [
+  {
+   "key": "statement",
+   "label": "present to imperfect, preterite and perfect to pluperfect",
+   "focus": "typical errors: dijo que tiene ayer hambre, dijo que ha comido."
+  },
+  {
+   "key": "future",
+   "label": "future to conditional",
+   "focus": "dijo que vendría; typical errors: dijo que vendrá for a past plan."
+  },
+  {
+   "key": "order",
+   "label": "que plus subjunctive",
+   "focus": "me dijo que fuera; typical errors: me dijo que iba, me dijo ir."
+  },
+  {
+   "key": "question",
+   "label": "si, or the question word with its accent",
+   "focus": "preguntó si quería, preguntó dónde vivía; typical errors: preguntó que si alone, preguntó dónde vivía él with donde."
+  },
+  {
+   "key": "present-main",
+   "label": "no change after dice, ha dicho",
+   "focus": "dice que tiene hambre; typical errors: dice que tenía for now."
+  },
+  {
+   "key": "shift",
+   "label": "mañana to al día siguiente, ayer to el día anterior, este to aquel",
+   "focus": "typical errors: dijo que vendría mañana for a past day."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "statement",
+   "rule": "After dijo que, the present becomes the imperfect and the perfect or preterite becomes había plus participle; the present can stay if it is still true.",
+   "examples": [
+    {
+     "tl": "Dijo que estaba cansada.",
+     "en": "She said she was tired."
+    },
+    {
+     "tl": "Dijo que había perdido el tren.",
+     "en": "She said she had missed the train."
+    }
+   ]
+  },
+  {
+   "sub": "future",
+   "rule": "After dijo que, the future becomes the conditional; the future can stay if that time has not come yet.",
+   "examples": [
+    {
+     "tl": "Prometió que volvería.",
+     "en": "He promised he would come back."
+    },
+    {
+     "tl": "Dijeron que llamarían.",
+     "en": "They said they would call."
+    }
+   ]
+  },
+  {
+   "sub": "order",
+   "rule": "An order, a request or advice becomes que plus subjunctive: imperfect after a past verb, present after a present one.",
+   "examples": [
+    {
+     "tl": "Me pidió que lo ayudara.",
+     "en": "He asked me to help him."
+    },
+    {
+     "tl": "Dice que vengas.",
+     "en": "She says you're to come."
+    }
+   ]
+  },
+  {
+   "sub": "question",
+   "rule": "A yes or no question takes si, others keep the question word and its accent.",
+   "examples": [
+    {
+     "tl": "Me preguntó si tenía hijos.",
+     "en": "He asked me if I had children."
+    },
+    {
+     "tl": "Preguntó cuánto costaba.",
+     "en": "She asked how much it cost."
+    }
+   ]
+  },
+  {
+   "sub": "present-main",
+   "rule": "After dice que the tense of a statement does not change, only the person.",
+   "examples": [
+    {
+     "tl": "Dice que tiene frío.",
+     "en": "She says she's cold."
+    },
+    {
+     "tl": "Dicen que no vendrán.",
+     "en": "They say they won't come."
+    }
+   ]
+  },
+  {
+   "sub": "shift",
+   "rule": "Person, time and place change with the point of view: hoy, aquel día; mañana, al día siguiente; ayer, el día anterior; aquí, allí.",
+   "examples": [
+    {
+     "tl": "Dijo que se iba al día siguiente.",
+     "en": "She said she was leaving the next day."
+    },
+    {
+     "tl": "Contó que había llegado el día anterior.",
+     "en": "He said he had arrived the day before."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Ana me dijo ayer que ha estado enferma la semana anterior.",
+   "right": {
+    "tl": "Ana me dijo ayer que había estado enferma la semana anterior.",
+    "en": "Ana told me yesterday that she had been ill the week before."
+   },
+   "why": "What came before dijo takes había plus participle."
+  },
+  {
+   "wrong": "Mi jefe me dijo que voy a su despacho.",
+   "right": {
+    "tl": "Mi jefe me dijo que fuera a su despacho.",
+    "en": "My boss told me to go to his office."
+   },
+   "why": "A reported order takes the subjunctive."
+  },
+  {
+   "wrong": "Me preguntó que tenía hermanos.",
+   "right": {
+    "tl": "Me preguntó si tenía hermanos.",
+    "en": "He asked me if I had any brothers or sisters."
+   },
+   "why": "A yes or no question is reported with si."
+  },
+  {
+   "wrong": "Aquel día nos dijeron que lloverá.",
+   "right": {
+    "tl": "Aquel día nos dijeron que llovería.",
+    "en": "That day they told us it would rain."
+   },
+   "why": "After a past verb the future becomes the conditional."
+  }
+ ],
+ "cheat": [
+  "tengo, tenía; he hecho, había hecho; haré, haría.",
+  "Order: que plus subjunctive.",
+  "Question: si, or qué, dónde, cuándo with the accent.",
+  "mañana, al día siguiente; ayer, el día anterior; aquí, allí."
+ ]
+}

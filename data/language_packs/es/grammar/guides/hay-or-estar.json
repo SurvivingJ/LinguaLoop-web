@@ -1,0 +1,115 @@
+{
+ "topic": "hay-or-estar",
+ "summary": "Hay says that something exists or is available: hay un bar, hay dos bares. In the present it never changes. Está and están say where a thing you already know is: el bar está en la plaza. A quick test: un, dos, mucho or no article after the verb, hay; el, la, mi or a name, estar.",
+ "subs": [
+  {
+   "key": "hay",
+   "label": "new things",
+   "focus": "hay un, hay dos, hay mucha gente; typical errors: está un banco aquí."
+  },
+  {
+   "key": "estar",
+   "label": "known things",
+   "focus": "el banco está, mis padres están; typical errors: hay el banco aquí."
+  },
+  {
+   "key": "one-form",
+   "label": "hay in singular and plural",
+   "focus": "hay una silla, hay tres sillas; typical errors: han tres sillas, hays."
+  },
+  {
+   "key": "have",
+   "label": "hay or tiene",
+   "focus": "there is against has: en la casa hay, la casa tiene; typical errors: tiene un parque en mi barrio."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "hay",
+   "rule": "Use hay to say that something exists or to ask for something you do not know yet.",
+   "examples": [
+    {
+     "tl": "Hay un parque cerca.",
+     "en": "There's a park nearby."
+    },
+    {
+     "tl": "¿Hay leche?",
+     "en": "Is there any milk?"
+    }
+   ]
+  },
+  {
+   "sub": "estar",
+   "rule": "Use está or están when the thing has el, la, mi, este or a name.",
+   "examples": [
+    {
+     "tl": "El parque está cerca.",
+     "en": "The park is near."
+    },
+    {
+     "tl": "Mis gafas están aquí.",
+     "en": "My glasses are here."
+    }
+   ]
+  },
+  {
+   "sub": "one-form",
+   "rule": "Hay has one form for one thing and for many.",
+   "examples": [
+    {
+     "tl": "Hay una mesa.",
+     "en": "There's a table."
+    },
+    {
+     "tl": "Hay cuatro sillas.",
+     "en": "There are four chairs."
+    }
+   ]
+  },
+  {
+   "sub": "have",
+   "rule": "Hay is there is; tener needs an owner as subject.",
+   "examples": [
+    {
+     "tl": "En mi casa hay dos baños.",
+     "en": "There are two bathrooms in my house."
+    },
+    {
+     "tl": "Mi casa tiene dos baños.",
+     "en": "My house has two bathrooms."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Está un gato en el jardín.",
+   "right": {
+    "tl": "Hay un gato en el jardín.",
+    "en": "There's a cat in the garden."
+   },
+   "why": "Un gato is new information: hay."
+  },
+  {
+   "wrong": "¿Hay el museo cerca?",
+   "right": {
+    "tl": "¿Está el museo cerca?",
+    "en": "Is the museum near?"
+   },
+   "why": "El museo is known: estar."
+  },
+  {
+   "wrong": "Hay mi hermano en la cocina.",
+   "right": {
+    "tl": "Mi hermano está en la cocina.",
+    "en": "My brother is in the kitchen."
+   },
+   "why": "A person you know takes estar."
+  }
+ ],
+ "cheat": [
+  "un, una, dos, mucho, nothing: hay.",
+  "el, la, mi, este, a name: está, están.",
+  "Hay never changes in the present."
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "flagged": 2,
+ "fixed": 6,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "tu-or-usted-01-001": {
+   "v": "fix",
+   "note": "usted with a first name is normal in much of Latin America; quieres now fixes tú"
+  },
+  "tu-or-usted-01-004": {
+   "v": "fix",
+   "note": "tus rules out usted, which some couples use"
+  },
+  "tu-or-usted-01-014": {
+   "v": "fix",
+   "note": "le and la are used to parents in parts of Latin America; tu now rules them out"
+  },
+  "tu-or-usted-01-020": {
+   "v": "fix",
+   "note": "los deberes is Spain; Bogotá says la tarea"
+  },
+  "tu-or-usted-01-027": {
+   "v": "fix",
+   "note": "decoy tiene gave a correct usted sentence"
+  },
+  "tu-or-usted-01-031": {
+   "v": "fix",
+   "note": "title at the end is just as natural"
+  }
+ },
+ "guide_notes": [
+  "usted is for strangers, older people and formal situations, and its verb is the él form -> usted is for formal situations, customers and older people you do not know well (parts of Latin America use it with family too), and its verb is the él form"
+ ]
+}

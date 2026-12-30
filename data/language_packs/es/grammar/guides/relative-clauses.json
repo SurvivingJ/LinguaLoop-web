@@ -1,0 +1,143 @@
+{
+ "topic": "relative-clauses",
+ "summary": "Que joins a detail to a person or a thing, and unlike that in English it can never be left out: el libro que leo. After a preposition with a person use quien or el que, with a thing el que, la que, and the preposition comes first: la chica con quien trabajo. Donde is for places and lo que for what.",
+ "subs": [
+  {
+   "key": "que",
+   "label": "people and things",
+   "focus": "subject or object, never dropped; typical errors: el libro leo, el hombre quien vive."
+  },
+  {
+   "key": "donde",
+   "label": "places",
+   "focus": "la casa donde nací; typical errors: la casa que nací, la casa cuando."
+  },
+  {
+   "key": "prep",
+   "label": "preposition first, then quien or el que",
+   "focus": "la mesa en la que; typical errors: la chica que trabajo con, la silla en lo que me siento."
+  },
+  {
+   "key": "loque",
+   "label": "lo que for an idea",
+   "focus": "lo que dices, todo lo que; typical errors: qué dices es verdad, todo que."
+  },
+  {
+   "key": "comma",
+   "label": "extra information",
+   "focus": "mi tía, que vive en Lugo; typical errors: mi tía, la quien."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "que",
+   "rule": "Use que for people and things, as subject or object, and never leave it out.",
+   "examples": [
+    {
+     "tl": "El vino que compré era caro.",
+     "en": "The wine I bought was expensive."
+    },
+    {
+     "tl": "La mujer que llama es mi tía.",
+     "en": "The woman calling is my aunt."
+    }
+   ]
+  },
+  {
+   "sub": "donde",
+   "rule": "For a place use donde or en el que.",
+   "examples": [
+    {
+     "tl": "El pueblo donde nací es pequeño.",
+     "en": "The village where I was born is small."
+    },
+    {
+     "tl": "Es el bar donde nos conocimos.",
+     "en": "It's the bar where we met."
+    }
+   ]
+  },
+  {
+   "sub": "prep",
+   "rule": "The preposition goes before the relative: quien or el que for people, el que, la que, los que, las que for things.",
+   "examples": [
+    {
+     "tl": "El amigo con quien viajo es chileno.",
+     "en": "The friend I travel with is Chilean."
+    },
+    {
+     "tl": "La silla en la que te sientas está rota.",
+     "en": "The chair you're sitting on is broken."
+    }
+   ]
+  },
+  {
+   "sub": "loque",
+   "rule": "What, meaning the thing that, is lo que; everything that is todo lo que.",
+   "examples": [
+    {
+     "tl": "No entiendo lo que dices.",
+     "en": "I don't understand what you're saying."
+    },
+    {
+     "tl": "Es todo lo que tengo.",
+     "en": "It's all I have."
+    }
+   ]
+  },
+  {
+   "sub": "comma",
+   "rule": "After a comma, que or quien adds a detail about somebody already known.",
+   "examples": [
+    {
+     "tl": "Mi padre, que es médico, trabaja mucho.",
+     "en": "My father, who is a doctor, works a lot."
+    },
+    {
+     "tl": "Llamé a Eva, quien me lo contó todo.",
+     "en": "I called Eva, who told me everything."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "El coche tengo es viejo.",
+   "right": {
+    "tl": "El coche que tengo es viejo.",
+    "en": "The car I have is old."
+   },
+   "why": "Que can never be left out."
+  },
+  {
+   "wrong": "La compañera que trabajo con es de Cádiz.",
+   "right": {
+    "tl": "La compañera con la que trabajo es de Cádiz.",
+    "en": "The colleague I work with is from Cádiz."
+   },
+   "why": "The preposition comes before the relative."
+  },
+  {
+   "wrong": "El hombre quien vende flores es mi vecino.",
+   "right": {
+    "tl": "El hombre que vende flores es mi vecino.",
+    "en": "The man who sells flowers is my neighbour."
+   },
+   "why": "Without a preposition or a comma, who is que."
+  },
+  {
+   "wrong": "Qué más me gusta es el mar.",
+   "right": {
+    "tl": "Lo que más me gusta es el mar.",
+    "en": "What I like most is the sea."
+   },
+   "why": "What as the thing that is lo que."
+  }
+ ],
+ "cheat": [
+  "Who, which, that: que, never left out.",
+  "Preposition first: con quien, con el que, en la que.",
+  "Place: donde. Idea: lo que.",
+  "All I have: todo lo que tengo."
+ ]
+}

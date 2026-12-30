@@ -1,0 +1,808 @@
+word	part_of_speech	gender	english	theme	zipf_frequency	level_evidence	status	meaning_written
+mano	noun	f	hand (feminine)	body	5.38	both ratings	in the pack	yes
+cuerpo	noun	m	body	body	5.35	both ratings	in the pack	yes
+cabeza	noun	f	head	body	5.34	both ratings	in the pack	yes
+salud	noun	f	health	body	5.28	ratings A1 and A2: kept with its A1 theme	in the pack	yes
+cara	noun	f	face	body	5.27	both ratings	in the pack	yes
+ojo	noun	m	eye	body	5.27	both ratings	in the pack	yes
+corazón	noun	m	heart	body	5.2	ratings A1 and A2: kept with its A1 theme	in the pack, was A2	yes
+boca	noun	f	mouth	body	5.03	both ratings	in the pack	yes
+hospital	noun	m	hospital	body	4.94	both ratings	in the pack	yes
+pie	noun	m	foot	body	4.94	both ratings	in the pack	yes
+doctor	noun	m	doctor (title)	body	4.91	both ratings	in the pack, was A2	yes
+médico	noun	m	doctor	body	4.88	both ratings	in the pack	yes
+pelo	noun	m	hair	body	4.82	both ratings	in the pack, was A2	yes
+medicina	noun	f	medicine (medical science; medication)	body	4.71	ratings A1 and A2: kept with its A1 theme	in the pack, was B1	yes
+brazo	noun	m	arm	body	4.64	both ratings	in the pack, was A2	yes
+espalda	noun	f	back (body part)	body	4.64	ratings A1 and A2: kept with its A1 theme	in the pack, was A2	yes
+dedo	noun	m	finger, toe	body	4.47	ratings A1 and A2: kept with its A1 theme	new	no
+médica	noun	f	doctor (female)	body	4.42	both ratings	new	no
+enfermo	adjective		ill, sick	body	4.42	both ratings	new	no
+nariz	noun	f	nose	body	4.3	both ratings	new	no
+cansado	adjective		tired	body	4.3	both ratings	new	no
+pierna	noun	f	leg	body	4.23	both ratings	new	no
+fiebre	noun	f	fever, temperature	body	4.23	ratings A1 and A2: kept with its A1 theme	new	no
+estómago	noun	m	stomach	body	4.13	ratings A1 and A2: kept with its A1 theme	new	no
+oreja	noun	f	ear	body	3.99	ratings A1 and A2: kept with its A1 theme	new	no
+farmacia	noun	f	chemist's, pharmacy	body	3.98	both ratings	new	no
+diente	noun	m	tooth	body	3.83	ratings A1 and A2: kept with its A1 theme	new	no
+dentista	noun	m/f	dentist	body	3.68	both ratings	new	no
+doler	verb		to hurt	body	3.59	both ratings	new	no
+fuerte	adjective		strong	body-health	5.24	ratings A2 and A1: frequency decided	in the pack, was A2	yes
+fumar	verb		to smoke	body-health	4.3	ratings A2 and A1: frequency decided	new	no
+amor	noun	m	love	character-feelings	5.41	ratings A2 and A1: frequency decided	in the pack, was A2	yes
+tranquilo	adjective		calm, quiet	character-feelings	4.61	ratings A2 and A1: frequency decided	in the pack, was A2	yes
+negro	adjective		black	clothes	5.1	both ratings	in the pack	yes
+blanco	adjective		white	clothes	5.09	both ratings	in the pack	yes
+color	noun	m	colour, color	clothes	5.06	both ratings	in the pack	yes
+ropa	noun	f	clothes, clothing	clothes	4.97	both ratings	in the pack	yes
+llevar	verb		to take, carry; to wear	clothes	4.87	both ratings	in the pack, was A2	yes
+verde	adjective		green	clothes	4.87	both ratings	in the pack	yes
+rojo	adjective		red	clothes	4.84	both ratings	in the pack	yes
+azul	adjective		blue	clothes	4.83	both ratings	in the pack	yes
+rosa	adjective		pink	clothes	4.71	both ratings	new	no
+bolsa	noun	f	bag (stock exchange)	clothes	4.64	both ratings	in the pack, was A2	yes
+vestido	noun	m	dress, outfit	clothes	4.57	both ratings	in the pack, was A2	yes
+ponerse	verb		to put on	clothes	4.49	ratings A1 and A2: kept with its A1 theme	new	no
+amarillo	adjective		yellow	clothes	4.33	both ratings	new	no
+gris	adjective		grey	clothes	4.32	both ratings	new	no
+camiseta	noun	f	T-shirt	clothes	4.31	both ratings	new	no
+naranja	adjective		orange (colour)	clothes	4.28	both ratings	new	no
+camisa	noun	f	shirt	clothes	4.19	both ratings	new	no
+sombrero	noun	m	hat	clothes	4.11	ratings A1 and A2: kept with its A1 theme	new	no
+talla	noun	f	size (clothes)	clothes	4.11	ratings A1 and A2: kept with its A1 theme	new	no
+lentes	noun	m plural	glasses (Latin America)	clothes	4.05	ratings A1 and A2: kept with its A1 theme	new	no
+gafas	noun	f plural	glasses (Spain)	clothes	4.03	both ratings	new	no
+bolso	noun	m	handbag	clothes	4.01	ratings A1 and A2: kept with its A1 theme	new	no
+jersey	noun	m	jumper (Spain)	clothes	3.98	ratings A1 and A2: kept with its A1 theme	new	no
+pantalón	noun	m	trousers	clothes	3.94	both ratings	new	no
+marrón	adjective		brown	clothes	3.94	both ratings	new	no
+chaqueta	noun	f	jacket	clothes	3.92	both ratings	new	no
+abrigo	noun	m	coat	clothes	3.92	both ratings	new	no
+falda	noun	f	skirt	clothes	3.89	both ratings	new	no
+zapato	noun	m	shoe	clothes	3.76	both ratings	new	no
+vaqueros	noun	m plural	jeans	clothes	3.51	ratings A1 and A2: kept with its A1 theme	new	no
+suéter	noun	m	jumper, sweater	clothes	3.23	ratings A1 and A2: kept with its A1 theme	new	no
+calcetín	noun	m	sock	clothes	3.0	ratings A1 and A2: kept with its A1 theme	new	no
+preparar	verb		to prepare	communication-verbs	4.33	ratings A2 and A1: frequency decided	new	no
+más	adverb		more; most	description	6.63	both ratings	in the pack	yes
+muy	adverb		very	description	6.21	both ratings	in the pack	yes
+también	adverb		also, too	description	6.19	both ratings	in the pack	yes
+bien	adverb		well; fine, OK	description	6.11	both ratings	in the pack	yes
+solo	adverb		only, just	description	6.0	both ratings	in the pack	yes
+solo	adjective		alone, on one's own	description	6.0	both ratings	in the pack	yes
+mejor	adjective		better; best	description	5.95	both ratings	in the pack	yes
+mucho	adverb		a lot, very much	description	5.95	both ratings	in the pack	yes
+mejor	adverb		better	description	5.95	ratings A2 and A1: frequency decided	new	no
+mismo	adjective		same	description	5.93	ratings A1 and A2: kept with its A1 theme	in the pack	yes
+cosa	noun	f	thing	description	5.85	both ratings	in the pack	yes
+menos	adverb		less, fewer; least	description	5.84	both ratings	in the pack	yes
+poco	adverb		little	description	5.82	both ratings	new	no
+bueno	adjective		good	description	5.7	both ratings	in the pack	yes
+más o menos	idiom		more or less	description	5.7	ratings A2 and A1: frequency decided	new	no
+mal	adverb		badly; wrong	description	5.62	both ratings	in the pack	yes
+medio	adjective		half; middle	description	5.6	ratings A2 and A1: frequency decided	in the pack, was A2	yes
+bajo	adjective		low; short (in height)	description	5.59	both ratings	in the pack	yes
+problema	noun	m	problem (masculine: el problema)	description	5.5	both ratings	in the pack	yes
+importante	adjective		important	description	5.48	both ratings	in the pack	yes
+por ejemplo	idiom		for example	description	5.45	ratings A2 and A1: frequency decided	new	no
+idea	noun	f	idea	description	5.43	ratings A1 and A2: kept with its A1 theme	in the pack, was A2	yes
+largo	adjective		long	description	5.3	both ratings	in the pack	yes
+alto	adjective		tall; high	description	5.29	both ratings	in the pack	yes
+diferente	adjective		different	description	5.29	both ratings	in the pack, was A2	yes
+lista	noun	f	list	description	5.29	ratings A2 and A1: frequency decided	in the pack, was A2	yes
+bastante	adverb		quite, fairly; enough	description	5.24	ratings A2 and A1: frequency decided	in the pack, was A2	yes
+difícil	adjective		difficult, hard	description	5.24	both ratings	in the pack	yes
+fácil	adjective		easy	description	5.24	both ratings	in the pack	yes
+tampoco	adverb		neither, not either	description	5.21	both ratings	in the pack, was A2	yes
+malo	adjective		bad	description	5.03	both ratings	in the pack	yes
+rápido	adjective		fast, quick	description	5.0	both ratings	in the pack, was A2	yes
+rápido	adverb		fast	description	5.0	ratings A2 and A1: frequency decided	new	no
+interesante	adjective		interesting	description	4.95	both ratings	in the pack, was A2	yes
+triste	adjective		sad	description	4.85	both ratings	in the pack, was A2	yes
+corto	adjective		short (brief)	description	4.74	both ratings	in the pack, was A2	yes
+inteligente	adjective		intelligent, smart	description	4.68	both ratings	in the pack, was B1	yes
+bonito	adjective		pretty, nice, lovely	description	4.66	both ratings	in the pack, was A2	yes
+divertido	adjective		fun, entertaining	description	4.58	both ratings	in the pack, was A2	yes
+moreno	adjective		dark-haired, tanned	description	4.49	both ratings	new	no
+gordo	adjective		fat	description	4.39	both ratings	new	no
+favorito	adjective		favourite	description	4.39	both ratings	new	no
+lento	adjective		slow	description	4.38	ratings A1 and A2: kept with its A1 theme	new	no
+feo	adjective		ugly	description	4.36	both ratings	new	no
+contento	adjective		happy, pleased	description	4.36	both ratings	new	no
+aburrido	adjective		boring, bored	description	4.17	both ratings	new	no
+rubio	adjective		blond	description	4.15	both ratings	new	no
+delgado	adjective		slim, thin	description	4.13	both ratings	new	no
+guapo	adjective		good-looking	description	4.12	both ratings	new	no
+simpático	adjective		nice, friendly	description	3.7	both ratings	new	no
+antipático	adjective		unfriendly	description	2.72	ratings A1 and A2: kept with its A1 theme	new	no
+este	noun	m	east	directions	6.37	ratings A1 and A2: kept with its A1 theme	new	no
+aquí	adverb		here	directions	5.75	both ratings	in the pack	yes
+fuera	adverb		outside, out	directions	5.59	ratings A1 and A2: kept with its A1 theme	in the pack, was A2	yes
+ahí	adverb		there (near the listener)	directions	5.53	both ratings	in the pack	yes
+dentro	adverb		inside (dentro de)	directions	5.53	ratings A1 and A2: kept with its A1 theme	in the pack	yes
+al lado de	idiom		next to	directions	5.5	both ratings	new	no
+cerca	adverb		near, close (cerca de)	directions	5.37	both ratings	in the pack	yes
+allí	adverb		there, over there	directions	5.26	both ratings	in the pack	yes
+sur	noun	m	south	directions	5.22	both ratings	in the pack, was A2	yes
+norte	noun	m	north	directions	5.2	both ratings	in the pack, was A2	yes
+encima	adverb		on top, above (encima de)	directions	5.1	ratings A1 and A2: kept with its A1 theme	in the pack, was A2	yes
+arriba	adverb		up, upstairs, above	directions	5.07	both ratings	in the pack	yes
+lejos	adverb		far, far away	directions	5.07	both ratings	in the pack	yes
+abajo	adverb		down, below, downstairs	directions	4.98	both ratings	in the pack	yes
+izquierda	noun	f	left (side); la izquierda = the left (politics)	directions	4.97	both ratings	in the pack, was A2	yes
+derecha	noun	f	right (side); a la derecha = on the right	directions	4.95	both ratings	in the pack, was A2	yes
+detrás	adverb		behind (detrás de)	directions	4.91	both ratings	in the pack, was A2	yes
+debajo	adverb		underneath, below (debajo de)	directions	4.78	ratings A1 and A2: kept with its A1 theme	in the pack, was A2	yes
+delante	adverb		in front, ahead (delante de: in front of)	directions	4.75	ratings A1 and A2: kept with its A1 theme	in the pack, was A2	yes
+kilómetro	noun	m	kilometre	directions	4.69	ratings A1 and A2: kept with its A1 theme	in the pack, was A2	yes
+oeste	noun	m	west	directions	4.61	ratings A1 and A2: kept with its A1 theme	in the pack, was A2	yes
+enfrente	adverb		opposite	directions	4.19	ratings A1 and A2: kept with its A1 theme	new	no
+todo recto	idiom		straight on	directions	3.81	ratings A1 and A2: kept with its A1 theme	new	no
+familia	noun	f	family	family	5.53	both ratings	in the pack	yes
+madre	noun	f	mother	family	5.45	both ratings	in the pack	yes
+hijo	noun	m	son; hijos = children	family	5.4	both ratings	in the pack	yes
+padre	noun	m	father; padres = parents	family	5.36	both ratings	in the pack	yes
+hermano	noun	m	brother; hermanos = siblings	family	5.11	both ratings	in the pack	yes
+hija	noun	f	daughter	family	5.06	both ratings	in the pack	yes
+mamá	noun	f	mum, mom	family	5.01	both ratings	in the pack	yes
+fiesta	noun	f	party; festival, holiday	family	4.99	both ratings	in the pack	yes
+animal	noun	m	animal	family	4.91	both ratings	in the pack	yes
+esposa	noun	f	wife	family	4.9	both ratings	in the pack, was A2	yes
+perro	noun	m	dog	family	4.9	both ratings	in the pack	yes
+hermana	noun	f	sister	family	4.86	both ratings	in the pack	yes
+papá	noun	m	dad, daddy	family	4.73	both ratings	in the pack, was A2	yes
+regalo	noun	m	present, gift	family	4.67	both ratings	in the pack, was A2	yes
+cumpleaños	noun	m	birthday	family	4.66	both ratings	in the pack, was A2	yes
+gato	noun	m	cat	family	4.62	both ratings	in the pack	yes
+abuela	noun	f	grandmother	family	4.61	both ratings	in the pack	yes
+marido	noun	m	husband	family	4.61	both ratings	in the pack, was A2	yes
+tío	noun	m	uncle	family	4.59	both ratings	in the pack, was A2	yes
+esposo	noun	m	husband	family	4.5	both ratings	new	no
+abuelo	noun	m	grandfather	family	4.49	both ratings	new	no
+primo	noun	m	cousin	family	4.42	both ratings	new	no
+prima	noun	f	cousin (female)	family	4.4	both ratings	new	no
+tía	noun	f	aunt	family	4.35	both ratings	new	no
+cuenta	noun	f	bill, account; darse cuenta = to realise	food	5.78	both ratings	in the pack, was A2	yes
+agua	noun	f	water (feminine, but el agua)	food	5.49	both ratings	in the pack	yes
+comida	noun	f	food; meal, lunch	food	5.15	both ratings	in the pack	yes
+comer	verb		to eat; to have lunch	food	5.09	both ratings	in the pack	yes
+vino	noun	m	wine	food	4.96	both ratings	new	no
+rico	adjective		tasty, rich	food	4.96	both ratings	new	no
+mesa	noun	f	table	food	4.92	both ratings	in the pack	yes
+hambre	noun	f	hunger (feminine, el hambre)	food	4.9	both ratings	in the pack, was A2	yes
+carne	noun	f	meat	food	4.83	both ratings	in the pack	yes
+pan	noun	m	bread	food	4.82	both ratings	in the pack	yes
+café	noun	m	coffee; café	food	4.81	both ratings	in the pack	yes
+papa	noun	m/f	pope; potato (Latin America)	food	4.81	both ratings	in the pack, was B2	yes
+leche	noun	f	milk	food	4.74	both ratings	in the pack, was A2	yes
+dulce	adjective		sweet	food	4.71	ratings A1 and A2: kept with its A1 theme	in the pack, was A2	yes
+frío	adjective		cold	food	4.7	both ratings	new	no
+huevo	noun	m	egg	food	4.65	both ratings	in the pack, was A2	yes
+caliente	adjective		hot, warm	food	4.59	both ratings	in the pack, was A2	yes
+sal	noun	f	salt	food	4.57	both ratings	in the pack, was A2	yes
+bar	noun	m	bar	food	4.53	both ratings	new	no
+cerveza	noun	f	beer	food	4.52	both ratings	new	no
+azúcar	noun	m	sugar	food	4.46	both ratings	new	no
+aceite	noun	m	oil	food	4.46	both ratings	new	no
+queso	noun	m	cheese	food	4.45	both ratings	new	no
+restaurante	noun	m	restaurant	food	4.45	both ratings	new	no
+cena	noun	f	dinner	food	4.42	both ratings	new	no
+chocolate	noun	m	chocolate	food	4.41	both ratings	new	no
+arroz	noun	m	rice	food	4.39	both ratings	new	no
+pollo	noun	m	chicken	food	4.38	both ratings	new	no
+desayuno	noun	m	breakfast	food	4.38	both ratings	new	no
+plato	noun	m	plate, dish	food	4.37	both ratings	new	no
+botella	noun	f	bottle	food	4.34	both ratings	new	no
+beber	verb		to drink	food	4.3	both ratings	new	no
+té	noun	m	tea	food	4.29	both ratings	new	no
+vaso	noun	m	glass	food	4.29	both ratings	new	no
+naranja	noun	f	orange (fruit)	food	4.28	both ratings	new	no
+pasta	noun	f	pasta	food	4.27	both ratings	new	no
+pizza	noun	f	pizza	food	4.24	both ratings	new	no
+pescado	noun	m	fish (as food)	food	4.22	both ratings	new	no
+cocinar	verb		to cook	food	4.21	both ratings	new	no
+fruta	noun	f	fruit	food	4.2	both ratings	new	no
+helado	noun	m	ice cream	food	4.2	both ratings	new	no
+almuerzo	noun	m	lunch	food	4.16	both ratings	new	no
+manzana	noun	f	apple	food	4.15	both ratings	new	no
+sed	noun	f	thirst	food	4.14	both ratings	new	no
+sopa	noun	f	soup	food	4.13	both ratings	new	no
+jugo	noun	m	juice (Latin America)	food	4.12	both ratings	new	no
+limón	noun	m	lemon	food	4.1	both ratings	new	no
+cuchillo	noun	m	knife	food	4.1	both ratings	new	no
+tomate	noun	m	tomato	food	4.08	both ratings	new	no
+cenar	verb		to have dinner	food	4.08	both ratings	new	no
+taza	noun	f	cup	food	4.04	ratings A1 and A2: kept with its A1 theme	new	no
+pastel	noun	m	cake	food	4.03	ratings A1 and A2: kept with its A1 theme	new	no
+postre	noun	m	dessert	food	3.99	both ratings	new	no
+cebolla	noun	f	onion	food	3.97	ratings A1 and A2: kept with its A1 theme	new	no
+ensalada	noun	f	salad	food	3.91	both ratings	new	no
+mantequilla	noun	f	butter	food	3.87	ratings A1 and A2: kept with its A1 theme	new	no
+jamón	noun	m	ham	food	3.86	both ratings	new	no
+menú	noun	m	menu	food	3.85	both ratings	new	no
+tarta	noun	f	cake (Spain)	food	3.79	ratings A1 and A2: kept with its A1 theme	new	no
+desayunar	verb		to have breakfast	food	3.79	both ratings	new	no
+cuchara	noun	f	spoon	food	3.67	both ratings	new	no
+plátano	noun	m	banana	food	3.65	both ratings	new	no
+tortilla	noun	f	omelette (Spain), corn flatbread (Mexico)	food	3.61	both ratings	new	no
+camarero	noun	m	waiter (Spain)	food	3.58	both ratings	new	no
+fresa	noun	f	strawberry	food	3.57	ratings A1 and A2: kept with its A1 theme	new	no
+tenedor	noun	m	fork	food	3.56	ratings A1 and A2: kept with its A1 theme	new	no
+zumo	noun	m	juice (Spain)	food	3.51	both ratings	new	no
+patata	noun	f	potato (Spain)	food	3.5	both ratings	new	no
+zanahoria	noun	f	carrot	food	3.48	ratings A1 and A2: kept with its A1 theme	new	no
+verdura	noun	f	vegetables	food	3.42	both ratings	new	no
+galleta	noun	f	biscuit, cookie	food	3.39	both ratings	new	no
+sándwich	noun	m	sandwich	food	3.32	both ratings	new	no
+bocadillo	noun	m	sandwich in a roll (Spain)	food	3.18	both ratings	new	no
+pedir	verb		to ask for; to order	food-cooking	4.9	ratings A2 and A1: frequency decided	in the pack, was A2	yes
+café con leche	noun	m	white coffee	food-cooking	4.47	ratings A2 and A1: frequency decided	new	no
+almorzar	verb		to have lunch	food-cooking	3.67	ratings A2 and A1: frequency decided	new	no
+de	preposition		of, from	function	7.81	both ratings	in the pack	yes
+la	determiner		the (definite article, feminine singular)	function	7.56	both ratings	in the pack	yes
+que	conjunction		that (conjunction introducing a clause)	function	7.52	both ratings	in the pack	yes
+que	pronoun		who, which, that (relative pronoun)	function	7.52	ratings A2 and A1: frequency decided	in the pack, was A2	yes
+el	determiner		the (definite article, masculine singular)	function	7.45	both ratings	in the pack	yes
+en	preposition		in, on, at	function	7.45	both ratings	in the pack	yes
+y	conjunction		and	function	7.35	both ratings	in the pack	yes
+a	preposition		to, at	function	7.3	both ratings	in the pack	yes
+los	determiner		the (definite article, masculine plural)	function	7.18	both ratings	in the pack	yes
+un	determiner		a, an (indefinite article, masculine)	function	7.07	both ratings	in the pack	yes
+se	pronoun		oneself; reflexive and impersonal pronoun	function	7.06	both ratings	in the pack	yes
+por	preposition		for, by, through (cause, exchange, duration)	function	7.04	both ratings	in the pack	yes
+las	determiner		the (definite article, feminine plural)	function	6.99	both ratings	in the pack	yes
+con	preposition		with	function	6.97	both ratings	in the pack	yes
+una	determiner		a, an (indefinite article, feminine)	function	6.95	both ratings	in the pack	yes
+para	preposition		for, in order to (purpose, destination, deadline)	function	6.92	both ratings	in the pack	yes
+lo	pronoun		him, it (masculine direct-object pronoun)	function	6.89	ratings A1 and A2: kept with its A1 theme	in the pack	yes
+su	determiner		his, her, its, their, your (formal) (possessive)	function	6.78	both ratings	in the pack	yes
+como	adverb		how; as, like	function	6.73	both ratings	in the pack	yes
+me	pronoun		me, to me, myself (unstressed pronoun)	function	6.7	both ratings	in the pack	yes
+si	conjunction		if; whether	function	6.59	both ratings	in the pack	yes
+pero	conjunction		but	function	6.57	both ratings	in the pack	yes
+te	pronoun		you, to you, yourself (informal unstressed pronoun)	function	6.52	both ratings	in the pack	yes
+o	conjunction		or	function	6.45	both ratings	in the pack	yes
+mi	determiner		my (possessive)	function	6.43	both ratings	in the pack	yes
+le	pronoun		to him, to her, to you (formal) (indirect-object pronoun)	function	6.4	both ratings	in the pack	yes
+este	determiner		this (demonstrative, masculine, near the speaker)	function	6.37	both ratings	in the pack	yes
+todo	determiner		all, whole, every	function	6.35	both ratings	in the pack	yes
+todo	pronoun		everything	function	6.35	both ratings	new	no
+cuando	conjunction		when (conjunction)	function	6.29	both ratings	in the pack	yes
+yo	pronoun		I	function	6.29	both ratings	in the pack	yes
+sin	preposition		without	function	6.24	both ratings	in the pack	yes
+tu	determiner		your (informal possessive)	function	6.22	both ratings	in the pack	yes
+sobre	preposition		on, about, over	function	6.19	both ratings	in the pack	yes
+eso	pronoun		that (neuter demonstrative pronoun)	function	6.15	both ratings	in the pack	yes
+nos	pronoun		us, to us, ourselves (unstressed pronoun)	function	6.14	both ratings	in the pack	yes
+porque	conjunction		because	function	6.14	both ratings	in the pack	yes
+qué	pronoun		what? (question word)	function	6.13	both ratings	in the pack	yes
+así	adverb		like this, so, thus	function	6.12	ratings A1 and A2: kept with its A1 theme	in the pack	yes
+entre	preposition		between, among	function	6.11	both ratings	in the pack	yes
+desde	preposition		from, since	function	6.1	both ratings	in the pack	yes
+hasta	preposition		until, up to, as far as	function	6.09	both ratings	in the pack	yes
+por qué	idiom		why	function	6.08	both ratings	new	no
+esto	pronoun		this (neuter demonstrative pronoun)	function	6.05	both ratings	in the pack	yes
+nada	pronoun		nothing	function	6.02	both ratings	in the pack	yes
+ni	conjunction		nor, neither; not even	function	6.02	ratings A1 and A2: kept with its A1 theme	in the pack	yes
+donde	adverb		where (relative adverb)	function	6.01	ratings A2 and A1: frequency decided	in the pack, was A2	yes
+algo	pronoun		something	function	5.99	both ratings	in the pack	yes
+mucho	determiner		much, many, a lot of	function	5.95	both ratings	in the pack	yes
+ese	determiner		that (demonstrative, masculine, near the listener)	function	5.93	both ratings	in the pack	yes
+les	pronoun		to them, to you (plural) (indirect-object pronoun)	function	5.88	both ratings	in the pack	yes
+otro	determiner		other, another	function	5.87	both ratings	in the pack	yes
+poco	determiner		little, few, not much	function	5.82	both ratings	in the pack	yes
+ellos	pronoun		they (masculine or mixed group)	function	5.8	both ratings	in the pack	yes
+cómo	adverb		how? (question word)	function	5.79	both ratings	in the pack	yes
+él	pronoun		he; him (after a preposition)	function	5.76	both ratings	in the pack	yes
+en casa	idiom		at home	function	5.76	ratings A2 and A1: frequency decided	new	no
+ella	pronoun		she; her (after a preposition)	function	5.75	both ratings	in the pack	yes
+alguien	pronoun		someone, somebody	function	5.73	ratings A1 and A2: kept with its A1 theme	in the pack, was A2	yes
+nuestro	determiner		our (possessive)	function	5.7	both ratings	in the pack	yes
+alguno	determiner		some, any	function	5.64	ratings A1 and A2: kept with its A1 theme	in the pack	yes
+nosotros	pronoun		we	function	5.55	both ratings	in the pack	yes
+ti	pronoun		you (after a preposition, informal)	function	5.46	both ratings	in the pack	yes
+tú	pronoun		you (informal, subject)	function	5.43	both ratings	in the pack	yes
+algún	determiner		some, any (before a masculine noun)	function	5.41	ratings A1 and A2: kept with its A1 theme	new	no
+mí	pronoun		me (after a preposition)	function	5.39	both ratings	in the pack	yes
+quién	pronoun		who? (question word)	function	5.37	both ratings	in the pack	yes
+cerca de	preposition		near	function	5.37	ratings A2 and A1: frequency decided	new	no
+usted	pronoun		you (formal, singular)	function	5.31	both ratings	in the pack	yes
+ninguno	determiner		none, not any (ningún before a masculine noun)	function	5.3	ratings A1 and A2: kept with its A1 theme	in the pack, was A2	yes
+os	pronoun		you (informal plural object, Peninsular Spain)	function	5.27	ratings A2 and A1: frequency decided	in the pack, was A2	yes
+dónde	adverb		where? (question word)	function	5.16	both ratings	in the pack	yes
+ellas	pronoun		they (feminine group)	function	5.15	both ratings	in the pack	yes
+ustedes	pronoun		you (plural, formal in Spain, general in Latin America)	function	5.15	both ratings	in the pack	yes
+encima de	preposition		on top of	function	5.1	ratings A2 and A1: frequency decided	new	no
+aquel	determiner		that (far away)	function	5.09	ratings A1 and A2: kept with its A1 theme	in the pack, was A2	yes
+lejos de	preposition		far from	function	5.07	ratings A2 and A1: frequency decided	new	no
+contigo	pronoun		with you (informal)	function	5.06	ratings A1 and A2: kept with its A1 theme	in the pack, was A2	yes
+conmigo	pronoun		with me	function	5.02	both ratings	in the pack, was A2	yes
+cuál	pronoun		which? what? (¿cuál es...?)	function	5.0	both ratings	in the pack	yes
+éste	pronoun		this one (masculine)	function	4.95	ratings A2 and A1: frequency decided	in the pack, was B1	yes
+detrás de	preposition		behind	function	4.91	ratings A2 and A1: frequency decided	new	no
+cuándo	adverb		when (question word)	function	4.73	both ratings	in the pack, was A2	yes
+vosotros	pronoun		you (informal plural, Peninsular Spain)	function	4.57	both ratings	in the pack, was A2	yes
+aquello	pronoun		that (neuter, far)	function	4.51	ratings A1 and A2: kept with its A1 theme	new	no
+vuestro	determiner		your (plural, Spain)	function	4.39	both ratings	new	no
+no	adverb		not; no	greetings	7.16	both ratings	in the pack	yes
+de nada	interjection		you're welcome	greetings	6.01	both ratings	new	no
+gracias	interjection		thank you, thanks	greetings	5.86	both ratings	in the pack	yes
+sí	adverb		yes	greetings	5.75	both ratings	in the pack	yes
+bueno	interjection		well, OK	greetings	5.7	ratings A2 and A1: frequency decided	new	no
+de acuerdo	interjection		agreed, all right	greetings	5.61	both ratings	new	no
+hasta luego	interjection		see you later	greetings	5.54	both ratings	new	no
+qué tal	interjection		how are things	greetings	5.52	both ratings	new	no
+por favor	interjection		please	greetings	5.47	both ratings	new	no
+claro	interjection		of course	greetings	5.47	both ratings	new	no
+señor	noun	m	Mr, sir, gentleman	greetings	5.45	both ratings	in the pack	yes
+muchas gracias	interjection		thank you very much	greetings	5.42	both ratings	new	no
+hasta mañana	interjection		see you tomorrow	greetings	5.38	both ratings	new	no
+hola	interjection		hello, hi	greetings	5.28	both ratings	in the pack	yes
+buenos días	interjection		good morning, hello	greetings	5.25	both ratings	new	no
+lo siento	interjection		I'm sorry	greetings	5.25	both ratings	new	no
+mira	interjection		look	greetings	5.19	ratings A2 and A1: frequency decided	new	no
+vale	interjection		OK (mainly Spain)	greetings	5.14	both ratings	new	no
+feliz	adjective		happy	greetings	5.12	both ratings	in the pack	yes
+ah	interjection		ah, oh	greetings	5.09	both ratings	in the pack, was A2	yes
+hasta pronto	interjection		see you soon	greetings	5.08	both ratings	new	no
+por supuesto	interjection		of course	greetings	5.04	ratings A2 and A1: frequency decided	new	no
+buen viaje	interjection		have a good trip	greetings	4.97	ratings A2 and A1: frequency decided	new	no
+mucho gusto	interjection		pleased to meet you	greetings	4.94	both ratings	new	no
+señora	noun	f	lady; Mrs, madam	greetings	4.92	both ratings	in the pack	yes
+eh	interjection		eh, hey	greetings	4.81	ratings A1 and A2: kept with its A1 theme	in the pack, was A2	yes
+perdón	noun	m	forgiveness, pardon (¡perdón! = sorry!)	greetings	4.81	ratings A1 and A2: kept with its A1 theme	in the pack, was A2	yes
+perdón	interjection		sorry, excuse me	greetings	4.81	both ratings	new	no
+ay	interjection		oh!, ouch! (alas)	greetings	4.75	ratings A1 and A2: kept with its A1 theme	in the pack, was A2	yes
+saludo	noun	m	greeting, regards	greetings	4.75	both ratings	in the pack, was A2	yes
+buenas noches	interjection		good evening, good night	greetings	4.74	both ratings	new	no
+oh	interjection		oh!	greetings	4.71	both ratings	in the pack, was B1	yes
+adiós	interjection		goodbye	greetings	4.43	both ratings	new	no
+bienvenido	adjective		welcome	greetings	4.34	both ratings	new	no
+felicidades	interjection		congratulations, happy birthday	greetings	4.27	both ratings	new	no
+buenas tardes	interjection		good afternoon, good evening	greetings	4.23	both ratings	new	no
+señorita	noun	f	Miss, young lady	greetings	4.16	both ratings	new	no
+encantado	adjective		delighted, pleased to meet you	greetings	4.07	both ratings	new	no
+disculpe	interjection		excuse me (formal)	greetings	3.63	both ratings	new	no
+chao	interjection		bye	greetings	3.55	both ratings	new	no
+casa	noun	f	house, home	house	5.77	both ratings	in the pack	yes
+vivir	verb		to live	house	5.26	both ratings	in the pack	yes
+luz	noun	f	light	house	5.25	ratings A2 and A1: frequency decided	in the pack, was A2	yes
+puerta	noun	f	door; gate	house	5.07	both ratings	in the pack	yes
+televisión	noun	f	television, TV	house	4.99	both ratings	in the pack	yes
+cama	noun	f	bed	house	4.89	both ratings	in the pack	yes
+planta	noun	f	plant; floor, storey	house	4.81	ratings A1 and A2: kept with its A1 theme	in the pack, was B1	yes
+baño	noun	m	bathroom; bath	house	4.8	both ratings	in the pack	yes
+piso	noun	m	flat, apartment; floor	house	4.79	both ratings	in the pack, was A2	yes
+cocina	noun	f	kitchen (cooking, cuisine)	house	4.71	both ratings	in the pack, was A2	yes
+habitación	noun	f	room, bedroom (hotel room)	house	4.67	both ratings	in the pack, was A2	yes
+salón	noun	m	living room, hall	house	4.58	both ratings	in the pack, was B1	yes
+jardín	noun	m	garden	house	4.56	both ratings	in the pack, was A2	yes
+ventana	noun	f	window	house	4.54	both ratings	in the pack, was A2	no
+silla	noun	f	chair	house	4.43	both ratings	new	no
+espejo	noun	m	mirror	house	4.41	ratings A1 and A2: kept with its A1 theme	new	no
+apartamento	noun	m	flat, apartment	house	4.27	both ratings	new	no
+llave	noun	f	key	house	4.26	both ratings	new	no
+escalera	noun	f	stairs, ladder	house	4.14	ratings A1 and A2: kept with its A1 theme	new	no
+ducha	noun	f	shower	house	4.1	both ratings	new	no
+dormitorio	noun	m	bedroom	house	3.96	both ratings	new	no
+sofá	noun	m	sofa	house	3.96	both ratings	new	no
+armario	noun	m	wardrobe, cupboard	house	3.86	ratings A1 and A2: kept with its A1 theme	new	no
+ascensor	noun	m	lift	house	3.86	ratings A1 and A2: kept with its A1 theme	new	no
+lámpara	noun	f	lamp	house	3.79	both ratings	new	no
+nevera	noun	f	fridge	house	3.63	ratings A1 and A2: kept with its A1 theme	new	no
+tener sueño	idiom		to be sleepy	hygiene-routine	4.87	ratings A2 and A1: frequency decided	new	no
+año	noun	m	year	identity	6.12	both ratings	in the pack	yes
+vida	noun	f	life	identity	5.95	both ratings	in the pack	yes
+gente	noun	f	people	identity	5.9	both ratings	in the pack	yes
+mundo	noun	m	world	identity	5.89	both ratings	in the pack	yes
+persona	noun	f	person	identity	5.84	both ratings	in the pack	yes
+país	noun	m	country	identity	5.78	both ratings	in the pack	yes
+ciudad	noun	f	city	identity	5.7	both ratings	in the pack	yes
+mayor	adjective		bigger, older; biggest, oldest	identity	5.64	both ratings	in the pack, was A2	yes
+nombre	noun	m	name	identity	5.61	both ratings	in the pack	yes
+hombre	noun	m	man	identity	5.58	both ratings	in the pack	yes
+mujer	noun	f	woman	identity	5.57	both ratings	in the pack	yes
+número	noun	m	number	identity	5.46	both ratings	in the pack	yes
+amigo	noun	m	friend	identity	5.43	both ratings	in the pack	yes
+niño	noun	m	child, boy	identity	5.39	both ratings	in the pack	yes
+foto	noun	f	photo (feminine)	identity	5.34	both ratings	in the pack	yes
+español	noun	m	Spanish (language)	identity	5.29	both ratings	in the pack	yes
+español	adjective		Spanish	identity	5.29	both ratings	new	no
+inglés	noun	m	English (language)	identity	5.22	both ratings	in the pack	yes
+inglés	adjective		English	identity	5.22	both ratings	new	no
+edad	noun	f	age	identity	5.21	both ratings	in the pack	yes
+joven	adjective		young	identity	5.18	both ratings	in the pack	yes
+dirección	noun	f	address; direction	identity	5.17	both ratings	in the pack, was A2	yes
+papel	noun	m	paper; role	identity	5.16	both ratings	in the pack, was A2	yes
+fecha	noun	f	date	identity	5.12	both ratings	in the pack, was A2	yes
+menor	adjective		smaller, younger; lesser, minor	identity	5.06	ratings A1 and A2: kept with its A1 theme	in the pack, was B1	yes
+viejo	adjective		old	identity	5.03	both ratings	in the pack	yes
+carta	noun	f	letter; menu; card	identity	5.0	both ratings	in the pack, was A2	yes
+chica	noun	f	girl, young woman	identity	4.97	both ratings	in the pack, was A2	yes
+chico	noun	m	boy, young man	identity	4.96	both ratings	in the pack, was A2	yes
+lengua	noun	f	language; tongue	identity	4.92	ratings A1 and A2: kept with its A1 theme	in the pack, was A2	yes
+niña	noun	f	girl, little girl	identity	4.84	both ratings	in the pack	yes
+argentino	adjective		Argentine	identity	4.83	both ratings	in the pack, was B1	yes
+amiga	noun	f	friend (female)	identity	4.81	both ratings	in the pack	yes
+francés	noun	m	French (language); Frenchman	identity	4.81	both ratings	in the pack, was A2	yes
+novia	noun	f	girlfriend; bride	identity	4.81	both ratings	in the pack, was A2	yes
+francés	adjective		French	identity	4.81	both ratings	new	no
+mexicano	adjective		Mexican	identity	4.75	both ratings	in the pack, was B1	yes
+idioma	noun	m	language	identity	4.74	both ratings	in the pack, was A2	yes
+estadounidense	adjective		American (from the United States)	identity	4.73	ratings A1 and A2: kept with its A1 theme	in the pack, was B1	yes
+bebé	noun	m	baby	identity	4.7	both ratings	in the pack, was A2	yes
+tarjeta	noun	f	card (bank/credit card)	identity	4.65	both ratings	in the pack, was A2	yes
+novio	noun	m	boyfriend, groom	identity	4.63	both ratings	in the pack, was A2	yes
+nacer	verb		to be born	identity	4.6	ratings A2 and A1: frequency decided	in the pack, was B1	yes
+chino	adjective		Chinese	identity	4.59	both ratings	new	no
+alemán	adjective		German	identity	4.55	both ratings	new	no
+ruso	adjective		Russian	identity	4.54	both ratings	new	no
+americano	adjective		American	identity	4.52	both ratings	new	no
+italiano	adjective		Italian	identity	4.42	both ratings	new	no
+japonés	adjective		Japanese	identity	4.39	both ratings	new	no
+casado	adjective		married	identity	4.38	both ratings	new	no
+apellido	noun	m	surname	identity	4.36	both ratings	new	no
+profesión	noun	f	profession	identity	4.35	both ratings	new	no
+nacionalidad	noun	f	nationality	identity	4.31	both ratings	new	no
+portugués	adjective		Portuguese	identity	4.24	both ratings	new	no
+pasaporte	noun	m	passport	identity	4.18	both ratings	new	no
+soltero	adjective		single	identity	3.92	both ratings	new	no
+australiano	adjective		Australian	identity	3.8	ratings A1 and A2: kept with its A1 theme	new	no
+ver	verb		to see; to watch	leisure	5.95	both ratings	in the pack	yes
+partido	noun	m	political party	leisure	5.6	ratings A1 and A2: kept with its A1 theme	in the pack, was A2	yes
+juego	noun	m	game; play	leisure	5.38	both ratings	in the pack, was A2	yes
+música	noun	f	music	leisure	5.24	both ratings	in the pack	yes
+mirar	verb		to look at, watch	leisure	5.19	both ratings	in the pack	yes
+película	noun	f	film, movie	leisure	5.17	both ratings	in the pack	yes
+canción	noun	f	song	leisure	5.06	both ratings	in the pack	yes
+fútbol	noun	m	football, soccer	leisure	5.06	both ratings	in the pack	yes
+jugar	verb		to play (a game or sport)	leisure	5.05	both ratings	in the pack	yes
+escuchar	verb		to listen	leisure	4.91	both ratings	in the pack	yes
+revista	noun	f	magazine	leisure	4.9	both ratings	in the pack, was A2	yes
+deporte	noun	m	sport	leisure	4.69	both ratings	in the pack, was A2	yes
+tocar	verb		to touch (to play an instrument; to be one's turn)	leisure	4.69	ratings A1 and A2: kept with its A1 theme	in the pack, was B1	yes
+periódico	noun	m	newspaper	leisure	4.63	both ratings	in the pack, was A2	yes
+concierto	noun	m	concert	leisure	4.6	ratings A1 and A2: kept with its A1 theme	in the pack, was A2	yes
+correr	verb		to run	leisure	4.6	both ratings	in the pack, was A2	yes
+visitar	verb		to visit	leisure	4.52	both ratings	new	no
+bailar	verb		to dance	leisure	4.44	both ratings	new	no
+cantar	verb		to sing	leisure	4.43	both ratings	new	no
+guitarra	noun	f	guitar	leisure	4.27	both ratings	new	no
+tenis	noun	m	tennis	leisure	4.23	both ratings	new	no
+descansar	verb		to rest	leisure	4.21	ratings A1 and A2: kept with its A1 theme	new	no
+piscina	noun	f	swimming pool	leisure	4.15	both ratings	new	no
+baloncesto	noun	m	basketball	leisure	4.04	both ratings	new	no
+pasear	verb		to go for a walk	leisure	4.0	both ratings	new	no
+nadar	verb		to swim	leisure	3.8	both ratings	new	no
+turista	noun	m/f	tourist	leisure	3.78	both ratings	new	no
+grupo	noun	m	group	leisure-sport	5.58	ratings A2 and A1: frequency decided	in the pack, was A2	yes
+tiempo libre	noun	m	free time	leisure-sport	5.17	ratings A2 and A1: frequency decided	new	no
+programa	noun	m	programme, program (masculine)	media-technology	5.35	ratings A2 and A1: frequency decided	in the pack, was A2	yes
+un poco	idiom		a little	more-basics	5.8	both ratings	new	no
+todos los días	idiom		every day	more-basics	5.58	both ratings	new	no
+por la noche	idiom		at night	more-basics	5.53	both ratings	new	no
+por la mañana	idiom		in the morning	more-basics	5.47	both ratings	new	no
+millón	numeral		million	more-basics	5.46	ratings A1 and A2: kept with its A1 theme	in the pack, was B1	yes
+por la tarde	idiom		in the afternoon	more-basics	5.42	both ratings	new	no
+voz	noun	f	voice	more-basics	5.2	ratings A1 and A2: kept with its A1 theme	in the pack, was A2	yes
+padres	noun	m plural	parents	more-basics	5.15	both ratings	new	no
+número de teléfono	noun	m	phone number	more-basics	4.81	both ratings	new	no
+final	noun	m	final (sport; end)	more-basics	4.74	ratings A1 and A2: kept with its A1 theme	in the pack, was B2	yes
+chino	noun	m	Chinese (language), Chinese man	more-basics	4.59	both ratings	in the pack, was B1	yes
+alemán	noun	m	German (language), German man	more-basics	4.55	both ratings	in the pack, was B1	yes
+mal tiempo	noun	m	bad weather	more-everyday	5.46	ratings A2 and A1: frequency decided	new	no
+hacer buen tiempo	idiom		to be nice weather	more-everyday	5.31	ratings A2 and A1: frequency decided	new	no
+hijos	noun	m plural	children, sons	more-everyday	5.31	ratings A2 and A1: frequency decided	new	no
+centro de la ciudad	noun	m	city centre	more-everyday	5.25	ratings A2 and A1: frequency decided	new	no
+buena suerte	interjection		good luck	more-everyday	5.08	ratings A2 and A1: frequency decided	new	no
+mexicano	noun	m	Mexican man	more-everyday	4.6	ratings A2 and A1: frequency decided	in the pack, was B1	yes
+dos	numeral		two	numbers	6.12	both ratings	in the pack	yes
+uno	numeral		one	numbers	5.96	both ratings	in the pack	yes
+tres	numeral		three	numbers	5.72	both ratings	in the pack	yes
+primero	adjective		first	numbers	5.67	both ratings	in the pack	yes
+cuatro	numeral		four	numbers	5.4	both ratings	in the pack	yes
+segundo	adjective		second (ordinal)	numbers	5.35	both ratings	in the pack	yes
+último	adjective		last, latest	numbers	5.35	ratings A1 and A2: kept with its A1 theme	in the pack, was A2	yes
+mil	numeral		thousand; one thousand	numbers	5.34	both ratings	in the pack	yes
+cinco	numeral		five	numbers	5.31	both ratings	in the pack	yes
+seis	numeral		six	numbers	5.16	both ratings	in the pack	yes
+diez	numeral		ten	numbers	5.04	both ratings	in the pack	yes
+siete	numeral		seven	numbers	4.98	both ratings	in the pack	yes
+ocho	numeral		eight	numbers	4.93	both ratings	in the pack	yes
+ciento	numeral		hundred (cien)	numbers	4.85	both ratings	in the pack, was A2	yes
+tercero	adjective		third	numbers	4.82	both ratings	in the pack, was A2	yes
+nueve	numeral		nine	numbers	4.77	both ratings	in the pack	yes
+cero	numeral		zero	numbers	4.6	both ratings	in the pack	yes
+cien	numeral		a hundred	numbers	4.51	both ratings	new	no
+doce	numeral		twelve	numbers	4.47	both ratings	new	no
+veinte	numeral		twenty	numbers	4.47	both ratings	new	no
+treinta	numeral		thirty	numbers	4.42	both ratings	new	no
+once	numeral		eleven	numbers	4.39	both ratings	new	no
+quince	numeral		fifteen	numbers	4.3	both ratings	new	no
+cincuenta	numeral		fifty	numbers	4.29	both ratings	new	no
+cuarenta	numeral		forty	numbers	4.24	both ratings	new	no
+ochenta	numeral		eighty	numbers	4.07	both ratings	new	no
+trece	numeral		thirteen	numbers	4.06	both ratings	new	no
+sesenta	numeral		sixty	numbers	4.06	both ratings	new	no
+setenta	numeral		seventy	numbers	4.0	both ratings	new	no
+catorce	numeral		fourteen	numbers	3.97	both ratings	new	no
+noventa	numeral		ninety	numbers	3.97	both ratings	new	no
+dieciocho	numeral		eighteen	numbers	3.75	both ratings	new	no
+dieciséis	numeral		sixteen	numbers	3.71	both ratings	new	no
+diecisiete	numeral		seventeen	numbers	3.61	both ratings	new	no
+diecinueve	numeral		nineteen	numbers	3.47	both ratings	new	no
+veintiuno	numeral		twenty-one	numbers	2.88	both ratings	new	no
+ser	verb		to be (identity, characteristic, origin)	routine-verbs	7.02	both ratings	in the pack	yes
+estar	verb		to be (state, location, feeling)	routine-verbs	6.22	both ratings	in the pack	yes
+tener	verb		to have; to be (years old)	routine-verbs	6.15	both ratings	in the pack	yes
+poder	verb		can, to be able to	routine-verbs	6.11	both ratings	in the pack	yes
+hacer	verb		to do, to make	routine-verbs	6.07	both ratings	in the pack	yes
+tener que	idiom		to have to	routine-verbs	5.8	both ratings	new	no
+creer	verb		to believe, to think	routine-verbs	5.79	both ratings	in the pack	yes
+querer	verb		to want; to love	routine-verbs	5.79	both ratings	in the pack	yes
+decir	verb		to say, to tell	routine-verbs	5.78	both ratings	in the pack	yes
+deber	verb		must, to have to; to owe	routine-verbs	5.65	ratings A1 and A2: kept with its A1 theme	in the pack, was A2	yes
+ir a	idiom		to be going to	routine-verbs	5.64	both ratings	new	no
+dar	verb		to give	routine-verbs	5.58	both ratings	in the pack	yes
+haber	verb		there to be (hay)	routine-verbs	5.58	both ratings	new	no
+saber	verb		to know (a fact, how to do something)	routine-verbs	5.49	both ratings	in the pack	yes
+gustar	verb		to be pleasing (me gusta = I like it)	routine-verbs	5.48	both ratings	in the pack	yes
+pasar	verb		to pass, go by; to happen (¿qué pasa?)	routine-verbs	5.34	ratings A1 and A2: kept with its A1 theme	in the pack	yes
+quedar	verb		to remain, be left; to meet (quedar con)	routine-verbs	5.28	ratings A1 and A2: kept with its A1 theme	in the pack, was A2	yes
+tomar	verb		to take; to have (drink or food: tomar un café)	routine-verbs	5.28	both ratings	in the pack	yes
+pensar	verb		to think	routine-verbs	5.27	both ratings	in the pack	yes
+poner	verb		to put, place; ponerse = to put on, become	routine-verbs	5.24	both ratings	in the pack	yes
+encontrar	verb		to find; to meet	routine-verbs	5.22	ratings A1 and A2: kept with its A1 theme	in the pack, was A2	yes
+necesitar	verb		to need	routine-verbs	5.14	both ratings	in the pack	yes
+conocer	verb		to know (a person or place); to meet for the first time	routine-verbs	5.13	both ratings	in the pack	yes
+usar	verb		to use; to wear	routine-verbs	5.13	both ratings	in the pack, was A2	yes
+buscar	verb		to look for, search for	routine-verbs	5.08	both ratings	in the pack	yes
+entrar	verb		to enter, go in	routine-verbs	5.07	both ratings	in the pack	yes
+ayudar	verb		to help	routine-verbs	5.06	both ratings	in the pack, was A2	yes
+esperar	verb		to wait for; to hope, expect	routine-verbs	5.03	both ratings	in the pack, was A2	yes
+empezar	verb		to begin, start (empezar a)	routine-verbs	5.02	both ratings	in the pack, was A2	yes
+terminar	verb		to finish, end	routine-verbs	4.89	both ratings	in the pack, was A2	yes
+dormir	verb		to sleep	routine-verbs	4.86	both ratings	in the pack	yes
+encantar	verb		to love, delight (me encanta)	routine-verbs	4.83	both ratings	in the pack, was A2	yes
+preferir	verb		to prefer	routine-verbs	4.58	both ratings	in the pack, was A2	yes
+limpiar	verb		to clean	routine-verbs	4.36	both ratings	new	no
+lavar	verb		to wash	routine-verbs	4.05	both ratings	new	no
+levantarse	verb		to get up	routine-verbs	3.94	both ratings	new	no
+llamarse	verb		to be called	routine-verbs	3.89	both ratings	new	no
+vestirse	verb		to get dressed	routine-verbs	3.58	ratings A1 and A2: kept with its A1 theme	new	no
+acostarse	verb		to go to bed	routine-verbs	3.54	both ratings	new	no
+lavarse	verb		to wash (oneself)	routine-verbs	3.4	both ratings	new	no
+despertarse	verb		to wake up	routine-verbs	3.25	ratings A1 and A2: kept with its A1 theme	new	no
+escribirse	verb		to be spelled, to write to each other	routine-verbs	2.97	ratings A1 and A2: kept with its A1 theme	new	no
+ducharse	verb		to have a shower	routine-verbs	2.76	both ratings	new	no
+grande	adjective		big, great	shopping	5.84	both ratings	in the pack	yes
+nuevo	adjective		new	shopping	5.77	both ratings	in the pack	yes
+dinero	noun	m	money	shopping	5.47	both ratings	in the pack	yes
+cuánto	pronoun		how much, how many? (question word)	shopping	5.31	both ratings	in the pack	yes
+precio	noun	m	price	shopping	5.16	both ratings	in the pack	yes
+pequeño	adjective		small, little	shopping	5.09	both ratings	in the pack	yes
+dólar	noun	m	dollar	shopping	5.06	ratings A1 and A2: kept with its A1 theme	in the pack, was B1	yes
+comprar	verb		to buy	shopping	5.03	both ratings	in the pack	yes
+pagar	verb		to pay, pay for	shopping	4.99	both ratings	in the pack	yes
+peso	noun	m	weight; peso (currency)	shopping	4.95	ratings A1 and A2: kept with its A1 theme	in the pack, was B1	yes
+caja	noun	f	box; till, cash register	shopping	4.82	ratings A1 and A2: kept with its A1 theme	in the pack, was A2	yes
+compra	noun	f	purchase; shopping	shopping	4.8	both ratings	in the pack, was A2	yes
+abierto	adjective		open	shopping	4.79	both ratings	in the pack, was A2	yes
+abrir	verb		to open	shopping	4.77	both ratings	in the pack	yes
+costar	verb		to cost (to be difficult)	shopping	4.72	both ratings	in the pack, was B1	yes
+euro	noun	m	euro	shopping	4.63	both ratings	in the pack	yes
+vender	verb		to sell	shopping	4.63	both ratings	in the pack, was A2	yes
+cerrar	verb		to close, shut	shopping	4.62	both ratings	in the pack, was A2	yes
+cerrado	adjective		closed	shopping	4.48	both ratings	new	no
+caro	adjective		expensive	shopping	4.39	both ratings	new	no
+barato	adjective		cheap	shopping	4.27	both ratings	new	no
+kilo	noun	m	kilo	shopping	3.87	both ratings	new	no
+litro	noun	m	litre	shopping	3.77	both ratings	new	no
+trabajo	noun	m	work, job	study-work	5.81	both ratings	in the pack	yes
+ejemplo	noun	m	example; por ejemplo = for example	study-work	5.46	both ratings	in the pack	yes
+hablar	verb		to speak, to talk	study-work	5.45	both ratings	in the pack	yes
+palabra	noun	f	word	study-work	5.34	both ratings	in the pack	yes
+libro	noun	m	book	study-work	5.33	both ratings	in the pack	yes
+clase	noun	f	class, lesson; kind, type	study-work	5.31	both ratings	in the pack	yes
+empresa	noun	f	company, firm	study-work	5.28	ratings A1 and A2: kept with its A1 theme	in the pack, was A2	yes
+pregunta	noun	f	question	study-work	5.24	both ratings	in the pack	yes
+trabajar	verb		to work	study-work	5.22	both ratings	in the pack	yes
+significar	verb		to mean	study-work	5.18	ratings A1 and A2: kept with its A1 theme	in the pack, was A2	yes
+respuesta	noun	f	answer, reply	study-work	5.16	both ratings	in the pack, was A2	yes
+jefe	noun	m	boss, chief, head	study-work	5.15	ratings A1 and A2: kept with its A1 theme	in the pack, was A2	yes
+leer	verb		to read	study-work	5.15	both ratings	in the pack	yes
+página	noun	f	page; website	study-work	5.14	both ratings	in the pack, was A2	yes
+oficina	noun	f	office	study-work	5.04	both ratings	in the pack, was A2	yes
+entender	verb		to understand	study-work	5.02	both ratings	in the pack	yes
+error	noun	m	error, mistake	study-work	4.98	ratings A1 and A2: kept with its A1 theme	in the pack, was B1	yes
+texto	noun	m	text	study-work	4.98	both ratings	in the pack, was B1	yes
+profesor	noun	m	teacher; professor	study-work	4.97	both ratings	in the pack	yes
+escribir	verb		to write	study-work	4.96	both ratings	in the pack	yes
+estudiante	noun	m/f	student	study-work	4.94	both ratings	in the pack	yes
+aprender	verb		to learn	study-work	4.93	both ratings	in the pack	yes
+curso	noun	m	course; school year	study-work	4.93	both ratings	in the pack, was A2	yes
+estudiar	verb		to study	study-work	4.83	both ratings	in the pack	yes
+compañero	noun	m	colleague; classmate; companion	study-work	4.8	both ratings	in the pack, was A2	yes
+abogado	noun	m	lawyer	study-work	4.77	ratings A1 and A2: kept with its A1 theme	in the pack, was B1	yes
+ejercicio	noun	m	exercise	study-work	4.77	both ratings	in the pack, was A2	yes
+secretario	noun	m	secretary	study-work	4.76	ratings A1 and A2: kept with its A1 theme	in the pack, was B2	yes
+correcto	adjective		correct	study-work	4.71	ratings A1 and A2: kept with its A1 theme	in the pack, was B1	yes
+explicar	verb		to explain	study-work	4.71	ratings A1 and A2: kept with its A1 theme	in the pack, was B1	yes
+preguntar	verb		to ask (a question)	study-work	4.7	both ratings	in the pack, was A2	yes
+biblioteca	noun	f	library (bookcase)	study-work	4.69	both ratings	in the pack, was A2	yes
+frase	noun	f	phrase, sentence	study-work	4.68	both ratings	in the pack, was B1	yes
+letra	noun	f	letter of the alphabet (lyrics; handwriting)	study-work	4.67	ratings A1 and A2: kept with its A1 theme	in the pack, was A2	yes
+responder	verb		to answer, reply, respond	study-work	4.66	ratings A1 and A2: kept with its A1 theme	in the pack, was B1	yes
+examen	noun	m	exam, test	study-work	4.63	both ratings	in the pack, was A2	yes
+comprender	verb		to understand	study-work	4.43	ratings A1 and A2: kept with its A1 theme	new	no
+profesora	noun	f	teacher (female)	study-work	4.36	both ratings	new	no
+enseñar	verb		to teach, to show	study-work	4.36	ratings A1 and A2: kept with its A1 theme	new	no
+repetir	verb		to repeat	study-work	4.3	both ratings	new	no
+lección	noun	f	lesson	study-work	4.29	both ratings	new	no
+contestar	verb		to answer	study-work	4.27	ratings A1 and A2: kept with its A1 theme	new	no
+diccionario	noun	m	dictionary	study-work	4.22	both ratings	new	no
+deberes	noun	m plural	homework	study-work	4.08	both ratings	new	no
+cuaderno	noun	m	notebook	study-work	3.82	both ratings	new	no
+lápiz	noun	m	pencil	study-work	3.82	both ratings	new	no
+cocinero	noun	m	cook	study-work	3.58	both ratings	new	no
+enfermero	noun	m	nurse	study-work	3.24	ratings A1 and A2: kept with its A1 theme	new	no
+bolígrafo	noun	m	pen	study-work	3.14	both ratings	new	no
+video	noun	m	video	technology	5.29	both ratings	in the pack, was A2	yes
+internet	noun	m	internet	technology	5.18	both ratings	in the pack, was A2	yes
+llamar	verb		to call; llamarse = to be called	technology	5.15	both ratings	in the pack	yes
+mensaje	noun	m	message	technology	5.1	ratings A1 and A2: kept with its A1 theme	in the pack, was A2	yes
+radio	noun	f	radio (la radio)	technology	5.03	both ratings	in the pack, was A2	yes
+teléfono	noun	m	telephone	technology	4.92	both ratings	in the pack	yes
+vídeo	noun	m	video	technology	4.9	both ratings	new	no
+celular	noun	m	mobile phone, cell phone	technology	4.69	both ratings	in the pack, was B1	yes
+móvil	noun	m	mobile phone (adjective: mobile)	technology	4.68	both ratings	in the pack, was B1	yes
+computadora	noun	f	computer (Latin America)	technology	4.37	both ratings	new	no
+correo electrónico	noun	m	email	technology	4.33	both ratings	new	no
+ordenador	noun	m	computer (Spain)	technology	4.15	both ratings	new	no
+ya	adverb		already; now	time	6.33	ratings A1 and A2: kept with its A1 theme	in the pack	yes
+ahora	adverb		now	time	6.05	both ratings	in the pack	yes
+vez	noun	f	time (occasion); una vez = once	time	6.04	both ratings	in the pack	yes
+tiempo	noun	m	time	time	5.97	both ratings	in the pack	yes
+día	noun	m	day	time	5.96	both ratings	in the pack	yes
+siempre	adverb		always	time	5.93	both ratings	in the pack	yes
+después	adverb		after, afterwards, later	time	5.9	both ratings	in the pack	yes
+nunca	adverb		never	time	5.84	both ratings	in the pack	yes
+antes	adverb		before, earlier	time	5.82	both ratings	in the pack	yes
+hoy	adverb		today	time	5.74	both ratings	in the pack	yes
+momento	noun	m	moment	time	5.71	ratings A1 and A2: kept with its A1 theme	in the pack	yes
+luego	adverb		then, later; hasta luego = see you later	time	5.69	both ratings	in the pack	yes
+a veces	idiom		sometimes	time	5.66	both ratings	new	no
+noche	noun	f	night; evening	time	5.55	both ratings	in the pack	yes
+en punto	idiom		on the dot, exactly	time	5.5	both ratings	new	no
+mañana	noun	f	morning	time	5.48	both ratings	in the pack	yes
+mañana	adverb		tomorrow	time	5.48	both ratings	in the pack	yes
+semana	noun	f	week	time	5.48	both ratings	in the pack	yes
+hora	noun	f	hour; time (¿qué hora es?)	time	5.46	both ratings	in the pack	yes
+tarde	noun	f	afternoon; evening	time	5.43	both ratings	in the pack	yes
+tarde	adverb		late	time	5.43	both ratings	in the pack	yes
+mes	noun	m	month	time	5.42	both ratings	in the pack	yes
+todavía	adverb		still, yet	time	5.37	ratings A1 and A2: kept with its A1 theme	in the pack, was A2	yes
+julio	noun	m	July	time	5.26	both ratings	in the pack	yes
+minuto	noun	m	minute	time	5.24	both ratings	in the pack	yes
+mayo	noun	m	May	time	5.23	both ratings	in the pack	yes
+marzo	noun	m	March	time	5.22	both ratings	in the pack	yes
+fin de semana	noun	m	weekend	time	5.21	both ratings	new	no
+diciembre	noun	m	December	time	5.2	both ratings	in the pack	yes
+octubre	noun	m	October	time	5.2	both ratings	in the pack	yes
+media	adjective		half (past)	time	5.19	both ratings	new	no
+abril	noun	m	April	time	5.18	both ratings	in the pack	yes
+junio	noun	m	June	time	5.17	both ratings	in the pack	yes
+noviembre	noun	m	November	time	5.16	both ratings	in the pack	yes
+agosto	noun	m	August	time	5.15	both ratings	in the pack	yes
+enero	noun	m	January	time	5.15	both ratings	in the pack	yes
+febrero	noun	m	February	time	5.14	both ratings	in the pack	yes
+septiembre	noun	m	September	time	5.13	both ratings	in the pack	yes
+pronto	adverb		soon; de pronto = suddenly	time	5.12	ratings A1 and A2: kept with its A1 theme	in the pack, was A2	yes
+ayer	adverb		yesterday	time	5.09	both ratings	in the pack	yes
+domingo	noun	m	Sunday	time	5.02	both ratings	in the pack	yes
+verano	noun	m	summer	time	4.94	both ratings	in the pack	yes
+cuarto	noun	m	room; quarter	time	4.93	both ratings	in the pack, was A2	yes
+viernes	noun	m	Friday	time	4.9	both ratings	in the pack	yes
+lunes	noun	m	Monday	time	4.81	both ratings	in the pack	yes
+sábado	noun	m	Saturday	time	4.79	both ratings	in the pack	yes
+jueves	noun	m	Thursday	time	4.71	both ratings	in the pack, was A2	yes
+martes	noun	m	Tuesday	time	4.66	both ratings	in the pack, was A2	yes
+temprano	adverb		early	time	4.66	both ratings	in the pack, was A2	yes
+invierno	noun	m	winter	time	4.65	both ratings	in the pack, was A2	yes
+normalmente	adverb		normally, usually	time	4.65	both ratings	in the pack, was B1	yes
+miércoles	noun	m	Wednesday	time	4.63	both ratings	in the pack	yes
+primavera	noun	f	spring	time	4.57	both ratings	in the pack, was A2	yes
+reloj	noun	m	watch, clock	time	4.38	both ratings	new	no
+otoño	noun	m	autumn	time	4.28	both ratings	new	no
+mediodía	noun	m	midday	time	4.13	both ratings	new	no
+después de	preposition		after	time-frequency	5.89	ratings A2 and A1: frequency decided	new	no
+antes de	preposition		before	time-frequency	5.82	ratings A2 and A1: frequency decided	new	no
+todo el día	idiom		all day	time-frequency	5.8	ratings A2 and A1: frequency decided	new	no
+cada día	idiom		every day	time-frequency	5.63	ratings A2 and A1: frequency decided	new	no
+primero	adverb		first	time-frequency	5.41	ratings A2 and A1: frequency decided	new	no
+empezar a	idiom		to start to	time-frequency	5.02	ratings A2 and A1: frequency decided	new	no
+lugar	noun	m	place	town	5.8	both ratings	in the pack	yes
+pueblo	noun	m	town, village	town	5.51	both ratings	in the pack, was A2	yes
+centro	noun	m	centre; downtown	town	5.44	both ratings	in the pack, was A2	yes
+universidad	noun	f	university	town	5.35	both ratings	in the pack	yes
+policía	noun	m/f	police	town	5.28	both ratings	in the pack, was A2	yes
+sitio	noun	m	place, site; room, space	town	5.28	ratings A1 and A2: kept with its A1 theme	in the pack, was A2	yes
+calle	noun	f	street	town	5.27	both ratings	in the pack	yes
+escuela	noun	f	school	town	5.26	both ratings	in the pack	yes
+mercado	noun	m	market	town	5.16	both ratings	in the pack, was A2	yes
+plaza	noun	f	square; seat, place	town	5.13	both ratings	in the pack, was A2	yes
+iglesia	noun	f	church	town	5.12	both ratings	in the pack, was A2	yes
+banco	noun	m	bank; bench	town	5.04	both ratings	in the pack, was A2	yes
+colegio	noun	m	school (Spain)	town	4.99	both ratings	in the pack, was A2	yes
+cine	noun	m	cinema, movies	town	4.96	both ratings	in the pack	yes
+edificio	noun	m	building	town	4.92	both ratings	in the pack, was A2	yes
+barrio	noun	m	neighbourhood	town	4.85	both ratings	in the pack, was A2	yes
+parque	noun	m	park	town	4.85	both ratings	in the pack	yes
+teatro	noun	m	theatre	town	4.83	ratings A1 and A2: kept with its A1 theme	in the pack, was A2	yes
+estación	noun	f	station; season	town	4.81	both ratings	in the pack	yes
+hotel	noun	m	hotel	town	4.8	both ratings	in the pack	yes
+correo	noun	m	mail, post; email	town	4.77	ratings A1 and A2: kept with its A1 theme	in the pack, was A2	yes
+aeropuerto	noun	m	airport	town	4.75	both ratings	in the pack, was A2	yes
+tienda	noun	f	shop, store (tent)	town	4.74	both ratings	in the pack, was A2	yes
+playa	noun	f	beach	town	4.72	both ratings	in the pack, was A2	yes
+puente	noun	m	bridge	town	4.71	ratings A1 and A2: kept with its A1 theme	in the pack, was A2	yes
+museo	noun	m	museum	town	4.67	both ratings	in the pack, was A2	yes
+mapa	noun	m	map	town	4.63	both ratings	in the pack	yes
+supermercado	noun	m	supermarket	town	3.91	both ratings	new	no
+capital	noun	f	capital (city, feminine; not money)	town-services	5.25	ratings A2 and A1: frequency decided	in the pack, was A2	yes
+famoso	adjective		famous	town-services	4.62	ratings A2 and A1: frequency decided	in the pack, was A2	yes
+ir	verb		to go	transport	5.89	both ratings	in the pack	yes
+llegar	verb		to arrive, get to	transport	5.38	both ratings	in the pack	yes
+salir	verb		to go out, leave; to come out	transport	5.36	both ratings	in the pack	yes
+volver	verb		to return, go back; volver a = to do again	transport	5.2	both ratings	in the pack, was A2	yes
+viaje	noun	m	trip, journey	transport	5.11	both ratings	in the pack	yes
+entrada	noun	f	entrance; ticket, entry	transport	4.99	ratings A1 and A2: kept with its A1 theme	in the pack, was A2	yes
+metro	noun	m	metre; underground, subway	transport	4.91	both ratings	in the pack, was A2	yes
+salida	noun	f	exit; departure	transport	4.88	ratings A1 and A2: kept with its A1 theme	in the pack, was A2	yes
+venir	verb		to come	transport	4.84	both ratings	in the pack	yes
+coche	noun	m	car	transport	4.74	both ratings	in the pack, was A2	yes
+vacaciones	noun	f	holidays, vacation	transport	4.74	both ratings	in the pack, was A2	yes
+tren	noun	m	train	transport	4.71	both ratings	in the pack, was A2	yes
+avión	noun	m	aeroplane, airplane	transport	4.69	both ratings	in the pack, was A2	yes
+viajar	verb		to travel	transport	4.63	both ratings	in the pack, was A2	yes
+caminar	verb		to walk	transport	4.55	both ratings	in the pack, was A2	yes
+irse	verb		to leave, to go away	transport	4.53	both ratings	new	no
+barco	noun	m	boat, ship	transport	4.52	ratings A1 and A2: kept with its A1 theme	new	no
+carro	noun	m	car (Latin America)	transport	4.4	ratings A1 and A2: kept with its A1 theme	new	no
+parada	noun	f	stop (bus)	transport	4.35	both ratings	new	no
+moto	noun	f	motorbike	transport	4.32	both ratings	new	no
+autobús	noun	m	bus	transport	4.31	both ratings	new	no
+taxi	noun	m	taxi	transport	4.31	both ratings	new	no
+bicicleta	noun	f	bicycle	transport	4.31	both ratings	new	no
+bici	noun	f	bike	transport	4.05	both ratings	new	no
+billete	noun	m	ticket (Spain), banknote	transport	4.04	both ratings	new	no
+boleto	noun	m	ticket (Latin America)	transport	3.92	both ratings	new	no
+maleta	noun	f	suitcase	transport	3.8	both ratings	new	no
+bajar	verb		to go down, lower, get off	transport-travel	4.63	ratings A2 and A1: frequency decided	in the pack, was A2	yes
+campo	noun	m	field; countryside	weather-nature	5.18	ratings A1 and A2: kept with its A1 theme	in the pack, was A2	yes
+mar	noun	m	sea	weather-nature	5.11	both ratings	in the pack, was A2	yes
+río	noun	m	river	weather-nature	5.1	both ratings	in the pack, was A2	yes
+sol	noun	m	sun; sunshine	weather-nature	5.09	both ratings	in the pack	yes
+isla	noun	f	island	weather-nature	4.97	ratings A1 and A2: kept with its A1 theme	in the pack, was A2	yes
+cielo	noun	m	sky; heaven	weather-nature	4.96	ratings A1 and A2: kept with its A1 theme	in the pack, was A2	yes
+flor	noun	f	flower	weather-nature	4.83	both ratings	in the pack	yes
+luna	noun	f	moon	weather-nature	4.79	ratings A1 and A2: kept with its A1 theme	in the pack, was A2	yes
+calor	noun	m	heat, warmth	weather-nature	4.76	both ratings	in the pack, was A2	yes
+frío	noun	m	cold, cold weather (adjective: cold)	weather-nature	4.7	both ratings	in the pack, was A2	yes
+viento	noun	m	wind	weather-nature	4.66	ratings A1 and A2: kept with its A1 theme	in the pack, was A2	yes
+lluvia	noun	f	rain	weather-nature	4.61	ratings A1 and A2: kept with its A1 theme	in the pack, was A2	yes
+árbol	noun	m	tree	weather-nature	4.58	both ratings	in the pack, was A2	yes
+caballo	noun	m	horse	weather-nature	4.56	ratings A1 and A2: kept with its A1 theme	in the pack, was A2	yes
+montaña	noun	f	mountain	weather-nature	4.55	both ratings	in the pack, was A2	yes
+temperatura	noun	f	temperature	weather-nature	4.55	ratings A1 and A2: kept with its A1 theme	in the pack, was B1	yes
+nieve	noun	f	snow	weather-nature	4.39	ratings A1 and A2: kept with its A1 theme	new	no
+pez	noun	m	fish (alive)	weather-nature	4.19	ratings A1 and A2: kept with its A1 theme	new	no
+vaca	noun	f	cow	weather-nature	4.15	ratings A1 and A2: kept with its A1 theme	new	no
+pájaro	noun	m	bird	weather-nature	3.95	both ratings	new	no
+llover	verb		to rain	weather-nature	3.67	both ratings	new	no
+nevar	verb		to snow	weather-nature	2.67	both ratings	new	no
+historia	noun	f	history	work-study	5.67	ratings A2 and A1: frequency decided	in the pack, was A2	yes
+información	noun	f	information	work-study	5.48	ratings A2 and A1: frequency decided	in the pack, was A2	yes
+perfecto	adjective		perfect	work-study	4.91	ratings A2 and A1: frequency decided	in the pack, was A2	yes
+maestro	noun	m	teacher (primary); master	work-study	4.83	ratings A2 and A1: frequency decided	in the pack, was A2	yes

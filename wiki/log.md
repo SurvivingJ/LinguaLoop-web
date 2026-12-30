@@ -617,6 +617,12 @@ Prestudied retries count half (`migrations/prestudied_retry_half_weight.sql`, NO
 ## [2026-12-27] apply | Retry weight and test explanations live (TASK-1392)
 Owner: "Yes". `migrations/prestudied_retry_half_weight.sql` applied: the live body hashes equal to the file, access unchanged. 3,087 explanations written to empty `questions.answer_explanation` fields; of 5,708 questions in active tests only the six doubtful ones have none.
 
+## [2026-12-27] update | Spanish pack planned to B2: word lists, topics, grammar and conjugation exercises
+Owner: "Then build plans for German, Spanish, Korean", same scope as French (plan to B2, no build). Files only, no database write, no paid API. DELE chosen; the pack also serves SIELE. 7,765 words in four levels (the first 1,529 usable words kept, 800 re-levelled), 275 test topics, 54 grammar topics with 2,160 exercises, 400 conjugation sentences and a table of 1,370 verbs. Levels rated twice; every exercise solved blind by another agent, the changed ones twice. No native speaker has read it.
+- **Code:** `scripts/spanish_conjugator.py` with tests.
+- **Not done:** 6,270 meanings, exercises for each word, the tests, audio, wiring.
+- Pages created: 1 ([[evaluations/spanish-pack-plan-2026-12-27]]). Pages updated: 6.
+
 ## [2026-12-27] fix | Six test questions, five small walkthrough fixes (TASK-1392 done, TASK-1393)
 Owner: "Fix task 1392 … Fix 5,6,8,9,10". **Live:** six questions rewritten with explanations (record: `data/test_explanations/2026-12-27-question-fixes.json`), so every question of an active test has one; English meanings for 可以 and 抓住. **Code, needs a deploy:** Today's title, the Counters name on Me, the translation guide in the learner's language, one "Fix your sentences" heading, plainer missing/extra-word hints. The causes of the word counts, the slow submit and the large practice reply are in [[reviews/learner-walkthrough-hsk7-n2-2026-12-27]]; nothing changed for them yet.
 

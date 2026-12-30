@@ -190,3 +190,15 @@ Rewrites the browser's copy of the language list. Run after editing `services/la
 ```bash
 python scripts/build_language_registry_js.py --check
 ```
+
+## `spanish_conjugator.py`
+
+Gives every simple form of a Spanish verb by rule, and joins pronouns to an order, gerund or infinitive with the right accent. The Spanish pack's verb table comes from it. `--check` recomputes the stored table and checks the shape of the conjugation sentences; exits 1 on a difference.
+
+- **Writes:** Nothing
+- **Cost:** None
+- **Options:** `[--check | verb ...]`
+
+```bash
+python scripts/spanish_conjugator.py --check
+```

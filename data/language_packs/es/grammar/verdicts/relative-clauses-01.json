@@ -1,0 +1,37 @@
+{
+ "flagged": 0,
+ "fixed": 6,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "relative-clauses-01-005": {
+   "v": "fix",
+   "note": "padded option"
+  },
+  "relative-clauses-01-013": {
+   "v": "fix",
+   "note": "padded option"
+  },
+  "relative-clauses-01-020": {
+   "v": "fix",
+   "note": "lo que me dio la razón is a good sentence, which proved me right"
+  },
+  "relative-clauses-01-027": {
+   "v": "fix",
+   "note": "other natural orders added"
+  },
+  "relative-clauses-01-030": {
+   "v": "fix",
+   "note": "other natural orders added"
+  },
+  "relative-clauses-01-031": {
+   "v": "fix",
+   "note": "other natural orders added"
+  }
+ },
+ "guide_notes": [
+  "la silla en que with a wrong article -> la silla en lo que me siento",
+  "Qué me gusta más es el mar. -> Qué más me gusta es el mar.",
+  "Lo que me gusta más es el mar. -> Lo que más me gusta es el mar."
+ ]
+}

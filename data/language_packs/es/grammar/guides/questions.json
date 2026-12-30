@@ -1,0 +1,143 @@
+{
+ "topic": "questions",
+ "summary": "Question words carry a written accent: qué, cómo, dónde. A preposition goes in front of them, never at the end: ¿de dónde eres? Qué asks for a definition or goes before a noun; cuál picks from a set and is what you use for what is your address. The verb usually comes before its subject.",
+ "subs": [
+  {
+   "key": "word",
+   "label": "quién, dónde, cuándo, cómo, por qué",
+   "focus": "the right question word; typical errors: ¿cómo es usted? for how are you."
+  },
+  {
+   "key": "que-cual",
+   "label": "qué or cuál",
+   "focus": "¿cuál es tu nombre?, ¿qué es esto?; typical errors: ¿qué es tu número?, ¿cuál libro? in Spain."
+  },
+  {
+   "key": "cuanto",
+   "label": "cuánto, cuánta, cuántos, cuántas",
+   "focus": "agreement with the noun; typical errors: ¿cuánto personas?"
+  },
+  {
+   "key": "preposition",
+   "label": "de dónde, con quién, para qué",
+   "focus": "preposition first; typical errors: ¿dónde eres de?, ¿quién vas con?"
+  },
+  {
+   "key": "order",
+   "label": "verb before the subject",
+   "focus": "¿dónde vive Ana?; typical errors: ¿dónde Ana vive?"
+  }
+ ],
+ "rules": [
+  {
+   "sub": "word",
+   "rule": "Choose the question word by the answer you want: a person, a place, a time, a way, a reason.",
+   "examples": [
+    {
+     "tl": "¿Quién es ese hombre?",
+     "en": "Who is that man?"
+    },
+    {
+     "tl": "¿Cuándo es tu cumpleaños?",
+     "en": "When is your birthday?"
+    }
+   ]
+  },
+  {
+   "sub": "que-cual",
+   "rule": "Use cuál before ser to ask for one answer out of many; use qué for a definition and before a noun.",
+   "examples": [
+    {
+     "tl": "¿Cuál es tu dirección?",
+     "en": "What is your address?"
+    },
+    {
+     "tl": "¿Qué música te gusta?",
+     "en": "What music do you like?"
+    }
+   ]
+  },
+  {
+   "sub": "cuanto",
+   "rule": "Cuánto agrees with its noun; on its own with a verb it does not change.",
+   "examples": [
+    {
+     "tl": "¿Cuántas hermanas tienes?",
+     "en": "How many sisters do you have?"
+    },
+    {
+     "tl": "¿Cuánto cuesta?",
+     "en": "How much does it cost?"
+    }
+   ]
+  },
+  {
+   "sub": "preposition",
+   "rule": "Put the preposition before the question word.",
+   "examples": [
+    {
+     "tl": "¿De dónde es usted?",
+     "en": "Where are you from?"
+    },
+    {
+     "tl": "¿Con quién vives?",
+     "en": "Who do you live with?"
+    }
+   ]
+  },
+  {
+   "sub": "order",
+   "rule": "After a question word the verb normally comes before its subject; por qué is freer.",
+   "examples": [
+    {
+     "tl": "¿Dónde trabaja tu padre?",
+     "en": "Where does your father work?"
+    },
+    {
+     "tl": "¿Qué quiere Marta?",
+     "en": "What does Marta want?"
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "¿Qué es tu número de teléfono?",
+   "right": {
+    "tl": "¿Cuál es tu número de teléfono?",
+    "en": "What's your phone number?"
+   },
+   "why": "One answer out of many before ser: cuál."
+  },
+  {
+   "wrong": "¿Dónde eres de?",
+   "right": {
+    "tl": "¿De dónde eres?",
+    "en": "Where are you from?"
+   },
+   "why": "The preposition goes first."
+  },
+  {
+   "wrong": "¿Cuánto hermanos tienes?",
+   "right": {
+    "tl": "¿Cuántos hermanos tienes?",
+    "en": "How many brothers and sisters do you have?"
+   },
+   "why": "Cuánto agrees with hermanos."
+  },
+  {
+   "wrong": "¿Dónde tu hermana vive?",
+   "right": {
+    "tl": "¿Dónde vive tu hermana?",
+    "en": "Where does your sister live?"
+   },
+   "why": "The verb comes before the subject."
+  }
+ ],
+ "cheat": [
+  "What is your ...? ¿Cuál es tu ...?",
+  "What plus noun: qué.",
+  "Preposition first: ¿de dónde?, ¿con quién?",
+  "Question word, then verb, then subject."
+ ]
+}

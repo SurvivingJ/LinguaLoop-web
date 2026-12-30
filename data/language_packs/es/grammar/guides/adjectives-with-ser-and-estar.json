@@ -1,0 +1,124 @@
+{
+ "topic": "adjectives-with-ser-and-estar",
+ "summary": "Some adjectives change their meaning with the verb. Es listo is he's clever, está listo he's ready; es aburrido is he's boring, está aburrido he's bored. Ser says what somebody or something is like by nature, estar how it is now, how it turned out or how it strikes you: ¡qué guapo estás hoy!",
+ "subs": [
+  {
+   "key": "meaning",
+   "label": "listo, malo, bueno, rico, aburrido, verde, vivo",
+   "focus": "ser or estar changes the sense; typical errors: soy aburrido for I'm bored, es malo for he's ill."
+  },
+  {
+   "key": "state",
+   "label": "estar for a state or result",
+   "focus": "cansado, roto, lleno, muerto, casado; typical errors: es muerto, es roto."
+  },
+  {
+   "key": "impression",
+   "label": "estar for a surprise or a taste",
+   "focus": "qué alta estás, la sopa está salada; typical errors: la sopa es rica today."
+  },
+  {
+   "key": "fixed",
+   "label": "estar de acuerdo, estar harto, ser consciente",
+   "focus": "typical errors: soy de acuerdo, soy harto, estoy capaz de."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "meaning",
+   "rule": "Listo, malo, aburrido, rico and verde mean one thing with ser and another with estar.",
+   "examples": [
+    {
+     "tl": "Mi hija es muy lista.",
+     "en": "My daughter is very clever."
+    },
+    {
+     "tl": "¿Estás lista?",
+     "en": "Are you ready?"
+    }
+   ]
+  },
+  {
+   "sub": "state",
+   "rule": "What has happened to somebody or something takes estar, even if it lasts.",
+   "examples": [
+    {
+     "tl": "La ventana está rota.",
+     "en": "The window is broken."
+    },
+    {
+     "tl": "Sus padres están muertos.",
+     "en": "His parents are dead."
+    }
+   ]
+  },
+  {
+   "sub": "impression",
+   "rule": "Estar compares with what you expected or tasted, ser describes in general.",
+   "examples": [
+    {
+     "tl": "¡Qué alto está tu hijo!",
+     "en": "How tall your son has got!"
+    },
+    {
+     "tl": "El pescado está muy rico.",
+     "en": "The fish is delicious."
+    }
+   ]
+  },
+  {
+   "sub": "fixed",
+   "rule": "Learn estar de acuerdo, estar harto de, estar seguro de, estar acostumbrado a, but ser capaz de and ser consciente de (much of Latin America also says estar consciente de).",
+   "examples": [
+    {
+     "tl": "Estoy harto del ruido.",
+     "en": "I'm fed up with the noise."
+    },
+    {
+     "tl": "Es capaz de todo.",
+     "en": "He's capable of anything."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Estoy muy cansado y soy aburrido, ¿vamos al cine?",
+   "right": {
+    "tl": "Estoy muy cansado y aburrido, ¿vamos al cine?",
+    "en": "I'm very tired and bored, shall we go to the cinema?"
+   },
+   "why": "Being bored is estar; ser aburrido is to be boring."
+  },
+  {
+   "wrong": "Mi abuelo es muerto desde hace años.",
+   "right": {
+    "tl": "Mi abuelo está muerto desde hace años.",
+    "en": "My grandfather has been dead for years."
+   },
+   "why": "Muerto is a result and takes estar."
+  },
+  {
+   "wrong": "Soy de acuerdo contigo.",
+   "right": {
+    "tl": "Estoy de acuerdo contigo.",
+    "en": "I agree with you."
+   },
+   "why": "To agree is estar de acuerdo."
+  },
+  {
+   "wrong": "Hoy eres muy guapa con ese vestido.",
+   "right": {
+    "tl": "Hoy estás muy guapa con ese vestido.",
+    "en": "You look very pretty today in that dress."
+   },
+   "why": "How somebody looks today is estar."
+  }
+ ],
+ "cheat": [
+  "es listo clever, está listo ready.",
+  "es malo bad, está malo ill or gone off.",
+  "es aburrido boring, está aburrido bored.",
+  "Result of a change: estar. Agree: estar de acuerdo."
+ ]
+}

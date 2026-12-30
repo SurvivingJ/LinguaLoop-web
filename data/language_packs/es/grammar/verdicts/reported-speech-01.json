@@ -1,0 +1,63 @@
+{
+ "flagged": 0,
+ "fixed": 12,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "reported-speech-01-001": {
+   "v": "fix",
+   "note": "padded or nonsense wrong option replaced"
+  },
+  "reported-speech-01-007": {
+   "v": "fix",
+   "note": "aseguró que no subirá is possible while the year is not over"
+  },
+  "reported-speech-01-014": {
+   "v": "fix",
+   "note": "padded or nonsense wrong option replaced"
+  },
+  "reported-speech-01-016": {
+   "v": "fix",
+   "note": "padded or nonsense wrong option replaced"
+  },
+  "reported-speech-01-019": {
+   "v": "fix",
+   "note": "three nonsense options, and aquí alone could be right; new sentence that rules it out"
+  },
+  "reported-speech-01-022": {
+   "v": "fix",
+   "note": "padded or nonsense wrong option replaced"
+  },
+  "reported-speech-01-024": {
+   "v": "fix",
+   "note": "padded or nonsense wrong option replaced"
+  },
+  "reported-speech-01-027": {
+   "v": "fix",
+   "note": "other natural order added"
+  },
+  "reported-speech-01-028": {
+   "v": "fix",
+   "note": "other natural order added"
+  },
+  "reported-speech-01-029": {
+   "v": "fix",
+   "note": "other natural order added"
+  },
+  "reported-speech-01-030": {
+   "v": "fix",
+   "note": "the decoy funcionará also made a correct sentence; orders added"
+  },
+  "reported-speech-01-031": {
+   "v": "fix",
+   "note": "other natural order added"
+  }
+ },
+ "guide_notes": [
+  "When you report words with a past verb, everything steps back: -> When you report words with a past verb, the tenses usually step back:",
+  "After dijo que, the present becomes the imperfect and the perfect or preterite becomes había plus participle. -> After dijo que, the present becomes the imperfect and the perfect or preterite becomes había plus participle; the present can stay if it is still true.",
+  "After dijo que, the future becomes the conditional. -> After dijo que, the future becomes the conditional; the future can stay if that time has not come yet.",
+  "After dice que the tense does not change, only the person. -> After dice que the tense of a statement does not change, only the person.",
+  "Ana me dijo ayer que está enferma la semana anterior. -> Ana me dijo ayer que ha estado enferma la semana anterior."
+ ]
+}

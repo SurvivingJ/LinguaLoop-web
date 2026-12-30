@@ -1,0 +1,143 @@
+{
+ "topic": "contrast-and-concession",
+ "summary": "Aunque covers both although and even if. With the indicative it states a fact: aunque llueve, salgo. With the subjunctive the point is left open or granted: aunque llueva, saldré. Before a noun use a pesar de. And but is pero, or sino after a negative that is being corrected: no es rojo, sino verde.",
+ "subs": [
+  {
+   "key": "aunque-fact",
+   "label": "aunque plus indicative",
+   "focus": "aunque está cansado, sigue; typical errors: aunque de estar cansado, sin embargo joined to a noun."
+  },
+  {
+   "key": "aunque-if",
+   "label": "aunque plus subjunctive",
+   "focus": "aunque llueva, iré; aunque lloviera, iría; typical errors: aunque lloverá, iré."
+  },
+  {
+   "key": "a-pesar",
+   "label": "a pesar de plus noun or infinitive, a pesar de que",
+   "focus": "typical errors: a pesar la lluvia, a pesar de llueve."
+  },
+  {
+   "key": "sino",
+   "label": "sino, sino que, pero",
+   "focus": "no es médico, sino enfermero; typical errors: no es médico, pero enfermero."
+  },
+  {
+   "key": "link",
+   "label": "sin embargo, en cambio, mientras que",
+   "focus": "typical errors: sin embargo de, en cambio de."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "aunque-fact",
+   "rule": "For something you present as a fact, aunque takes the indicative.",
+   "examples": [
+    {
+     "tl": "Aunque es rico, vive en un piso pequeño.",
+     "en": "Although he's rich, he lives in a small flat."
+    },
+    {
+     "tl": "Salió aunque llovía.",
+     "en": "She went out although it was raining."
+    }
+   ]
+  },
+  {
+   "sub": "aunque-if",
+   "rule": "For something not yet known or merely granted, aunque takes the subjunctive.",
+   "examples": [
+    {
+     "tl": "Aunque llueva, iremos.",
+     "en": "Even if it rains, we'll go."
+    },
+    {
+     "tl": "Aunque me lo jurara, no lo creería.",
+     "en": "Even if he swore it to me, I wouldn't believe him."
+    }
+   ]
+  },
+  {
+   "sub": "a-pesar",
+   "rule": "Before a noun or an infinitive use a pesar de, before a conjugated verb a pesar de que.",
+   "examples": [
+    {
+     "tl": "A pesar del frío, salimos.",
+     "en": "In spite of the cold, we went out."
+    },
+    {
+     "tl": "A pesar de que era tarde, llamó.",
+     "en": "Although it was late, he called."
+    }
+   ]
+  },
+  {
+   "sub": "sino",
+   "rule": "After a negative, sino corrects a word and sino que a verb; pero only adds something.",
+   "examples": [
+    {
+     "tl": "No es mi hermana, sino mi prima.",
+     "en": "She isn't my sister but my cousin."
+    },
+    {
+     "tl": "No habla, sino que grita.",
+     "en": "He doesn't talk, he shouts."
+    }
+   ]
+  },
+  {
+   "sub": "link",
+   "rule": "Sin embargo usually starts a new sentence, en cambio sets two cases side by side, mientras que joins them.",
+   "examples": [
+    {
+     "tl": "Es caro. Sin embargo, se vende mucho.",
+     "en": "It's expensive. However, it sells well."
+    },
+    {
+     "tl": "Yo madrugo, mientras que él trasnocha.",
+     "en": "I get up early, whereas he stays up late."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "No quiero té, pero café.",
+   "right": {
+    "tl": "No quiero té, sino café.",
+    "en": "I don't want tea but coffee."
+   },
+   "why": "After a negative, the correction takes sino."
+  },
+  {
+   "wrong": "A pesar de llovía, salimos a pasear.",
+   "right": {
+    "tl": "A pesar de que llovía, salimos a pasear.",
+    "en": "Although it was raining, we went out for a walk."
+   },
+   "why": "Before a verb use a pesar de que."
+  },
+  {
+   "wrong": "Aunque me pagarías más, no aceptaría.",
+   "right": {
+    "tl": "Aunque me pagaras más, no aceptaría.",
+    "en": "Even if you paid me more, I wouldn't accept."
+   },
+   "why": "Even if takes the subjunctive, never the conditional."
+  },
+  {
+   "wrong": "Es muy joven, sin embargo de su experiencia.",
+   "right": {
+    "tl": "Es muy joven, a pesar de su experiencia.",
+    "en": "She's very young, in spite of her experience."
+   },
+   "why": "Before a noun use a pesar de."
+  }
+ ],
+ "cheat": [
+  "Fact: aunque llueve. Even if: aunque llueva.",
+  "a pesar de plus noun, a pesar de que plus verb.",
+  "Not this but that: no ... sino. With a verb: sino que.",
+  "However: sin embargo, usually with a full stop or a semicolon before it."
+ ]
+}

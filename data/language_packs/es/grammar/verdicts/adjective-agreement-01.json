@@ -1,0 +1,42 @@
+{
+ "flagged": 0,
+ "fixed": 7,
+ "dropped": 0,
+ "added": 0,
+ "items": {
+  "adjective-agreement-01-015": {
+   "v": "fix",
+   "note": "padded option replaced"
+  },
+  "adjective-agreement-01-016": {
+   "v": "fix",
+   "note": "padded option replaced"
+  },
+  "adjective-agreement-01-021": {
+   "v": "fix",
+   "note": "why too absolute"
+  },
+  "adjective-agreement-01-023": {
+   "v": "fix",
+   "note": "direct speech needs quotation marks"
+  },
+  "adjective-agreement-01-029": {
+   "v": "fix",
+   "note": "other natural tile orders were missing"
+  },
+  "adjective-agreement-01-033": {
+   "v": "fix",
+   "note": "other natural tile orders were missing"
+  },
+  "adjective-agreement-01-034": {
+   "v": "fix",
+   "note": "other natural tile orders were missing"
+  }
+ },
+ "guide_notes": [
+  "Adjectives in -e, -ista or a consonant do not change for gender; -> Most adjectives in -e, -ista or a consonant do not change for gender;",
+  "adjectives in -or add -a for the feminine. -> most adjectives in -or add -a for the feminine, but not mejor, peor, mayor and menor.",
+  "Adjectives that describe go after the noun; -> Adjectives that describe normally go after the noun;",
+  "grande becomes gran before any singular noun and then means great. -> grande becomes gran before any singular noun and then usually means great."
+ ]
+}

@@ -1,0 +1,143 @@
+{
+ "topic": "indirect-object-pronouns",
+ "summary": "Le and les stand for the person who receives something or is affected: le doy el libro, les escribo. They do not show gender, so le is to him, to her and to you. Spanish keeps le even when the person is named: le doy el libro a Ana. Ask what verb it is: you give and say to someone, but you see and call someone.",
+ "subs": [
+  {
+   "key": "le-les",
+   "label": "le for one, les for several",
+   "focus": "le compro, les digo; typical errors: la digo, los doy un regalo."
+  },
+  {
+   "key": "me-te-nos",
+   "label": "me, te, nos, os",
+   "focus": "the same forms as for direct objects; typical errors: doy a ti."
+  },
+  {
+   "key": "double",
+   "label": "le ... a Ana",
+   "focus": "the pronoun stays when the person is named; typical errors: doy el libro a él alone."
+  },
+  {
+   "key": "verb",
+   "label": "le or lo by the verb",
+   "focus": "decir, dar, pedir, preguntar with le; ver, llamar, conocer, ayudar with lo, la; typical errors: la pregunto, le veo a María."
+  },
+  {
+   "key": "affect",
+   "label": "le duele, le corto el pelo",
+   "focus": "the person affected, with the article; typical errors: corto su pelo."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "le-les",
+   "rule": "Use le for one person and les for several, whether men or women.",
+   "examples": [
+    {
+     "tl": "Le escribo todos los días.",
+     "en": "I write to her every day."
+    },
+    {
+     "tl": "Les explico el problema.",
+     "en": "I explain the problem to them."
+    }
+   ]
+  },
+  {
+   "sub": "me-te-nos",
+   "rule": "Me, te, nos and os are the same for both kinds of object.",
+   "examples": [
+    {
+     "tl": "¿Me das un vaso?",
+     "en": "Will you give me a glass?"
+    },
+    {
+     "tl": "Nos mandó una postal.",
+     "en": "She sent us a postcard."
+    }
+   ]
+  },
+  {
+   "sub": "double",
+   "rule": "Le or les usually stays even when a plus the person follows the verb, and it must stay when the person comes first or is a pronoun (a él, a ella).",
+   "examples": [
+    {
+     "tl": "Le compré flores a mi madre.",
+     "en": "I bought my mother flowers."
+    },
+    {
+     "tl": "Les di las llaves a los vecinos.",
+     "en": "I gave the neighbours the keys."
+    }
+   ]
+  },
+  {
+   "sub": "verb",
+   "rule": "Decir, dar, enseñar, escribir, pedir, preguntar and contestar take le; ver, conocer, llamar, ayudar, esperar and buscar normally take a direct object (in Spain le is also accepted for one man: le vi).",
+   "examples": [
+    {
+     "tl": "Le pregunté la hora.",
+     "en": "I asked him the time."
+    },
+    {
+     "tl": "La vi en la calle.",
+     "en": "I saw her in the street."
+    }
+   ]
+  },
+  {
+   "sub": "affect",
+   "rule": "With the body, clothes and services, le shows whose they are and the noun keeps the article.",
+   "examples": [
+    {
+     "tl": "Le lavo el pelo.",
+     "en": "I wash her hair."
+    },
+    {
+     "tl": "Me arreglaron el coche.",
+     "en": "They fixed my car."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "La dije la verdad a mi madre.",
+   "right": {
+    "tl": "Le dije la verdad a mi madre.",
+    "en": "I told my mother the truth."
+   },
+   "why": "The person you tell is le, also for a woman."
+  },
+  {
+   "wrong": "Los doy un regalo a mis hijos.",
+   "right": {
+    "tl": "Les doy un regalo a mis hijos.",
+    "en": "I give my children a present."
+   },
+   "why": "To them is les."
+  },
+  {
+   "wrong": "Le conocí a Elena en la universidad.",
+   "right": {
+    "tl": "Conocí a Elena en la universidad.",
+    "en": "I met Elena at university."
+   },
+   "why": "Conocer takes a direct object, and a noun after the verb needs no pronoun."
+  },
+  {
+   "wrong": "Lavo su cara al niño.",
+   "right": {
+    "tl": "Le lavo la cara al niño.",
+    "en": "I wash the child's face."
+   },
+   "why": "Le says whose face it is, with the article."
+  }
+ ],
+ "cheat": [
+  "Give, say, ask, show, write to: le, les.",
+  "See, know, call, help, wait for: lo, la.",
+  "Le or les stays even with a plus the person.",
+  "Le never shows gender."
+ ]
+}

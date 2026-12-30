@@ -1,0 +1,124 @@
+{
+ "topic": "tu-or-usted",
+ "summary": "Spanish has two ways to say you to one person. Tú is for friends, family, children and most people of your age; usted is for formal situations and strangers (parts of Latin America use it with family too), with the él form of the verb. Once you choose, keep to it: tú, te, tu, tienes, or usted, le, su, tiene. For a group, Spain has vosotros for friends; Latin America uses ustedes for everybody.",
+ "subs": [
+  {
+   "key": "choose",
+   "label": "who gets tú, who gets usted",
+   "focus": "a friend, a child, a relative; a customer, a doctor, a stranger; typical errors: tú to a client in a formal letter."
+  },
+  {
+   "key": "verb",
+   "label": "tienes or tiene",
+   "focus": "usted takes the él form; typical errors: usted tienes, tú tiene."
+  },
+  {
+   "key": "match",
+   "label": "te, tu or le, su",
+   "focus": "pronoun and possessive follow the choice; typical errors: usted ... tu casa."
+  },
+  {
+   "key": "plural",
+   "label": "vosotros or ustedes",
+   "focus": "ustedes takes the ellos form; typical errors: ustedes tenéis."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "choose",
+   "rule": "Use tú with friends, family and children, usted with strangers in formal situations and to show respect.",
+   "examples": [
+    {
+     "tl": "Papá, ¿tienes hambre?",
+     "en": "Dad, are you hungry?"
+    },
+    {
+     "tl": "Señora, ¿necesita ayuda?",
+     "en": "Madam, do you need help?"
+    }
+   ]
+  },
+  {
+   "sub": "verb",
+   "rule": "Tú takes the -s form, usted the él form.",
+   "examples": [
+    {
+     "tl": "¿Tú vives aquí?",
+     "en": "Do you live here?"
+    },
+    {
+     "tl": "¿Usted vive aquí?",
+     "en": "Do you live here?"
+    }
+   ]
+  },
+  {
+   "sub": "match",
+   "rule": "With tú say te, ti, tu, tuyo; with usted say le or lo, la, se, su, suyo.",
+   "examples": [
+    {
+     "tl": "¿Te gusta tu trabajo?",
+     "en": "Do you like your job?"
+    },
+    {
+     "tl": "¿Le gusta su trabajo?",
+     "en": "Do you like your job?"
+    }
+   ]
+  },
+  {
+   "sub": "plural",
+   "rule": "In Spain a group of friends is vosotros with os and vuestro; ustedes takes the ellos form with les and su, in Latin America for every group.",
+   "examples": [
+    {
+     "tl": "¿Vosotros venís?",
+     "en": "Are you coming?"
+    },
+    {
+     "tl": "¿Ustedes vienen?",
+     "en": "Are you coming?"
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Señor, ¿usted tienes hora?",
+   "right": {
+    "tl": "Señor, ¿usted tiene hora?",
+    "en": "Sir, do you have the time?"
+   },
+   "why": "Usted takes the él form."
+  },
+  {
+   "wrong": "Doctora, ¿puede darme tu tarjeta?",
+   "right": {
+    "tl": "Doctora, ¿puede darme su tarjeta?",
+    "en": "Doctor, can you give me your card?"
+   },
+   "why": "Puede is usted, so your is su."
+  },
+  {
+   "wrong": "Abuelo, ¿le has tomado tus pastillas?",
+   "right": {
+    "tl": "Abuelo, ¿te has tomado tus pastillas?",
+    "en": "Grandad, have you taken your pills?"
+   },
+   "why": "Has and tus are tú, so the pronoun is te."
+  },
+  {
+   "wrong": "Señores, ¿ustedes queréis un café?",
+   "right": {
+    "tl": "Señores, ¿ustedes quieren un café?",
+    "en": "Gentlemen, would you like a coffee?"
+   },
+   "why": "Ustedes takes the ellos form."
+  }
+ ],
+ "cheat": [
+  "Friend, child, family: tú. Formal stranger: usted.",
+  "usted goes with the verb of él and with le, su, se.",
+  "ustedes goes with the verb of ellos.",
+  "One choice, kept to the end."
+ ]
+}

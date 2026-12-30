@@ -1,0 +1,143 @@
+{
+ "topic": "purpose-and-cause",
+ "summary": "In order to is para plus an infinitive, but when the purpose concerns somebody else it is para que plus the subjunctive: trabajo para vivir, trabajo para que mis hijos vivan mejor. A reason goes after the main clause with porque, or before it with como. And por eso, así que lead on to the result.",
+ "subs": [
+  {
+   "key": "purpose",
+   "label": "para, para que",
+   "focus": "para ayudarte, para que estudies; typical errors: para que estudias, necesito gafas por leer."
+  },
+  {
+   "key": "because",
+   "label": "porque after, como before",
+   "focus": "como llueve, no salimos; typical errors: porque llueve, no salimos as an opening, como for why."
+  },
+  {
+   "key": "noun",
+   "label": "por, gracias a, por culpa de, a causa de",
+   "focus": "before a noun or infinitive; typical errors: porque la lluvia, a causa que."
+  },
+  {
+   "key": "result",
+   "label": "por eso, así que, entonces, es que",
+   "focus": "typical errors: por qué for so, así porque."
+  },
+  {
+   "key": "without",
+   "label": "sin, sin que",
+   "focus": "sin decir nada, sin que me vea; typical errors: sin que me ve, sin diciendo."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "purpose",
+   "rule": "One subject: para plus infinitive; two subjects: para que plus subjunctive.",
+   "examples": [
+    {
+     "tl": "Vengo para ayudar.",
+     "en": "I'm coming to help."
+    },
+    {
+     "tl": "Te lo digo para que lo sepas.",
+     "en": "I'm telling you so that you know."
+    }
+   ]
+  },
+  {
+   "sub": "because",
+   "rule": "Porque normally comes after the main clause, como before it, both with the indicative.",
+   "examples": [
+    {
+     "tl": "No voy porque estoy cansada.",
+     "en": "I'm not going because I'm tired."
+    },
+    {
+     "tl": "Como estoy cansada, no voy.",
+     "en": "As I'm tired, I'm not going."
+    }
+   ]
+  },
+  {
+   "sub": "noun",
+   "rule": "Before a noun use por; gracias a for something good, por culpa de for something bad, a causa de in formal style.",
+   "examples": [
+    {
+     "tl": "Gracias a ti aprobé.",
+     "en": "Thanks to you I passed."
+    },
+    {
+     "tl": "Llegué tarde por culpa del tráfico.",
+     "en": "I was late because of the traffic."
+    }
+   ]
+  },
+  {
+   "sub": "result",
+   "rule": "Así que and por eso bring in the result; es que gives an excuse.",
+   "examples": [
+    {
+     "tl": "Llovía, así que cogí un taxi.",
+     "en": "It was raining, so I took a taxi."
+    },
+    {
+     "tl": "Es que no tengo tiempo.",
+     "en": "It's just that I don't have time."
+    }
+   ]
+  },
+  {
+   "sub": "without",
+   "rule": "Sin plus infinitive for one subject, sin que plus subjunctive for two.",
+   "examples": [
+    {
+     "tl": "Se fue sin pagar.",
+     "en": "He left without paying."
+    },
+    {
+     "tl": "Entró sin que nadie lo viera.",
+     "en": "He got in without anybody seeing him."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Hablo despacio para que me entiendes.",
+   "right": {
+    "tl": "Hablo despacio para que me entiendas.",
+    "en": "I speak slowly so that you understand me."
+   },
+   "why": "Para que takes the subjunctive."
+  },
+  {
+   "wrong": "No salimos porque la lluvia.",
+   "right": {
+    "tl": "No salimos por la lluvia.",
+    "en": "We're not going out because of the rain."
+   },
+   "why": "Before a noun use por."
+  },
+  {
+   "wrong": "Voy a la academia para que yo aprenda inglés.",
+   "right": {
+    "tl": "Voy a la academia para aprender inglés.",
+    "en": "I go to a language school to learn English."
+   },
+   "why": "One subject: para plus infinitive."
+  },
+  {
+   "wrong": "Salió de la clase sin diciendo nada.",
+   "right": {
+    "tl": "Salió de la clase sin decir nada.",
+    "en": "He left the class without saying anything."
+   },
+   "why": "After sin comes the infinitive."
+  }
+ ],
+ "cheat": [
+  "One subject: para, sin plus infinitive. Two: para que, sin que plus subjunctive.",
+  "Reason first: como. Reason second: porque.",
+  "Before a noun: por, gracias a, por culpa de.",
+  "So: así que, por eso."
+ ]
+}

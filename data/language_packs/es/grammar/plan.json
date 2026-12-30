@@ -1,0 +1,814 @@
+{
+ "language": "es",
+ "batch_size": 100,
+ "categories": [
+  {
+   "key": "verbs",
+   "title": "Verb forms"
+  },
+  {
+   "key": "noun",
+   "title": "Nouns, articles, adjectives and quantity"
+  },
+  {
+   "key": "tense",
+   "title": "Choosing the tense"
+  },
+  {
+   "key": "pronouns",
+   "title": "Pronouns and address"
+  },
+  {
+   "key": "mood",
+   "title": "Subjunctive and hypotheses"
+  },
+  {
+   "key": "preps",
+   "title": "Prepositions"
+  },
+  {
+   "key": "syntax",
+   "title": "Sentence patterns and confusable choices"
+  }
+ ],
+ "themes": [
+  "food and restaurants",
+  "travel and transport",
+  "school and study",
+  "office work",
+  "family and home",
+  "shopping and money",
+  "health and the body",
+  "weather and seasons",
+  "sports and hobbies",
+  "city life and directions",
+  "friends and social plans",
+  "phones, internet and technology",
+  "housing and neighbours",
+  "holidays and festivals",
+  "pets and nature",
+  "music, films and books",
+  "daily routine",
+  "clothes and appearance",
+  "feelings and opinions",
+  "errands, post and bank"
+ ],
+ "topics": [
+  {
+   "slug": "articles-and-gender",
+   "title": "el, la, los, las, un, una: articles, gender and plurals",
+   "cat": "noun",
+   "level": "A1",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "The definite and indefinite article by gender and number, nouns whose ending hides the gender (el problema, el día, la mano, la foto), plurals in -s, -es and -ces, el agua and el hambre, al and del, and when Spanish needs an article where English has none (me gusta el café, los lunes) or drops one (soy profesora, otro café). Adjective endings are in adjective-agreement; single article cells belong to the article_match exercise."
+  },
+  {
+   "slug": "adjective-agreement",
+   "title": "rojo, roja, rojos, rojas: adjectives",
+   "cat": "noun",
+   "level": "A1",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "Agreement of adjectives in -o, -e, a consonant, -or and nationality (española), mixed groups, position after the noun, buen, mal, primer and gran before one, adjectives that go first (otro, mucho, último), and two adjectives linked with y. Ser against estar is in ser-or-estar, comparison in comparison."
+  },
+  {
+   "slug": "present-tense-forms",
+   "title": "hablo, tengo, puedo: the present tense",
+   "cat": "verbs",
+   "level": "A1",
+   "batches": 4,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "Choosing and spelling the person form of the present: regular -ar, -er and -ir verbs, stem changes (e>ie, o>ue, e>i, jugar), irregular first persons (hago, salgo, conozco, doy, sé), ser, ir, estar, tener, venir, decir, agreement with la gente, todo el mundo and mis padres y yo, usted with the third person, and leaving the subject pronoun out. Reflexive verbs are in reflexive-verbs."
+  },
+  {
+   "slug": "ser-or-estar",
+   "title": "ser or estar: who, what, where, how",
+   "cat": "syntax",
+   "level": "A1",
+   "batches": 4,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "Ser for identity, job, origin, material, time and the place of an event; estar for the place of things and people, passing states and moods, and marital or finished states (está cerrado); prices with ser and a cuánto está. Adjectives that change meaning are in adjectives-with-ser-and-estar; hay against estar in hay-or-estar."
+  },
+  {
+   "slug": "hay-or-estar",
+   "title": "hay, está, están: what there is and where it is",
+   "cat": "syntax",
+   "level": "A1",
+   "batches": 1,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "Hay for existence with un, una, numbers, mucho and bare nouns; está and están with el, la, mi, este or a name; hay in singular and plural alike; hay que is left to everyday-verb-phrases; tener against haber."
+  },
+  {
+   "slug": "gustar-type-verbs",
+   "title": "me gusta, le duele, nos encanta",
+   "cat": "syntax",
+   "level": "A1",
+   "batches": 3,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "Verbs whose subject is the thing: gustar, encantar, doler, interesar, parecer, importar, quedar bien, faltar; gusta against gustan, singular with infinitives, the pronoun for the person, a mí and a Juan for contrast or clarity, también and tampoco in short answers."
+  },
+  {
+   "slug": "possessives-and-demonstratives",
+   "title": "mi, su, nuestro; este, ese, aquel",
+   "cat": "noun",
+   "level": "A1",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "Short possessives and their agreement with the thing owned, su for his, her, their and your, de él to make it clear, el mío, la tuya and un amigo mío; este, ese and aquel by distance and gender, esto, eso and aquello for things without a name."
+  },
+  {
+   "slug": "questions",
+   "title": "qué, cuál, quién, dónde, cuánto",
+   "cat": "syntax",
+   "level": "A1",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "Question words with their accents, qué against cuál, por qué against porque, preposition first (de dónde, con quién), cuánto agreement, word order with the subject after the verb, tag questions with no and verdad. Indirect questions are in reported-speech."
+  },
+  {
+   "slug": "negation",
+   "title": "no, nunca, nada, nadie",
+   "cat": "syntax",
+   "level": "A1",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "No before the verb and its pronouns, the double negative after the verb (no viene nadie) and none when the negative word comes first (nadie viene), nunca, nada, nadie, ningún, tampoco, ni, ya no and todavía no. Subjunctive after a negative is in opinion-and-doubt."
+  },
+  {
+   "slug": "places-and-movement",
+   "title": "a, en, de, desde, hasta: places and movement",
+   "cat": "preps",
+   "level": "A1",
+   "batches": 3,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "En for being somewhere and for transport, a for going and arriving, de for origin and distance, por for moving through, entre, sobre, debajo de, delante de, al lado de, al and del, no preposition with aquí and allí, a casa and en casa. Para with a destination is in por-or-para."
+  },
+  {
+   "slug": "reflexive-verbs",
+   "title": "me levanto, se llama, nos vemos",
+   "cat": "pronouns",
+   "level": "A1",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "The pronoun that matches the person, its place before the verb or on the infinitive, routine verbs, body parts and clothes with the article (me lavo las manos), verbs that change meaning (ir and irse, dormir and dormirse, quedar and quedarse), and each other."
+  },
+  {
+   "slug": "everyday-verb-phrases",
+   "title": "voy a salir, tengo que, hay que, quiero",
+   "cat": "verbs",
+   "level": "A1",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "Verb plus infinitive for plans, duties, wishes and ability: ir a, tener que, hay que, deber, poder, querer, saber, with or without a and que, against the plain present. Volver a, dejar de and the like are in verb-phrases."
+  },
+  {
+   "slug": "preterite-forms",
+   "title": "hablé, comí, hizo: the preterite",
+   "cat": "verbs",
+   "level": "A2",
+   "batches": 4,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "Forms of the preterite: regular verbs and their accents, spelling changes in the yo form (busqué, llegué, empecé), pidió and durmió, leyó and oyó, strong stems (tuve, estuve, pude, puse, supe, hice, quise, vine, dije, traje), ser and ir, dar and ver. Choosing it against other pasts is in preterite-or-imperfect and perfect-or-preterite."
+  },
+  {
+   "slug": "perfect-or-preterite",
+   "title": "he comido or comí",
+   "cat": "tense",
+   "level": "A2",
+   "batches": 3,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "Forms of the present perfect with regular and irregular participles (hecho, dicho, escrito, visto, puesto, vuelto, abierto, roto), nothing between haber and the participle, no agreement, and the choice by time word: hoy, esta semana, ya, todavía no, alguna vez against ayer, en marzo, el año pasado. Time words force the choice in every item, because much of Latin America uses the preterite more widely."
+  },
+  {
+   "slug": "imperfect-forms",
+   "title": "hablaba, comía, era: the imperfect",
+   "cat": "verbs",
+   "level": "A2",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "Forms of the imperfect, with its three irregular verbs ser, ir and ver, for habits, descriptions, age, time and weather in the past, había for existence, and iba a for a plan that did not happen. The choice against the preterite is in preterite-or-imperfect."
+  },
+  {
+   "slug": "preterite-or-imperfect",
+   "title": "fui or iba: event or background",
+   "cat": "tense",
+   "level": "A2",
+   "batches": 5,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "Choosing between the preterite for finished, counted or time-bounded events and the imperfect for background, habit, description and actions in progress; mientras and cuando; conocí, supe, quise, pude and tuve against conocía, sabía, quería, podía and tenía. The options are always correct forms."
+  },
+  {
+   "slug": "direct-object-pronouns",
+   "title": "lo, la, los, las",
+   "cat": "pronouns",
+   "level": "A2",
+   "batches": 3,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "Replacing a direct object by gender and number, place before a conjugated verb and after an infinitive, me, te, nos, os, lo for an idea (no lo sé), usted as lo or la, no pronoun when the noun follows, and the pronoun that repeats an object placed first (el pan lo compro yo). Two pronouns are in two-pronouns."
+  },
+  {
+   "slug": "indirect-object-pronouns",
+   "title": "le or lo, les or los",
+   "cat": "pronouns",
+   "level": "A2",
+   "batches": 3,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "Le and les for the person who receives, with dar, decir, preguntar, pedir, enseñar, escribir and llamar as a direct-object exception; the doubled le (le doy el libro a Ana), choosing between le and lo by verb, body and clothes (le duele, le corto el pelo). Le for a male direct object, accepted in Spain, is never offered as an error."
+  },
+  {
+   "slug": "personal-a",
+   "title": "veo a Juan: the personal a",
+   "cat": "preps",
+   "level": "A2",
+   "batches": 1,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "The a before a person, a pet or a named group as direct object, alguien, nadie and quién, not after tener and hay, not with things, and with an unspecified person (busco un médico, busco a mi médico)."
+  },
+  {
+   "slug": "por-or-para",
+   "title": "por or para",
+   "cat": "preps",
+   "level": "A2",
+   "batches": 4,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "Para for purpose, receiver, destination, deadline and opinion; por for cause, exchange and price, route, part of the day, means, rate and on behalf of; fixed phrases (por favor, por ejemplo, por fin, para siempre)."
+  },
+  {
+   "slug": "comparison",
+   "title": "más, menos, tan, tanto, mejor",
+   "cat": "noun",
+   "level": "A2",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "Más and menos ... que, tan ... como with adjectives, tanto ... como with nouns, mejor, peor, mayor and menor, más de with numbers, superlatives with de, -ísimo, cada vez más, igual que."
+  },
+  {
+   "slug": "imperative",
+   "title": "pasa, pase, pasad: giving orders",
+   "cat": "verbs",
+   "level": "A2",
+   "batches": 3,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "Affirmative orders with tú, usted, ustedes and vosotros, the short forms di, haz, pon, sal, sé, ten, ve and ven, usted forms of irregular verbs, and one pronoun joined with its accent (dime, siéntate, levántese). Negative orders are in negative-commands."
+  },
+  {
+   "slug": "time-expressions",
+   "title": "desde hace, hace, durante, dentro de",
+   "cat": "tense",
+   "level": "A2",
+   "batches": 3,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "Desde with a starting point, desde hace and llevar plus gerund with a length of time and the present, hace for ago, durante, dentro de and en, hasta, days with el and los, parts of the day with por and de, al plus infinitive, antes de and después de."
+  },
+  {
+   "slug": "quantifiers",
+   "title": "muy or mucho, algún, ningún, todo, cada",
+   "cat": "noun",
+   "level": "A2",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "Muy before adjectives and adverbs, mucho with verbs and nouns, poco and un poco de, demasiado, bastante, algún and alguno, ningún and ninguno, todo el and todos los, cada, varios, otro without un, ambos."
+  },
+  {
+   "slug": "tu-or-usted",
+   "title": "tú or usted: keeping one form of address",
+   "cat": "pronouns",
+   "level": "A2",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "Choosing tú, usted, vosotros or ustedes from the situation and keeping verb, object pronoun, possessive and imperative in line, ustedes for all groups in Latin America and vosotros in Spain. The situation always settles the choice."
+  },
+  {
+   "slug": "estar-and-gerund",
+   "title": "estoy leyendo: what is going on",
+   "cat": "verbs",
+   "level": "A2",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "Estar plus gerund in the present and the past, irregular gerunds (leyendo, durmiendo, pidiendo, diciendo), place of the pronoun, no gerund for the future or for states, seguir plus gerund, and the infinitive as subject where English has -ing (nadar es sano)."
+  },
+  {
+   "slug": "accents-that-change-the-word",
+   "title": "sí or si, tú or tu, esta or está",
+   "cat": "syntax",
+   "level": "A2",
+   "batches": 1,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "Written accents that tell two words apart: tú and tu, él and el, mí and mi, sí and si, té and te, sé and se, más and mas, qué and que, cómo and como, está and esta, hablo and habló, papá and papa. Every item is settled by the sentence."
+  },
+  {
+   "slug": "adjectives-with-ser-and-estar",
+   "title": "es listo, está listo",
+   "cat": "syntax",
+   "level": "B1",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "Adjectives that change meaning (listo, malo, bueno, rico, aburrido, verde, negro, orgulloso, atento, vivo, seguro), estar for a result or an impression (está muy guapo hoy), ser for the norm, and set phrases (estar de acuerdo, ser consciente, estar harto)."
+  },
+  {
+   "slug": "future-and-conditional",
+   "title": "hablaré, hablaría, tendré",
+   "cat": "verbs",
+   "level": "B1",
+   "batches": 3,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "Forms of the future and the conditional with the twelve short stems (tendr-, podr-, har-, dir- and so on), promises and predictions, polite requests, advice with deberías and yo que tú, wishes with me gustaría, future seen from the past. Guessing with these tenses is in probability; si sentences in si-clauses."
+  },
+  {
+   "slug": "earlier-past",
+   "title": "había salido: one past before another",
+   "cat": "tense",
+   "level": "B1",
+   "batches": 1,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "Había plus participle for what was already done, with ya, todavía no, nunca, antes and cuando, against the preterite, the imperfect and the present perfect. The subjunctive form hubiera is in compound-subjunctive."
+  },
+  {
+   "slug": "two-pronouns",
+   "title": "me lo das, se lo digo, dándoselo",
+   "cat": "pronouns",
+   "level": "B1",
+   "batches": 3,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "Order of two pronouns, le and les turning into se, se lo doy a ella for clarity, place before the verb or joined to an infinitive, gerund or order with the accent this needs, both positions with voy a and estoy, and no splitting."
+  },
+  {
+   "slug": "negative-commands",
+   "title": "no hables, no te vayas",
+   "cat": "verbs",
+   "level": "B1",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "Negative orders with tú, usted, vosotros and ustedes, spelling changes (no toques, no llegues, no cruces), irregular forms (no vayas, no seas, no digas, no hagas), pronouns before the verb, against the affirmative order."
+  },
+  {
+   "slug": "subjunctive-forms",
+   "title": "hable, tenga, sepa: the present subjunctive",
+   "cat": "mood",
+   "level": "B1",
+   "batches": 4,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "Forms of the present subjunctive after es importante que, quiero que and espero que: regular endings, the yo-form stem (tenga, conozca, diga), stem changes in nosotros and vosotros, spelling changes, and sea, vaya, haya, sepa, esté, dé. Which verbs need it is in wishes-and-feelings."
+  },
+  {
+   "slug": "wishes-and-feelings",
+   "title": "quiero que vengas, me alegro de que estés",
+   "cat": "mood",
+   "level": "B1",
+   "batches": 4,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "Subjunctive after wishes, requests, advice, feelings and judgements (querer, pedir, aconsejar, esperar, alegrarse, molestar, es mejor que, ojalá), infinitive when the subject is the same, que always kept, and decir with an order against decir with news."
+  },
+  {
+   "slug": "opinion-and-doubt",
+   "title": "creo que es, no creo que sea",
+   "cat": "mood",
+   "level": "B1",
+   "batches": 3,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "Indicative after creer, pensar, saber, es verdad and está claro; subjunctive when these are negated and after dudar, no estar seguro, es posible, puede que and quizás; a lo mejor with the indicative; indicative in questions."
+  },
+  {
+   "slug": "future-time-clauses",
+   "title": "cuando llegue, hasta que termine",
+   "cat": "mood",
+   "level": "B1",
+   "batches": 3,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "Cuando, en cuanto, hasta que, mientras, después de que and siempre que with the subjunctive for what has not happened yet and with the indicative for habits and past facts; antes de que always with the subjunctive; no future after cuando; infinitive with the same subject."
+  },
+  {
+   "slug": "purpose-and-cause",
+   "title": "para que, porque, como, por eso",
+   "cat": "syntax",
+   "level": "B1",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "Para plus infinitive with the same subject and para que plus subjunctive with another, porque after the main clause and como before it, por plus noun or infinitive, gracias a and por culpa de, por eso, así que and es que, sin que."
+  },
+  {
+   "slug": "relative-clauses",
+   "title": "que, donde, quien, lo que",
+   "cat": "pronouns",
+   "level": "B1",
+   "batches": 3,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "Que for people and things as subject or object, never left out, donde for places, quien after a preposition or a comma, el que and la que after a preposition, lo que for an idea, preposition before the relative and never at the end. El cual and cuyo are in advanced-relatives; mood in relatives-with-subjunctive."
+  },
+  {
+   "slug": "verb-phrases",
+   "title": "volver a, dejar de, acabar de, seguir",
+   "cat": "verbs",
+   "level": "B1",
+   "batches": 3,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "Phrases of two verbs: empezar a, volver a, acabar de, dejar de, terminar de, seguir plus gerund, llevar plus gerund, soler, estar a punto de, ponerse a, the right link word and infinitive or gerund after it."
+  },
+  {
+   "slug": "se-for-people-in-general",
+   "title": "se habla, se venden, se puede",
+   "cat": "syntax",
+   "level": "B1",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "Se for people in general and for the passive of things: singular with an infinitive, a clause or a person with a, agreement with a plural thing (se alquilan pisos), rules, recipes and notices, against uno, la gente and the plural ellos form. Accidental se is in passive-and-accidental-se."
+  },
+  {
+   "slug": "neuter-lo",
+   "title": "lo bueno, lo de ayer, lo que dices",
+   "cat": "noun",
+   "level": "B1",
+   "batches": 1,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "Lo plus adjective for the ... thing (lo mejor), lo que, lo de, lo más ... posible, lo bien que, todo lo que, against el and la with a noun understood and against lo as an object pronoun."
+  },
+  {
+   "slug": "verbs-with-prepositions",
+   "title": "pensar en, soñar con, depender de",
+   "cat": "preps",
+   "level": "B1",
+   "batches": 3,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "The preposition fixed by the verb, noun or adjective (pensar en, soñar con, depender de, acordarse de, casarse con, tratar de, insistir en, enamorarse de, contento con, fácil de), verbs with none where English has one (buscar, esperar, mirar, escuchar, pagar), and que or a question after them."
+  },
+  {
+   "slug": "gerund-or-infinitive",
+   "title": "leyendo or leer",
+   "cat": "verbs",
+   "level": "B1",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "Infinitive after prepositions (sin decir, antes de salir), as subject and after another verb, al plus infinitive; gerund for how, while and with seguir, ir and pasarse; ver and oír plus infinitive or gerund; no gerund as an adjective or a noun."
+  },
+  {
+   "slug": "confused-verbs",
+   "title": "saber or conocer, pedir or preguntar",
+   "cat": "syntax",
+   "level": "B1",
+   "batches": 3,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "Pairs English does not separate: saber and conocer, pedir and preguntar, llevar and traer, ir and venir, tomar and llevar, jugar and tocar, salir and dejar, volver and devolver, quedar and quedarse, perder and echar de menos, haber and tener, parecer and parecerse."
+  },
+  {
+   "slug": "imperfect-subjunctive",
+   "title": "quería que vinieras",
+   "cat": "mood",
+   "level": "B2",
+   "batches": 4,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "Forms of the imperfect subjunctive in -ra (the -se twin is recognised) from the ellos preterite, after a past or conditional main verb (quería que, me gustaría que, era necesario que), after como si and ojalá for the unlikely, and the choice between present and imperfect subjunctive by the main verb."
+  },
+  {
+   "slug": "si-clauses",
+   "title": "si tengo, si tuviera, si hubiera tenido",
+   "cat": "mood",
+   "level": "B2",
+   "batches": 4,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "Si plus present with present, future or order; si plus imperfect subjunctive with the conditional; si plus hubiera with habría or hubiera; mixed times; no future, conditional or present subjunctive after si; como si, por si and si meaning whether kept apart; de haber sabido."
+  },
+  {
+   "slug": "compound-subjunctive",
+   "title": "que haya llegado, ojalá hubiera ido",
+   "cat": "mood",
+   "level": "B2",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "Haya plus participle for what is already done seen from now, hubiera plus participle seen from the past or contrary to fact, the conditional perfect for regret (habría ido, tendría que haber llamado), ojalá with each tense."
+  },
+  {
+   "slug": "reported-speech",
+   "title": "dijo que vendría, me pidió que fuera",
+   "cat": "syntax",
+   "level": "B2",
+   "batches": 3,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "Reporting statements, questions and orders: no change after a present main verb, present to imperfect, perfect to pluperfect, future to conditional, orders to que plus subjunctive, si and question words, and the shift of person, time and place words."
+  },
+  {
+   "slug": "relatives-with-subjunctive",
+   "title": "busco a alguien que sepa",
+   "cat": "mood",
+   "level": "B2",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "Indicative for a person or thing that is known, subjunctive for one that is only wanted, unknown or denied (no hay nadie que, necesito un piso que), donde, lo que and quien with the subjunctive for whatever and whoever, and digan lo que digan."
+  },
+  {
+   "slug": "contrast-and-concession",
+   "title": "aunque, a pesar de, sin embargo, en cambio",
+   "cat": "syntax",
+   "level": "B2",
+   "batches": 3,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "Aunque with the indicative for a new fact and with the subjunctive for something conceded or not yet known, a pesar de plus noun or infinitive, pese a que, por mucho que, pero against sino and sino que, sin embargo, en cambio and mientras que."
+  },
+  {
+   "slug": "passive-and-accidental-se",
+   "title": "fue construido, se me cayó",
+   "cat": "syntax",
+   "level": "B2",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "Ser plus participle with agreement and por for written, historical sentences, estar plus participle for the result, passive se as the everyday choice, no passive with a person who receives (me dieron), and se me, se le for things that happen without meaning to (se me olvidó, se le rompieron)."
+  },
+  {
+   "slug": "verbs-of-change",
+   "title": "ponerse, volverse, hacerse, quedarse",
+   "cat": "verbs",
+   "level": "B2",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "The Spanish verbs for become: ponerse for a passing state, volverse for a change of character, hacerse for a choice, a career or gradual change, quedarse for a result, convertirse en plus noun, llegar a ser, and plain verbs such as envejecer and enfadarse."
+  },
+  {
+   "slug": "advanced-relatives",
+   "title": "el que, el cual, cuyo, cuando",
+   "cat": "pronouns",
+   "level": "B2",
+   "batches": 2,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "El que and el cual after prepositions and commas, their agreement, quien and quienes, cuyo agreeing with the thing owned, donde, en el que and adonde, cuando and como as relatives, lo cual for a whole clause."
+  },
+  {
+   "slug": "probability",
+   "title": "serán las tres, estaría cansado",
+   "cat": "tense",
+   "level": "B2",
+   "batches": 1,
+   "mix": {
+    "cloze": 65,
+    "order": 12,
+    "rewrite": 8,
+    "judge": 15
+   },
+   "scope": "The future, future perfect, conditional and conditional perfect for guesses about now, about something finished and about the past, deber de, puede que and seguro que beside them, against the same tenses for real future and hypothesis; the English cue always says must, probably or I wonder."
+  }
+ ]
+}

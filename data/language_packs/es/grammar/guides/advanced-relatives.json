@@ -1,0 +1,143 @@
+{
+ "topic": "advanced-relatives",
+ "summary": "After a preposition Spanish needs a clear relative: el que, la que, los que, las que, or in formal style el cual, la cual. Whose is cuyo, and it agrees with the thing owned, not with the owner: la mujer cuyo hijo trabaja aquí. Which for a whole idea, after a comma, is lo que or lo cual.",
+ "subs": [
+  {
+   "key": "el-que",
+   "label": "preposition plus el que, la que ...",
+   "focus": "agreement with the noun before; typical errors: la razón por que, el tema del que with a wrong gender."
+  },
+  {
+   "key": "el-cual",
+   "label": "after long prepositions and commas, formal",
+   "focus": "según el cual, durante la cual; typical errors: durante que, el cual without a comma or preposition."
+  },
+  {
+   "key": "cuyo",
+   "label": "cuyo, cuya, cuyos, cuyas",
+   "focus": "agrees with the thing owned, no article; typical errors: cuyo la hija, que su hijo, cuya for a masculine thing."
+  },
+  {
+   "key": "lo-cual",
+   "label": "lo cual, lo que for a clause",
+   "focus": "typical errors: que for a whole idea, el cual for it."
+  },
+  {
+   "key": "place-time",
+   "label": "en el que, donde, adonde, cuando",
+   "focus": "el día en que, la ciudad adonde fuimos; typical errors: el día cuando nos conocimos without a comma."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "el-que",
+   "rule": "After a preposition normally use el que, la que, los que or las que, agreeing with the noun; for people quien also works.",
+   "examples": [
+    {
+     "tl": "La silla en la que estás es nueva.",
+     "en": "The chair you're on is new."
+    },
+    {
+     "tl": "Los amigos con los que viajo son rusos.",
+     "en": "The friends I travel with are Russian."
+    }
+   ]
+  },
+  {
+   "sub": "el-cual",
+   "rule": "El cual and its forms replace el que in formal style, above all after longer prepositions and after a comma.",
+   "examples": [
+    {
+     "tl": "Es la ley según la cual pagamos.",
+     "en": "It's the law by which we pay."
+    },
+    {
+     "tl": "Hubo una pausa, durante la cual nadie habló.",
+     "en": "There was a pause, during which nobody spoke."
+    }
+   ]
+  },
+  {
+   "sub": "cuyo",
+   "rule": "Cuyo means whose and agrees with what is owned, with no article.",
+   "examples": [
+    {
+     "tl": "Es un autor cuya obra admiro.",
+     "en": "He's an author whose work I admire."
+    },
+    {
+     "tl": "La chica cuyos padres conoces está aquí.",
+     "en": "The girl whose parents you know is here."
+    }
+   ]
+  },
+  {
+   "sub": "lo-cual",
+   "rule": "For a whole idea after a comma use lo que or lo cual; after a preposition too.",
+   "examples": [
+    {
+     "tl": "Aprobó, lo cual nos alegró.",
+     "en": "She passed, which made us happy."
+    },
+    {
+     "tl": "Llovía, por lo que nos fuimos.",
+     "en": "It was raining, so we left."
+    }
+   ]
+  },
+  {
+   "sub": "place-time",
+   "rule": "Use donde or en el que for places, adonde with movement, and en que or en el que for times.",
+   "examples": [
+    {
+     "tl": "El día en que nací nevaba.",
+     "en": "It was snowing the day I was born."
+    },
+    {
+     "tl": "El país adonde emigraron está lejos.",
+     "en": "The country they emigrated to is far away."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Es una pintora que sus cuadros se venden muy bien.",
+   "right": {
+    "tl": "Es una pintora cuyos cuadros se venden muy bien.",
+    "en": "She's a painter whose pictures sell very well."
+   },
+   "why": "Whose is cuyo, agreeing with cuadros."
+  },
+  {
+   "wrong": "La mujer cuya el marido es piloto vive aquí.",
+   "right": {
+    "tl": "La mujer cuyo marido es piloto vive aquí.",
+    "en": "The woman whose husband is a pilot lives here."
+   },
+   "why": "Cuyo agrees with marido and takes no article."
+  },
+  {
+   "wrong": "Se casaron en secreto, que sorprendió a todos.",
+   "right": {
+    "tl": "Se casaron en secreto, lo que sorprendió a todos.",
+    "en": "They got married in secret, which surprised everybody."
+   },
+   "why": "Which for a whole idea is lo que."
+  },
+  {
+   "wrong": "El motivo por el cual que te llamo es serio.",
+   "right": {
+    "tl": "El motivo por el que te llamo es serio.",
+    "en": "The reason I'm calling you is serious."
+   },
+   "why": "One relative is enough: por el que or por el cual."
+  }
+ ],
+ "cheat": [
+  "Preposition plus el que, la que, los que, las que.",
+  "Whose: cuyo, agreeing with the thing, no article.",
+  "The whole idea: lo que, lo cual.",
+  "The day when: el día en que."
+ ]
+}

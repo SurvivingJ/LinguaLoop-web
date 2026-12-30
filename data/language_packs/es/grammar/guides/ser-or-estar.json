@@ -1,0 +1,162 @@
+{
+ "topic": "ser-or-estar",
+ "summary": "English has one verb be; Spanish has two. Ser says what something is: identity, job, origin, material, time, and where an event happens. Estar says how something is or where it is: place, mood, health and results. Ask yourself: is this part of what it is, or the state or place it is in?",
+ "subs": [
+  {
+   "key": "identity",
+   "label": "who and what",
+   "focus": "soy Marta, es médico, es de Chile, es de madera; typical errors: estoy médico, está de Chile."
+  },
+  {
+   "key": "character",
+   "label": "what somebody is like",
+   "focus": "es alta, es simpático; typical errors: está alta for height."
+  },
+  {
+   "key": "place",
+   "label": "where things and people are",
+   "focus": "el banco está allí; typical errors: el banco es allí."
+  },
+  {
+   "key": "state",
+   "label": "how somebody or something is now",
+   "focus": "estoy cansado, la sopa está fría; typical errors: soy cansado."
+  },
+  {
+   "key": "time-event",
+   "label": "hours, dates and where an event is",
+   "focus": "son las dos, es lunes, la fiesta es en casa; typical errors: están las dos, la fiesta está en casa."
+  },
+  {
+   "key": "result",
+   "label": "open, closed, broken, married",
+   "focus": "la tienda está cerrada; typical errors: la puerta es abierta for its state."
+  }
+ ],
+ "rules": [
+  {
+   "sub": "identity",
+   "rule": "Use ser for names, jobs, nationality, origin, owner and material.",
+   "examples": [
+    {
+     "tl": "Mi tío es abogado.",
+     "en": "My uncle is a lawyer."
+    },
+    {
+     "tl": "La mesa es de madera.",
+     "en": "The table is made of wood."
+    }
+   ]
+  },
+  {
+   "sub": "character",
+   "rule": "Use ser for the qualities that describe a person or thing in general.",
+   "examples": [
+    {
+     "tl": "Laura es muy simpática.",
+     "en": "Laura is very nice."
+    },
+    {
+     "tl": "El examen es difícil.",
+     "en": "The exam is difficult."
+    }
+   ]
+  },
+  {
+   "sub": "place",
+   "rule": "Use estar for where people, buildings and things are, even if they never move.",
+   "examples": [
+    {
+     "tl": "Lima está en Perú.",
+     "en": "Lima is in Peru."
+    },
+    {
+     "tl": "Las llaves están en la mesa.",
+     "en": "The keys are on the table."
+    }
+   ]
+  },
+  {
+   "sub": "state",
+   "rule": "Use estar for moods, health and passing conditions.",
+   "examples": [
+    {
+     "tl": "Estoy muy cansada.",
+     "en": "I'm very tired."
+    },
+    {
+     "tl": "El café está frío.",
+     "en": "The coffee is cold."
+    }
+   ]
+  },
+  {
+   "sub": "time-event",
+   "rule": "Use ser for the time, the day and the place where an event happens.",
+   "examples": [
+    {
+     "tl": "Son las tres.",
+     "en": "It's three o'clock."
+    },
+    {
+     "tl": "La boda es en Toledo.",
+     "en": "The wedding is in Toledo."
+    }
+   ]
+  },
+  {
+   "sub": "result",
+   "rule": "Use estar for the state something is left in.",
+   "examples": [
+    {
+     "tl": "El museo está cerrado.",
+     "en": "The museum is closed."
+    },
+    {
+     "tl": "Mis padres están divorciados.",
+     "en": "My parents are divorced."
+    }
+   ]
+  }
+ ],
+ "contrasts": [
+  {
+   "wrong": "Soy muy cansado hoy.",
+   "right": {
+    "tl": "Estoy muy cansado hoy.",
+    "en": "I'm very tired today."
+   },
+   "why": "A passing state takes estar."
+  },
+  {
+   "wrong": "Mi hermana está profesora.",
+   "right": {
+    "tl": "Mi hermana es profesora.",
+    "en": "My sister is a teacher."
+   },
+   "why": "A job says what somebody is: ser."
+  },
+  {
+   "wrong": "El hotel es cerca de la playa.",
+   "right": {
+    "tl": "El hotel está cerca de la playa.",
+    "en": "The hotel is near the beach."
+   },
+   "why": "The place of a building takes estar."
+  },
+  {
+   "wrong": "El concierto está en el parque.",
+   "right": {
+    "tl": "El concierto es en el parque.",
+    "en": "The concert is in the park."
+   },
+   "why": "An event happens, so its place takes ser."
+  }
+ ],
+ "cheat": [
+  "Who, what, from where, made of: ser.",
+  "Where it is, how you feel: estar.",
+  "The time and the place of an event: ser.",
+  "Open, closed, broken, sitting: estar."
+ ]
+}
