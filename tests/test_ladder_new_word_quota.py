@@ -15,7 +15,7 @@ asserted, not the query syntax. SQL RPCs (``ladder_new_word_state``,
 ``new_word_state_inputs``, ``set_new_words_shortfall``) are stubbed.
 """
 
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 import pytest
 
@@ -32,7 +32,10 @@ from tests.test_ladder_topup import (
 
 UTC = timezone.utc
 RECENT_ISO = '2026-10-10T12:00:00+00:00'
-CAL_AT = '2026-10-01T12:00:00+00:00'
+# Relative to today: level-test evidence older than
+# CALIBRATION_EVIDENCE_MAX_AGE_DAYS (90) is ignored, so a fixed date expires.
+CAL_AT = (datetime.now(UTC) - timedelta(days=10)).isoformat()
+CAL_EARLIER = (datetime.now(UTC) - timedelta(days=40)).isoformat()
 
 
 # ---------------------------------------------------------------------------
@@ -303,8 +306,8 @@ def test_a2_skips_known_status_and_excluded_senses(governor):
 
 
 def test_a2_latest_answer_decides(governor):
-    rows = [_cal(60, False, session='s1', at='2026-09-01T00:00:00+00:00'),
-            _cal(60, True, session='s2', at='2026-10-01T00:00:00+00:00')]
+    rows = [_cal(60, False, session='s1', at=CAL_EARLIER),
+            _cal(60, True, session='s2', at=CAL_AT)]
     db = QuotaDB(npd=5, supply=_supply_for([60]), recent=[], calibration=rows)
     assert _admit(db)['admitted'] == []
 
