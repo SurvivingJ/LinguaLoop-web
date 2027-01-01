@@ -13,6 +13,9 @@ set them before deploying.
 Photo intake: James uploads shelf/rack photos; an agent he runs later
 fetches pending photos, posts structured proposals, and James approves /
 edits / rejects them in the UI. The app itself calls no LLM/vision API.
+What happens to things afterwards (read, watched, lent, the author checklists
+and the monthly bingo card) is routed in tracking.py.
+
 Photos usually come in batches that are all books or all DVDs: a batch
 downloads as a folder Claude can work through on the desktop, and its results
 load back here (batches.py, batch_kit/). See AGENT_INTAKE.md for the brief for
@@ -37,8 +40,11 @@ from flask import (Flask, Response, jsonify, redirect, render_template,
 
 import batches
 import storage
+import tracking
 from export import build_library_html
 from isbn_utils import normalize_isbn
+from matching import normalise_format
+from tracking import check_order, clean_date
 
 USER_AGENT = "LinguaDojoLibrary/2.0 (personal catalogue)"
 
@@ -60,18 +66,23 @@ MAX_COVER_DATA_CHARS = 3_000_000
 
 _STRING_CAPS = {
     "format": 100, "title": 500, "creator": 500, "genre": 200,
-    "location": 200, "progress_date": 32, "barcode": 32, "jellyfin_id": 128,
+    "location": 200, "barcode": 32, "jellyfin_id": 128,
     "cover_url": 2000, "spine_color": 64, "publisher": 300,
-    "overview": 5000, "notes": 5000, "image_tag": 256,
+    "overview": 5000, "notes": 5000, "image_tag": 256, "work_id": 64,
 }
 _ALIASES = {"author": "creator", "cover_base64": "cover_data",
             "provider_ids": "external_ids"}
 COVER_SIZE = (300, 450)          # covers kept from a batch's results
 _WRITABLE = set(_STRING_CAPS) | {
-    "kind", "year", "status", "is_owned", "progress", "rating", "source",
+    "kind", "year", "first_year", "status", "progress", "rating", "source",
     "isbn", "external_ids", "cover_data", "page_count", "runtime_minutes",
-    "jellyfin_present", "published_date",
+    "jellyfin_present", "published_date", "started_on", "finished_on",
 }
+# Sent back by clients that post what they were given; worked out, never stored
+# from input.
+_DERIVED = ("type", "added_at", "created_at", "updated_at", "enriched_at",
+            "jellyfin_seen", "original_year", "times_finished", "loan_id",
+            "lent_to", "lent_on", "log", "loans")
 
 
 ValidationError = batches.ValidationError
@@ -129,8 +140,7 @@ def validate_item_payload(data, partial=False):
             data[canonical] = data.pop(alias)
         else:
             data.pop(alias, None)
-    # Legacy clients send these; they are derived, never stored from input.
-    for derived in ("type", "added_at", "created_at", "updated_at"):
+    for derived in _DERIVED:
         data.pop(derived, None)
 
     unknown = set(data) - _WRITABLE - {"id"}
@@ -160,6 +170,8 @@ def validate_item_payload(data, partial=False):
         if field in data:
             cleaned[field] = _validate_string(field, data[field])
 
+    if "format" in cleaned:
+        cleaned["format"] = normalise_format(cleaned["format"])
     if cleaned.get("cover_url"):
         parsed = urlparse(cleaned["cover_url"])
         if parsed.scheme not in ("http", "https") or not parsed.netloc:
@@ -170,10 +182,15 @@ def validate_item_payload(data, partial=False):
         raise ValidationError("spine_color must be a hex or hsl colour")
     if cleaned.get("barcode") and not re.fullmatch(r"\d{8,14}", cleaned["barcode"]):
         raise ValidationError("barcode must be 8-14 digits")
-    if cleaned.get("progress_date") and not re.fullmatch(
-            r"\d{4}-\d{2}-\d{2}", cleaned["progress_date"]):
-        raise ValidationError("progress_date must be YYYY-MM-DD")
+    for field in ("started_on", "finished_on"):
+        if field in data:
+            cleaned[field] = clean_date(field, data[field])
+    check_order(cleaned.get("started_on", ""), cleaned.get("finished_on", ""),
+                "Finishing")
 
+    if "first_year" in data:
+        cleaned["first_year"] = _validate_int(
+            "first_year", data["first_year"], 1000, 2100)
     if "year" in data:
         cleaned["year"] = _validate_int("year", data["year"], 1000, 2100)
     if "published_date" in data:
@@ -201,7 +218,8 @@ def validate_item_payload(data, partial=False):
             cleaned["rating"] = rating
     if "status" in data:
         if data["status"] not in storage.STATUSES:
-            raise ValidationError("status must be owned, wishlist or loaned")
+            raise ValidationError(
+                "status must be owned, wishlist or not_owned")
         cleaned["status"] = data["status"]
     if "progress" in data:
         if data["progress"] not in storage.PROGRESS_VALUES:
@@ -211,8 +229,6 @@ def validate_item_payload(data, partial=False):
         if data["source"] not in storage.SOURCES:
             raise ValidationError("source is not a recognised value")
         cleaned["source"] = data["source"]
-    if "is_owned" in data:
-        cleaned["is_owned"] = 1 if data["is_owned"] in (1, True, "1") else 0
     if "jellyfin_present" in data:
         value = data["jellyfin_present"]
         cleaned["jellyfin_present"] = None if value is None else (1 if value else 0)
@@ -244,6 +260,121 @@ def validate_item_payload(data, partial=False):
             cleaned_ids[key] = str(val)[:256]
         cleaned["external_ids"] = cleaned_ids
     return cleaned
+
+
+def _validate_watch(watch):
+    """What the sync script says Jellyfin has played."""
+    if not isinstance(watch, dict):
+        raise ValidationError("watch must be an object")
+    finished = bool(watch.get("finished"))
+    return {
+        "finished": finished,
+        "started_on": clean_date("started_on", watch.get("started_on")),
+        "finished_on": clean_date("finished_on", watch.get("finished_on"))
+        if finished else "",
+    }
+
+
+def _backup_records(data):
+    """The log, loans, authors, works and cards in a version 2 backup, typed
+    so a damaged file is refused rather than half stored."""
+
+    def text(row, field, cap=2000, required=False):
+        value = row.get(field)
+        value = "" if value is None else value
+        if not isinstance(value, str) or len(value) > cap \
+                or (required and not value):
+            raise ValidationError(f"Backup {field} is not valid")
+        return value
+
+    def number(row, field):
+        return _validate_int(field, row.get(field), 0, 10_000_000)
+
+    def rows(name):
+        found = data.get(name) or []
+        if not isinstance(found, list) or len(found) > 200_000 \
+                or not all(isinstance(r, dict) for r in found):
+            raise ValidationError(f"Backup {name} is not a list of records")
+        return found
+
+    def stamped(row):
+        return {f: text(row, f, 64) for f in ("created_at", "updated_at")}
+
+    records = {
+        "log": [{
+            "id": text(r, "id", 64, True),
+            "item_id": text(r, "item_id", 64, True),
+            "started_on": clean_date("started_on", r.get("started_on")),
+            "finished": 1 if r.get("finished") else 0,
+            "finished_on": clean_date("finished_on", r.get("finished_on")),
+            "source": text(r, "source", 32) or "manual", **stamped(r),
+        } for r in rows("log")],
+        "loans": [{
+            "id": text(r, "id", 64, True),
+            "item_id": text(r, "item_id", 64, True),
+            "borrower": text(r, "borrower", 200),
+            "lent_on": clean_date("lent_on", r.get("lent_on")),
+            "returned": 1 if r.get("returned") else 0,
+            "returned_on": clean_date("returned_on", r.get("returned_on")),
+            "notes": text(r, "notes", 1000), **stamped(r),
+        } for r in rows("loans")],
+        "people": [{
+            "id": text(r, "id", 64, True),
+            "name_key": text(r, "name_key", 600, True),
+            "ol_key": text(r, "ol_key", 64),
+            "birth_year": number(r, "birth_year"),
+            "death_year": number(r, "death_year"),
+            "photo_url": text(r, "photo_url"),
+            "works_fetched_at": text(r, "works_fetched_at", 64),
+        } for r in rows("people")],
+        "works": [{
+            "id": text(r, "id", 64, True),
+            "person_id": text(r, "person_id", 64, True),
+            "title": text(r, "title", 500, True),
+            "alt_title": text(r, "alt_title", 500),
+            "first_year": number(r, "first_year"),
+            "ol_key": text(r, "ol_key", 64),
+            "cover_url": text(r, "cover_url"),
+            "edition_count": number(r, "edition_count") or 0,
+            "counts": 1 if r.get("counts") else 0,
+            "created_at": text(r, "created_at", 64),
+        } for r in rows("works")],
+        "bingo": [],
+    }
+    for card in rows("bingo"):
+        squares = card.get("squares")
+        if not isinstance(squares, list) or not all(
+                isinstance(q, dict) and isinstance(q.get("rule"), str)
+                and isinstance(q.get("label"), str) for q in squares):
+            raise ValidationError("Backup bingo card is not valid")
+        records["bingo"].append(
+            {"month": text(card, "month", 7, True), "squares": squares})
+    return records
+
+
+def _add_upgraded_records(records, item_id, log_entry, loan):
+    """Ids come from the item's, so loading one backup twice adds nothing."""
+    now = datetime.now(timezone.utc).isoformat()
+    stamps = {"created_at": now, "updated_at": now}
+    if log_entry:
+        records["log"].append({
+            "id": str(uuid.uuid5(uuid.NAMESPACE_URL, item_id + "/log")),
+            "item_id": item_id, "source": "migrated",
+            "started_on": _day_or_blank(log_entry["started_on"]),
+            "finished": 1 if log_entry["finished"] else 0,
+            "finished_on": _day_or_blank(log_entry["finished_on"]), **stamps})
+    if loan:
+        records["loans"].append({
+            "id": str(uuid.uuid5(uuid.NAMESPACE_URL, item_id + "/loan")),
+            "item_id": item_id, "borrower": "", "lent_on": "",
+            "returned": 0, "returned_on": "", "notes": "", **stamps})
+
+
+def _day_or_blank(value):
+    try:
+        return clean_date("date", value)
+    except ValidationError:
+        return ""
 
 
 def cover_host_allowed(url):
@@ -325,13 +456,16 @@ MAX_PHOTOS_PER_REQUEST = 10
 MAX_PHOTO_DIMENSION = 2048
 MAX_PROPOSALS_PER_PHOTO = 500
 PROPOSAL_FIELDS = ("kind", "title", "creator", "year", "format", "genre",
-                   "location", "isbn", "barcode", "notes", "published_date")
+                   "location", "isbn", "barcode", "notes", "published_date",
+                   "page_count", "publisher", "first_year")
+_PROPOSAL_NUMBERS = ("year", "page_count", "first_year")
 CONFIDENCE_VALUES = ("high", "medium", "low")
 # What an agent adds to a proposal so James can judge it: which values it
 # looked up rather than read off the photo, where, and whether the edition and
 # the cover are the ones in the photo ("same") or only a likely one.
 LOOKED_UP_FIELDS = ("title", "creator", "year", "published_date", "genre",
-                    "isbn", "barcode", "format")
+                    "isbn", "barcode", "format", "page_count", "publisher",
+                    "first_year")
 MATCH_VALUES = {"edition_match": ("same", "guess", ""),
                 "cover_match": ("same", "other", "")}
 AGENT_FIELDS = ("confidence", "evidence", "looked_up", "found_at",
@@ -421,7 +555,7 @@ def _validate_proposal(entry, photo, batch_kind=None, cover_data=""):
         raise ValidationError("looked_up must be a list of field names")
     looked_up = {"creator" if name in ("author", "director") else name
                  for name in looked_up if isinstance(name, str)}
-    return {**{k: cleaned.get(k, "" if k != "year" else None)
+    return {**{k: cleaned.get(k, None if k in _PROPOSAL_NUMBERS else "")
                for k in PROPOSAL_FIELDS},
             **text, "confidence": confidence, "cover_data": cover_data,
             "looked_up": [f for f in LOOKED_UP_FIELDS if f in looked_up]}
@@ -686,13 +820,15 @@ def create_app(config=None):
     @app.route("/api/videos", methods=["GET"])
     def get_videos():
         videos = [i for i in store.list_items()
-                  if i["kind"] in ("movie", "tv") and i["is_owned"]]
+                  if i["kind"] in ("movie", "tv")
+                  and i["status"] != "not_owned"]
         return jsonify(videos)
 
     @app.route("/api/watched", methods=["GET"])
     def get_watched():
         return jsonify([i for i in store.list_items()
-                        if i["progress"] == "watched"])
+                        if i["kind"] in ("movie", "tv")
+                        and i["times_finished"]])
 
     @app.route("/api/watched", methods=["POST"])
     def add_watched():
@@ -701,7 +837,8 @@ def create_app(config=None):
             kind = "tv" if str(data.get("type", "")).lower() in (
                 "tv show", "mini-series", "anime", "series", "tv") else "movie"
             data = {k: v for k, v in data.items() if k != "type"}
-            data.update({"kind": kind, "progress": "watched", "is_owned": 0})
+            data.update({"kind": kind, "progress": "watched",
+                         "status": "not_owned"})
         try:
             fields = validate_item_payload(data)
         except ValidationError as exc:
@@ -739,8 +876,11 @@ def create_app(config=None):
                     "series", "tv") else "movie"
             entry["kind"] = kind
             entry["source"] = "jellyfin"
+            watch = entry.pop("watch", None)
             try:
                 fields = validate_item_payload(entry)
+                if watch is not None:
+                    fields["watch"] = _validate_watch(watch)
             except ValidationError as exc:
                 return jsonify({"error": str(exc)}), 400
             if not fields.get("jellyfin_id"):
@@ -823,8 +963,20 @@ def create_app(config=None):
             return jsonify({"error": "Expected a backup object or item list"}), 400
         if len(raw_items) > 50000:
             return jsonify({"error": "Backup too large"}), 413
+        records = _backup_records(data if isinstance(data, dict) else {})
+        has_log = isinstance(data, dict) and "log" in data
         validated = []
         for entry in raw_items:
+            if not isinstance(entry, dict):
+                return jsonify({"error": "Backup items must be objects"}), 400
+            entry = dict(entry)
+            # A version 1 backup (or a hand-made list) keeps ownership,
+            # progress and loans on the item; move them into records.
+            status, log_entry, loan = storage.upgrade_record(entry)
+            old_shape = not has_log or "is_owned" in entry
+            entry.pop("is_owned", None)
+            entry.pop("progress_date", None)
+            entry["status"] = status
             try:
                 fields = validate_item_payload(entry, partial=True)
             except ValidationError as exc:
@@ -832,11 +984,19 @@ def create_app(config=None):
             if not fields.get("title"):
                 return jsonify({"error": "Backup item missing title"}), 400
             # Preserve bookkeeping fields the validator treats as derived.
-            for stamp in ("created_at", "updated_at"):
-                if isinstance(entry, dict) and isinstance(entry.get(stamp), str):
+            for stamp in ("created_at", "updated_at", "enriched_at",
+                          "jellyfin_seen"):
+                if isinstance(entry.get(stamp), str):
                     fields[stamp] = entry[stamp][:64]
+            try:
+                item_id = str(uuid.UUID(str(fields.get("id"))))
+            except ValueError:
+                item_id = str(uuid.uuid4())
+            fields["id"] = item_id
+            if old_shape:
+                _add_upgraded_records(records, item_id, log_entry, loan)
             validated.append(fields)
-        result = store.import_backup(validated, mode=mode)
+        result = store.import_backup(validated, records, mode=mode)
         if isinstance(data, dict) and isinstance(data.get("intake"), dict):
             result["intake"] = store.import_intake(data["intake"], mode=mode)
         return jsonify(result)
@@ -1228,10 +1388,25 @@ def create_app(config=None):
         return Response(buf.getvalue(), mimetype="application/zip", headers={
             "Content-Disposition": "attachment; filename=intake-export.zip"})
 
+    tracking.register(app, store, get_json=_get_json,
+                      fetch_image=_fetch_cover_bytes,
+                      make_data_uri=_cover_data_uri)
+
     return app
 
 
 # -- external lookups ---------------------------------------------------------
+
+
+def _get_json(url):
+    try:
+        resp = http_requests.get(url, timeout=8,
+                                 headers={"User-Agent": USER_AGENT})
+        resp.raise_for_status()
+        data = resp.json()
+    except Exception:
+        return None
+    return data if isinstance(data, dict) else None
 
 
 def _google_books_covers(title, author, limit=20):

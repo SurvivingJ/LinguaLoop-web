@@ -11,7 +11,8 @@ from datetime import datetime
 
 _EXPORT_FIELDS = (
     "id", "kind", "format", "title", "creator", "year", "genre", "location",
-    "status", "is_owned", "progress", "progress_date", "rating", "isbn",
+    "status", "progress", "started_on", "finished_on", "times_finished",
+    "lent_to", "lent_on", "original_year", "rating", "isbn",
     "barcode", "publisher", "page_count", "overview", "runtime_minutes",
     "notes", "jellyfin_present", "spine_color", "published_date",
 )
@@ -96,12 +97,16 @@ _TEMPLATE = r"""<!DOCTYPE html>
 <script>
 const ITEMS = __DATA_JSON__;
 const GENERATED = "__GENERATED__";
+// Things you don't own only ever show in the last tab.
+const mine = i => i.status !== "not_owned";
 const TABS = [
-  ["books", "Books", i => i.kind === "book"],
-  ["videos", "Videos", i => (i.kind === "movie" || i.kind === "tv") && i.is_owned],
-  ["music", "Music", i => i.kind === "music"],
-  ["watched", "Watched", i => i.progress === "watched"],
+  ["books", "Books", i => mine(i) && i.kind === "book"],
+  ["videos", "Videos", i => mine(i) && (i.kind === "movie" || i.kind === "tv")],
+  ["music", "Music", i => mine(i) && i.kind === "music"],
+  ["done", "Read & watched", i => i.times_finished > 0 || i.progress === "in_progress"],
 ];
+const STATUS_WORDS = { owned: "owned", wishlist: "wishlist", not_owned: "not mine" };
+const word = s => STATUS_WORDS[s] || s;
 let activeTab = "books";
 const esc = s => String(s ?? "").replace(/[&<>"']/g,
   c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -126,7 +131,9 @@ function badges(i) {
   if (i.format) out.push('<span class="badge">' + esc(i.format) + "</span>");
   if (i.location) out.push('<span class="badge">' + esc(i.location) + "</span>");
   if (i.status && i.status !== "owned")
-    out.push('<span class="badge warn">' + esc(i.status) + "</span>");
+    out.push('<span class="badge warn">' + esc(word(i.status)) + "</span>");
+  if (i.lent_to)
+    out.push('<span class="badge warn">lent to ' + esc(i.lent_to) + "</span>");
   if (i.progress)
     out.push('<span class="badge">' + esc(i.progress.replace("_", " ")) + "</span>");
   if (i.jellyfin_present === 0)
@@ -174,9 +181,10 @@ function showDetail(i) {
     '<div class="detail-title">' + esc(i.title) + "</div>" +
     '<div class="detail-creator">' + esc(i.creator || "") + "</div>" +
     row("Year", i.published_date || i.year) + row("Format", i.format) + row("Genre", i.genre) +
-    row("Location", i.location) + row("Status", i.status) +
-    row("Progress", i.progress ? i.progress.replace("_", " ") +
-        (i.progress_date ? " · " + i.progress_date : "") : "") +
+    row("Location", i.location) + row("Status", word(i.status)) +
+    row("Lent to", i.lent_to ? i.lent_to + (i.lent_on ? " since " + i.lent_on : "") : "") +
+    row("Progress", i.progress ? i.progress.replace("_", " ") : "") +
+    row("Started", i.started_on) + row("Finished", i.finished_on) +
     row("Rating", i.rating ? i.rating + " / 5" : "") +
     row("Publisher", i.publisher) +
     row("Pages", i.page_count) +

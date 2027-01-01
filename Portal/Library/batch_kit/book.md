@@ -15,6 +15,9 @@ approves each book there.
 | `genre` | One or two plain words, such as `Science fiction`, `History`, `Cookbook` |
 | `isbn` | ISBN-13 (or ISBN-10) of this edition |
 | `format` | `Paperback` or `Hardback`, if you can tell |
+| `page_count` | Pages in this edition, as a number |
+| `publisher` | Publisher of this edition |
+| `first_year` | The year the work was **first** published, in any edition, as a number |
 
 **Which edition.** One book can have dozens of ISBNs. Look for the edition in
 the photo, in this order:
@@ -24,8 +27,9 @@ the photo, in this order:
 3. If you can't tell, the most common edition in that format and language.
 
 Set `edition_match` to `"same"` for 1 and 2, and to `"guess"` for 3. The date
-must belong to the same edition as the ISBN. If that is much later than the
-book's first publication, put "First published 1965" in `notes`.
+must belong to the same edition as the ISBN; the book's first publication goes
+in `first_year`. A page count must belong to that edition too, so leave it out
+when `edition_match` is a guess and no source states it.
 
 Keep the language of the book in the photo: a Japanese edition gets its
 Japanese title and its own ISBN, not the English edition's.

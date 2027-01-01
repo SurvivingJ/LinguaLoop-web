@@ -4,9 +4,10 @@
     // ── State ────────────────────────────────────────────────────────
     // One unified items list; tabs are views over it:
     //   books   = kind book
-    //   videos  = kind movie/tv and owned (Jellyfin + manual discs)
+    //   videos  = kind movie/tv (Jellyfin + manual discs)
     //   music   = kind music
-    //   watched = progress watched (owned or not)
+    //   watched = anything finished or under way, mine or not
+    // Things James doesn't own (status not_owned) only show on that last tab.
 
     const state = {
         items: [],
@@ -21,6 +22,7 @@
         coverPickerItem: null,
         bulkCoverRows: [],
         editingId: null,
+        enriching: false,
         intakePhotos: [],
         intakeCounts: null,
         intakeReview: null,   // {photo | batch + photos, proposals} now open
@@ -85,16 +87,52 @@
         book: "fa-book", movie: "fa-film", tv: "fa-tv", music: "fa-compact-disc",
     };
     const TAB_KIND = { books: "book", videos: "movie", music: "music", watched: "movie" };
+    const FINISHED_WORD = {
+        book: "read", movie: "watched", tv: "watched", music: "listened",
+    };
+    const HISTORY_TITLE = {
+        book: "Reading history", movie: "Watching history",
+        tv: "Watching history", music: "Listening history",
+    };
+    const STATUS_WORDS = {
+        owned: "owned", wishlist: "wishlist", not_owned: "not mine",
+    };
+    const STATUS_OPTIONS = [["", "Any status"], ["owned", "Owned"],
+        ["wishlist", "Wishlist"], ["lent", "Lent out"]];
+    const SEEN_OPTIONS = [["", "Mine and not"], ["owned", "Mine"],
+        ["not_owned", "Not mine"]];
 
     function tabItems(tab) {
-        if (tab === "books") return state.items.filter((i) => i.kind === "book");
-        if (tab === "videos") {
-            return state.items.filter(
-                (i) => (i.kind === "movie" || i.kind === "tv") && i.is_owned);
-        }
-        if (tab === "music") return state.items.filter((i) => i.kind === "music");
         if (tab === "intake") return [];
-        return state.items.filter((i) => i.progress === "watched");
+        if (tab === "watched") {
+            return state.items.filter(
+                (i) => i.times_finished > 0 || i.progress === "in_progress");
+        }
+        return state.items.filter((i) => i.status !== "not_owned" && (
+            tab === "books" ? i.kind === "book"
+                : tab === "music" ? i.kind === "music"
+                    : i.kind === "movie" || i.kind === "tv"));
+    }
+
+    function setStatusOptions() {
+        const options = state.activeTab === "watched"
+            ? SEEN_OPTIONS : STATUS_OPTIONS;
+        statusFilter.innerHTML = options.map(
+            ([value, label]) => `<option value="${value}">${label}</option>`)
+            .join("");
+    }
+
+    // The date where James is; the server never guesses it.
+    function today() {
+        const now = new Date();
+        const two = (n) => String(n).padStart(2, "0");
+        return `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
+    }
+
+    // "2026", "2026-03" or "2026-03-04", as much as is known.
+    function niceDate(value) {
+        if (!value) return "";
+        return formatDate({ published_date: value, year: value.slice(0, 4) });
     }
 
     function coverSrc(item) {
@@ -152,7 +190,10 @@
         $("music-count").textContent = `(${tabItems("music").length})`;
         $("watched-count").textContent = `(${tabItems("watched").length})`;
         const active = tabItems(state.activeTab);
-        itemCount.textContent = active.length ? `${active.length} ${state.activeTab}` : "";
+        const noun = state.activeTab === "watched" ? "finished or started"
+            : state.activeTab;
+        itemCount.textContent = active.length ? `${active.length} ${noun}` : "";
+        updateEnrichButton();
     }
 
     function populateFormatFilter() {
@@ -169,12 +210,14 @@
     function visibleItems() {
         const q = searchInput.value.trim().toLowerCase();
         let rows = tabItems(state.activeTab).filter((item) => {
-            if (statusFilter.value && item.status !== statusFilter.value) return false;
+            const status = statusFilter.value;
+            if (status === "lent" ? !item.lent_to
+                : status && item.status !== status) return false;
             if (formatFilter.value && item.format !== formatFilter.value) return false;
             if (!q) return true;
             const fields = [item.title, item.creator, item.isbn, item.barcode,
                 item.genre, item.format, item.location, item.publisher,
-                item.notes, String(item.year || "")];
+                item.notes, item.lent_to, String(item.year || "")];
             return fields.some((f) => f && String(f).toLowerCase().includes(q));
         });
         const sort = sortSelect.value;
@@ -190,6 +233,10 @@
             if (sort === "creator") {
                 return String(a.creator || a.title)
                     .localeCompare(String(b.creator || b.title));
+            }
+            if (sort === "finished") {
+                return (b.finished_on || "").localeCompare(a.finished_on || "") ||
+                    a.title.localeCompare(b.title);
             }
             if (sort === "added") {
                 return String(b.created_at || "").localeCompare(String(a.created_at || ""));
@@ -207,7 +254,7 @@
             books: "No books yet. Scan a barcode to add your first book!",
             videos: "No videos yet. Run the Jellyfin sync, or add a disc manually with +.",
             music: "No music yet. Scan a CD barcode, or add one manually with +.",
-            watched: "Nothing marked watched yet.",
+            watched: "Nothing read or watched yet. Press + to add something, even if you don't own it.",
             intake: "No photos yet. Pick books or DVDs to start a batch.",
         }[state.activeTab];
     }
@@ -274,8 +321,10 @@
             const badges = [];
             if (item.format) badges.push(item.format);
             if (item.location) badges.push(item.location);
-            if (item.status && item.status !== "owned") badges.push(item.status);
+            if (item.status !== "owned") badges.push(STATUS_WORDS[item.status]);
+            if (item.lent_to) badges.push("lent to " + item.lent_to);
             if (item.progress) badges.push(item.progress.replace("_", " "));
+            if (item.times_finished > 1) badges.push("×" + item.times_finished);
             if (item.jellyfin_present === 0) badges.push("not in Jellyfin");
             badges.forEach((text) => {
                 const badge = document.createElement("span");
@@ -323,7 +372,7 @@
         selectFab.style.display =
             (tab === "books" && state.viewMode === "grid") ? "flex" : "none";
         searchInput.value = "";
-        statusFilter.value = "";
+        setStatusOptions();
         populateFormatFilter();
         updateCounts();
         if (tab === "books" && state.viewMode === "tower") {
@@ -493,6 +542,7 @@
                     publisher: v.publisher || "",
                     year: (v.publishedDate || "").substring(0, 4) || null,
                     page_count: v.pageCount || null,
+                    genre: (v.categories || [])[0] || "",
                     cover_url: thumb,
                     source: "google",
                 });
@@ -585,6 +635,7 @@
                 renderView();
                 showToast("Added to library!");
                 maybeExtractSpineColor(saved);
+                if (needsDetails(saved)) enrichItem(saved);
                 return saved;
             }
             const err = await res.json().catch(() => ({}));
@@ -610,6 +661,64 @@
         return updated;
     }
 
+    // ── Filling in what a book is ────────────────────────────────────
+
+    function needsDetails(item) {
+        return item.kind === "book" && !item.enriched_at &&
+            (!item.page_count || !item.genre || !item.original_year);
+    }
+
+    function replaceItem(updated) {
+        const idx = state.items.findIndex((i) => i.id === updated.id);
+        if (idx >= 0) state.items[idx] = updated;
+    }
+
+    async function enrichItem(item) {
+        try {
+            const res = await fetch(
+                `/api/items/${encodeURIComponent(item.id)}/enrich`,
+                { method: "POST" });
+            if (!res.ok) return null;
+            const data = await res.json();
+            replaceItem(data.item);
+            return data.filled;
+        } catch {
+            return null;
+        }
+    }
+
+    function updateEnrichButton() {
+        if (state.enriching) return;
+        const waiting = tabItems("books").filter(needsDetails).length;
+        $("enrich-bar").style.display =
+            state.activeTab === "books" && waiting ? "" : "none";
+        $("enrich-btn").textContent =
+            `Fill in missing details for ${plural(waiting, "book")}`;
+    }
+
+    async function fillInDetails() {
+        if (state.enriching) return;
+        state.enriching = true;
+        const waiting = tabItems("books").filter(needsDetails);
+        let done = 0, failures = 0, improved = 0;
+        for (const item of waiting) {
+            $("enrich-btn").textContent =
+                `Looking up ${done + 1} of ${waiting.length}…`;
+            const filled = await enrichItem(item);
+            failures = filled ? 0 : failures + 1;
+            if (failures === 3) break;       // offline, or being rate limited
+            if (filled && filled.length) improved += 1;
+            done += 1;
+        }
+        state.enriching = false;
+        updateCounts();
+        renderView();
+        showToast(failures === 3
+            ? "The lookup services aren't answering — try again later"
+            : `Filled in details for ${plural(improved, "book")}`,
+            failures === 3 ? "error" : "");
+    }
+
     async function deleteItem(item) {
         if (!window.confirm(`Delete “${item.title}”? This can't be undone.`)) return;
         try {
@@ -633,12 +742,13 @@
         prefill = prefill || {};
         const item = prefill.item || null;
         state.editingId = item ? item.id : null;
-        state.manualIsOwned = prefill.is_owned;
         const values = item || prefill;
         $("manual-title-heading").textContent = item
             ? "Edit item"
-            : "Add " + ({ book: "book", movie: "movie", tv: "TV series",
-                          music: "music" }[values.kind || "book"]);
+            : values.status === "not_owned"
+                ? "Add something you've read or watched"
+                : "Add " + ({ book: "book", movie: "movie", tv: "TV series",
+                              music: "music" }[values.kind || "book"]);
         $("manual-kind").value = values.kind || "book";
         $("manual-isbn").value = values.isbn || "";
         $("manual-barcode").value = values.barcode || "";
@@ -649,7 +759,12 @@
         $("manual-genre").value = values.genre || "";
         $("manual-location").value = values.location || "";
         $("manual-status").value = values.status || "owned";
-        $("manual-progress").value = values.progress || "";
+        // Reading history is edited on the item itself, not here.
+        $("manual-progress").value = prefill.progress || "";
+        $("manual-progress").style.display = item ? "none" : "";
+        $("manual-started").value = "";
+        $("manual-finished").value = "";
+        $("manual-first-year").value = values.first_year || "";
         $("manual-publisher").value = values.publisher || "";
         $("manual-pages").value = values.page_count || "";
         $("manual-rating").value = values.rating ?? "";
@@ -667,6 +782,11 @@
         $("manual-barcode").style.display = kind === "book" ? "none" : "";
         $("manual-publisher").style.display = kind === "book" ? "" : "none";
         $("manual-pages").style.display = kind === "book" ? "" : "none";
+        $("manual-first-year").style.display = kind === "book" ? "" : "none";
+        const progress = state.editingId ? "" : $("manual-progress").value;
+        $("manual-dates").style.display = progress ? "" : "none";
+        $("manual-finished-label").style.display =
+            progress === "finished" ? "" : "none";
         $("manual-creator").placeholder = {
             book: "Author", movie: "Director", tv: "Creator / showrunner",
             music: "Artist",
@@ -674,6 +794,7 @@
     }
 
     $("manual-kind").addEventListener("change", syncManualKindFields);
+    $("manual-progress").addEventListener("change", syncManualKindFields);
     $("manual-search-btn").addEventListener("click", () => {
         const isbn = normalizeIsbn($("manual-isbn").value);
         if (!isbn) {
@@ -701,7 +822,6 @@
             genre: $("manual-genre").value.trim(),
             location: $("manual-location").value.trim(),
             status: $("manual-status").value,
-            progress: $("manual-progress").value,
             publisher: $("manual-publisher").value.trim(),
             page_count: $("manual-pages").value.trim() || null,
             rating: $("manual-rating").value.trim() || null,
@@ -724,8 +844,17 @@
         if (kind !== "book") {
             payload.barcode = $("manual-barcode").value.replace(/\D/g, "");
         }
-        if (!state.editingId && state.manualIsOwned !== undefined) {
-            payload.is_owned = state.manualIsOwned;
+        if (kind === "book") {
+            payload.first_year = $("manual-first-year").value.trim() || null;
+        }
+        const progress = $("manual-progress").value;
+        if (!state.editingId && progress) {
+            payload.progress = progress === "finished"
+                ? FINISHED_WORD[kind] : progress;
+            payload.started_on = $("manual-started").value;
+            if (progress === "finished") {
+                payload.finished_on = $("manual-finished").value;
+            }
         }
         closeModal("manual-modal");
         if (state.editingId) {
@@ -818,10 +947,9 @@
         if (item.format) tags.push(item.format);
         if (item.genre) tags.push(item.genre);
         if (item.location) tags.push("📍 " + item.location);
-        if (item.status && item.status !== "owned") tags.push(item.status);
-        if (item.progress) {
-            tags.push(item.progress.replace("_", " ") +
-                (item.progress_date ? " · " + item.progress_date : ""));
+        if (item.status !== "owned") tags.push(STATUS_WORDS[item.status]);
+        if (item.original_year && item.kind === "book") {
+            tags.push("first out " + item.original_year);
         }
         if (item.rating) tags.push(item.rating + " / 5");
         if (item.page_count) tags.push(item.page_count + " pages");
@@ -838,7 +966,149 @@
         detailNotes.textContent = [item.overview, item.notes]
             .filter(Boolean).join("\n\n");
         detailNotes.style.display = detailNotes.textContent ? "" : "none";
+        clearRecordInputs();
+        renderRecords(item);
         detailModal.style.display = "flex";
+        loadRecords(item.id);
+    }
+
+    // ── Reading history and lending ──────────────────────────────────
+    // The list only carries summaries; one item comes with its log and loans.
+
+    async function loadRecords(id) {
+        try {
+            const res = await fetch(`/api/items/${encodeURIComponent(id)}`);
+            if (!res.ok) return;
+            const full = await res.json();
+            if (state.detailItem && state.detailItem.id === id) {
+                state.detailItem = full;
+                renderRecords(full);
+            }
+        } catch {
+            showToast("Couldn't load this item's history", "error");
+        }
+    }
+
+    function clearRecordInputs() {
+        ["log-started", "log-finished", "lend-to", "lend-date"]
+            .forEach((id) => { $(id).value = ""; });
+    }
+
+    function recordRow(text, actions) {
+        const row = document.createElement("li");
+        const label = document.createElement("span");
+        label.textContent = text;
+        row.appendChild(label);
+        actions.forEach(([caption, run]) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "link-btn";
+            button.textContent = caption;
+            button.addEventListener("click", run);
+            row.appendChild(button);
+        });
+        return row;
+    }
+
+    function logText(entry) {
+        const parts = [];
+        if (entry.started_on) parts.push("Started " + niceDate(entry.started_on));
+        if (entry.finished) {
+            parts.push(entry.finished_on
+                ? "Finished " + niceDate(entry.finished_on)
+                : "Finished, date unknown");
+        } else if (!parts.length) {
+            parts.push("On it now");
+        }
+        return parts.join(" · ");
+    }
+
+    function loanText(loan) {
+        const who = loan.borrower || "someone";
+        const since = loan.lent_on ? " since " + niceDate(loan.lent_on) : "";
+        if (!loan.returned) return `With ${who}${since}`;
+        const when = [niceDate(loan.lent_on), niceDate(loan.returned_on)]
+            .filter(Boolean).join(" to ");
+        return `${who} had it${when ? ", " + when : ""}`;
+    }
+
+    function renderRecords(item) {
+        $("detail-history-title").textContent = HISTORY_TITLE[item.kind];
+        const log = $("detail-log");
+        log.innerHTML = "";
+        (item.log || []).forEach((entry) => {
+            const url = `/api/log/${encodeURIComponent(entry.id)}`;
+            const actions = [];
+            if (!entry.finished) {
+                actions.push(["Finished today", () => changeRecord(
+                    url, "PATCH", { finished: true, finished_on: today() })]);
+            }
+            actions.push(["Remove", () => {
+                if (window.confirm("Remove this entry?")) changeRecord(url, "DELETE");
+            }]);
+            log.appendChild(recordRow(logText(entry), actions));
+        });
+
+        const loans = $("detail-loans");
+        loans.innerHTML = "";
+        (item.loans || []).forEach((loan) => {
+            const url = `/api/loans/${encodeURIComponent(loan.id)}`;
+            const actions = loan.returned ? [] : [["Got it back", () =>
+                changeRecord(url + "/return", "POST", { returned_on: today() })]];
+            loans.appendChild(recordRow(loanText(loan), actions));
+        });
+        const canLend = item.status === "owned" && !item.lent_to;
+        $("lend-form").style.display = canLend ? "" : "none";
+        $("detail-lending").style.display =
+            canLend || (item.loans || []).length ? "" : "none";
+    }
+
+    // Every change to the log or a loan answers with the item as it now is.
+    async function changeRecord(url, method, body) {
+        try {
+            const res = await fetch(url, {
+                method,
+                headers: { "Content-Type": "application/json" },
+                body: body ? JSON.stringify(body) : undefined,
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+                showToast(data.error || "That didn't save", "error");
+                return false;
+            }
+            replaceItem(data);
+            if (state.detailItem && state.detailItem.id === data.id) {
+                state.detailItem = data;
+                clearRecordInputs();
+                renderRecords(data);
+            }
+            updateCounts();
+            renderView();
+            return true;
+        } catch {
+            showToast("Network error — try again", "error");
+            return false;
+        }
+    }
+
+    function addLogEntry(finished) {
+        const item = state.detailItem;
+        if (!item) return;
+        const body = { started_on: $("log-started").value, finished };
+        if (finished) body.finished_on = $("log-finished").value;
+        changeRecord(`/api/items/${encodeURIComponent(item.id)}/log`, "POST", body);
+    }
+
+    function lendItem(event) {
+        event.preventDefault();
+        const item = state.detailItem;
+        const borrower = $("lend-to").value.trim();
+        if (!item || !borrower) {
+            showToast("Who is it going to?", "error");
+            return;
+        }
+        changeRecord(`/api/items/${encodeURIComponent(item.id)}/loans`, "POST",
+            { borrower, lent_on: $("lend-date").value });
     }
 
     function makeDetailPlaceholder(kind) {
@@ -1352,6 +1622,7 @@
                     state.items.push(savedBook);
                     saved += 1;
                     maybeExtractSpineColor(savedBook);
+                    if (needsDetails(savedBook)) await enrichItem(savedBook);
                 } else {
                     failed += 1;
                 }
@@ -2057,7 +2328,8 @@
         };
         line("intake-proposal-title", proposal.title);
         line("intake-proposal-meta", [proposal.kind, proposal.creator,
-            formatDate(proposal), proposal.format, proposal.genre, proposal.location]
+            formatDate(proposal), proposal.format, proposal.genre, proposal.location,
+            proposal.page_count && proposal.page_count + " pages"]
             .filter(Boolean).join(" · "));
         const number = proposal.isbn ? "ISBN " + proposal.isbn
             : proposal.barcode ? "Barcode " + proposal.barcode : "";
@@ -2289,6 +2561,7 @@
         if (typeof ColorThief !== "undefined") {
             state.colorThief = new ColorThief();
         }
+        setStatusOptions();
         loadItems();
         loadIntake();
 
@@ -2311,8 +2584,8 @@
             if (state.activeTab === "videos") prefill.format = "Blu-ray";
             if (state.activeTab === "music") prefill.format = "CD";
             if (state.activeTab === "watched") {
-                prefill.progress = "watched";
-                prefill.is_owned = 0;
+                prefill.progress = "finished";
+                prefill.status = "not_owned";
             }
             openManualModal(prefill);
         });
@@ -2345,6 +2618,10 @@
             closeModal("detail-modal");
             openManualModal({ item: state.detailItem });
         });
+        $("log-start-btn").addEventListener("click", () => addLogEntry(false));
+        $("log-done-btn").addEventListener("click", () => addLogEntry(true));
+        $("lend-form").addEventListener("submit", lendItem);
+        $("enrich-btn").addEventListener("click", fillInDetails);
         $("detail-delete-btn").addEventListener("click", () => {
             if (state.detailItem) deleteItem(state.detailItem);
         });

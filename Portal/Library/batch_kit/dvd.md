@@ -17,6 +17,10 @@ for. James loads the results into his Library app and approves each one there.
 | `barcode` | The digits under the barcode on the back (DVDs have these in place of an ISBN) |
 | `format` | `DVD`, `Blu-ray` or `4K UHD`, from the logo or case |
 
+**One entry per disc.** James keeps a DVD and a Blu-ray of the same film as two
+separate things, so make two entries, and always give `format` when the logo or
+case shows it. A two-disc edition of one release is still one entry.
+
 **Barcode.** Fill it in when you can read it in the photo. If you can't, look
 it up only when a page shows the same release, with the same cover. Otherwise
 leave it out: one film has many releases and a wrong barcode is worse than none.

@@ -1,8 +1,9 @@
 # Library
 
 Personal catalogue of books, films/TV and music (CDs/vinyl) — what you own,
-where it lives, and whether you've read/watched/listened to it. The media
-files themselves stay where they are (Jellyfin, shelves, CD rack).
+where it lives, who has borrowed it, and when you read, watched or listened to
+it. The media files themselves stay where they are (Jellyfin, shelves, CD
+rack).
 
 Hosted Flask app (phone barcode scanning needs HTTPS) with a SQLite store,
 plus a standalone `library.html` export for offline browsing on the phone.
@@ -17,24 +18,50 @@ Jellyfin sync script ──┘ (bearer token)             │ legacy JSON migrat
 Export button ──► library.html (one read-only file, covers inlined)
 ```
 
-- **One item model** for every kind (`book` / `movie` / `tv` / `music`):
-  format, creator, year, genre, location, status (owned/wishlist/loaned),
-  progress (read/watched/listened + date + rating), source
-  (manual/jellyfin/import), ISBN/barcode/Jellyfin ID/provider IDs, cover,
-  notes. Books are keyed by UUID like everything else; ISBN is an attribute
-  (stored normalised to ISBN-13).
+- **One item per copy**, for every kind (`book` / `movie` / `tv` / `music`):
+  a DVD and a Blu-ray of one film are two items. Each has a format, creator,
+  year, first-published year, genre, location, status (owned / wishlist /
+  not mine), rating, source, ISBN/barcode/Jellyfin ID, cover and notes. Books
+  are keyed by UUID like everything else; ISBN is an attribute (stored
+  normalised to ISBN-13).
 - **Books:** barcode scan → Google Books + Open Library lookup with edition
   picker; bulk ISBN paste; cover search/picker; spine-colour tower view.
 - **Videos:** Jellyfin sync (merge, never replace — see below) plus manual
   entries for discs that can't be ripped (Blu-rays etc.).
 - **Music:** CD barcode scan → MusicBrainz lookup with Cover Art Archive
   covers; manual add/edit for everything.
-- **Watched** is a view over items marked watched, owned or not — no more
-  duplicate silo.
+- **Read & watched** shows everything you've finished or are partway through,
+  split into yours and not yours. Things you don't own appear only there.
 - **Photo batches:** pick books or DVDs, photograph them on your phone, then
   download the batch on your computer as a folder Claude can work through. It
   looks up details and covers; you load the results back and approve each one.
   The app itself calls no AI API.
+
+## What is recorded
+
+| Record | Holds | API |
+|---|---|---|
+| Log | One reading or viewing. Start and finish dates are both optional and may be just a year; a re-read is another entry. | `POST /api/items/<id>/log`, `PATCH`/`DELETE /api/log/<id>` |
+| Loans | Who has something, since when, and when it came back. Only owned things can be lent. | `GET /api/loans?open=1`, `POST /api/items/<id>/loans`, `POST /api/loans/<id>/return` |
+| Authors | Every book author, linked from the author field. **Fetch** adds their photo and bibliography from Open Library, for a read / owned / missing checklist. | `GET /api/authors?q=`, `GET /api/authors/<id>`, `POST /api/authors/<id>/fetch` |
+| Bingo | One 4×4 card a month, ticked by dated finishes and loans. | `GET /api/bingo/YYYY-MM` |
+
+`progress` on an item is a summary of its log (in progress / read / watched /
+listened). A work the checklist shouldn't count can be dropped with
+`PATCH /api/works/<id> {"counts": false}`; a copy whose title doesn't match is
+tied to its work with `PATCH /api/items/<id> {"work_id": ...}`.
+
+Adding a book looks up its page count, genre, publisher and first-published
+year and fills only what is blank (`POST /api/items/<id>/enrich`). **Fill in
+missing details** on the Books tab does the same for older books.
+
+## Upgrading an existing library
+
+The first start of this version converts the database: ownership, progress and
+loans move off the item into the log and the ledger. Before changing anything
+it copies the database to `library.db.before-upgrade` in `DATA_DIR`. To go
+back, stop the app, put that file back as `library.db` (delete `library.db-wal`
+and `library.db-shm`) and deploy the previous version.
 
 ## Deployment checklist (do these BEFORE deploying this version)
 
@@ -89,8 +116,10 @@ JELLYFIN_API_KEY=... JELLYFIN_USER_ID=... LIBRARY_SYNC_TOKEN=... \
 
 - Upserts by Jellyfin ID; refreshes title/director/year/genre/overview/
   runtime/provider IDs/poster.
-- **Never overwrites** format, location, status, notes, progress or rating —
-  set a synced film's format to `Blu-ray` and it stays that way.
+- **Never overwrites** format, location, status, notes or rating.
+- **Logs what you've played:** a film watched to the end, a series started or
+  finished, dated by the sync machine's clock. Each is logged once, so an entry
+  you delete stays deleted; add re-watches yourself.
 - Titles that vanish from Jellyfin are flagged `not in Jellyfin`, never
   deleted. Manual items are never touched.
 - Posters are only re-downloaded when Jellyfin's image tag changes
@@ -102,7 +131,7 @@ On first run, if `library.db` is empty and `data/books.json`,
 `data/videos.json` or `data/watched.json` exist, they are migrated into
 SQLite (books get UUIDs and normalised ISBNs; videos keep Jellyfin IDs and
 posters; watched entries merge into owned films by title+year, the rest
-become progress-only records). The JSON files are **left untouched** as a
+become things you've watched but don't own). The JSON files are **left untouched** as a
 backup, and a meta flag stops re-migration if you later empty the catalogue.
 
 ## Photo batches (books or DVDs)
@@ -173,8 +202,10 @@ downloads photos + a `manifest.json` for backup or offline agent work.
 
 ## Backup, restore, phone export
 
-- **Backup** button / `GET /api/backup` — full JSON of every item, plus
-  intake photo metadata and proposals (photo bytes: see export.zip above).
+- **Backup** button / `GET /api/backup` — full JSON of every item, the log,
+  loans, authors, works and bingo cards, plus intake photo metadata and
+  proposals (photo bytes: see export.zip above). Author photos and checklist
+  covers are fetched again rather than backed up.
 - Restore: `POST /api/backup/import` (merge by ID) or
   `?mode=replace` to wipe and restore. Auth required.
 - **Phone file** button / `GET /export/library.html` — one standalone,

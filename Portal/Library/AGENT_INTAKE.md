@@ -79,7 +79,9 @@ Blu-rays, CDs/vinyl) from photographs of shelves and racks.
 - `notes`: anything useful — "second copy", "box set, 3 discs",
   "spine faded", "shelved sideways".
 - **Duplicates:** the server flags proposals that look like existing
-  catalogue items, and James decides. Still propose items even if they are
+  catalogue items, and James decides. A different format (a Blu-ray of a film
+  already there on DVD) is a separate item and isn't flagged, so always give
+  `format` when you can see it. Still propose items even if they are
   in the catalogue list — a second physical copy is real. But if a photo
   overlaps a previous photo of the same shelf, say so in `agent_note` so
   James can reject the overlap quickly.
@@ -120,7 +122,8 @@ Blu-rays, CDs/vinyl) from photographs of shelves and racks.
 
 Fields per proposal (all optional except `title`; unknown fields are
 rejected): `kind`, `title`, `creator`, `year`, `format`, `genre`,
-`location`, `isbn`, `barcode`, `notes`, `published_date`, `confidence`
+`location`, `isbn`, `barcode`, `notes`, `published_date`, `page_count`,
+`publisher`, `first_year` (year first published or released), `confidence`
 (`high`/`medium`/`low`), `evidence`, `looked_up` (list of field names),
 `found_at`, `edition_match` (`same`/`guess`), `cover_url`, `cover_match`
 (`same`/`other`).

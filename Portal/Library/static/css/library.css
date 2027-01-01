@@ -1162,7 +1162,9 @@ body.tower-mode .view-toggle-fab {
     border-radius: 16px;
     width: 100%;
     max-width: 360px;
-    overflow: hidden;
+    max-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
     animation: detail-in 0.25s ease;
 }
 
@@ -1174,7 +1176,8 @@ body.tower-mode .view-toggle-fab {
 .detail-cover {
     width: 100%;
     aspect-ratio: 2 / 3;
-    object-fit: cover;
+    max-height: 45vh;
+    object-fit: contain;
     display: block;
     background: #1a1a2e;
 }
@@ -1221,6 +1224,99 @@ body.tower-mode .view-toggle-fab {
     border-radius: 8px;
     background: #1a1a2e;
     color: #7c8aff;
+}
+
+/* ── Reading history, lending, dates ─────────────────────────────── */
+
+.detail-section {
+    border-top: 1px solid #222;
+    padding: 14px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.detail-section h3 {
+    font-size: 0.85rem;
+    color: #888;
+    font-weight: 600;
+}
+
+.record-list {
+    list-style: none;
+    font-size: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.record-list li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.record-list li span {
+    flex: 1;
+}
+
+.record-list .link-btn {
+    padding: 4px;
+}
+
+.date-row {
+    display: flex;
+    gap: 8px;
+}
+
+.date-row label {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.75rem;
+    color: #888;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.date-row input,
+.lend-form input {
+    width: 100%;
+    min-width: 0;
+    height: 40px;
+    background: #1a1a1a;
+    border: 1px solid #222;
+    border-radius: 10px;
+    padding: 0 10px;
+    color: #e0e0e0;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color-scheme: dark;
+}
+
+.detail-section .form-row .btn {
+    flex: 1;
+    padding: 0 8px;
+}
+
+.record-hint {
+    font-size: 0.72rem;
+    color: #666;
+}
+
+.lend-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 8px;
+}
+
+.lend-form .btn {
+    height: 40px;
+}
+
+.enrich-bar {
+    padding: 6px 16px 0;
+    font-size: 0.85rem;
 }
 
 .detail-close {

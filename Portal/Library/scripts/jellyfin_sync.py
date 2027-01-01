@@ -11,14 +11,20 @@ Optional env vars:
                          LIBRARY_SYNC_TOKEN (required once auth is on)
 
 The server upserts by Jellyfin ID and preserves your format / location /
-status / notes / progress. Posters are only re-downloaded when Jellyfin's
+status / notes / rating. Posters are only re-downloaded when Jellyfin's
 image tag changes (checked against /api/videos/sync-state).
+
+What Jellyfin has played goes into the watching log: a film watched to the end,
+a series started or finished, dated by this machine's clock. Each is logged
+once; re-watches you add yourself in the app.
 """
 
 import base64
 import io
 import os
+import re
 import sys
+from datetime import datetime, timezone
 
 import requests
 from PIL import Image
@@ -61,6 +67,49 @@ def fetch_jellyfin_library():
     return items
 
 
+def fetch_played_episodes():
+    """-> {series id: [local dates its played episodes were last played]}."""
+    resp = requests.get(
+        f"{JELLYFIN_HOST}/Users/{JELLYFIN_USER_ID}/Items",
+        params={"IncludeItemTypes": "Episode", "Recursive": "true",
+                "Filters": "IsPlayed", "EnableImages": "false"},
+        headers=_jellyfin_headers(),
+        timeout=60,
+    )
+    resp.raise_for_status()
+    played = {}
+    for episode in resp.json().get("Items", []):
+        day = local_day((episode.get("UserData") or {}).get("LastPlayedDate"))
+        played.setdefault(episode.get("SeriesId"), []).append(day)
+    return played
+
+
+def local_day(stamp):
+    """Jellyfin's UTC timestamp as the date it was here, or ''."""
+    match = re.match(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d", str(stamp or ""))
+    if not match:
+        return ""
+    moment = datetime.fromisoformat(match.group(0)).replace(tzinfo=timezone.utc)
+    return moment.astimezone().strftime("%Y-%m-%d")
+
+
+def watch_state(item, episodes):
+    """What to log for one film or series, or None if it hasn't been watched."""
+    user = item.get("UserData") or {}
+    if item.get("Type") != "Series":
+        if not user.get("Played"):
+            return None
+        return {"finished": True,
+                "finished_on": local_day(user.get("LastPlayedDate"))}
+    days = sorted(d for d in episodes.get(item.get("Id"), []) if d)
+    if user.get("Played"):
+        return {"finished": True, "started_on": days[0] if days else "",
+                "finished_on": days[-1] if days else ""}
+    if item.get("Id") in episodes:
+        return {"finished": False, "started_on": days[0] if days else ""}
+    return None
+
+
 def fetch_sync_state():
     """Ask the Library app which posters it already has (by image tag)."""
     try:
@@ -101,7 +150,7 @@ def _image_tag(item):
     return tags.get("Primary") or item.get("PrimaryImageTag") or ""
 
 
-def format_video_data(raw_items, sync_state):
+def format_video_data(raw_items, sync_state, episodes):
     """Shape Jellyfin items for /api/videos/sync, skipping known posters."""
     clean = []
     total = len(raw_items)
@@ -118,7 +167,7 @@ def format_video_data(raw_items, sync_state):
         runtime_ticks = item.get("RunTimeTicks")
         print(f"Processing {i}/{total}: {title}"
               + (" (poster unchanged)" if poster_unchanged else ""))
-        clean.append({
+        entry = {
             "kind": "tv" if item.get("Type") == "Series" else "movie",
             "title": title,
             "creator": ", ".join(directors),
@@ -136,7 +185,11 @@ def format_video_data(raw_items, sync_state):
             # Empty means "keep the poster you have" on the server.
             "cover_base64": "" if poster_unchanged
                             else get_cover_base64(jellyfin_id),
-        })
+        }
+        watch = watch_state(item, episodes)
+        if watch:
+            entry["watch"] = watch
+        clean.append(entry)
     return clean
 
 
@@ -151,7 +204,8 @@ def push_to_cloud(clean_data):
         result = resp.json()
         print(f"Sync complete: {result.get('added', '?')} added, "
               f"{result.get('updated', '?')} updated, "
-              f"{result.get('missing', '?')} no longer in Jellyfin (kept).")
+              f"{result.get('missing', '?')} no longer in Jellyfin (kept), "
+              f"{result.get('logged', '?')} added to the watching log.")
     else:
         print(f"Sync failed: {resp.status_code} — {resp.text}")
         sys.exit(1)
@@ -170,8 +224,9 @@ def main():
               "python scripts/jellyfin_sync.py")
         sys.exit(2)
     raw = fetch_jellyfin_library()
+    episodes = fetch_played_episodes()
     sync_state = fetch_sync_state()
-    clean = format_video_data(raw, sync_state)
+    clean = format_video_data(raw, sync_state, episodes)
     push_to_cloud(clean)
     print("Done!")
 

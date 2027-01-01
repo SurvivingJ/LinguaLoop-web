@@ -77,7 +77,7 @@ def test_crud_all_kinds(client):
 def test_no_isbn_book_edit_and_delete(client):
     book = add_item(client, title="No ISBN Book", isbn="")
     resp = client.patch(f"/api/items/{book['id']}",
-                        json={"location": "Shelf 2", "status": "loaned"})
+                        json={"location": "Shelf 2", "status": "wishlist"})
     assert resp.status_code == 200
     assert resp.get_json()["location"] == "Shelf 2"
     assert client.delete(f"/api/items/{book['id']}").status_code == 200
@@ -191,10 +191,11 @@ def test_legacy_migration_with_watched_merge(tmp_path, make_client):
     assert by_title["Legacy Book"]["creator"] == "An Author"
     film = by_title["Synced Film"]
     assert film["progress"] == "watched"
-    assert film["progress_date"] == "2026-01-02"
+    assert film["finished_on"] == "2026-01-02"
     assert film["cover_data"].startswith("data:image/jpeg")
     elsewhere = by_title["Watched Elsewhere"]
-    assert elsewhere["is_owned"] == 0 and elsewhere["progress"] == "watched"
+    assert elsewhere["status"] == "not_owned"
+    assert elsewhere["progress"] == "watched"
     # Legacy files untouched; a second app instance doesn't re-migrate.
     assert (tmp_path / "books.json").exists()
     _, client2 = make_client()
@@ -215,10 +216,10 @@ def sync_payload(**overrides):
 
 def test_sync_upsert_preserves_user_fields(client):
     assert client.post("/api/videos/sync", json=sync_payload()).get_json() == {
-        "added": 1, "updated": 0, "missing": 0, "synced": 1}
+        "added": 1, "updated": 0, "missing": 0, "synced": 1, "logged": 0}
     film = client.get("/api/videos").get_json()[0]
     client.patch(f"/api/items/{film['id']}", json={
-        "format": "Blu-ray", "location": "Shelf 2", "status": "loaned",
+        "format": "Blu-ray", "location": "Shelf 2", "status": "wishlist",
         "notes": "mine", "progress": "watched", "rating": 4.5})
     # Re-sync with a new title and NO poster (unchanged): user fields and
     # the existing poster must survive.
@@ -229,7 +230,7 @@ def test_sync_upsert_preserves_user_fields(client):
     assert film["title"] == "Film (renamed)"
     assert film["format"] == "Blu-ray"
     assert film["location"] == "Shelf 2"
-    assert film["status"] == "loaned"
+    assert film["status"] == "wishlist"
     assert film["notes"] == "mine"
     assert film["progress"] == "watched"
     assert film["rating"] == 4.5
@@ -320,7 +321,7 @@ def test_backup_round_trip(make_client, tmp_path):
     _, client = make_client()
     add_item(client, title="Backup Book", location="Shelf 1")
     backup = client.get("/api/backup").get_json()
-    assert backup["version"] == 1 and len(backup["items"]) == 1
+    assert backup["version"] == 2 and len(backup["items"]) == 1
 
     other_dir = tmp_path / "other"
     other_dir.mkdir()

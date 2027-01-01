@@ -17,14 +17,16 @@ FIELDS = {
     "published_date", "year", "genre", "isbn", "barcode", "format", "location",
     "notes", "confidence", "evidence", "looked_up", "found_at",
     "edition_match", "cover_file", "cover_url", "cover_match",
+    "page_count", "publisher", "first_year",
 }
+NUMBERS = {"page_count": (1, 100000), "first_year": (1000, 2100)}
 CHOICES = {
     "confidence": ("high", "medium", "low"),
     "edition_match": ("same", "guess"),
     "cover_match": ("same", "other"),
 }
 TEXT = ("title", "author", "director", "creator", "genre", "format",
-        "location", "notes", "evidence", "found_at", "cover_url")
+        "location", "notes", "evidence", "found_at", "cover_url", "publisher")
 KINDS = {"book": ("book",), "dvd": ("movie", "tv")}
 
 
@@ -80,6 +82,12 @@ def check_item(item, photos, kind):
     problems += [f"unknown field {name!r}" for name in sorted(set(item) - FIELDS)]
     if item.get("kind") and item["kind"] not in KINDS[kind]:
         problems.append(f"kind must be {' or '.join(KINDS[kind])}")
+    for field, (low, high) in NUMBERS.items():
+        value = item.get(field)
+        if value not in (None, "") and not (
+                str(value).isdigit() and low <= int(value) <= high):
+            problems.append(f"{field} must be a whole number, "
+                            f"{low} to {high}")
     if item.get("isbn") and not isbn_ok(item["isbn"]):
         problems.append(f"ISBN {item['isbn']} fails its check digit")
     if item.get("barcode") and not re.fullmatch(
