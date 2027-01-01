@@ -33,10 +33,13 @@ function t(key, params) {
   return text;
 }
 
-const d = (iso) =>
-  new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(
-    new Date(iso + 'T00:00:00Z')
-  );
+// As on the page: a date from another year shows its year.
+const d = (iso) => {
+  const date = new Date(iso + 'T00:00:00Z');
+  const opts = { day: 'numeric', month: 'short', timeZone: 'UTC' };
+  if (date.getUTCFullYear() !== new Date().getUTCFullYear()) opts.year = 'numeric';
+  return new Intl.DateTimeFormat('en-GB', opts).format(date);
+};
 
 const ABILITY = {
   ability_zipf_85: 4.31,
