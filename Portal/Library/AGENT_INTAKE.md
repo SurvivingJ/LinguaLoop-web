@@ -1,4 +1,9 @@
-# Photo intake — agent brief
+# Photo intake — agent brief (API)
+
+For a batch of books or DVDs, use the batch download in the Intake tab instead:
+the folder brings its own brief and covers come back with the results (README,
+"Photo batches"). This file is for an agent that calls the app directly, such
+as for CDs and mixed shelves.
 
 Paste this whole file to an agent (e.g. Muse) when you want it to process
 your intake queue. It needs two things from you: the app URL and the agent
@@ -43,10 +48,12 @@ Blu-rays, CDs/vinyl) from photographs of shelves and racks.
 - **Read, don't recall.** Only propose what you can actually read or
   clearly recognise in the photo. A familiar-looking spine you cannot read
   is not an identification.
-- **Never invent identifiers.** `isbn` and `barcode` only if the digits are
-  legible in the photo (usually only on covers, not spines). Same for
-  `year`: only if printed and legible, otherwise leave it out. Do not fill
-  these in from memory of the edition — James can scan barcodes later.
+- **Look up what the photo doesn't show**, and say that you did. `isbn`,
+  `published_date`, `genre` and `creator` may come from a page you have opened
+  (Open Library, Google Books, MusicBrainz, Wikipedia), never from memory. List
+  every field that did in `looked_up` and give the page in `found_at`. If you
+  can't tell which edition James has, set `edition_match` to `guess`. Leave out
+  what you can't support.
 - `kind`: `book`, `movie`, `tv` or `music`. Use the photo's hint and
   default kind as context (e.g. "CD rack" → music), but trust what you see
   over the hint if they disagree, and say so in `agent_note`.
@@ -54,8 +61,12 @@ Blu-rays, CDs/vinyl) from photographs of shelves and racks.
   `Blu-ray`, `4K UHD`, `CD`, `Vinyl`. Judge by case size/shape and any
   logos; if genuinely unsure between DVD and Blu-ray, leave format empty
   and use lower confidence.
-- `creator`: author for books, artist/band for music, director for films
-  only if legible. Leave empty rather than guessing.
+- `creator`: author for books, artist/band for music, director for films.
+- `published_date`: `YYYY-MM-DD`, `YYYY-MM` or `YYYY`. This edition's date for
+  books, original release for films and music.
+- `cover_url`: a cover image on Open Library, Google Books, Cover Art Archive,
+  Wikimedia, TMDB or Amazon, with `cover_match` `same` if it is the cover in the photo
+  and `other` if not.
 - `location`: use the photo's default location/hint if given (e.g.
   "CD rack, top shelf"), otherwise leave empty.
 - `confidence`: `high` = title (and creator) clearly legible; `medium` =
@@ -109,8 +120,10 @@ Blu-rays, CDs/vinyl) from photographs of shelves and racks.
 
 Fields per proposal (all optional except `title`; unknown fields are
 rejected): `kind`, `title`, `creator`, `year`, `format`, `genre`,
-`location`, `isbn`, `barcode`, `notes`, `confidence`
-(`high`/`medium`/`low`), `evidence`.
+`location`, `isbn`, `barcode`, `notes`, `published_date`, `confidence`
+(`high`/`medium`/`low`), `evidence`, `looked_up` (list of field names),
+`found_at`, `edition_match` (`same`/`guess`), `cover_url`, `cover_match`
+(`same`/`other`).
 
 ## Offline alternative
 

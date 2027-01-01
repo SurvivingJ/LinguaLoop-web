@@ -1615,3 +1615,135 @@ body.tower-mode .add-fab { display: none; }
     gap: 8px;
     margin-top: 10px;
 }
+
+.intake-use-cover { color: #bbb; font-size: 0.9rem; }
+
+.intake-pictures {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.intake-pictures figure { margin: 0; text-align: center; }
+
+.intake-pictures img {
+    display: block;
+    height: 130px;
+    max-width: 180px;
+    object-fit: contain;
+    border-radius: 6px;
+    background: #0a0a0a;
+}
+
+.intake-pictures figcaption {
+    color: #888;
+    font-size: 0.75rem;
+    margin-top: 4px;
+}
+
+.intake-loose { margin-top: 20px; }
+.intake-loose > * + * { margin-top: 10px; }
+.intake-loose summary { color: #7c8aff; cursor: pointer; padding: 10px 0; }
+
+.intake-progress-text { color: #bbb; font-size: 0.88rem; margin-bottom: 6px; }
+
+/* ── Photo batches ────────────────────────────────────────────────── */
+
+#batch-new {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.batch-question { color: #fff; font-weight: 600; }
+
+.batch-kinds, .batch-add {
+    display: flex;
+    gap: 10px;
+}
+
+.batch-kinds > *, .batch-add > * { flex: 1; }
+
+.batch-kind {
+    min-height: 64px;
+    background: #141414;
+    border: 2px solid #333;
+    border-radius: 12px;
+    color: #e0e0e0;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.batch-kind[aria-checked="true"] {
+    border-color: #7c8aff;
+    background: #1a1a2e;
+    color: #fff;
+}
+
+.batch-add .btn { height: auto; }
+.batch-add.disabled { opacity: 0.4; }
+.batch-add.disabled .btn { cursor: not-allowed; }
+
+.batch-open {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 2px solid #7c8aff;
+    border-radius: 12px;
+    padding: 6px 4px 6px 14px;
+    color: #fff;
+}
+
+.batch-open .link-btn { margin: 0; flex-shrink: 0; }
+
+.batch-list {
+    max-width: 640px;
+    margin: 16px auto 0;
+    padding: 0 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.batch-card {
+    background: #141414;
+    border: 1px solid #222;
+    border-radius: 12px;
+    padding: 14px;
+}
+
+.batch-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.batch-head h3 { font-size: 1rem; color: #fff; }
+.batch-status { color: #999; font-size: 0.85rem; text-align: right; }
+.batch-status.to-review { color: #ffd479; }
+
+.batch-strip {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    margin: 12px 0;
+}
+
+.batch-strip .intake-card { flex: 0 0 110px; }
+.batch-strip .intake-badge { font-size: 0.62rem; }
+
+.batch-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.batch-actions .btn {
+    flex: 1 1 calc(50% - 8px);
+    width: auto;
+    padding: 0 10px;
+    text-decoration: none;
+    white-space: nowrap;
+}

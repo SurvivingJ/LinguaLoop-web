@@ -13,6 +13,7 @@ import re
 import sqlite3
 import threading
 import uuid
+from collections import Counter
 from datetime import datetime, timezone
 
 from isbn_utils import normalize_isbn
@@ -22,13 +23,17 @@ STATUSES = ("owned", "wishlist", "loaned")
 PROGRESS_VALUES = ("", "in_progress", "read", "watched", "listened")
 SOURCES = ("manual", "jellyfin", "import", "photo-intake")
 
+# A photo batch is all one thing. What each batch kind allows its entries to
+# be; the first is the default. A DVD batch covers any film or TV disc.
+BATCH_KINDS = {"book": ("book",), "dvd": ("movie", "tv")}
+
 ITEM_FIELDS = (
     "id", "kind", "format", "title", "creator", "year", "genre", "location",
     "status", "is_owned", "progress", "progress_date", "rating", "source",
     "isbn", "barcode", "jellyfin_id", "external_ids", "cover_url",
     "cover_data", "spine_color", "publisher", "page_count", "overview",
     "runtime_minutes", "notes", "jellyfin_present", "image_tag",
-    "created_at", "updated_at",
+    "published_date", "created_at", "updated_at",
 )
 
 _SCHEMA = """
@@ -61,6 +66,7 @@ CREATE TABLE IF NOT EXISTS items (
     notes TEXT NOT NULL DEFAULT '',
     jellyfin_present INTEGER,
     image_tag TEXT NOT NULL DEFAULT '',
+    published_date TEXT NOT NULL DEFAULT '',
     created_at TEXT NOT NULL,
     updated_at TEXT NOT NULL
 );
@@ -69,6 +75,13 @@ CREATE INDEX IF NOT EXISTS idx_items_isbn ON items(isbn);
 CREATE INDEX IF NOT EXISTS idx_items_barcode ON items(barcode);
 CREATE INDEX IF NOT EXISTS idx_items_jellyfin ON items(jellyfin_id);
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS intake_batches (
+    id TEXT PRIMARY KEY,
+    kind TEXT NOT NULL,
+    location TEXT NOT NULL DEFAULT '',
+    next_seq INTEGER NOT NULL DEFAULT 1,
+    created_at TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS intake_photos (
     id TEXT PRIMARY KEY,
     stored_filename TEXT NOT NULL,
@@ -83,6 +96,8 @@ CREATE TABLE IF NOT EXISTS intake_photos (
     default_location TEXT NOT NULL DEFAULT '',
     status TEXT NOT NULL DEFAULT 'pending',
     agent_note TEXT NOT NULL DEFAULT '',
+    batch_id TEXT NOT NULL DEFAULT '',
+    seq INTEGER NOT NULL DEFAULT 0,
     created_at TEXT NOT NULL,
     processed_at TEXT
 );
@@ -106,12 +121,34 @@ CREATE TABLE IF NOT EXISTS intake_proposals (
     status TEXT NOT NULL DEFAULT 'pending',
     created_item_id TEXT,
     duplicate_of_item_id TEXT,
+    published_date TEXT NOT NULL DEFAULT '',
+    cover_url TEXT NOT NULL DEFAULT '',
+    cover_data TEXT NOT NULL DEFAULT '',
+    cover_match TEXT NOT NULL DEFAULT '',
+    edition_match TEXT NOT NULL DEFAULT '',
+    looked_up TEXT NOT NULL DEFAULT '',
+    found_at TEXT NOT NULL DEFAULT '',
     created_at TEXT NOT NULL,
     updated_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_intake_proposals_photo
     ON intake_proposals(photo_id, status);
 """
+
+# Columns added after the first release. CREATE TABLE IF NOT EXISTS leaves an
+# existing table alone, so a database made before them gets them here.
+_ADDED_COLUMNS = {
+    "items": {"published_date": "TEXT NOT NULL DEFAULT ''"},
+    "intake_photos": {
+        "batch_id": "TEXT NOT NULL DEFAULT ''",
+        "seq": "INTEGER NOT NULL DEFAULT 0",
+    },
+    "intake_proposals": {
+        column: "TEXT NOT NULL DEFAULT ''" for column in (
+            "published_date", "cover_url", "cover_data", "cover_match",
+            "edition_match", "looked_up", "found_at")
+    },
+}
 
 _lock = threading.Lock()
 
@@ -150,6 +187,7 @@ def default_item(**overrides):
         "notes": "",
         "jellyfin_present": None,
         "image_tag": "",
+        "published_date": "",
         "created_at": _now(),
         "updated_at": _now(),
     }
@@ -177,7 +215,21 @@ class LibraryStore:
         self.db_path = os.path.join(data_dir, "library.db")
         with self._connect() as conn:
             conn.executescript(_SCHEMA)
+            self._add_missing_columns(conn)
         self._maybe_migrate_legacy()
+
+    @staticmethod
+    def _add_missing_columns(conn):
+        for table, columns in _ADDED_COLUMNS.items():
+            present = {row["name"] for row in
+                       conn.execute(f"PRAGMA table_info({table})")}
+            for column, definition in columns.items():
+                if column not in present:
+                    conn.execute(
+                        f"ALTER TABLE {table} ADD COLUMN {column} {definition}")
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_intake_photos_batch "
+                     "ON intake_photos(batch_id, seq)")
+        conn.commit()
 
     def _connect(self):
         conn = sqlite3.connect(self.db_path, timeout=10)
@@ -451,12 +503,27 @@ class LibraryStore:
             "default_location": "",
             "status": "pending",
             "agent_note": "",
+            "batch_id": "",
+            "seq": 0,
             "created_at": _now(),
             "processed_at": None,
         }
         photo.update({k: v for k, v in fields.items() if k in photo})
         columns = list(photo)
         with _lock, self._connect() as conn:
+            if photo["batch_id"]:
+                # Numbers come from a counter on the batch and are never
+                # reused, so results for a deleted photo 012 can't land on a
+                # newer one.
+                batch = conn.execute(
+                    "SELECT next_seq FROM intake_batches WHERE id=?",
+                    (photo["batch_id"],)).fetchone()
+                if batch is None:
+                    return None
+                photo["seq"] = batch["next_seq"]
+                conn.execute(
+                    "UPDATE intake_batches SET next_seq=next_seq+1 WHERE id=?",
+                    (photo["batch_id"],))
             conn.execute(
                 f"INSERT INTO intake_photos ({', '.join(columns)}) "
                 f"VALUES ({', '.join('?' for _ in columns)})",
@@ -493,6 +560,85 @@ class LibraryStore:
                     "SELECT * FROM intake_photos ORDER BY created_at DESC"
                 ).fetchall()
             return [self._with_proposal_counts(conn, dict(r)) for r in rows]
+
+    # -- photo batches ------------------------------------------------------
+
+    def create_batch(self, kind, location=""):
+        batch = {"id": str(uuid.uuid4()), "kind": kind, "location": location,
+                 "created_at": _now()}
+        with _lock, self._connect() as conn:
+            conn.execute(
+                "INSERT INTO intake_batches (id, kind, location, created_at) "
+                "VALUES (:id, :kind, :location, :created_at)", batch)
+            conn.commit()
+        return self.get_batch(batch["id"])
+
+    def _with_batch_counts(self, conn, row):
+        batch = dict(row)
+        batch.pop("next_seq", None)
+        photos = {r["status"]: r["c"] for r in conn.execute(
+            "SELECT status, COUNT(*) AS c FROM intake_photos "
+            "WHERE batch_id=? GROUP BY status", (batch["id"],))}
+        proposals = {r["status"]: r["c"] for r in conn.execute(
+            "SELECT p.status, COUNT(*) AS c FROM intake_proposals p "
+            "JOIN intake_photos ph ON ph.id=p.photo_id "
+            "WHERE ph.batch_id=? GROUP BY p.status", (batch["id"],))}
+        batch["photo_count"] = sum(photos.values())
+        batch["waiting"] = photos.get("pending", 0)
+        batch["to_review"] = proposals.get("pending", 0)
+        batch["approved"] = proposals.get("approved", 0)
+        return batch
+
+    def get_batch(self, batch_id):
+        with self._connect() as conn:
+            row = conn.execute("SELECT * FROM intake_batches WHERE id=?",
+                               (batch_id,)).fetchone()
+            return self._with_batch_counts(conn, row) if row else None
+
+    def list_batches(self):
+        with self._connect() as conn:
+            rows = conn.execute("SELECT * FROM intake_batches "
+                                "ORDER BY created_at DESC").fetchall()
+            return [self._with_batch_counts(conn, r) for r in rows]
+
+    def list_batch_photos(self, batch_id):
+        with self._connect() as conn:
+            rows = conn.execute("SELECT * FROM intake_photos WHERE batch_id=? "
+                                "ORDER BY seq", (batch_id,)).fetchall()
+            return [self._with_proposal_counts(conn, dict(r)) for r in rows]
+
+    def delete_batch(self, batch_id):
+        """Delete a batch with its photos and proposals; returns the photos
+        (for file clean-up) or None. Approved items stay in the catalogue."""
+        with _lock, self._connect() as conn:
+            if conn.execute("SELECT 1 FROM intake_batches WHERE id=?",
+                            (batch_id,)).fetchone() is None:
+                return None
+            photos = [dict(r) for r in conn.execute(
+                "SELECT * FROM intake_photos WHERE batch_id=?", (batch_id,))]
+            conn.execute(
+                "DELETE FROM intake_proposals WHERE photo_id IN "
+                "(SELECT id FROM intake_photos WHERE batch_id=?)", (batch_id,))
+            conn.execute("DELETE FROM intake_photos WHERE batch_id=?",
+                         (batch_id,))
+            conn.execute("DELETE FROM intake_batches WHERE id=?", (batch_id,))
+            conn.commit()
+            return photos
+
+    def without_decided(self, photo_id, proposals):
+        """Drop proposals James has already approved or rejected on this
+        photo, one for one, so loading results twice doesn't ask him again."""
+        decided = Counter(
+            _title_creator_key(p) for p in self.list_proposals(photo_id)
+            if p["status"] != "pending")
+        fresh = []
+        for proposal in proposals:
+            key = _title_creator_key(proposal)
+            if decided[key]:
+                decided[key] -= 1
+            else:
+                fresh.append(proposal)
+        return fresh
 
     def intake_counts(self):
         with self._connect() as conn:
@@ -599,6 +745,13 @@ class LibraryStore:
                     "status": "pending",
                     "created_item_id": None,
                     "duplicate_of_item_id": self._find_duplicate(conn, proposal),
+                    "published_date": proposal.get("published_date") or "",
+                    "cover_url": proposal.get("cover_url") or "",
+                    "cover_data": proposal.get("cover_data") or "",
+                    "cover_match": proposal.get("cover_match") or "",
+                    "edition_match": proposal.get("edition_match") or "",
+                    "looked_up": ",".join(proposal.get("looked_up") or ()),
+                    "found_at": proposal.get("found_at") or "",
                     "created_at": now,
                     "updated_at": now,
                 }
@@ -615,12 +768,16 @@ class LibraryStore:
             conn.commit()
             return {"photo": photo, "proposals": inserted}
 
-    def list_proposals(self, photo_id=None, status=None):
+    def list_proposals(self, photo_id=None, status=None, batch_id=None):
         query = "SELECT * FROM intake_proposals"
         clauses, params = [], []
         if photo_id:
             clauses.append("photo_id=?")
             params.append(photo_id)
+        if batch_id:
+            clauses.append("photo_id IN "
+                           "(SELECT id FROM intake_photos WHERE batch_id=?)")
+            params.append(batch_id)
         if status:
             clauses.append("status=?")
             params.append(status)
@@ -632,6 +789,8 @@ class LibraryStore:
             proposals = []
             for row in rows:
                 proposal = dict(row)
+                proposal["looked_up"] = [
+                    f for f in proposal["looked_up"].split(",") if f]
                 if proposal["duplicate_of_item_id"]:
                     item = conn.execute(
                         "SELECT id, kind, title, creator, year, format, "
@@ -701,6 +860,9 @@ class LibraryStore:
                 source="photo-intake",
                 isbn=merged.get("isbn") or "",
                 barcode=merged.get("barcode") or "",
+                published_date=merged.get("published_date") or "",
+                cover_url=merged.get("cover_url") or "",
+                cover_data=merged.get("cover_data") or "",
                 notes=notes,
             )
             self._insert(conn, item)
@@ -709,11 +871,13 @@ class LibraryStore:
                 "UPDATE intake_proposals SET status='approved', "
                 "created_item_id=?, duplicate_of_item_id=?, kind=?, title=?, "
                 "creator=?, year=?, format=?, genre=?, location=?, isbn=?, "
-                "barcode=?, notes=?, updated_at=? WHERE id=?",
+                "barcode=?, published_date=?, notes=?, updated_at=? "
+                "WHERE id=?",
                 (item["id"], duplicate_id if force else None,
                  item["kind"], item["title"], item["creator"], item["year"],
                  item["format"], item["genre"], item["location"],
-                 item["isbn"], item["barcode"], merged.get("notes") or "",
+                 item["isbn"], item["barcode"], item["published_date"],
+                 merged.get("notes") or "",
                  now, proposal_id))
             self._refresh_photo_status(conn, proposal["photo_id"])
             conn.commit()
@@ -733,28 +897,21 @@ class LibraryStore:
             conn.commit()
             return self.get_proposal(proposal_id)
 
-    def approve_all_proposals(self, photo_id):
-        """Approve pending non-duplicate proposals for one photo."""
-        with self._connect() as conn:
-            if self._photo_row(conn, photo_id) is None:
-                return None
-            rows = conn.execute(
-                "SELECT id, duplicate_of_item_id FROM intake_proposals "
-                "WHERE photo_id=? AND status='pending'", (photo_id,)).fetchall()
+    def approve_all_proposals(self, photo_id=None, batch_id=None):
+        """Approve the pending non-duplicate proposals of a photo or batch."""
         approved = skipped_duplicates = 0
-        for row in rows:
-            if row["duplicate_of_item_id"]:
+        for proposal in self.list_proposals(
+                photo_id=photo_id, batch_id=batch_id, status="pending"):
+            if proposal["duplicate_of_item_id"]:
                 skipped_duplicates += 1
                 continue
-            outcome, _ = self.approve_proposal(row["id"])
+            outcome, _ = self.approve_proposal(proposal["id"])
             if outcome == "approved":
                 approved += 1
             elif outcome == "duplicate":
                 skipped_duplicates += 1
-        photo = self.get_intake_photo(photo_id)
         return {"approved": approved,
-                "skipped_duplicates": skipped_duplicates,
-                "photo": photo}
+                "skipped_duplicates": skipped_duplicates}
 
     def intake_backup(self):
         with self._connect() as conn:
@@ -762,7 +919,9 @@ class LibraryStore:
                 "SELECT * FROM intake_photos ORDER BY created_at").fetchall()]
             proposals = [dict(r) for r in conn.execute(
                 "SELECT * FROM intake_proposals ORDER BY created_at").fetchall()]
-        return {"photos": photos, "proposals": proposals}
+            batches = [dict(r) for r in conn.execute(
+                "SELECT * FROM intake_batches ORDER BY created_at").fetchall()]
+        return {"photos": photos, "proposals": proposals, "batches": batches}
 
     def import_intake(self, intake, mode="merge"):
         """Restore intake metadata/proposals from a backup (not photo bytes;
@@ -772,18 +931,36 @@ class LibraryStore:
         photo_fields = (
             "id", "stored_filename", "original_filename", "mime", "bytes",
             "width", "height", "sha256", "hint", "default_kind",
-            "default_location", "status", "agent_note", "created_at",
-            "processed_at")
+            "default_location", "status", "agent_note", "batch_id", "seq",
+            "created_at", "processed_at")
         proposal_fields = (
             "id", "photo_id", "kind", "title", "creator", "year", "format",
             "genre", "location", "isbn", "barcode", "notes", "confidence",
             "evidence", "status", "created_item_id", "duplicate_of_item_id",
+            "published_date", "cover_url", "cover_data", "cover_match",
+            "edition_match", "looked_up", "found_at",
             "created_at", "updated_at")
+        # A backup made before a column existed has no value for it.
+        defaults = {column: 0 if column == "seq" else ""
+                    for table in ("intake_photos", "intake_proposals")
+                    for column in _ADDED_COLUMNS[table]}
         imported_photos = imported_proposals = 0
         with _lock, self._connect() as conn:
             if mode == "replace":
                 conn.execute("DELETE FROM intake_proposals")
                 conn.execute("DELETE FROM intake_photos")
+                conn.execute("DELETE FROM intake_batches")
+            for entry in intake.get("batches") or []:
+                if (not isinstance(entry, dict) or not entry.get("id")
+                        or entry.get("kind") not in BATCH_KINDS):
+                    continue
+                conn.execute(
+                    "INSERT OR IGNORE INTO intake_batches "
+                    "(id, kind, location, next_seq, created_at) "
+                    "VALUES (?, ?, ?, ?, ?)",
+                    (entry["id"], entry["kind"], entry.get("location") or "",
+                     entry.get("next_seq") or 1,
+                     entry.get("created_at") or _now()))
             for entry in intake.get("photos") or []:
                 if not isinstance(entry, dict) or not entry.get("id"):
                     continue
@@ -791,7 +968,7 @@ class LibraryStore:
                         "SELECT 1 FROM intake_photos WHERE id=?",
                         (entry["id"],)).fetchone():
                     continue
-                values = [entry.get(f) for f in photo_fields]
+                values = [entry.get(f, defaults.get(f)) for f in photo_fields]
                 conn.execute(
                     f"INSERT INTO intake_photos ({', '.join(photo_fields)}) "
                     f"VALUES ({', '.join('?' for _ in photo_fields)})", values)
@@ -807,7 +984,8 @@ class LibraryStore:
                         "SELECT 1 FROM intake_photos WHERE id=?",
                         (entry.get("photo_id"),)).fetchone():
                     continue
-                values = [entry.get(f) for f in proposal_fields]
+                values = [entry.get(f, defaults.get(f))
+                          for f in proposal_fields]
                 conn.execute(
                     f"INSERT INTO intake_proposals "
                     f"({', '.join(proposal_fields)}) "
@@ -935,3 +1113,10 @@ def _coerce_int(value):
 def _match_key(title, year):
     normalised = re.sub(r"[^a-z0-9]+", " ", title.lower()).strip()
     return (normalised, year)
+
+
+def _title_creator_key(proposal):
+    # Keeps letters of every script, unlike _match_key: two Japanese titles
+    # must not both reduce to an empty key.
+    return tuple(re.sub(r"[\W_]+", " ", proposal.get(field) or "")
+                 .strip().casefold() for field in ("title", "creator"))
