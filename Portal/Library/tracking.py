@@ -181,7 +181,7 @@ def register(app, store, get_json, fetch_image, make_data_uri):
     def enrich(item_id):
         """Fill a book's blank page count, genre, publisher and first-published
         year. Nothing already there is touched. The book counts as looked up
-        only once both services have answered."""
+        once Open Library has answered."""
         item = store.get_item(item_id)
         if item is None:
             return _error("Item not found", 404)
@@ -231,7 +231,8 @@ def register(app, store, get_json, fetch_image, make_data_uri):
                 return _error(
                     f"Open Library has no author called {person['name']}", 404)
             details = lookup.author_details(ol_key, get_json)
-            works = lookup.author_works(ol_key, get_json)
+            works = lookup.author_works(ol_key, get_json,
+                                        born=details["birth_year"])
         except lookup.Unreachable:
             return _error("Couldn't reach Open Library", 502)
         if details["photo_url"] != person["photo_url"]:

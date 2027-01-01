@@ -454,6 +454,52 @@ def test_authors_follow_the_author_field(client):
     assert client.get("/api/authors").get_json() == []
 
 
+def test_bibliography_as_open_library_really_sends_it():
+    """Shapes seen live: translators listed as co-authors, translations under
+    their original title, foreign editions filed as separate works."""
+    def doc(title, editions, reads=0, authors=("OL1A",), language=("eng",),
+            edition=None):
+        return {"key": f"/works/{title}", "title": title, "edition_count": editions,
+                "readinglog_count": reads, "author_key": list(authors),
+                "language": list(language), "first_publish_year": 1914,
+                "editions": {"docs": [edition or {"title": title,
+                                                  "language": list(language)}]}}
+    docs = [
+        doc("Kokoro", 85, 174, authors=("OL1A", "OL2A", "OL3A", "OL4A")),
+        doc("Sorekara", 5, edition={"title": "And then", "language": ["eng"]}),
+        doc("Mrs. Dalloway", 400, edition={
+            "title": "Mrs. Dalloway. Harbrace Modern Classics",
+            "language": ["eng"]}),
+        doc("Il cuore delle cose", 9, 40, language=("ita",)),
+        doc("A School Reader", 5, 22, authors=("OL9A", "OL1A", "OL8A")),
+        doc("1984 (adaptation)", 4, 500),
+        doc("A pamphlet", 1),
+    ]
+    works = {w["title"]: w for w in lookup.author_works(
+        "OL1A", lambda url: {"docs": docs}, born=1910)}
+    assert set(works) == {"Kokoro", "And then", "Mrs. Dalloway",
+                          "Il cuore delle cose", "1984", "A pamphlet"}
+    assert works["And then"]["alt_title"] == "Sorekara"
+    assert works["Mrs. Dalloway"]["alt_title"] == ""
+    assert [t for t, w in works.items() if w["counts"]] == [
+        "Kokoro", "And then", "Mrs. Dalloway"]
+    assert works["Kokoro"]["first_year"] is None      # before they were born
+
+
+def test_book_facts_when_the_author_is_stored_in_another_script():
+    def get_json(url):
+        if "search.json" in url:
+            return {"docs": [{"title": "Kokoro", "author_name": ["夏目漱石"],
+                              "first_publish_year": 1914,
+                              "number_of_pages_median": 280,
+                              "subject": ["Japan", "Fiction"]}]}
+        return None                              # Google refuses
+    facts, looked_up = lookup.book_facts(
+        {"title": "Kokoro", "creator": "Natsume Soseki"}, get_json)
+    assert facts == {"first_year": 1914, "page_count": 280, "genre": "Fiction"}
+    assert looked_up
+
+
 # -- bingo ---------------------------------------------------------------------
 
 
