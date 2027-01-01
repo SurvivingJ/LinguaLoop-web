@@ -1812,8 +1812,8 @@
         if (!files.length) return;
         files.forEach((file) => uploads.queue.push({ file, fields, batch }));
         uploads.total += files.length;
-        showUploadProgress(0);
-        if (!uploads.running) runUploads();
+        if (uploads.running) return;
+        runUploads();
     }
 
     function showUploadProgress(fraction) {
@@ -1833,6 +1833,7 @@
         uploads.running = true;
         let added = 0, duplicates = 0;
         while (uploads.queue.length) {
+            showUploadProgress(0);
             const job = uploads.queue.shift();
             const { status, data } = await sendPhoto(job);
             uploads.done += 1;
