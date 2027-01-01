@@ -31,11 +31,10 @@ Export button ──► library.html (one read-only file, covers inlined)
   covers; manual add/edit for everything.
 - **Watched** is a view over items marked watched, owned or not — no more
   duplicate silo.
-- **Photo intake:** photograph shelves/racks on your phone, upload them to
-  the Intake tab, then run an agent over the queue — it proposes entries
-  for everything it can read, and nothing enters the catalogue until you
-  approve/edit/reject each proposal. The app itself calls no AI API;
-  `AGENT_INTAKE.md` is the ready-to-paste agent brief.
+- **Photo batches:** pick books or DVDs, photograph them on your phone, then
+  download the batch on your computer as a folder Claude can work through. It
+  looks up details and covers; you load the results back and approve each one.
+  The app itself calls no AI API.
 
 ## Deployment checklist (do these BEFORE deploying this version)
 
@@ -65,6 +64,7 @@ App:
 |---|---|
 | `LIBRARY_PASSWORD` | Login password for UI + API. Unset = open (dev only). |
 | `LIBRARY_SYNC_TOKEN` | Bearer token for `/api/videos/sync` + sync-state. |
+| `LIBRARY_AGENT_TOKEN` | Bearer token for an agent on the intake API (optional; defaults to the sync token). Batches don't need it. |
 | `LIBRARY_SECRET_KEY` | Session cookie signing key (optional). |
 | `LIBRARY_COOKIE_SECURE` | `1` to mark the session cookie Secure (HTTPS). |
 | `DATA_DIR` | Where `library.db`, `photos/` (and legacy JSON) live. Default `./data`. |
@@ -105,23 +105,58 @@ posters; watched entries merge into owned films by title+year, the rest
 become progress-only records). The JSON files are **left untouched** as a
 backup, and a meta flag stops re-migration if you later empty the catalogue.
 
-## Photo intake (agent data entry)
+## Photo batches (books or DVDs)
 
-1. **Photograph** a shelf/rack and upload from the **Intake** tab (camera
-   or photo picker, several at once). Add a hint ("CD rack, top shelf")
+1. **On your phone**, open the **Intake** tab and pick **All books** or
+   **All DVDs**. **Choose photos** takes as many as you like from the photo
+   library, so the quickest way is to shoot them all in the camera app first.
+   **Take a photo** opens the camera for one at a time (phone browsers allow
+   no more). Photos upload one by one and a failed one can be retried. Press
+   **Finish batch** when you're done; **Add photos** reopens it.
+   - Spines on a shelf work. Front covers give better cover matches, and a
+     photo of the back gives the exact ISBN or barcode.
+2. **On your computer**, press **Download for Claude** on the batch and unzip
+   it. Open the folder in Claude (Claude Code, or a Cowork task with that
+   folder) and say: *Follow CLAUDE.md and catalogue this batch.* Claude reads
+   the photos, looks each item up, saves covers, and writes `results.zip`.
+3. **Press Load results** on the same batch and choose `results.zip`. Review
+   shows each suggestion beside its photo and cover, what was looked up rather
+   than read, whether the edition is a guess, and whether the cover is the same
+   one. Approve, edit or reject; **Approve all** skips likely duplicates.
+
+| | Books | DVDs |
+|---|---|---|
+| Creator | Author | Director (creator for TV) |
+| Date | This edition's publication date | The film's original release |
+| Number | ISBN | Barcode, when it can be read or matched |
+| Cover | Same as the photo, else another | Same as the photo, else another |
+
+A DVD batch takes any film or TV disc, Blu-ray included. Loading results again
+replaces what is still waiting and keeps what you decided. A second download of
+a batch has only the photos added since. Formats are in `batches.py`, and the
+instructions Claude gets are in `batch_kit/`.
+
+Covers arrive inside `results.zip` and are stored in the database at 300×450
+at most. A `cover_url` is accepted only from the hosts in
+`COVER_HOST_SUFFIXES`.
+
+## Photo intake by API (CDs and mixed shelves)
+
+1. **Photograph** a shelf/rack and upload under **CDs or a mixed shelf** in the
+   **Intake** tab. Add a hint ("CD rack, top shelf")
    and optionally a default kind/location — the agent uses them as context.
    Photos are stored under `DATA_DIR/photos/`, resized to max 2048px, with
    **EXIF (including GPS location) stripped** on upload. Re-uploading the
    same photo is detected by hash and skipped.
-   - **HEIC:** iPhone HEIC photos can't be decoded server-side. Set
+   - **HEIC:** iPhone HEIC photos can't be decoded server-side. Phones
+     normally convert them when a web page asks for JPEG. If one is refused, set
      Settings → Camera → Formats → **Most Compatible**, or share/export as
-     JPEG first; the upload error will remind you.
+     JPEG first.
 2. **Run an agent** over the queue: give it `AGENT_INTAKE.md`, the app URL
    and `LIBRARY_AGENT_TOKEN`. It fetches pending photos, identifies every
    book/CD/DVD/Blu-ray it can read, and posts proposals with confidence
-   and the exact spine/cover text it saw. It is instructed never to invent
-   ISBNs/barcodes/years, and to report unreadable items instead of
-   guessing. Re-running is safe: still-pending proposals are replaced,
+   and the exact spine/cover text it saw. It marks every value it looked up
+   rather than read, and reports unreadable items instead of guessing. Re-running is safe: still-pending proposals are replaced,
    decided ones are kept.
 3. **Review** in the Intake tab: tap a photo to see proposals beside it,
    with confidence badges and "already in library" duplicate warnings.
@@ -171,11 +206,14 @@ MusicBrainz lookup with mocked HTTP, and photo intake (EXIF stripping,
 resize, hash dedupe, HEIC/non-image/oversize rejection, session + agent
 token auth, proposal re-runs, duplicate flagging, approve/edit/reject/
 approve-all, photo deletion keeping approved items, backup + zip export,
-standalone export excluding intake).
+standalone export excluding intake). `test_batches.py` covers photo batches
+from upload to catalogue, including a run of the folder's own `finish.py`.
 
 ## Phone checks after deploying
 
 - Login prompt appears; wrong password rejected; session survives reload.
+- Intake tab: pick All books, choose several photos at once (an iPhone should
+  hand them over as JPEG), take one with the camera, then press Finish batch.
 - Scan a book barcode → edition picker → added; scan it again → "already in
   your library".
 - Scan a CD barcode on the Music tab → MusicBrainz candidates → added with

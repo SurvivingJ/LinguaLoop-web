@@ -92,36 +92,85 @@
         <!-- Photo intake: photograph shelves, agent proposes, you approve -->
         <section id="intake-section" style="display:none;">
             <div class="intake-panel">
-                <p class="intake-intro">Photograph a shelf or rack, upload it here,
-                   then run an agent over the queue — it proposes entries and
-                   nothing enters your library until you approve it.</p>
+                <p class="intake-intro">Photograph your books or discs here. Then download
+                   the batch on your computer, have Claude look everything up, and load
+                   the results back. Nothing enters your library until you approve it.</p>
+
+                <div id="batch-new">
+                    <p class="batch-question">What is this batch?</p>
+                    <div class="batch-kinds" role="radiogroup" aria-label="What is this batch?">
+                        <button type="button" class="batch-kind" data-batch-kind="book"
+                                role="radio" aria-checked="false">
+                            <i class="fas fa-book"></i> All books
+                        </button>
+                        <button type="button" class="batch-kind" data-batch-kind="dvd"
+                                role="radio" aria-checked="false">
+                            <i class="fas fa-film"></i> All DVDs
+                        </button>
+                    </div>
+                    <input type="text" id="batch-location" class="intake-input"
+                           placeholder="Where they live (optional)" autocomplete="off">
+                </div>
+                <div id="batch-open" class="batch-open" style="display:none;">
+                    <span id="batch-open-label"></span>
+                    <button type="button" id="batch-finish-btn" class="link-btn">Finish batch</button>
+                </div>
+
+                <div id="batch-add" class="batch-add">
+                    <label class="btn btn-primary intake-upload-btn">
+                        <i class="fas fa-camera"></i> Take a photo
+                        <input type="file" id="batch-camera-input" accept="image/*"
+                               capture="environment" disabled hidden>
+                    </label>
+                    <label class="btn btn-secondary intake-upload-btn">
+                        <i class="fas fa-images"></i> Choose photos
+                        <input type="file" id="batch-files-input"
+                               accept="image/jpeg,image/png,image/webp" multiple disabled hidden>
+                    </label>
+                </div>
+
+                <div id="intake-progress" style="display:none;">
+                    <p id="intake-progress-text" class="intake-progress-text"></p>
+                    <div class="intake-progress">
+                        <div id="intake-progress-bar" class="intake-progress-bar"></div>
+                    </div>
+                </div>
+                <button type="button" id="intake-retry-btn" class="btn btn-secondary"
+                        style="display:none;"></button>
+            </div>
+
+            <div id="batch-list" class="batch-list"></div>
+            <input type="file" id="batch-results-input"
+                   accept=".zip,.json,application/zip,application/json" hidden>
+
+            <details class="intake-panel intake-loose">
+                <summary>CDs or a mixed shelf</summary>
+                <p class="intake-intro">These photos wait for an agent that uses the
+                   Library app directly, as set out in AGENT_INTAKE.md.</p>
                 <input type="text" id="intake-hint" class="intake-input"
                        placeholder="Hint for the agent (e.g. CD rack, top shelf)"
                        autocomplete="off">
                 <div class="intake-row">
                     <select id="intake-kind" class="form-select">
                         <option value="">Any kind</option>
+                        <option value="music">Music</option>
                         <option value="book">Books</option>
                         <option value="movie">Movies</option>
                         <option value="tv">TV</option>
-                        <option value="music">Music</option>
                     </select>
                     <input type="text" id="intake-location" class="intake-input"
                            placeholder="Location (optional)" autocomplete="off">
                 </div>
-                <label class="btn btn-primary intake-upload-btn" id="intake-upload-label">
-                    <i class="fas fa-camera"></i> Take / choose photos
-                    <input type="file" id="intake-file-input" accept="image/*"
-                           capture="environment" multiple hidden>
+                <label class="btn btn-secondary intake-upload-btn" id="intake-upload-label">
+                    <i class="fas fa-images"></i> Choose photos
+                    <input type="file" id="intake-file-input"
+                           accept="image/jpeg,image/png,image/webp" multiple hidden>
                 </label>
-                <div id="intake-progress" class="intake-progress" style="display:none;">
-                    <div id="intake-progress-bar" class="intake-progress-bar"></div>
-                </div>
-            </div>
+            </details>
             <div id="intake-grid" class="intake-grid"></div>
             <div id="intake-empty" class="empty-state" style="display:none;">
                 <i class="fas fa-camera"></i>
-                <p>No intake photos yet. Photograph a shelf to start.</p>
+                <p>No photos yet. Pick books or DVDs to start a batch.</p>
             </div>
         </section>
     </main>
@@ -205,11 +254,11 @@
                         <i class="fas fa-search"></i> ISBN lookup
                     </button>
                 </div>
-                <input type="text" id="manual-barcode" placeholder="Barcode (CDs, optional)"
+                <input type="text" id="manual-barcode" placeholder="Barcode (discs, optional)"
                        inputmode="numeric" autocomplete="off">
                 <input type="text" id="manual-title" placeholder="Title *" required>
                 <input type="text" id="manual-creator" placeholder="Author / artist / director">
-                <input type="text" id="manual-year" placeholder="Year" inputmode="numeric">
+                <input type="text" id="manual-year" placeholder="Year or date (1965 or 1965-08-01)">
                 <input type="text" id="manual-format" placeholder="Format (Blu-ray, paperback, CD…)"
                        list="format-suggestions" autocomplete="off">
                 <datalist id="format-suggestions">
@@ -337,7 +386,7 @@
     <div id="intake-review-modal" class="modal-overlay" style="display:none;">
         <div class="modal intake-review-modal">
             <div class="modal-header">
-                <h2>Review photo</h2>
+                <h2 id="intake-review-heading">Review photo</h2>
                 <button class="close-btn" data-close="intake-review-modal">&times;</button>
             </div>
             <img id="intake-review-img" class="intake-review-img" alt="Intake photo">

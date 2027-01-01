@@ -13,7 +13,7 @@ _EXPORT_FIELDS = (
     "id", "kind", "format", "title", "creator", "year", "genre", "location",
     "status", "is_owned", "progress", "progress_date", "rating", "isbn",
     "barcode", "publisher", "page_count", "overview", "runtime_minutes",
-    "notes", "jellyfin_present", "spine_color",
+    "notes", "jellyfin_present", "spine_color", "published_date",
 )
 
 _TEMPLATE = r"""<!DOCTYPE html>
@@ -173,7 +173,7 @@ function showDetail(i) {
     (i.cover ? '<img alt="" src="' + i.cover + '">' : "") +
     '<div class="detail-title">' + esc(i.title) + "</div>" +
     '<div class="detail-creator">' + esc(i.creator || "") + "</div>" +
-    row("Year", i.year) + row("Format", i.format) + row("Genre", i.genre) +
+    row("Year", i.published_date || i.year) + row("Format", i.format) + row("Genre", i.genre) +
     row("Location", i.location) + row("Status", i.status) +
     row("Progress", i.progress ? i.progress.replace("_", " ") +
         (i.progress_date ? " · " + i.progress_date : "") : "") +

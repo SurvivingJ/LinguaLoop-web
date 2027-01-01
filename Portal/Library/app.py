@@ -13,7 +13,10 @@ set them before deploying.
 Photo intake: James uploads shelf/rack photos; an agent he runs later
 fetches pending photos, posts structured proposals, and James approves /
 edits / rejects them in the UI. The app itself calls no LLM/vision API.
-See AGENT_INTAKE.md for the agent brief.
+Photos usually come in batches that are all books or all DVDs: a batch
+downloads as a folder Claude can work through on the desktop, and its results
+load back here (batches.py, batch_kit/). See AGENT_INTAKE.md for the brief for
+an agent that uses the API instead.
 """
 
 import base64
@@ -30,8 +33,9 @@ from urllib.parse import quote, urlparse
 
 import requests as http_requests
 from flask import (Flask, Response, jsonify, redirect, render_template,
-                   request, session, url_for)
+                   request, send_file, session, url_for)
 
+import batches
 import storage
 from export import build_library_html
 from isbn_utils import normalize_isbn
@@ -46,6 +50,10 @@ COVER_HOST_SUFFIXES = (
     "googleusercontent.com",
     "coverartarchive.org",
     "archive.org",
+    # Film and TV posters
+    "upload.wikimedia.org",
+    "image.tmdb.org",
+    "m.media-amazon.com",
 )
 MAX_PROXY_BYTES = 5 * 1024 * 1024
 MAX_COVER_DATA_CHARS = 3_000_000
@@ -58,15 +66,15 @@ _STRING_CAPS = {
 }
 _ALIASES = {"author": "creator", "cover_base64": "cover_data",
             "provider_ids": "external_ids"}
+COVER_SIZE = (300, 450)          # covers kept from a batch's results
 _WRITABLE = set(_STRING_CAPS) | {
     "kind", "year", "status", "is_owned", "progress", "rating", "source",
     "isbn", "external_ids", "cover_data", "page_count", "runtime_minutes",
-    "jellyfin_present",
+    "jellyfin_present", "published_date",
 }
 
 
-class ValidationError(ValueError):
-    pass
+ValidationError = batches.ValidationError
 
 
 def _validate_string(field, value):
@@ -92,6 +100,23 @@ def _validate_int(field, value, lo, hi):
     if not lo <= number <= hi:
         raise ValidationError(f"{field} is out of range")
     return number
+
+
+def _validate_published_date(value):
+    """-> (date, year). The date is kept only when it says more than the year
+    (YYYY-MM or YYYY-MM-DD), and the year always agrees with it."""
+    value = str(value or "").strip()
+    if not value:
+        return "", None
+    match = re.fullmatch(r"(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?", value)
+    try:
+        year, month, day = (int(part or 1) for part in match.groups())
+        datetime(year, month, day)
+    except (AttributeError, ValueError):
+        raise ValidationError(
+            "published_date must be YYYY, YYYY-MM or YYYY-MM-DD")
+    return ("" if len(value) == 4 else value,
+            _validate_int("year", year, 1000, 2100))
 
 
 def validate_item_payload(data, partial=False):
@@ -151,6 +176,11 @@ def validate_item_payload(data, partial=False):
 
     if "year" in data:
         cleaned["year"] = _validate_int("year", data["year"], 1000, 2100)
+    if "published_date" in data:
+        date, year = _validate_published_date(data["published_date"])
+        cleaned["published_date"] = date
+        if year:
+            cleaned["year"] = year
     if "page_count" in data:
         cleaned["page_count"] = _validate_int(
             "page_count", data["page_count"], 1, 100000)
@@ -270,12 +300,12 @@ def _sniff_image_type(image_bytes):
     return "image/jpeg"
 
 
-def _cover_data_uri(image_bytes):
+def _cover_data_uri(image_bytes, size=(200, 300)):
     """Resize cover bytes to a small JPEG data URI (best-effort)."""
     try:
         from PIL import Image
         img = Image.open(io.BytesIO(image_bytes))
-        img.thumbnail((200, 300))
+        img.thumbnail(size)
         buf = io.BytesIO()
         img.convert("RGB").save(buf, format="JPEG", quality=70)
         return "data:image/jpeg;base64," + base64.b64encode(
@@ -295,8 +325,17 @@ MAX_PHOTOS_PER_REQUEST = 10
 MAX_PHOTO_DIMENSION = 2048
 MAX_PROPOSALS_PER_PHOTO = 500
 PROPOSAL_FIELDS = ("kind", "title", "creator", "year", "format", "genre",
-                   "location", "isbn", "barcode", "notes")
+                   "location", "isbn", "barcode", "notes", "published_date")
 CONFIDENCE_VALUES = ("high", "medium", "low")
+# What an agent adds to a proposal so James can judge it: which values it
+# looked up rather than read off the photo, where, and whether the edition and
+# the cover are the ones in the photo ("same") or only a likely one.
+LOOKED_UP_FIELDS = ("title", "creator", "year", "published_date", "genre",
+                    "isbn", "barcode", "format")
+MATCH_VALUES = {"edition_match": ("same", "guess", ""),
+                "cover_match": ("same", "other", "")}
+AGENT_FIELDS = ("confidence", "evidence", "looked_up", "found_at",
+                "cover_url", "edition_match", "cover_match")
 
 _HEIC_ERROR = (
     "HEIC photo — the server can't decode it. On iPhone, set "
@@ -343,11 +382,11 @@ def _process_photo_bytes(raw, original_filename, content_type):
     return buf.getvalue(), img.width, img.height
 
 
-def _validate_proposal(entry, photo):
+def _validate_proposal(entry, photo, batch_kind=None, cover_data=""):
     """Whitelist one agent proposal; apply the photo's defaults."""
     if not isinstance(entry, dict):
         raise ValidationError("Each proposal must be an object")
-    unknown = set(entry) - set(PROPOSAL_FIELDS) - {"confidence", "evidence"}
+    unknown = set(entry) - set(PROPOSAL_FIELDS) - set(AGENT_FIELDS)
     if unknown:
         raise ValidationError(
             f"Unknown proposal field(s): {', '.join(sorted(unknown))}")
@@ -358,15 +397,34 @@ def _validate_proposal(entry, photo):
         payload["location"] = photo["default_location"]
     cleaned = validate_item_payload(payload)
     cleaned.pop("id", None)
+    allowed = storage.BATCH_KINDS.get(batch_kind)
+    if allowed and cleaned["kind"] not in allowed:
+        raise ValidationError(
+            f"kind must be {' or '.join(allowed)} in this batch")
     confidence = str(entry.get("confidence") or "medium").lower()
     if confidence not in CONFIDENCE_VALUES:
         raise ValidationError("confidence must be high, medium or low")
-    evidence = entry.get("evidence") or ""
-    if not isinstance(evidence, str) or len(evidence) > 1000:
-        raise ValidationError("evidence must be a short string")
+    text = {}
+    for field in ("evidence", "found_at", "cover_url"):
+        value = entry.get(field) or ""
+        if not isinstance(value, str) or len(value) > 1000:
+            raise ValidationError(f"{field} must be a short string")
+        text[field] = value.strip()
+    if text["cover_url"] and not cover_host_allowed(text["cover_url"]):
+        raise ValidationError("cover_url is not on an allowed cover site")
+    for field, values in MATCH_VALUES.items():
+        text[field] = str(entry.get(field) or "").lower()
+        if text[field] not in values:
+            raise ValidationError(f"{field} must be {' or '.join(values[:2])}")
+    looked_up = entry.get("looked_up") or []
+    if not isinstance(looked_up, list):
+        raise ValidationError("looked_up must be a list of field names")
+    looked_up = {"creator" if name in ("author", "director") else name
+                 for name in looked_up if isinstance(name, str)}
     return {**{k: cleaned.get(k, "" if k != "year" else None)
                for k in PROPOSAL_FIELDS},
-            "confidence": confidence, "evidence": evidence.strip()}
+            **text, "confidence": confidence, "cover_data": cover_data,
+            "looked_up": [f for f in LOOKED_UP_FIELDS if f in looked_up]}
 
 
 def _photo_public(photo):
@@ -374,7 +432,8 @@ def _photo_public(photo):
     public = {k: photo.get(k) for k in (
         "id", "original_filename", "mime", "bytes", "width", "height",
         "hint", "default_kind", "default_location", "status", "agent_note",
-        "created_at", "processed_at", "proposal_counts", "proposal_total")}
+        "batch_id", "seq", "created_at", "processed_at", "proposal_counts",
+        "proposal_total")}
     public["file_url"] = f"/api/intake/photos/{photo['id']}/file"
     return public
 
@@ -445,7 +504,9 @@ def create_app(config=None):
         # to the sync token) or a logged-in session. Photo files are never
         # public: they need one of the two.
         if request.endpoint in ("intake_pending", "intake_post_proposals",
-                                "intake_photo_file", "intake_export_zip"):
+                                "intake_photo_file", "intake_export_zip",
+                                "intake_batch_download",
+                                "intake_batch_results"):
             if (bearer_ok(agent_token) or logged_in()
                     or (not agent_token and not password)):
                 return None
@@ -521,9 +582,18 @@ def create_app(config=None):
         except ValidationError as exc:
             return jsonify({"error": str(exc)}), 400
         fields.pop("id", None)
-        # Changing the cover invalidates the extracted spine colour unless
-        # the caller also supplied a fresh one.
-        if "cover_url" in fields and "spine_color" not in fields:
+        existing = store.get_item(item_id)
+        if existing is None:
+            return jsonify({"error": "Item not found"}), 404
+        # A new year makes an older full date wrong.
+        if ("year" in fields and "published_date" not in fields
+                and existing["published_date"][:4] != str(fields["year"])):
+            fields["published_date"] = ""
+        # Changing the cover invalidates the stored image and the extracted
+        # spine colour. The edit form sends cover_url on every save, so an
+        # unchanged one must leave both alone.
+        if ("cover_url" in fields and "spine_color" not in fields
+                and fields["cover_url"] != existing["cover_url"]):
             fields["spine_color"] = ""
             fields["cover_data"] = ""
         item = store.update_item(item_id, fields)
@@ -811,6 +881,13 @@ def create_app(config=None):
         if default_kind and default_kind not in storage.KINDS:
             return jsonify({"error": "default_kind is not a recognised kind"}), 400
         default_location = (request.form.get("default_location") or "").strip()[:200]
+        batch_id = (request.form.get("batch_id") or "").strip()
+        if batch_id:
+            batch = store.get_batch(batch_id)
+            if batch is None:
+                return jsonify({"error": "Batch not found"}), 404
+            default_kind = storage.BATCH_KINDS[batch["kind"]][0]
+            default_location = batch["location"]
 
         created, duplicates, errors = [], [], []
         for upload in files:
@@ -849,7 +926,11 @@ def create_app(config=None):
                 "hint": hint,
                 "default_kind": default_kind,
                 "default_location": default_location,
+                "batch_id": batch_id,
             })
+            if photo is None:       # the batch was deleted meanwhile
+                os.unlink(path)
+                return jsonify({"error": "Batch not found"}), 404
             created.append(_photo_public(photo))
         status = 201 if created else (200 if duplicates else 400)
         return jsonify({"photos": created, "duplicates": duplicates,
@@ -863,6 +944,7 @@ def create_app(config=None):
         return jsonify({
             "photos": [_photo_public(p)
                        for p in store.list_intake_photos(status)],
+            "batches": store.list_batches(),
             "counts": store.intake_counts(),
         })
 
@@ -900,13 +982,102 @@ def create_app(config=None):
         photo = store.delete_intake_photo(photo_id)
         if photo is None:
             return jsonify({"error": "Photo not found"}), 404
-        path = os.path.join(store.photos_dir,
-                            os.path.basename(photo["stored_filename"]))
+        _remove_photo_file(photo)
+        return jsonify({"deleted": photo_id})
+
+    def _remove_photo_file(photo):
         try:
-            os.unlink(path)
+            os.unlink(os.path.join(
+                store.photos_dir, os.path.basename(photo["stored_filename"])))
         except OSError:
             pass
-        return jsonify({"deleted": photo_id})
+
+    # -- photo batches: all books or all DVDs ---------------------------------
+    # Photograph -> download the batch folder -> Claude on the desktop fills
+    # in results -> load them back -> review. batches.py has both file formats.
+
+    @app.route("/api/intake/batches", methods=["POST"])
+    def intake_create_batch():
+        data = request.get_json(silent=True)
+        kind = data.get("kind") if isinstance(data, dict) else None
+        if kind not in storage.BATCH_KINDS:
+            return jsonify({"error": "Pick books or DVDs for this batch"}), 400
+        location = str(data.get("location") or "").strip()[:200]
+        return jsonify(store.create_batch(kind, location)), 201
+
+    @app.route("/api/intake/batches/<batch_id>", methods=["GET"])
+    def intake_get_batch(batch_id):
+        batch = store.get_batch(batch_id)
+        if batch is None:
+            return jsonify({"error": "Batch not found"}), 404
+        return jsonify({
+            "batch": batch,
+            "photos": [_photo_public(p)
+                       for p in store.list_batch_photos(batch_id)],
+            "proposals": store.list_proposals(batch_id=batch_id),
+        })
+
+    @app.route("/api/intake/batches/<batch_id>", methods=["DELETE"])
+    def intake_delete_batch(batch_id):
+        photos = store.delete_batch(batch_id)
+        if photos is None:
+            return jsonify({"error": "Batch not found"}), 404
+        for photo in photos:
+            _remove_photo_file(photo)
+        return jsonify({"deleted": batch_id, "photos": len(photos)})
+
+    @app.route("/api/intake/batches/<batch_id>/download", methods=["GET"])
+    def intake_batch_download(batch_id):
+        batch = store.get_batch(batch_id)
+        if batch is None:
+            return jsonify({"error": "Batch not found"}), 404
+        photos = store.list_batch_photos(batch_id)
+        # Photos added to a batch that has been through Claude once: send only
+        # the new ones, unless there are none.
+        photos = [p for p in photos if p["status"] == "pending"] or photos
+        if not photos:
+            return jsonify({"error": "This batch has no photos yet"}), 400
+        name, archive = batches.build_folder(batch, photos, store.photos_dir)
+        return send_file(archive, mimetype="application/zip",
+                         as_attachment=True, download_name=f"{name}.zip")
+
+    @app.route("/api/intake/batches/<batch_id>/results", methods=["POST"])
+    def intake_batch_results(batch_id):
+        batch = store.get_batch(batch_id)
+        if batch is None:
+            return jsonify({"error": "Batch not found"}), 404
+        upload = request.files.get("results")
+        raw = upload.read() if upload else request.get_data()
+        try:
+            results = batches.read_results(
+                raw, batch, store.list_batch_photos(batch_id),
+                validate=_validate_proposal,
+                make_cover=lambda data: _cover_data_uri(data, COVER_SIZE))
+        except ValidationError as exc:
+            return jsonify({"error": str(exc)}), 400
+        loaded = covers = duplicates = already_decided = 0
+        for photo_id, found in results["photos"].items():
+            fresh = store.without_decided(photo_id, found["proposals"])
+            already_decided += len(found["proposals"]) - len(fresh)
+            saved = store.replace_pending_proposals(
+                photo_id, fresh, agent_note=found["note"])["proposals"]
+            loaded += len(saved)
+            covers += sum(1 for p in saved if p["cover_data"] or p["cover_url"])
+            duplicates += sum(1 for p in saved if p["duplicate_of_item_id"])
+        return jsonify({
+            "loaded": loaded, "covers": covers,
+            "duplicates_flagged": duplicates,
+            "already_decided": already_decided,
+            "problems": results["problems"],
+            "photos_without_results": results["photos_without_results"],
+            "batch": store.get_batch(batch_id),
+        })
+
+    @app.route("/api/intake/batches/<batch_id>/approve-all", methods=["POST"])
+    def intake_approve_batch(batch_id):
+        if store.get_batch(batch_id) is None:
+            return jsonify({"error": "Batch not found"}), 404
+        return jsonify(store.approve_all_proposals(batch_id=batch_id))
 
     @app.route("/api/intake/pending", methods=["GET"])
     def intake_pending():
@@ -947,7 +1118,8 @@ def create_app(config=None):
         if not isinstance(agent_note, str) or len(agent_note) > 5000:
             return jsonify({"error": "agent_note must be a short string"}), 400
         try:
-            proposals = [_validate_proposal(entry, photo)
+            batch = store.get_batch(photo["batch_id"]) or {}
+            proposals = [_validate_proposal(entry, photo, batch.get("kind"))
                          for entry in data["proposals"]]
         except ValidationError as exc:
             return jsonify({"error": str(exc)}), 400
@@ -975,6 +1147,7 @@ def create_app(config=None):
         if not isinstance(data, dict):
             return jsonify({"error": "Expected a JSON object"}), 400
         force = bool(data.pop("force", False))
+        use_cover = bool(data.pop("use_cover", True))
         unknown = set(data) - set(PROPOSAL_FIELDS)
         if unknown:
             return jsonify({
@@ -984,6 +1157,11 @@ def create_app(config=None):
         except ValidationError as exc:
             return jsonify({"error": str(exc)}), 400
         edited.pop("id", None)
+        # A bare year in an edit replaces the full date, not only the year.
+        if "year" in edited:
+            edited.setdefault("published_date", "")
+        if not use_cover:
+            edited.update(cover_url="", cover_data="")
         outcome, payload = store.approve_proposal(
             proposal_id, edited=edited, force=force)
         if outcome == "not_found":
@@ -1009,10 +1187,10 @@ def create_app(config=None):
     @app.route("/api/intake/photos/<photo_id>/approve-all",
                methods=["POST"])
     def intake_approve_all(photo_id):
-        result = store.approve_all_proposals(photo_id)
-        if result is None:
+        if store.get_intake_photo(photo_id) is None:
             return jsonify({"error": "Photo not found"}), 404
-        result["photo"] = _photo_public(result["photo"])
+        result = store.approve_all_proposals(photo_id=photo_id)
+        result["photo"] = _photo_public(store.get_intake_photo(photo_id))
         return jsonify(result)
 
     @app.route("/api/intake/export.zip", methods=["GET"])
@@ -1021,6 +1199,7 @@ def create_app(config=None):
         intake = store.intake_backup()
         proposals_by_photo = {}
         for proposal in intake["proposals"]:
+            proposal.pop("cover_data", None)    # the backup JSON has it
             proposals_by_photo.setdefault(
                 proposal["photo_id"], []).append(proposal)
         manifest = {
@@ -1035,8 +1214,8 @@ def create_app(config=None):
                 entry = {k: photo.get(k) for k in (
                     "id", "original_filename", "mime", "bytes", "width",
                     "height", "sha256", "hint", "default_kind",
-                    "default_location", "status", "agent_note",
-                    "created_at", "processed_at")}
+                    "default_location", "batch_id", "seq", "status",
+                    "agent_note", "created_at", "processed_at")}
                 entry["file"] = f"photos/{filename}"
                 entry["proposals"] = proposals_by_photo.get(photo["id"], [])
                 if os.path.isfile(path):
