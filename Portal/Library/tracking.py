@@ -160,7 +160,8 @@ def register(app, store, get_json, fetch_image, make_data_uri):
             return _error("Loan not found", 404)
         merged = {**loan, **fields}
         check_order(merged["lent_on"], merged["returned_on"], "Returning")
-        store.update_loan(loan_id, fields)
+        if store.update_loan(loan_id, fields) == "already":
+            return _error("It has since gone out again", 409)
         return jsonify(store.get_item(loan["item_id"]))
 
     @app.route("/api/loans/<loan_id>/return", methods=["POST"])
@@ -172,9 +173,14 @@ def register(app, store, get_json, fetch_image, make_data_uri):
 
     @app.route("/api/loans/<loan_id>", methods=["PATCH"])
     def update_loan(loan_id):
-        data = _body("borrower", "lent_on", "returned_on", "notes")
+        data = _body("borrower", "lent_on", "returned_on", "returned", "notes")
         fields = {f: clean_date(f, data[f])
                   for f in ("lent_on", "returned_on") if f in data}
+        if "returned" in data:
+            # Still out after all: there is no day it came back.
+            fields["returned"] = bool(data["returned"])
+            if not fields["returned"]:
+                fields["returned_on"] = ""
         for field, cap in (("borrower", 200), ("notes", 1000)):
             if field in data:
                 fields[field] = _text(data, field, cap)

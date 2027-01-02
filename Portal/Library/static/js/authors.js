@@ -4,6 +4,7 @@
 (function () {
     "use strict";
 
+    const { el, button, image, api, plain, changes } = window.UI;
     const root = document.getElementById("authors-section");
     const PICKED = "library-zine-author";
     const TILTS = [-2.5, 2, 1.5, -2, 2.5, -1.5];
@@ -20,7 +21,6 @@
         people: [],
         id: localStorage.getItem(PICKED) || "",
         author: null,
-        busy: false,
         fetching: new Set(),
         failed: new Map(),      // author id -> why the lookup didn't work
         offOpen: false,
@@ -28,44 +28,6 @@
     };
 
     // ── Small helpers ────────────────────────────────────────────────
-
-    function el(tag, className, ...children) {
-        const node = document.createElement(tag);
-        if (className) node.className = className;
-        children.forEach((child) => { if (child) node.append(child); });
-        return node;
-    }
-
-    function button(className, label, run) {
-        const node = el("button", className, label);
-        node.type = "button";
-        node.addEventListener("click", run);
-        return node;
-    }
-
-    // An image that gives way to something else when it won't load.
-    function image(src, alt, fallback) {
-        const node = el("img");
-        node.loading = "lazy";
-        node.alt = alt;
-        node.addEventListener("error", () => node.replaceWith(fallback()));
-        node.src = src;
-        return node;
-    }
-
-    async function api(url, method, body) {
-        const res = await fetch(url, {
-            method: method || "GET",
-            headers: body ? { "Content-Type": "application/json" } : {},
-            body: body ? JSON.stringify(body) : undefined,
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(data.error || "That didn't work");
-        return data;
-    }
-
-    const plain = (text) => text.normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
     function nameParts(name) {
         const words = name.replace(/,?\s+(jr|sr|ii|iii|iv)\.?$/i, "")
@@ -391,21 +353,6 @@
         if (item) Library.showDetail(item);
     }
 
-    // One change at a time, then everything is redrawn from the server.
-    // ``work`` may return [message, undo].
-    async function change(work) {
-        if (state.busy) return;
-        state.busy = true;
-        try {
-            const done = await work();
-            if (done) offerUndo(...done);
-        } catch (err) {
-            Library.showToast(err.message, "error");
-        }
-        state.busy = false;
-        await Library.reload();
-    }
-
     async function addFromList(row, status, finished) {
         const item = await api(`/api/works/${row.workId}/add`, "POST",
             { status, finished });
@@ -467,36 +414,13 @@
         });
     }
 
-    // ── Undo ─────────────────────────────────────────────────────────
-
-    const undoBar = el("div", "zine-undo");
-    undoBar.hidden = true;
-    undoBar.setAttribute("role", "status");
-    let undoTimer = null;
-
-    function offerUndo(message, undo) {
-        clearTimeout(undoTimer);
-        undoBar.replaceChildren(el("span", "", message),
-            button("zine-undo-btn", "undo", () => {
-                if (state.busy) return;
-                hideUndo();
-                change(async () => { await undo(); });
-            }));
-        undoBar.hidden = false;
-        undoTimer = setTimeout(hideUndo, 8000);
-    }
-
-    function hideUndo() {
-        clearTimeout(undoTimer);
-        undoBar.hidden = true;
-    }
-
     // ── Put the page together ────────────────────────────────────────
 
     const header = el("header", "",
         el("div", "zine-kicker", "who are we hunting?"), pickButton, panel);
     const body = el("div", "zine-body");
-    root.append(el("div", "zine-page", header, body), undoBar);
+    root.append(el("div", "zine-page", header, body));
+    const { change, hideUndo } = changes(root, "zine-undo");
 
     // A tap anywhere else closes the dropdown.
     document.addEventListener("click", (e) => {

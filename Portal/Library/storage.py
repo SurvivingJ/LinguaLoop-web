@@ -698,6 +698,8 @@ class LibraryStore:
         return dict(row) if row else None
 
     def update_loan(self, loan_id, fields):
+        """-> the loan, None if there isn't one, or 'already' when it can't be
+        out again because another loan of the item is open."""
         with _lock, self._connect() as conn:
             row = conn.execute("SELECT * FROM loans WHERE id=?",
                                (loan_id,)).fetchone()
@@ -707,6 +709,10 @@ class LibraryStore:
             if fields.get("returned_on"):
                 loan["returned"] = 1
             loan["returned"] = 1 if loan["returned"] else 0
+            if row["returned"] and not loan["returned"] and conn.execute(
+                    "SELECT 1 FROM loans WHERE item_id=? AND returned=0",
+                    (loan["item_id"],)).fetchone():
+                return "already"
             self._insert_row(conn, "loans", LOAN_FIELDS, loan,
                              "INSERT OR REPLACE")
             conn.commit()

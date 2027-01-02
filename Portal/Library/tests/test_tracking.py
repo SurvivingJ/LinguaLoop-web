@@ -169,6 +169,25 @@ def test_lend_and_get_back(client):
     assert client.get("/api/loans").get_json() == []
 
 
+def test_a_return_can_be_taken_back(client):
+    book = add(client, title="Dune")
+    url = f"/api/items/{book['id']}/loans"
+    first = client.post(url, json={"borrower": "Sam"}).get_json()["loan_id"]
+    client.post(f"/api/loans/{first}/return",
+                json={"returned_on": "2026-06-01"})
+    item = client.patch(f"/api/loans/{first}",
+                        json={"returned": False}).get_json()
+    assert item["lent_to"] == "Sam"
+    assert item["loans"][0]["returned_on"] == ""
+
+    # Not once it has gone out again: one copy, one borrower.
+    client.post(f"/api/loans/{first}/return", json={})
+    client.post(url, json={"borrower": "Kim"})
+    resp = client.patch(f"/api/loans/{first}", json={"returned": False})
+    assert resp.status_code == 409
+    assert client.get(f"/api/items/{book['id']}").get_json()["lent_to"] == "Kim"
+
+
 # -- one entry per disc ------------------------------------------------------
 
 

@@ -97,6 +97,10 @@ body {
     transition: color 0.2s, border-color 0.2s;
 }
 
+/* Authors and the ledger fill the page to its foot: they have no round
+   buttons to leave room for. */
+body.page-mode { padding-bottom: 0; }
+
 .tab.active {
     color: #7c8aff;
     border-bottom-color: #7c8aff;
@@ -1521,6 +1525,10 @@ body.tower-mode .add-fab { display: none; }
         text-align: center;
     }
     .tab-count { display: none; }
+}
+
+@media (max-width: 360px) {
+    .tab { font-size: 0.66rem; }
 }
 
 /* ── Photo intake ─────────────────────────────────────────────────── */

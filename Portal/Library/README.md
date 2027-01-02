@@ -38,6 +38,10 @@ Export button ──► library.html (one read-only file, covers inlined)
   own is added as "not mine". "got it", "want it" and "leave off" sit under the
   ones still out there. An author is looked up on Open Library the first time
   you open them.
+- **Ledger** is the lending register, set out like an old library's: what is
+  out, with whom, since when and any remarks, then what has come home, and an
+  index of borrowers. Enter a loan there, stamp it returned (with undo), amend
+  it or strike it out.
 - **Photo batches:** pick books or DVDs, photograph them on your phone, then
   download the batch on your computer as a folder Claude can work through. It
   looks up details and covers; you load the results back and approve each one.
@@ -48,7 +52,7 @@ Export button ──► library.html (one read-only file, covers inlined)
 | Record | Holds | API |
 |---|---|---|
 | Log | One reading or viewing. Start and finish dates are both optional and may be just a year; a re-read is another entry. | `POST /api/items/<id>/log`, `PATCH`/`DELETE /api/log/<id>` |
-| Loans | Who has something, since when, and when it came back. Only owned things can be lent. | `GET /api/loans?open=1`, `POST /api/items/<id>/loans`, `POST /api/loans/<id>/return` |
+| Loans | Who has something, since when, and when it came back. Only owned things can be lent. | `GET /api/loans?open=1`, `POST /api/items/<id>/loans`, `POST /api/loans/<id>/return`, `PATCH`/`DELETE /api/loans/<id>` (`{"returned": false}` takes a return back) |
 | Authors | Every book author, linked from the author field. **Fetch** adds their photo and bibliography from Open Library, for a read / owned / missing checklist. | `GET /api/authors?q=`, `GET /api/authors/<id>`, `POST /api/authors/<id>/fetch`, `GET /api/authors/<id>/photo` or `/portrait` (the two-ink print), `POST /api/works/<id>/add` |
 | Bingo | One 4×4 card a month, ticked by dated finishes and loans. | `GET /api/bingo/YYYY-MM` |
 
@@ -260,5 +264,6 @@ from upload to catalogue, including a run of the folder's own `finish.py`.
 - Edit and delete an item from its detail view; delete a no-ISBN book.
 - Authors tab: search for an author, wait for their books to arrive, stamp one
   read and undo it.
+- Ledger tab: enter a loan, stamp it returned and undo it.
 - Download the phone file, turn on aeroplane mode, open it — search, tabs,
   sort and detail view all work offline.

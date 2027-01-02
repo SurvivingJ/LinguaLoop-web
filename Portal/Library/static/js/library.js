@@ -7,7 +7,8 @@
     //   videos  = kind movie/tv (Jellyfin + manual discs)
     //   music   = kind music
     //   watched = anything finished or under way, mine or not
-    // Authors (authors.js) and intake are pages of their own.
+    // Authors (authors.js), the ledger (ledger.js) and intake are pages of
+    // their own.
     // Things James doesn't own (status not_owned) only show on that last tab.
 
     const state = {
@@ -83,7 +84,10 @@
     const intakeSection = $("intake-section");
     const intakeGrid = $("intake-grid");
     const intakeEmpty = $("intake-empty");
-    const authorsSection = $("authors-section");
+    // Tabs drawn by a script of their own, which offers refresh() and close().
+    const PAGES = ["authors", "ledger"];
+    const pageFor = (tab) =>
+        ({ authors: window.Authors, ledger: window.Ledger })[tab];
 
     const KIND_ICONS = {
         book: "fa-book", movie: "fa-film", tv: "fa-tv", music: "fa-compact-disc",
@@ -105,7 +109,7 @@
         ["not_owned", "Not mine"]];
 
     function tabItems(tab) {
-        if (tab === "intake" || tab === "authors") return [];
+        if (tab === "intake" || PAGES.includes(tab)) return [];
         if (tab === "watched") {
             return state.items.filter(
                 (i) => i.times_finished > 0 || i.progress === "in_progress");
@@ -191,6 +195,8 @@
         $("videos-count").textContent = `(${tabItems("videos").length})`;
         $("music-count").textContent = `(${tabItems("music").length})`;
         $("watched-count").textContent = `(${tabItems("watched").length})`;
+        $("ledger-count").textContent =
+            `(${state.items.filter((i) => i.lent_to).length})`;
         const active = tabItems(state.activeTab);
         const noun = state.activeTab === "watched" ? "finished or started"
             : state.activeTab;
@@ -266,8 +272,8 @@
             renderIntake();
             return;
         }
-        if (state.activeTab === "authors") {
-            window.Authors.refresh();
+        if (PAGES.includes(state.activeTab)) {
+            pageFor(state.activeTab).refresh();
             return;
         }
         if (state.activeTab === "books" && state.viewMode === "tower") {
@@ -364,11 +370,13 @@
         });
         if (tab !== "books" && state.selectMode) exitSelectMode();
         const isIntake = tab === "intake";
-        const ownPage = isIntake || tab === "authors";
+        const ownPage = isIntake || PAGES.includes(tab);
         intakeSection.style.display = isIntake ? "block" : "none";
-        authorsSection.style.display = tab === "authors" ? "block" : "none";
-        document.body.classList.toggle("zine-mode", tab === "authors");
-        if (tab !== "authors") window.Authors.close();
+        PAGES.forEach((name) => {
+            $(`${name}-section`).style.display = name === tab ? "block" : "none";
+            if (name !== tab) pageFor(name).close();
+        });
+        document.body.classList.toggle("page-mode", PAGES.includes(tab));
         $("search-bar").style.display = ownPage ? "none" : "";
         $("filter-bar").style.display = ownPage ? "none" : "";
         addFab.style.display = ownPage ? "none" : "flex";
@@ -2565,7 +2573,7 @@
         }
     }
 
-    // What the Authors tab needs from here.
+    // What the Authors and Ledger tabs need from here.
     window.Library = {
         items: () => state.items,
         reload: loadItems,

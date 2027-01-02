@@ -22,10 +22,6 @@
     font-family: var(--type);
 }
 
-/* The paper runs to the foot of the page: this tab has no round buttons to
-   leave room for. */
-body.zine-mode { padding-bottom: 0; }
-
 .zine [hidden] { display: none !important; }
 
 .zine-page,
