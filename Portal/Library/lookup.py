@@ -236,7 +236,7 @@ def author_works(ol_key, get_json, born=None):
                                    and not _BUNDLE.search(other)) else "",
             "first_year": year,
             "ol_key": str(doc.get("key") or "")[:64],
-            "cover_url": f"{OL_COVERS}/b/id/{int(cover)}-M.jpg" if cover else "",
+            "cover_url": f"{OL_COVERS}/b/id/{int(cover)}-L.jpg" if cover else "",
             "edition_count": int(doc.get("edition_count") or 0),
             "score": int(doc.get("edition_count") or 0)
                      + int(doc.get("readinglog_count") or 0),

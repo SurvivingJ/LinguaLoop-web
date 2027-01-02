@@ -32,6 +32,12 @@ Export button ──► library.html (one read-only file, covers inlined)
   covers; manual add/edit for everything.
 - **Read & watched** shows everything you've finished or are partway through,
   split into yours and not yours. Things you don't own appear only there.
+- **Authors** shows one author at a time, picked from a searchable list: their
+  photo printed in two inks, how many of their books you have caught, and a
+  cover for each. Tap a cover to stamp it read (with undo); a book you don't
+  own is added as "not mine". "got it", "want it" and "leave off" sit under the
+  ones still out there. An author is looked up on Open Library the first time
+  you open them.
 - **Photo batches:** pick books or DVDs, photograph them on your phone, then
   download the batch on your computer as a folder Claude can work through. It
   looks up details and covers; you load the results back and approve each one.
@@ -43,7 +49,7 @@ Export button ──► library.html (one read-only file, covers inlined)
 |---|---|---|
 | Log | One reading or viewing. Start and finish dates are both optional and may be just a year; a re-read is another entry. | `POST /api/items/<id>/log`, `PATCH`/`DELETE /api/log/<id>` |
 | Loans | Who has something, since when, and when it came back. Only owned things can be lent. | `GET /api/loans?open=1`, `POST /api/items/<id>/loans`, `POST /api/loans/<id>/return` |
-| Authors | Every book author, linked from the author field. **Fetch** adds their photo and bibliography from Open Library, for a read / owned / missing checklist. | `GET /api/authors?q=`, `GET /api/authors/<id>`, `POST /api/authors/<id>/fetch` |
+| Authors | Every book author, linked from the author field. **Fetch** adds their photo and bibliography from Open Library, for a read / owned / missing checklist. | `GET /api/authors?q=`, `GET /api/authors/<id>`, `POST /api/authors/<id>/fetch`, `GET /api/authors/<id>/photo` or `/portrait` (the two-ink print), `POST /api/works/<id>/add` |
 | Bingo | One 4×4 card a month, ticked by dated finishes and loans. | `GET /api/bingo/YYYY-MM` |
 
 `progress` on an item is a summary of its log (in progress / read / watched /
@@ -252,5 +258,7 @@ from upload to catalogue, including a run of the folder's own `finish.py`.
 - Add a manual Blu-ray on Videos, run the Jellyfin sync, confirm it (and
   its format/location) survives.
 - Edit and delete an item from its detail view; delete a no-ISBN book.
+- Authors tab: search for an author, wait for their books to arrive, stamp one
+  read and undo it.
 - Download the phone file, turn on aeroplane mode, open it — search, tabs,
   sort and detail view all work offline.

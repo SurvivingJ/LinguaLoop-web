@@ -7,6 +7,7 @@
     //   videos  = kind movie/tv (Jellyfin + manual discs)
     //   music   = kind music
     //   watched = anything finished or under way, mine or not
+    // Authors (authors.js) and intake are pages of their own.
     // Things James doesn't own (status not_owned) only show on that last tab.
 
     const state = {
@@ -82,6 +83,7 @@
     const intakeSection = $("intake-section");
     const intakeGrid = $("intake-grid");
     const intakeEmpty = $("intake-empty");
+    const authorsSection = $("authors-section");
 
     const KIND_ICONS = {
         book: "fa-book", movie: "fa-film", tv: "fa-tv", music: "fa-compact-disc",
@@ -103,7 +105,7 @@
         ["not_owned", "Not mine"]];
 
     function tabItems(tab) {
-        if (tab === "intake") return [];
+        if (tab === "intake" || tab === "authors") return [];
         if (tab === "watched") {
             return state.items.filter(
                 (i) => i.times_finished > 0 || i.progress === "in_progress");
@@ -264,6 +266,10 @@
             renderIntake();
             return;
         }
+        if (state.activeTab === "authors") {
+            window.Authors.refresh();
+            return;
+        }
         if (state.activeTab === "books" && state.viewMode === "tower") {
             cardGrid.style.display = "none";
             renderTower(tabItems("books"), searchInput.value);
@@ -358,11 +364,15 @@
         });
         if (tab !== "books" && state.selectMode) exitSelectMode();
         const isIntake = tab === "intake";
+        const ownPage = isIntake || tab === "authors";
         intakeSection.style.display = isIntake ? "block" : "none";
-        $("search-bar").style.display = isIntake ? "none" : "";
-        $("filter-bar").style.display = isIntake ? "none" : "";
-        addFab.style.display = isIntake ? "none" : "flex";
-        if (isIntake) {
+        authorsSection.style.display = tab === "authors" ? "block" : "none";
+        document.body.classList.toggle("zine-mode", tab === "authors");
+        if (tab !== "authors") window.Authors.close();
+        $("search-bar").style.display = ownPage ? "none" : "";
+        $("filter-bar").style.display = ownPage ? "none" : "";
+        addFab.style.display = ownPage ? "none" : "flex";
+        if (ownPage) {
             cardGrid.style.display = "none";
             towerContainer.style.display = "none";
             emptyState.style.display = "none";
@@ -383,7 +393,7 @@
         } else {
             document.body.classList.remove("tower-mode");
             towerContainer.style.display = "none";
-            if (!isIntake) cardGrid.style.display = "";
+            if (!ownPage) cardGrid.style.display = "";
             stopParticles();
             if (isIntake) loadIntake();
             else renderView();
@@ -2554,6 +2564,14 @@
             showToast("Network error — try again", "error");
         }
     }
+
+    // What the Authors tab needs from here.
+    window.Library = {
+        items: () => state.items,
+        reload: loadItems,
+        showDetail,
+        showToast,
+    };
 
     // ── Init ─────────────────────────────────────────────────────────
 

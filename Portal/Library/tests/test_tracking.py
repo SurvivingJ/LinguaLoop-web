@@ -445,6 +445,46 @@ def test_author_checklist(client, monkeypatch):
     assert again["id"] == persuasion and not again["counts"]
 
 
+def _austen(client, monkeypatch):
+    """An owned Emma, and Austen's list and photo fetched."""
+    monkeypatch.setattr(app_module.http_requests, "get", _open_library)
+    add(client, title="Emma", creator="Jane Austen")
+    person = client.get("/api/authors").get_json()[0]
+    author = client.post(f"/api/authors/{person['id']}/fetch").get_json()
+    return author, {w["title"]: w for w in author["checklist"]}
+
+
+def test_author_portrait_is_a_print(client, monkeypatch):
+    author, _ = _austen(client, monkeypatch)
+    resp = client.get(f"/api/authors/{author['id']}/portrait")
+    assert resp.mimetype == "image/jpeg"
+    assert Image.open(io.BytesIO(resp.data)).size == (600, 750)
+    add(client, title="Solaris", creator="Nobody Pictured")
+    other = [p for p in client.get("/api/authors").get_json()
+             if p["name"] == "Nobody Pictured"][0]
+    assert client.get(f"/api/authors/{other['id']}/portrait").status_code == 404
+
+
+def test_adding_a_book_from_the_authors_list(client, monkeypatch):
+    author, rows = _austen(client, monkeypatch)
+    url = f"/api/works/{rows['Persuasion']['id']}/add"
+    resp = client.post(url, json={"status": "not_owned", "finished": True})
+    assert resp.status_code == 201, resp.get_json()
+    item = resp.get_json()
+    assert (item["title"], item["creator"], item["status"]) == (
+        "Persuasion", "Jane Austen", "not_owned")
+    assert item["times_finished"] == 1
+    assert item["work_id"] == rows["Persuasion"]["id"]
+    author = client.get(f"/api/authors/{author['id']}").get_json()
+    row = {w["title"]: w for w in author["checklist"]}["Persuasion"]
+    assert (row["state"], row["item_ids"]) == ("read", [item["id"]])
+
+    assert client.post(url, json={"status": "owned"}).status_code == 409
+    assert client.post(url, json={"status": "borrowed"}).status_code == 400
+    assert client.post("/api/works/nope/add",
+                       json={"status": "owned"}).status_code == 404
+
+
 def test_authors_follow_the_author_field(client):
     book = add(client, creator="Jane Austin")
     client.patch(f"/api/items/{book['id']}", json={"creator": "Jane Austen"})

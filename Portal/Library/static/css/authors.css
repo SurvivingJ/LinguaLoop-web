@@ -1,0 +1,559 @@
+/* The Authors tab: one author at a time, printed like a two-colour zine. */
+
+.zine {
+    --paper: #f3efe4;
+    --cream: #fffdf6;
+    --blue: #1f45c8;
+    --ink: #1b2a86;
+    --pink: #ff4f8b;
+    --red: #c81d5c;
+    --black: #14121f;
+    --yellow: #ffd23f;
+    --display: "Anton", Impact, "Arial Narrow", sans-serif;
+    --hand: "Caveat", "Comic Sans MS", cursive;
+    --type: "DM Mono", ui-monospace, Menlo, monospace;
+
+    margin-top: 8px;
+    padding: 18px 18px calc(40px + env(safe-area-inset-bottom));
+    min-height: 70vh;
+    overflow: hidden;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--type);
+}
+
+/* The paper runs to the foot of the page: this tab has no round buttons to
+   leave room for. */
+body.zine-mode { padding-bottom: 0; }
+
+.zine [hidden] { display: none !important; }
+
+.zine-page,
+.zine-body {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.zine-page {
+    max-width: 540px;
+    margin: 0 auto;
+}
+
+.zine button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+.zine button:focus-visible,
+.zine input:focus-visible,
+.zine summary:focus-visible,
+.zine-undo button:focus-visible {
+    outline: 3px solid var(--red);
+    outline-offset: 2px;
+}
+
+/* ── Picker ──────────────────────────────────────────────────────── */
+
+.zine-kicker {
+    margin-bottom: 8px;
+    font: 600 30px/1 var(--hand);
+    color: var(--red);
+    transform: rotate(-2deg);
+}
+
+.zine .zine-pick {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-height: 54px;
+    padding: 8px 14px;
+    border: 3px solid var(--blue);
+    background: var(--paper);
+    box-shadow: 6px 6px 0 var(--pink);
+    font-size: 18px;
+    font-weight: 500;
+    text-align: left;
+}
+
+.zine-pick::after {
+    content: "";
+    flex: 0 0 auto;
+    width: 10px;
+    height: 10px;
+    margin-right: 4px;
+    border-right: 3px solid;
+    border-bottom: 3px solid;
+    transform: rotate(45deg);
+}
+
+.zine-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 14px;
+    padding: 12px;
+    border: 3px solid var(--blue);
+    background: var(--cream);
+    box-shadow: 8px 8px 0 var(--blue);
+}
+
+.zine-panel label { font-size: 12px; }
+
+.zine-panel input {
+    width: 100%;
+    height: 46px;
+    padding: 0 10px;
+    border: 0;
+    border-bottom: 4px solid var(--pink);
+    border-radius: 0;
+    background: transparent;
+    font: 500 18px var(--type);
+    color: var(--ink);
+}
+
+.zine-results {
+    display: flex;
+    flex-direction: column;
+    max-height: 50vh;
+    overflow-y: auto;
+}
+
+.zine .zine-result {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 12px;
+    min-height: 62px;
+    padding: 5px 4px;
+    border: 0;
+    border-bottom: 1px dashed var(--blue);
+    background: transparent;
+    text-align: left;
+}
+
+.zine-result img,
+.zine-mono {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 52px;
+}
+
+.zine-result img {
+    object-fit: cover;
+    border: 2px solid var(--pink);
+    filter: grayscale(1) contrast(1.2);
+}
+
+.zine-mono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--pink);
+    color: var(--black);
+    font: 22px var(--display);
+}
+
+.zine-who {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.zine-who-name { font-size: 16px; font-weight: 500; }
+.zine-who-line { font-size: 12px; }
+.zine-none { padding: 8px 0; font-size: 14px; }
+
+/* ── Author ──────────────────────────────────────────────────────── */
+
+.zine-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.zine-surname {
+    /* Sized so the whole surname fits across the page. */
+    font-size: min(150px, calc((min(100vw, 576px) - 44px) / (var(--letters) * 0.54)));
+    font-weight: 400;
+    line-height: 1.18;
+    font-family: var(--display);
+    text-transform: uppercase;
+    text-align: center;
+    white-space: nowrap;
+    color: var(--blue);
+}
+
+.zine-portrait {
+    position: relative;
+    width: min(300px, 82%);
+    aspect-ratio: 4 / 5;
+    margin-top: -0.2em;
+}
+
+.zine-portrait.low { margin-top: 24px; }
+
+.zine-underlay {
+    position: absolute;
+    inset: 14px -6px -6px 14px;
+    background: var(--pink);
+    transform: rotate(3deg);
+}
+
+.zine-photo {
+    position: absolute;
+    inset: 0;
+    background: var(--cream);
+    transform: rotate(-2deg);
+    clip-path: polygon(0 2%, 9% 0, 18% 2%, 31% 0, 47% 1.5%, 62% 0, 75% 2%,
+        90% 0, 100% 1%, 98.5% 18%, 100% 36%, 98% 55%, 100% 78%, 98.5% 100%,
+        84% 98%, 68% 100%, 52% 98.5%, 37% 100%, 20% 98%, 8% 100%, 0 98.5%,
+        1.5% 80%, 0 61%, 2% 43%, 0 22%);
+}
+
+.zine-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.zine-nophoto {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(var(--blue) 1.6px, transparent 2px) 0 0 / 9px 9px,
+        var(--cream);
+}
+
+.zine-nophoto b {
+    font: 400 130px/1.1 var(--display);
+    text-transform: uppercase;
+    color: var(--red);
+}
+
+.zine-nophoto span {
+    padding: 4px 10px;
+    background: var(--cream);
+    font: 600 26px var(--hand);
+}
+
+.zine-tape {
+    position: absolute;
+    width: 92px;
+    height: 28px;
+    background: rgba(255, 210, 63, 0.82);
+}
+
+.zine-tape.left { top: -12px; left: -16px; transform: rotate(-34deg); }
+.zine-tape.right { top: -8px; right: -20px; transform: rotate(29deg); }
+
+.zine-badge {
+    position: absolute;
+    right: -20px;
+    bottom: -22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 118px;
+    height: 118px;
+    border: 5px double var(--red);
+    border-radius: 50%;
+    background: var(--paper);
+    color: var(--red);
+    font-family: var(--display);
+    transform: rotate(12deg);
+}
+
+.zine-badge-count { font-size: 36px; line-height: 1.15; }
+.zine-badge-word { font-size: 18px; letter-spacing: 0.12em; }
+
+.zine-nameline {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    margin-top: 38px;
+    padding: 8px 0;
+    border-top: 3px solid var(--blue);
+    border-bottom: 3px solid var(--blue);
+    font-size: 14px;
+}
+
+.zine-note {
+    font: 600 25px/1.25 var(--hand);
+    text-align: center;
+    color: var(--red);
+}
+
+/* ── Progress ────────────────────────────────────────────────────── */
+
+.zine-progress {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* A grid, so a second row keeps the same square size as the first. */
+.zine-blocks {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18px, 1fr));
+    gap: 4px;
+}
+
+.zine-block { height: 30px; }
+
+.zine-block.read { background: var(--pink); }
+.zine-block.owned { background: var(--blue); }
+
+.zine-block.reading {
+    background: repeating-linear-gradient(45deg,
+        var(--blue) 0 4px, var(--yellow) 4px 8px);
+}
+
+.zine-block.wishlist { border: 3px dashed var(--pink); }
+.zine-block.missing { border: 3px solid var(--blue); }
+
+.zine-key { font-size: 12px; line-height: 1.5; }
+
+.zine-hint {
+    margin-bottom: -6px;
+    font: 600 24px/1.2 var(--hand);
+    color: var(--red);
+}
+
+/* ── Covers ──────────────────────────────────────────────────────── */
+
+.zine-subhead {
+    margin-bottom: 14px;
+    font: 400 26px/1.2 var(--display);
+    text-transform: uppercase;
+    color: var(--blue);
+}
+
+.zine-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+    align-items: start;
+    gap: 28px 22px;
+    padding: 0 4px;
+}
+
+.zine-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    transform: rotate(var(--tilt));
+}
+
+.zine-tile:nth-child(even) { padding-top: 24px; }
+
+.zine .zine-cover {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 7px;
+    border: 0;
+    background: var(--cream);
+    box-shadow: 4px 5px 0 rgba(31, 69, 200, 0.9);
+}
+
+.zine-art {
+    position: relative;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    background: #e4e9fb;
+}
+
+.zine-art img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Not yet caught: the cover prints in one ink. */
+.zine-tile.missing .zine-art,
+.zine-tile.wishlist .zine-art { background: #7f97ee; }
+
+.zine-tile.missing .zine-art img,
+.zine-tile.wishlist .zine-art img {
+    filter: grayscale(1) contrast(1.15);
+    mix-blend-mode: multiply;
+}
+
+.zine-titlecard {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    font: 400 24px/1.25 var(--display);
+    text-align: center;
+    text-transform: uppercase;
+    color: var(--ink);
+}
+
+.zine-stamp {
+    position: absolute;
+    top: 18px;
+    right: -8px;
+    padding: 0 12px;
+    border: 4px solid var(--red);
+    background: rgba(243, 239, 228, 0.92);
+    color: var(--red);
+    font: 34px/1.35 var(--display);
+    letter-spacing: 0.08em;
+    transform: rotate(14deg);
+}
+
+.zine-tag {
+    position: absolute;
+    bottom: 16px;
+    left: -10px;
+    padding: 4px 12px;
+    font: 17px/1.3 var(--display);
+    letter-spacing: 0.08em;
+    transform: rotate(-6deg);
+}
+
+.zine-tag.reading { background: var(--yellow); color: var(--black); }
+.zine-tag.owned { background: var(--blue); color: var(--paper); }
+.zine-tag.wishlist { background: var(--pink); color: var(--black); }
+.zine-tag.missing { background: var(--black); color: #ff9dbd; }
+
+.zine-tile figcaption {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 12px;
+    line-height: 1.35;
+}
+
+.zine-title {
+    overflow-wrap: anywhere;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.zine-actions {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 14px;
+}
+
+.zine .zine-link {
+    min-height: 32px;
+    border: 0;
+    background: transparent;
+    font-size: 13px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    color: var(--red);
+}
+
+.zine .zine-link.quiet { color: var(--ink); }
+
+.zine-note .zine-link { font: inherit; }
+
+/* ── Lists and foot ──────────────────────────────────────────────── */
+
+.zine-still {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 18px;
+    background: var(--blue);
+    color: var(--paper);
+    transform: rotate(-1.2deg);
+}
+
+.zine-still h3 {
+    font: 400 38px/1.2 var(--display);
+    text-transform: uppercase;
+}
+
+.zine-still ul,
+.zine-off ul { list-style: none; }
+
+.zine-still li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font: 600 24px/1.25 var(--hand);
+}
+
+.zine-box {
+    flex: 0 0 14px;
+    height: 14px;
+    border: 2px solid #ff9dbd;
+}
+
+.zine-still small {
+    margin-left: auto;
+    font: 12px var(--type);
+}
+
+.zine-off {
+    border-top: 3px solid var(--blue);
+    font-size: 13px;
+}
+
+.zine-off summary {
+    padding: 10px 0;
+    cursor: pointer;
+}
+
+.zine-off li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 2px 0;
+    border-bottom: 1px dashed var(--blue);
+}
+
+.zine-off li button { flex: 0 0 auto; }
+
+.zine-foot { font-size: 11px; line-height: 1.5; }
+.zine-foot .zine-link { font-size: 11px; }
+
+.zine-undo {
+    position: fixed;
+    bottom: calc(18px + env(safe-area-inset-bottom));
+    left: 50%;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: max-content;
+    max-width: calc(100vw - 28px);
+    padding: 10px 14px;
+    background: var(--yellow);
+    box-shadow: 5px 5px 0 var(--black);
+    color: var(--black);
+    font-size: 13px;
+    transform: translateX(-50%) rotate(-1deg);
+}
+
+.zine-undo button {
+    flex: 0 0 auto;
+    min-height: 36px;
+    padding: 0 12px;
+    border: 0;
+    background: var(--black);
+    color: var(--yellow);
+    cursor: pointer;
+}

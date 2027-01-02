@@ -53,6 +53,7 @@ body {
 
 .search-bar input {
     flex: 1;
+    min-width: 0;       /* so the sort menu beside it stays on a phone screen */
     height: 44px;
     background: #141414;
     border: 1px solid #222;
@@ -1508,7 +1509,17 @@ body.tower-mode .add-fab { display: none; }
 
 @media (max-width: 600px) {
     .add-fab { right: 88px; width: 52px; height: 52px; }
-    .tab { font-size: 0.8rem; }
+    /* Six tabs only fit a phone with each icon above its word. */
+    .tab {
+        flex-direction: column;
+        flex-basis: 0;
+        min-width: 0;
+        height: 58px;
+        gap: 3px;
+        font-size: 0.72rem;
+        line-height: 1.15;
+        text-align: center;
+    }
     .tab-count { display: none; }
 }
 

@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Library</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600&family=DM+Mono:wght@400;500&display=swap">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/library.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/authors.css') }}">
 </head>
 <body>
 
@@ -71,6 +73,9 @@
         <button class="tab" data-tab="watched">
             <i class="fas fa-check"></i> Read &amp; watched <span id="watched-count" class="tab-count"></span>
         </button>
+        <button class="tab" data-tab="authors">
+            <i class="fas fa-feather"></i> Authors
+        </button>
         <button class="tab" data-tab="intake">
             <i class="fas fa-camera"></i> Intake <span id="intake-count" class="tab-count"></span>
         </button>
@@ -87,6 +92,9 @@
             <i class="fas fa-book-open"></i>
             <p id="empty-state-text">No items yet.</p>
         </div>
+
+        <!-- One author at a time; drawn by authors.js -->
+        <section id="authors-section" class="zine" style="display:none;"></section>
 
         <!-- Photo intake: photograph shelves, agent proposes, you approve -->
         <section id="intake-section" style="display:none;">
@@ -444,5 +452,6 @@
     <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/color-thief/2.4.0/color-thief.umd.js"></script>
     <script src="{{ url_for('static', filename='js/library.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/authors.js') }}"></script>
 </body>
 </html>

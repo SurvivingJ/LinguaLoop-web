@@ -5,6 +5,7 @@ Dates are the client's: the server doesn't know what day it is where James is.
 """
 
 import base64
+import functools
 import re
 from datetime import datetime, timezone
 
@@ -13,6 +14,8 @@ from flask import Response, jsonify, request
 import authors
 import bingo
 import lookup
+import riso
+import storage
 from batches import ValidationError
 from matching import key
 
@@ -73,11 +76,19 @@ def _error(message, status):
     return jsonify({"error": message}), status
 
 
+_CACHE = {"Cache-Control": "private, max-age=86400"}
+
+
 def _image(data_uri):
     header, _, encoded = data_uri.partition(",")
     return Response(base64.b64decode(encoded),
-                    mimetype=header[5:].split(";")[0],
-                    headers={"Cache-Control": "private, max-age=86400"})
+                    mimetype=header[5:].split(";")[0], headers=_CACHE)
+
+
+# Printing a portrait takes a moment, so the last few are kept.
+@functools.lru_cache(maxsize=32)
+def _print(data_uri):
+    return riso.print_portrait(base64.b64decode(data_uri.partition(",")[2]))
 
 
 def register(app, store, get_json, fetch_image, make_data_uri):
@@ -240,18 +251,35 @@ def register(app, store, get_json, fetch_image, make_data_uri):
         store.save_author(person_id, details, works)
         return jsonify(_author(person_id))
 
+    def _photo(person):
+        """Their photo as a data URI, fetched and kept the first time."""
+        data_uri = person["photo_data"]
+        if not data_uri and person["photo_url"]:
+            raw = fetch_image(person["photo_url"])
+            data_uri = make_data_uri(raw, (600, 800)) if raw else ""
+            if data_uri:
+                store.cache_person_photo(person["id"], data_uri)
+        return data_uri
+
     @app.route("/api/authors/<person_id>/photo", methods=["GET"])
     def author_photo(person_id):
         person = store.get_person(person_id)
         if person is None:
             return _error("Author not found", 404)
-        data_uri = person["photo_data"]
-        if not data_uri and person["photo_url"]:
-            raw = fetch_image(person["photo_url"])
-            data_uri = make_data_uri(raw, (480, 640)) if raw else ""
-            if data_uri:
-                store.cache_person_photo(person_id, data_uri)
+        data_uri = _photo(person)
         return _image(data_uri) if data_uri else _error("No photo", 404)
+
+    @app.route("/api/authors/<person_id>/portrait", methods=["GET"])
+    def author_portrait(person_id):
+        """The photo as a two-colour print."""
+        person = store.get_person(person_id)
+        if person is None:
+            return _error("Author not found", 404)
+        data_uri = _photo(person)
+        printed = _print(data_uri) if data_uri else None
+        if not printed:
+            return _error("No photo", 404)
+        return Response(printed, mimetype="image/jpeg", headers=_CACHE)
 
     @app.route("/api/works/<work_id>/cover", methods=["GET"])
     def work_cover(work_id):
@@ -261,10 +289,32 @@ def register(app, store, get_json, fetch_image, make_data_uri):
         data_uri = work["cover_data"]
         if not data_uri and work["cover_url"]:
             raw = fetch_image(work["cover_url"])
-            data_uri = make_data_uri(raw, (200, 300)) if raw else ""
+            data_uri = make_data_uri(raw, (300, 450)) if raw else ""
             if data_uri:
                 store.cache_work_cover(work_id, data_uri)
         return _image(data_uri) if data_uri else _error("No cover", 404)
+
+    @app.route("/api/works/<work_id>/add", methods=["POST"])
+    def add_work(work_id):
+        """Put a book from an author's list into the library: one James owns,
+        wants, or has read without owning."""
+        data = _body("status", "finished")
+        status = data.get("status")
+        if status not in storage.STATUSES:
+            raise ValidationError("status must be owned, wishlist or not_owned")
+        work = store.get_work(work_id)
+        author = work and _author(work["person_id"])
+        if not author:
+            return _error("Work not found", 404)
+        if any(r["item_ids"] for r in author["checklist"]
+               if r["id"] == work_id):
+            return _error("That one is already on your shelves", 409)
+        # work_id ties the book to this entry, whatever titles look alike.
+        return jsonify(store.create_item({
+            "kind": "book", "title": work["title"], "creator": author["name"],
+            "first_year": work["first_year"], "cover_url": work["cover_url"],
+            "status": status, "work_id": work_id,
+            "progress": "read" if data.get("finished") else ""})), 201
 
     @app.route("/api/works/<work_id>", methods=["PATCH"])
     def update_work(work_id):
