@@ -7,7 +7,7 @@
     //   videos  = kind movie/tv (Jellyfin + manual discs)
     //   music   = kind music
     //   watched = anything finished or under way, mine or not
-    // Authors (authors.js), the ledger (ledger.js) and intake are pages of
+    // Authors (authors.js), Lent (postcards.js) and intake are pages of
     // their own.
     // Things James doesn't own (status not_owned) only show on that last tab.
 
@@ -85,9 +85,9 @@
     const intakeGrid = $("intake-grid");
     const intakeEmpty = $("intake-empty");
     // Tabs drawn by a script of their own, which offers refresh() and close().
-    const PAGES = ["authors", "ledger"];
+    const PAGES = ["authors", "lent"];
     const pageFor = (tab) =>
-        ({ authors: window.Authors, ledger: window.Ledger })[tab];
+        ({ authors: window.Authors, lent: window.Postcards })[tab];
 
     const KIND_ICONS = {
         book: "fa-book", movie: "fa-film", tv: "fa-tv", music: "fa-compact-disc",
@@ -195,7 +195,7 @@
         $("videos-count").textContent = `(${tabItems("videos").length})`;
         $("music-count").textContent = `(${tabItems("music").length})`;
         $("watched-count").textContent = `(${tabItems("watched").length})`;
-        $("ledger-count").textContent =
+        $("lent-count").textContent =
             `(${state.items.filter((i) => i.lent_to).length})`;
         const active = tabItems(state.activeTab);
         const noun = state.activeTab === "watched" ? "finished or started"
@@ -2573,7 +2573,7 @@
         }
     }
 
-    // What the Authors and Ledger tabs need from here.
+    // What the Authors and Lent tabs need from here.
     window.Library = {
         items: () => state.items,
         reload: loadItems,

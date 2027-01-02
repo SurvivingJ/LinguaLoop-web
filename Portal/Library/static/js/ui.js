@@ -1,4 +1,4 @@
-// Small pieces shared by the pages that draw themselves (Authors, Ledger).
+// Small pieces shared by the pages that draw themselves (Authors, Lent).
 (function () {
     "use strict";
 

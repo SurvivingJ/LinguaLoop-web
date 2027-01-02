@@ -97,7 +97,7 @@ body {
     transition: color 0.2s, border-color 0.2s;
 }
 
-/* Authors and the ledger fill the page to its foot: they have no round
+/* Authors and Lent fill the page to its foot: they have no round
    buttons to leave room for. */
 body.page-mode { padding-bottom: 0; }
 

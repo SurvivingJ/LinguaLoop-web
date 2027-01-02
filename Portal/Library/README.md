@@ -38,10 +38,12 @@ Export button ──► library.html (one read-only file, covers inlined)
   own is added as "not mine". "got it", "want it" and "leave off" sit under the
   ones still out there. An author is looked up on Open Library the first time
   you open them.
-- **Ledger** is the lending register, set out like an old library's: what is
-  out, with whom, since when and any remarks, then what has come home, and an
-  index of borrowers. Enter a loan there, stamp it returned (with undo), amend
-  it or strike it out.
+- **Lent** is a page of postcards: everything out on loan writes home from
+  whoever has it, with the date on the postmark and your remarks as the P.S.
+  Turn a card over, or press "bring me home" (with undo). "Send something off"
+  lends something, each card can be edited or torn up, what has come back is
+  kept as old post, and the address book shows one borrower's cards. The
+  messages are a fixed set of lines in `static/js/postcards.js`.
 - **Photo batches:** pick books or DVDs, photograph them on your phone, then
   download the batch on your computer as a folder Claude can work through. It
   looks up details and covers; you load the results back and approve each one.
@@ -68,7 +70,7 @@ missing details** on the Books tab does the same for older books.
 ## Upgrading an existing library
 
 The first start of this version converts the database: ownership, progress and
-loans move off the item into the log and the ledger. Before changing anything
+loans move off the item into the log and the loans list. Before changing anything
 it copies the database to `library.db.before-upgrade` in `DATA_DIR`. To go
 back, stop the app, put that file back as `library.db` (delete `library.db-wal`
 and `library.db-shm`) and deploy the previous version.
@@ -264,6 +266,6 @@ from upload to catalogue, including a run of the folder's own `finish.py`.
 - Edit and delete an item from its detail view; delete a no-ISBN book.
 - Authors tab: search for an author, wait for their books to arrive, stamp one
   read and undo it.
-- Ledger tab: enter a loan, stamp it returned and undo it.
+- Lent tab: send something off, turn its card over, bring it home and undo.
 - Download the phone file, turn on aeroplane mode, open it — search, tabs,
   sort and detail view all work offline.

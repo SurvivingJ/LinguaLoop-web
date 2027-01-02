@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Library</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600&family=DM+Mono:wght@400;500&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Pinyon+Script&family=Special+Elite&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600&family=DM+Mono:wght@400;500&display=swap">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/library.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/authors.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/ledger.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/postcards.css') }}">
 </head>
 <body>
 
@@ -77,8 +77,8 @@
         <button class="tab" data-tab="authors">
             <i class="fas fa-feather"></i> Authors
         </button>
-        <button class="tab" data-tab="ledger">
-            <i class="fas fa-scroll"></i> Ledger <span id="ledger-count" class="tab-count"></span>
+        <button class="tab" data-tab="lent">
+            <i class="fas fa-envelope"></i> Lent <span id="lent-count" class="tab-count"></span>
         </button>
         <button class="tab" data-tab="intake">
             <i class="fas fa-camera"></i> Intake <span id="intake-count" class="tab-count"></span>
@@ -100,8 +100,8 @@
         <!-- One author at a time; drawn by authors.js -->
         <section id="authors-section" class="zine" style="display:none;"></section>
 
-        <!-- Things lent out and come home; drawn by ledger.js -->
-        <section id="ledger-section" class="ledger" style="display:none;"></section>
+        <!-- Things lent out, writing home; drawn by postcards.js -->
+        <section id="lent-section" class="zine post" style="display:none;"></section>
 
         <!-- Photo intake: photograph shelves, agent proposes, you approve -->
         <section id="intake-section" style="display:none;">
@@ -461,6 +461,6 @@
     <script src="{{ url_for('static', filename='js/ui.js') }}"></script>
     <script src="{{ url_for('static', filename='js/library.js') }}"></script>
     <script src="{{ url_for('static', filename='js/authors.js') }}"></script>
-    <script src="{{ url_for('static', filename='js/ledger.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/postcards.js') }}"></script>
 </body>
 </html>
